@@ -2,7 +2,7 @@
 rproj <- rprojroot::is_rstudio_project
 # load functions
 source(
-  rproj$find_file(
+  file = rproj$find_file(
     ".setup",
     "load",
     "load.R"
@@ -32,33 +32,35 @@ x <- c(
     recursive = TRUE
   )
 )
-if (length(x) > 0) {
-  for (i in seq_along(x)) {
-    load(x[i])
+if (length(x = x) > 0) {
+  for (i in seq_along(along.with = x)) {
+    load(file = x[i])
   }
   rm(i)
 }
 rm(x)
 # run tests
-lapply(
-  X = rproj$find_file(
-    "tests",
-    "testthat"
-  ),
-  FUN = function(x) {
-    x <- list.files(
-      path = x,
-      pattern = "\\.R$",
-      full.names = TRUE,
-      all.files = TRUE,
-      recursive = TRUE
-    )
-    if (length(x) > 0) {
-      lapply(
-        X = x,
-        FUN = source
+invisible(
+  x = lapply(
+    X = rproj$find_file(
+      "tests",
+      "testthat"
+    ),
+    FUN = function(x) {
+      x <- list.files(
+        path = x,
+        pattern = "\\.R$",
+        full.names = TRUE,
+        all.files = TRUE,
+        recursive = TRUE
       )
+      if (length(x = x) > 0) {
+        lapply(
+          X = x,
+          FUN = source
+        )
+      }
     }
-  }
+  )
 )
 rm(rproj)

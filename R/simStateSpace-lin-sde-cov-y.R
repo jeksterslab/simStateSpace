@@ -2,16 +2,21 @@
 #' Observed Variables in the
 #' Linear Stochastic Differential Equation Model
 #'
+#' Computes the steady-state covariance matrix for the observed
+#' variables in the linear stochastic differential equation
+#' model.
+#'
+#' @details
 #' The steady-state covariance matrix
 #' for the observed variables
 #' in the linear stochastic differential equation model
-#' \eqn{\mathrm{Cov} \left( \mathbf{y} \right)}
+#' \eqn{\operatorname{Cov} \left( \boldsymbol{y} \right)}
 #' is given by
 #' \deqn{
-#'   \mathrm{Cov} \left( \mathbf{y} \right)
+#'   \operatorname{Cov} \left( \boldsymbol{y} \right)
 #'   =
 #'   \boldsymbol{\Lambda}
-#'   \mathrm{Cov} \left( \boldsymbol{\eta} \right)
+#'   \operatorname{Cov} \left( \boldsymbol{\eta} \right)
 #'   \boldsymbol{\Lambda}^{\prime}
 #'   +
 #'   \boldsymbol{\Theta}
@@ -23,11 +28,15 @@
 #' is the covariance matrix of
 #' the measurement error,
 #' and
-#' \eqn{\mathrm{Cov} \left( \boldsymbol{\eta} \right)}
+#' \eqn{\operatorname{Cov} \left( \boldsymbol{\eta} \right)}
 #' is the steady-state covariance matrix
 #' for the latent variables.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMLinSDEFixed references
+#'
+#' @return Returns a numeric matrix.
 #'
 #' @param theta Numeric matrix.
 #'   The covariance matrix of
@@ -68,51 +77,52 @@
 #'   cov_eta = cov_eta
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Linear Stochastic Differential Equation Model Functions
 #' @keywords simStateSpace linsde
 #' @export
 LinSDECovY <- function(lambda,
                        theta,
                        cov_eta) {
-  tol <- sqrt(.Machine$double.eps)
+  tol <- sqrt(x = .Machine$double.eps)
   stopifnot(
-    "`lambda` must be a matrix." = is.matrix(lambda),
-    "`lambda` must be numeric." = is.numeric(lambda),
-    "`lambda` must contain only finite values." = all(is.finite(lambda)),
-    "`theta` must be a matrix." = is.matrix(theta),
-    "`theta` must be numeric." = is.numeric(theta),
-    "`theta` must contain only finite values." = all(is.finite(theta)),
-    "`theta` must be a square matrix." = nrow(theta) == ncol(theta),
+    "`lambda` must be a matrix." = is.matrix(x = lambda),
+    "`lambda` must be numeric." = is.numeric(x = lambda),
+    "`lambda` must contain only finite values." = all(is.finite(x = lambda)),
+    "`theta` must be a matrix." = is.matrix(x = theta),
+    "`theta` must be numeric." = is.numeric(x = theta),
+    "`theta` must contain only finite values." = all(is.finite(x = theta)),
+    "`theta` must be a square matrix." = nrow(x = theta) == ncol(x = theta),
     "`theta` must be symmetric." = isTRUE(
-      all.equal(
+      x = all.equal(
         target = theta,
-        current = t(theta),
+        current = t(x = theta),
         tolerance = tol
       )
     ),
-    "`cov_eta` must be a matrix." = is.matrix(cov_eta),
-    "`cov_eta` must be numeric." = is.numeric(cov_eta),
-    "`cov_eta` must contain only finite values." = all(is.finite(cov_eta)),
-    "`cov_eta` must be a square matrix." = nrow(cov_eta) == ncol(cov_eta),
+    "`cov_eta` must be a matrix." = is.matrix(x = cov_eta),
+    "`cov_eta` must be numeric." = is.numeric(x = cov_eta),
+    "`cov_eta` must contain only finite values." = all(is.finite(x = cov_eta)),
+    "`cov_eta` must be a square matrix." =
+      nrow(x = cov_eta) == ncol(x = cov_eta),
     "`cov_eta` must be symmetric." = isTRUE(
-      all.equal(
+      x = all.equal(
         target = cov_eta,
-        current = t(cov_eta),
+        current = t(x = cov_eta),
         tolerance = tol
       )
     ),
     "`nrow(lambda)` and `nrow(theta)` must match." = identical(
-      x = nrow(lambda),
-      y = nrow(theta)
+      x = nrow(x = lambda),
+      y = nrow(x = theta)
     ),
     "`ncol(lambda)` and `ncol(cov_eta)` must match." = identical(
-      x = ncol(lambda),
-      y = ncol(cov_eta)
+      x = ncol(x = lambda),
+      y = ncol(x = cov_eta)
     )
   )
   .LinSDECovY(
     lambda = lambda,
-    theta = (theta + t(theta)) / 2,
-    cov_eta = (cov_eta + t(cov_eta)) / 2
+    theta = (theta + t(x = theta)) / 2,
+    cov_eta = (cov_eta + t(x = cov_eta)) / 2
   )
 }

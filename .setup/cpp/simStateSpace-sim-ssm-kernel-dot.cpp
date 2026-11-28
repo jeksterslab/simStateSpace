@@ -87,7 +87,9 @@ Rcpp::List SimSSMKernel(const arma::uword n, const arma::uword time,
       for (arma::uword c = 0; c < p; ++c) {
         const double prev_c = prev[c];
         const double* b_c = b + c * p;
-        for (arma::uword r = 0; r < p; ++r) curr[r] += b_c[r] * prev_c;
+        for (arma::uword r = 0; r < p; ++r) {
+          curr[r] += b_c[r] * prev_c;
+        }
       }
     }
     const arma::mat eta_t = eta.t();

@@ -11,6 +11,10 @@
 //' Computes the real-valued principal matrix logarithm of a square numeric
 //' matrix using the Armadillo linear algebra library.
 //'
+//' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @inherit SimSSMLinSDEFixed references
+//'
 //' @param x A square numeric matrix.
 //' @param tol A positive numeric scalar giving the tolerance used to determine
 //'   whether the imaginary component of the matrix logarithm is negligible.
@@ -35,7 +39,7 @@
 //' a <- LogMat(x = b)
 //' a
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Linear Stochastic Differential Equation Model Functions
 //' @keywords simStateSpace linsde
 //' @export
 // [[Rcpp::export]]

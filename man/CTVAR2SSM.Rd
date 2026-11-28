@@ -12,8 +12,8 @@ Constant term entering the highest derivative of the CTVAR model.}
 
 \item{phi}{List of length \eqn{p}.
 Numeric \eqn{q \times q} matrices containing the CTVAR derivative
-coefficient matrices \eqn{\mathbf{S}_{0}, \ldots,
-\mathbf{S}_{p - 1}}, in increasing derivative order.}
+coefficient matrices \eqn{\boldsymbol{S}_{0}, \ldots,
+\boldsymbol{S}_{p - 1}}, in increasing derivative order.}
 
 \item{sigma_l}{Numeric \eqn{q \times q} matrix.
 Lower triangular factor of the continuous-time diffusion covariance:
@@ -47,8 +47,9 @@ sampling of the derivative companion state.
 The transformation uses Equations (4)--(7) and Table 1, block A,
 of Chow et al. (2023). For \eqn{q} observed variables and derivative
 order \eqn{p}, the state has length \eqn{pq} and is ordered as
-\eqn{(\mathbf{y}, \mathbf{y}^{(1)}, \ldots, \mathbf{y}^{(p-1)})}.
-The drift coefficients are \eqn{\mathbf{S}_0, \ldots, \mathbf{S}_{p-1}};
+\eqn{(\boldsymbol{y}, \boldsymbol{y}^{(1)}, \ldots, \boldsymbol{y}^{(p-1)})}.
+The drift coefficients are
+\eqn{\boldsymbol{S}_{0}, \ldots, \boldsymbol{S}_{p - 1}};
 the intercept and diffusion enter the last block of the state.
 
 For orders above one, the sampled observed process generally requires
@@ -57,7 +58,7 @@ this transformation corresponds to
 \code{\link[=LinSDE2SSM]{LinSDE2SSM()}} with \code{phi = phi[[1]]} and an identity observation matrix.
 }
 \examples{
-# Example 1: CTVAR(1) to a state space model
+# Example 1: CTVAR(1) to a state space model --------------------------------
 iota <- c(0.32, 0.23)
 phi <- list(
   matrix(
@@ -83,7 +84,7 @@ CTVAR2SSM(
   delta_t = 1.0
 )
 
-# Example 2: CTVAR(2) to a state space model
+# Example 2: CTVAR(2) to a state space model --------------------------------
 iota <- c(0.32, 0.23)
 phi <- list(
   matrix(
@@ -128,14 +129,14 @@ The Guilford Press.
 \seealso{
 \code{\link[=LinSDE2SSM]{LinSDE2SSM()}}, \code{\link[=SSM2LinSDE]{SSM2LinSDE()}}
 
-Other Parameter Transformation Functions:
+Other Transformation Functions:
 \code{\link[=LinSDE2SSM]{LinSDE2SSM()}},
 \code{\link[=SSM2LinSDE]{SSM2LinSDE()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Parameter Transformation Functions}
+\concept{Transformation Functions}
 \keyword{ctvar}
 \keyword{simStateSpace}
 \keyword{ssm}

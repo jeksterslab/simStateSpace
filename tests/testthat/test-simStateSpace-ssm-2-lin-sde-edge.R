@@ -6,8 +6,8 @@ lapply(
                  tol) {
     message(text)
     testthat::test_that(
-      paste(text, "rank-deficient covariance"),
-      {
+      desc = paste(text, "rank-deficient covariance"),
+      code = {
         testthat::skip_on_cran()
         # rank-2 diffusion in three dimensions: chol() fails on psi, and the
         # unpivoted fallback in 1.2.16 rejected it as not semidefinite
@@ -19,7 +19,7 @@ lapply(
           ),
           nrow = 3
         )
-        sigma <- tcrossprod(sigma_l)
+        sigma <- tcrossprod(x = sigma_l)
         phi <- diag(x = -0.5, nrow = 3)
         ssm <- simStateSpace::LinSDE2SSM(
           iota = rep(x = 0, times = 3),
@@ -28,15 +28,15 @@ lapply(
           delta_t = 1
         )
         testthat::expect_true(
-          all(ssm$psi_l[upper.tri(ssm$psi_l)] == 0)
+          object = all(ssm$psi_l[upper.tri(x = ssm$psi_l)] == 0)
         )
         testthat::expect_true(
-          all(diag(ssm$psi_l) >= 0)
+          object = all(diag(x = ssm$psi_l) >= 0)
         )
         testthat::expect_true(
-          max(
+          object = max(
             abs(
-              tcrossprod(ssm$psi_l) - (1 - exp(-1)) * sigma
+              x = tcrossprod(x = ssm$psi_l) - (1 - exp(x = -1)) * sigma
             )
           ) <= tol
         )
@@ -47,24 +47,24 @@ lapply(
           delta_t = 1
         )
         testthat::expect_true(
-          max(
+          object = max(
             abs(
-              tcrossprod(linsde$sigma_l) - sigma
+              x = tcrossprod(x = linsde$sigma_l) - sigma
             )
           ) <= tol
         )
         testthat::expect_true(
-          max(
+          object = max(
             abs(
-              linsde$phi - phi
+              x = linsde$phi - phi
             )
           ) <= tol
         )
       }
     )
     testthat::test_that(
-      paste(text, "singular beta"),
-      {
+      desc = paste(text, "singular beta"),
+      code = {
         testthat::skip_on_cran()
         # diagonalizable: the logarithm has -Inf entries
         testthat::expect_error(
@@ -89,8 +89,8 @@ lapply(
       }
     )
     testthat::test_that(
-      paste(text, "tol_psi_l"),
-      {
+      desc = paste(text, "tol_psi_l"),
+      code = {
         testthat::skip_on_cran()
         psi_l <- diag(x = 2)
         psi_l[1, 2] <- 1e-06
@@ -112,9 +112,9 @@ lapply(
           tol_psi_l = 1e-04
         )
         testthat::expect_true(
-          max(
+          object = max(
             abs(
-              linsde$phi - diag(x = log(0.5), nrow = 2)
+              x = linsde$phi - diag(x = log(x = 0.5), nrow = 2)
             )
           ) <= tol
         )

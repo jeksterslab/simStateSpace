@@ -16,6 +16,8 @@
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMFixed references
+//'
 //' @param n Positive integer.
 //'   Number of replications.
 //' @param sigma_diag Numeric matrix.
@@ -24,7 +26,7 @@
 //' @param vcov_sigma_diag_l Numeric matrix.
 //'   Cholesky factorization (`t(chol(vcov_sigma_vech))`)
 //'   of the sampling variance-covariance matrix of
-//'   \eqn{\mathrm{vech} \left( \boldsymbol{\Sigma} \right)}.
+//'   \eqn{\operatorname{vech} \left( \boldsymbol{\Sigma} \right)}.
 //' @return Returns a list of random diagonal covariance matrices.
 //'
 //' @examples
@@ -37,7 +39,7 @@
 //'   vcov_sigma_diag_l = vcov_sigma_diag_l
 //' )
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family State Space Model Functions
 //' @keywords simStateSpace ssm
 //' @export
 // [[Rcpp::export]]

@@ -17,6 +17,8 @@
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMLinSDEFixed references
+//'
 //' @param n Positive integer.
 //'   Number of replications.
 //' @param phi Numeric matrix.
@@ -24,7 +26,7 @@
 //' @param vcov_phi_vec_l Numeric matrix.
 //'   Cholesky factorization (`t(chol(vcov_phi_vec))`)
 //'   of the sampling variance-covariance matrix of
-//'   \eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)}.
+//'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)}.
 //' @param margin Positive numeric.
 //'   Target buffer so that the spectral abscissa
 //'   is \eqn{\le -\text{margin}} (default `1e-3`).
@@ -43,7 +45,7 @@
 //' vcov_phi_vec_l <- t(chol(0.001 * diag(9)))
 //' SimPhiN2(n = n, phi = phi, vcov_phi_vec_l = vcov_phi_vec_l)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Linear Stochastic Differential Equation Model Functions
 //' @keywords simStateSpace linsde
 //' @export
 // [[Rcpp::export]]

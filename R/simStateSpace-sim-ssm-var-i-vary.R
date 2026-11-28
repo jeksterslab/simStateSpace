@@ -15,10 +15,48 @@
 #'   `alpha`,
 #'   `beta`,
 #'   `psi_l`,
-#'   `gamma`, or
-#'   `kappa`)
-#'   is less the `n`,
+#'   or
+#'   `gamma`)
+#'   is less than `n`,
 #'   the function will cycle through the available values.
+#'
+#'   For individual \eqn{i},
+#'   the type 0 model of [SimSSMVARFixed()] becomes
+#'   \eqn{\boldsymbol{y}_{i, t} = \boldsymbol{\eta}_{i, t}} and
+#'   \deqn{
+#'     \boldsymbol{\eta}_{i, t}
+#'     =
+#'     \boldsymbol{\alpha}_{i}
+#'     +
+#'     \boldsymbol{\beta}_{i}
+#'     \boldsymbol{\eta}_{i, t - 1}
+#'     +
+#'     \boldsymbol{\zeta}_{i, t},
+#'     \quad
+#'     \mathrm{with}
+#'     \quad
+#'     \boldsymbol{\zeta}_{i, t}
+#'     \sim
+#'     \mathcal{N}
+#'     \left(
+#'     \boldsymbol{0},
+#'     \boldsymbol{\Psi}_{i}
+#'     \right)
+#'   }
+#'   with the initial condition
+#'   \eqn{
+#'     \boldsymbol{\eta}_{i, 0}
+#'     \sim
+#'     \mathcal{N}
+#'     \left(
+#'     \boldsymbol{\mu}_{0, i},
+#'     \boldsymbol{\Sigma}_{0, i}
+#'     \right)
+#'   }.
+#'
+#'   The covariate coefficients of type 1
+#'   (\eqn{\boldsymbol{\Gamma}_{i}})
+#'   vary across individuals in the same way.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
@@ -26,10 +64,11 @@
 #'   State space model type.
 #'   See Details in [SimSSMVARFixed()] for more information.
 #' @inheritParams SimSSMIVary
-#' @inherit SimSSMFixed references return
+#' @inherit SimSSMFixed return
+#' @inherit SimSSMVARFixed references
 #'
 #' @examples
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' # In this example, beta varies across individuals.
 #' set.seed(42)
 #' ## number of individuals
@@ -75,7 +114,7 @@
 #'   diag(x = 0.10, nrow = p, ncol = j)
 #' )
 #'
-#' # Type 0
+#' # Type 0 --------------------------------------------------------------------
 #' ssm <- SimSSMVARIVary(
 #'   n = n,
 #'   time = time,
@@ -89,7 +128,7 @@
 #'
 #' plot(ssm)
 #'
-#' # Type 1
+#' # Type 1 --------------------------------------------------------------------
 #' ssm <- SimSSMVARIVary(
 #'   n = n,
 #'   time = time,
@@ -105,7 +144,7 @@
 #'
 #' plot(ssm)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Vector Autoregressive Model Functions
 #' @keywords simStateSpace sim var
 #' @export
 SimSSMVARIVary <- function(n, time,
@@ -159,9 +198,9 @@ SimSSMVARIVary <- function(n, time,
     data = data,
     fun = fun
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "simstatespace",
-    class(out)
+    class(x = out)
   )
   out
 }

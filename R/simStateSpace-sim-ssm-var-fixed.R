@@ -12,11 +12,11 @@
 #'
 #'   The measurement model is given by
 #'   \deqn{
-#'     \mathbf{y}_{i, t}
+#'     \boldsymbol{y}_{i, t}
 #'     =
 #'     \boldsymbol{\eta}_{i, t}
 #'   }
-#'   where \eqn{\mathbf{y}_{i, t}}
+#'   where \eqn{\boldsymbol{y}_{i, t}}
 #'   represents a vector of observed variables
 #'   and \eqn{\boldsymbol{\eta}_{i, t}}
 #'   a vector of latent variables
@@ -42,7 +42,7 @@
 #'     \sim
 #'     \mathcal{N}
 #'     \left(
-#'     \mathbf{0},
+#'     \boldsymbol{0},
 #'     \boldsymbol{\Psi}
 #'     \right)
 #'   }
@@ -85,16 +85,16 @@
 #'     \boldsymbol{\zeta}_{i, t}
 #'     =
 #'     \boldsymbol{\Psi}^{\frac{1}{2}}
-#'     \mathbf{z}_{i, t},
+#'     \boldsymbol{z}_{i, t},
 #'     \quad
 #'     \mathrm{with}
 #'     \quad
-#'     \mathbf{z}_{i, t}
+#'     \boldsymbol{z}_{i, t}
 #'     \sim
 #'     \mathcal{N}
 #'     \left(
-#'     \mathbf{0},
-#'     \mathbf{I}
+#'     \boldsymbol{0},
+#'     \boldsymbol{I}
 #'     \right)
 #'   }
 #'   where
@@ -109,7 +109,7 @@
 #'
 #'   The measurement model is given by
 #'   \deqn{
-#'     \mathbf{y}_{i, t}
+#'     \boldsymbol{y}_{i, t}
 #'     =
 #'     \boldsymbol{\eta}_{i, t} .
 #'   }
@@ -124,7 +124,7 @@
 #'     \boldsymbol{\eta}_{i, t - 1}
 #'     +
 #'     \boldsymbol{\Gamma}
-#'     \mathbf{x}_{i, t}
+#'     \boldsymbol{x}_{i, t}
 #'     +
 #'     \boldsymbol{\zeta}_{i, t},
 #'     \quad
@@ -134,12 +134,12 @@
 #'     \sim
 #'     \mathcal{N}
 #'     \left(
-#'     \mathbf{0},
+#'     \boldsymbol{0},
 #'     \boldsymbol{\Psi}
 #'     \right)
 #'   }
 #'   where
-#'   \eqn{\mathbf{x}_{i, t}} represents a vector of covariates
+#'   \eqn{\boldsymbol{x}_{i, t}} represents a vector of covariates
 #'   at time \eqn{t} and individual \eqn{i},
 #'   and \eqn{\boldsymbol{\Gamma}} the coefficient matrix
 #'   linking the covariates to the latent variables.
@@ -148,10 +148,24 @@
 #'
 #' @inheritParams SimSSMFixed
 #'
-#' @inherit SimSSMFixed references return
+#' @inherit SimSSMFixed return
+#'
+#' @references
+#'   Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+#'   Equivalence and differences between structural equation modeling
+#'   and state-space modeling techniques.
+#'   *Structural Equation Modeling: A Multidisciplinary Journal*,
+#'   17(2), 303-332.
+#'   \doi{10.1080/10705511003661553}
+#'
+#'   Shumway, R. H., & Stoffer, D. S. (2017).
+#'   *Time series analysis and its applications: With R examples*
+#'   (4th ed.).
+#'   Springer International Publishing.
+#'   \doi{10.1007/978-3-319-52452-8}
 #'
 #' @examples
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' set.seed(42)
 #' ## number of individuals
 #' n <- 5
@@ -180,7 +194,7 @@
 #' )
 #' gamma <- diag(x = 0.10, nrow = p, ncol = j)
 #'
-#' # Type 0
+#' # Type 0 --------------------------------------------------------------------
 #' ssm <- SimSSMVARFixed(
 #'   n = n,
 #'   time = time,
@@ -194,7 +208,7 @@
 #'
 #' plot(ssm)
 #'
-#' # Type 1
+#' # Type 1 --------------------------------------------------------------------
 #' ssm <- SimSSMVARFixed(
 #'   n = n,
 #'   time = time,
@@ -210,7 +224,7 @@
 #'
 #' plot(ssm)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Vector Autoregressive Model Functions
 #' @keywords simStateSpace sim var
 #' @export
 SimSSMVARFixed <- function(n, time,
@@ -264,9 +278,9 @@ SimSSMVARFixed <- function(n, time,
     data = data,
     fun = fun
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "simstatespace",
-    class(out)
+    class(x = out)
   )
   out
 }

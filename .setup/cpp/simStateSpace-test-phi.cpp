@@ -8,13 +8,31 @@
 
 //' Test the Drift Matrix
 //'
-//' Both have to be true for the function to return `TRUE`.
-//'   - Test that the real part of all eigenvalues of \eqn{\boldsymbol{\Phi}}
-//'     are less than zero.
-//'   - Test that the diagonal values of \eqn{\boldsymbol{\Phi}}
-//'     are between 0 to negative inifinity.
+//' Tests whether a drift matrix is stable
+//' and has nonpositive diagonal elements.
+//'
+//' @details
+//'   The function returns `TRUE` when both conditions hold:
+//'   \deqn{
+//'     \max_{j} \mathrm{Re} \left( \lambda_{j} \right) < m
+//'     \quad
+//'     \mathrm{and}
+//'     \quad
+//'     \phi_{jj} \leq u
+//'     \quad
+//'     \mathrm{for \ all} \ j
+//'   }
+//'   where \eqn{\lambda_{j}} are the eigenvalues
+//'   and \eqn{\phi_{jj}} the diagonal elements
+//'   of the drift matrix \eqn{\boldsymbol{\Phi}},
+//'   \eqn{m} is `margin`,
+//'   and \eqn{u} is `auto_ubound`.
 //'
 //' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @inherit SimSSMLinSDEFixed references
+//'
+//' @return Returns a logical scalar.
 //'
 //' @param phi Numeric matrix.
 //'   The drift matrix (\eqn{\boldsymbol{\Phi}}).
@@ -37,7 +55,7 @@
 //' )
 //' TestPhi(phi = phi)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Test Functions
 //' @keywords simStateSpace test linsde
 //' @export
 // [[Rcpp::export]]

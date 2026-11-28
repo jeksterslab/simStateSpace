@@ -8,12 +8,24 @@
 
 //' Test Stability
 //'
-//' The function computes the eigenvalues of the input matrix `x`.
-//' It checks if the real part of all eigenvalues is negative.
-//' If all eigenvalues have negative real parts,
-//' the system is considered stable.
+//' Tests whether a matrix is stable,
+//' that is, whether the real parts of all its eigenvalues are negative.
+//'
+//' @details
+//'   The function returns `TRUE` when
+//'   \deqn{
+//'     \max_{j} \mathrm{Re} \left( \lambda_{j} \right) < m
+//'   }
+//'   where \eqn{\lambda_{j}} are the eigenvalues of `x`
+//'   and \eqn{m} is `margin`.
+//'   For a drift matrix \eqn{\boldsymbol{\Phi}},
+//'   a stable matrix gives a stable continuous-time process.
 //'
 //' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @inherit SimSSMLinSDEFixed references
+//'
+//' @return Returns a logical scalar.
 //'
 //' @param x Numeric matrix.
 //' @param margin Numeric scalar specifying the stability threshold
@@ -32,7 +44,7 @@
 //' )
 //' TestStability(x)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Test Functions
 //' @keywords simStateSpace test linsde
 //' @export
 // [[Rcpp::export]]

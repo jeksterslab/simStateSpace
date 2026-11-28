@@ -2,16 +2,20 @@
 #' Observed Variables in the
 #' State Space Model
 #'
+#' Computes the steady-state covariance matrix for the observed
+#' variables in the state space model.
+#'
+#' @details
 #' The steady-state covariance matrix
 #' for the observed variables
 #' in the state space model
-#' \eqn{\mathrm{Cov} \left( \mathbf{y} \right)}
+#' \eqn{\operatorname{Cov} \left( \boldsymbol{y} \right)}
 #' is given by
 #' \deqn{
-#'   \mathrm{Cov} \left( \mathbf{y} \right)
+#'   \operatorname{Cov} \left( \boldsymbol{y} \right)
 #'   =
 #'   \boldsymbol{\Lambda}
-#'   \mathrm{Cov} \left( \boldsymbol{\eta} \right)
+#'   \operatorname{Cov} \left( \boldsymbol{\eta} \right)
 #'   \boldsymbol{\Lambda}^{\prime}
 #'   +
 #'   \boldsymbol{\Theta}
@@ -23,11 +27,15 @@
 #' is the covariance matrix of
 #' the measurement error,
 #' and
-#' \eqn{\mathrm{Cov} \left( \boldsymbol{\eta} \right)}
+#' \eqn{\operatorname{Cov} \left( \boldsymbol{\eta} \right)}
 #' is the steady-state covariance matrix
 #' for the latent variables.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMFixed references
+#'
+#' @return Returns a numeric matrix.
 #'
 #' @param theta Numeric matrix.
 #'   The covariance matrix of
@@ -61,7 +69,7 @@
 #'   cov_eta = cov_eta
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family State Space Model Functions
 #' @keywords simStateSpace ssm
 #' @export
 SSMCovY <- function(lambda, theta, cov_eta) {

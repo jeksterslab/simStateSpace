@@ -6,23 +6,26 @@ lapply(
                  tol) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         n <- 20
         mu <- c(1, -0.5, 0.2)
         sigma_l <- t(
-          chol(
-            matrix(data = c(1, 0.3, 0, 0.3, 0.5, 0.1, 0, 0.1, 0.8), nrow = 3)
+          x = chol(
+            x = matrix(
+              data = c(1, 0.3, 0, 0.3, 0.5, 0.1, 0, 0.1, 0.8),
+              nrow = 3
+            )
           )
         )
-        set.seed(42)
+        set.seed(seed = 42)
         draws <- SimMVN(
           n = n,
           mu = mu,
           sigma_l = sigma_l
         )
-        set.seed(42)
+        set.seed(seed = 42)
         z <- .RefStdNormal(n = n, q = 3)
         ref <- .RefDraw(
           n = n,
@@ -31,7 +34,7 @@ lapply(
             c(mu + sigma_l %*% z_i)
           }
         )
-        attr(ref, "attempts") <- NULL
+        attr(x = ref, which = "attempts") <- NULL
         testthat::expect_equal(
           object = draws,
           expected = ref,

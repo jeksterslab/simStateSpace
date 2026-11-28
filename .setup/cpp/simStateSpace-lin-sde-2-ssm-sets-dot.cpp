@@ -31,7 +31,9 @@ Rcpp::List LinSDE2SSMSets(const arma::uword n, const Rcpp::List& iota,
   for (arma::uword s = 0; s < m; ++s) {
     const arma::mat phi_s = phi[s % phi.size()];
     arma::vec iota_s = Rcpp::as<arma::vec>(iota[s % iota.size()]);
-    if (ou && !iota_s.is_zero()) iota_s = -phi_s * iota_s;
+    if (ou && !iota_s.is_zero()) {
+      iota_s = -phi_s * iota_s;
+    }
     arma::vec alpha_s;
     arma::mat beta_s, psi_l_s;
     DiscretizeLinSDE(iota_s, phi_s,

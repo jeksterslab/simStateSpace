@@ -17,12 +17,14 @@
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMFixed references
+//'
 //' @param x Numeric square matrix.
 //'
 //' @return Numeric value representing the spectral radius of `x`.
 //'
 //' @examples
-//' # Matrix with eigenvalues less than 1
+//' # Matrix with eigenvalues less than 1 --------------------------------------
 //' x <- matrix(
 //'   data = c(
 //'     0.5, 0.3,
@@ -32,7 +34,7 @@
 //' )
 //' SpectralRadius(x)
 //'
-//' # Matrix with eigenvalues greater than 1
+//' # Matrix with eigenvalues greater than 1 -----------------------------------
 //' y <- matrix(
 //'   data = c(
 //'     1.2, 0.3,
@@ -42,7 +44,7 @@
 //' )
 //' SpectralRadius(y)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family State Space Model Functions
 //' @keywords simStateSpace stability ssm
 //' @export
 // [[Rcpp::export]]

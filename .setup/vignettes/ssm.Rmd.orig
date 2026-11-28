@@ -8,7 +8,7 @@ nocite: |
   @RCoreTeam-2026
   @Ou-Hunter-Chow-2019
   @Chow-Ho-Hamaker-etal-2010
-  @Pesigan-Russell-Chow-2025o
+  @Pesigan-Russell-Chow-2025a
 output:
   rmarkdown::html_vignette:
     toc: true
@@ -30,6 +30,26 @@ knitr::opts_chunk$set(
   dpi = 300,
   comment = "#>"
 )
+# dynr prints the compiler with curly quotes; keep the vignette ASCII
+for (type in c("output", "message", "warning")) {
+  local({
+    hook <- knitr::knit_hooks$get(type)
+    knitr::knit_hooks$set(
+      stats::setNames(
+        object = list(
+          function(x, options) {
+            hook(
+              x = chartr(old = "\u2018\u2019", new = "''", x = x),
+              options = options
+            )
+          }
+        ),
+        nm = type
+      )
+    )
+  })
+}
+rm(type)
 ```
 
 ## Overview
@@ -61,7 +81,7 @@ see the vignette on the vector autoregressive model.
 options(scipen = 999)
 set.seed(42)
 n <- 100
-time <- 1000
+time <- 200
 k <- p <- 3
 iden <- diag(k)
 null_vec <- rep(x = 0, times = k)
@@ -110,7 +130,7 @@ sigma0_l <- t(chol(sigma0))
 
 The measurement model is given by
 $$
-  \mathbf{y}_{i, t}
+  \boldsymbol{y}_{i, t}
   =
   \boldsymbol{\nu}
   +
@@ -125,12 +145,12 @@ $$
   \sim
   \mathcal{N}
   \left(
-  \mathbf{0},
+  \boldsymbol{0},
   \boldsymbol{\Theta}
   \right)
 $$
 where
-$\mathbf{y}_{i, t}$,
+$\boldsymbol{y}_{i, t}$,
 $\boldsymbol{\eta}_{i, t}$,
 and
 $\boldsymbol{\varepsilon}_{i, t}$
@@ -141,7 +161,7 @@ $\boldsymbol{\Lambda}$,
 and
 $\boldsymbol{\Theta}$
 are model parameters.
-$\mathbf{y}_{i, t}$
+$\boldsymbol{y}_{i, t}$
 represents a vector of observed random variables,
 $\boldsymbol{\eta}_{i, t}$
 a vector of latent random variables,
@@ -164,7 +184,7 @@ plus a weighted combination of the latent variables
 plus measurement error.
 The latent variables $\boldsymbol{\eta}_{i, t}$
 are the quantities we care about (for example, a person's true stress level),
-and the observed variables $\mathbf{y}_{i, t}$
+and the observed variables $\boldsymbol{y}_{i, t}$
 are noisy measurements of them.
 Separating measurement error from true change is
 the main reason to use a state space model:
@@ -177,20 +197,20 @@ $$
   \boldsymbol{\varepsilon}_{i, t}
   =
   \boldsymbol{\Theta}^{\frac{1}{2}}
-  \mathbf{z}_{i, t},
+  \boldsymbol{z}_{i, t},
   \quad
   \mathrm{with}
   \quad
-  \mathbf{z}_{i, t}
+  \boldsymbol{z}_{i, t}
   \sim
   \mathcal{N}
   \left(
-  \mathbf{0},
-  \mathbf{I}
+  \boldsymbol{0},
+  \boldsymbol{I}
   \right)
 $$
 where
-$\mathbf{z}_{i, t}$ is a vector of
+$\boldsymbol{z}_{i, t}$ is a vector of
 independent standard normal random variables and
 $\left( \boldsymbol{\Theta}^{\frac{1}{2}} \right) \left( \boldsymbol{\Theta}^{\frac{1}{2}} \right)^{\prime} = \boldsymbol{\Theta}$ .
 
@@ -211,7 +231,7 @@ $$
   \sim
   \mathcal{N}
   \left(
-  \mathbf{0},
+  \boldsymbol{0},
   \boldsymbol{\Psi}
   \right)
 $$
@@ -273,16 +293,16 @@ $$
   \boldsymbol{\zeta}_{i, t}
   =
   \boldsymbol{\Psi}^{\frac{1}{2}}
-  \mathbf{z}_{i, t},
+  \boldsymbol{z}_{i, t},
   \quad
   \mathrm{with}
   \quad
-  \mathbf{z}_{i, t}
+  \boldsymbol{z}_{i, t}
   \sim
   \mathcal{N}
   \left(
-  \mathbf{0},
-  \mathbf{I}
+  \boldsymbol{0},
+  \boldsymbol{I}
   \right)
 $$
 where
@@ -324,14 +344,17 @@ invisible(
 
 ![State space diagram of the state space model.](fig-vignettes-ssm-ssm.png){width=100%}
 
-The model in state space form, for the first three occasions ($t = 0, 1, 2$), with every element of the state drawn.
-Squares are observed variables and circles are latent variables.
+The fitted model in state space form, for the first two occasions ($t = 0, 1$); later occasions repeat $t = 1$.
+Every parameter the model estimates is drawn, including those that are zero in this example.
+Squares are observed variables, circles are latent variables, and the triangle is the constant 1.
 Each latent variable $\eta_{j, t}$ has one indicator $Y_{j, t}$ with a loading of 1, and measurement error $\varepsilon_{j, t}$ with variance $\theta_{jj}$.
-The horizontal arrows are the autoregressive effects and the diagonal arrows the cross-lagged effects, the elements of $\boldsymbol{\beta}$; only the nonzero elements in this example are drawn ($\eta_{1}$ affects $\eta_{2}$ and $\eta_{3}$, and $\eta_{2}$ affects $\eta_{3}$).
-$\zeta_{j, t}$ is the process noise, with variance $\psi_{jj}$, from $t = 1$ on.
+The arrows between occasions are the elements of $\boldsymbol{\beta}$: the horizontal arrows are the autoregressive effects and the diagonal arrows the cross-lagged effects.
+In this example, $\eta_{1}$ affects $\eta_{2}$ and $\eta_{3}$, and $\eta_{2}$ affects $\eta_{3}$; $\beta_{12}$, $\beta_{13}$, and $\beta_{23}$ are zero.
+$\zeta_{j, 1}$ is the process noise, with variances $\psi_{jj}$ and covariances $\psi_{jk}$ (zero in this example).
+The arrows from the triangle at $t = 1$ are the intercepts $\alpha_{j}$ (zero in this example).
 A loop on a variable is its variance and a curved two-headed arrow a covariance.
-At $t = 0$, the initial condition $\boldsymbol{\eta}_{0} \sim \mathcal{N} \left( \boldsymbol{\mu}_{0}, \boldsymbol{\Sigma}_{0} \right)$ gives the variances $\sigma_{jj}$ and covariances $\sigma_{jk}$ of the latent variables.
-Below the diagram, all the latent variables at one occasion form the state vector $\boldsymbol{\eta}_{t}$, and all the observed variables form $\mathbf{y}_{t}$:
+At $t = 0$, the initial condition $\boldsymbol{\eta}_{0} \sim \mathcal{N} \left( \boldsymbol{\mu}_{0}, \boldsymbol{\Sigma}_{0} \right)$ gives the means $\mu_{\eta_{j, 0}}$ (the arrows from the triangle) and the variances $\sigma_{jj}$ and covariances $\sigma_{jk}$ of the latent variables.
+In matrix form, all the latent variables at one occasion form the state vector $\boldsymbol{\eta}_{t}$, and all the observed variables form $\boldsymbol{y}_{t}$:
 $\boldsymbol{\beta}$ carries the state from one occasion to the next, $\boldsymbol{\Lambda}$ maps the state to the observed variables, $\boldsymbol{\Psi}$ is the covariance matrix of the process noise $\boldsymbol{\zeta}_{t}$, and $\boldsymbol{\Theta}$ the covariance matrix of the measurement error $\boldsymbol{\varepsilon}_{t}$.
 `SimSSMFixed()` takes `beta`, `lambda`, `mu0`, and the Cholesky factors of $\boldsymbol{\Psi}$, $\boldsymbol{\Theta}$, and $\boldsymbol{\Sigma}_{0}$ (`psi_l`, `theta_l`, and `sigma0_l`).
 
@@ -383,7 +406,7 @@ $$
 \right) .
 $$
 
-With $\boldsymbol{\nu} = \mathbf{0}$ and $\boldsymbol{\Lambda} = \mathbf{I}$,
+With $\boldsymbol{\nu} = \boldsymbol{0}$ and $\boldsymbol{\Lambda} = \boldsymbol{I}$,
 each observed variable measures one latent variable,
 and $\boldsymbol{\Theta}$ adds measurement error with variance
 `r theta[1, 1]` to each.
@@ -762,117 +785,30 @@ each individual gets a group,
 and all groups use the matrices of one parent model,
 so every individual has the same parameters.
 Second, OpenMx starts the filter one occasion before the first row,
-so the first row has the state mean $\mathbf{A} \mathbf{x}_{0} + \mathbf{B} \mathbf{u}$
-and the state covariance $\mathbf{A} \mathbf{P}_{0} \mathbf{A}^{\prime} + \mathbf{Q}$,
-with the constant input $\mathbf{u} = 1$.
+so the first row has the state mean $\boldsymbol{A} \boldsymbol{x}_{0} + \boldsymbol{B} \boldsymbol{u}$
+and the state covariance $\boldsymbol{A} \boldsymbol{P}_{0} \boldsymbol{A}^{\prime} + \boldsymbol{Q}$,
+with the constant input $\boldsymbol{u} = 1$.
 Setting
-$\mathbf{x}_{0} = \mathbf{A}^{-1} \left( \boldsymbol{\mu}_{0} - \mathbf{B} \mathbf{u} \right)$
+$\boldsymbol{x}_{0} = \boldsymbol{A}^{-1} \left( \boldsymbol{\mu}_{0} - \boldsymbol{B} \boldsymbol{u} \right)$
 and
-$\mathbf{P}_{0} = \mathbf{A}^{-1} \left( \boldsymbol{\Sigma}_{0} - \mathbf{Q} \right) \left( \mathbf{A}^{-1} \right)^{\prime}$
+$\boldsymbol{P}_{0} = \boldsymbol{A}^{-1} \left( \boldsymbol{\Sigma}_{0} - \boldsymbol{Q} \right) \left( \boldsymbol{A}^{-1} \right)^{\prime}$
 gives the first occasion the initial condition of the model,
 so the likelihood is the same as in dynr.
-This needs an invertible $\mathbf{A}$, which holds here.
+This needs an invertible $\boldsymbol{A}$, which holds here.
 
-The two helper functions below are the same in every vignette of the package.
-`MxMat()` makes an OpenMx matrix from values and dynr-style labels
-(`"fixed"` marks a fixed element),
-and `FitMxSSM()` builds the groups and fits the model.
-
-```{r}
-MxMat <- function(values, labels, name) {
-  values <- as.matrix(values)
-  labels <- matrix(
-    data = labels,
-    nrow = nrow(values),
-    ncol = ncol(values)
-  )
-  free <- labels != "fixed"
-  labels[!free] <- NA
-  OpenMx::mxMatrix(
-    type = "Full",
-    values = values,
-    free = free,
-    labels = labels,
-    name = name
-  )
-}
-FitMxSSM <- function(data, observed, matrices, name) {
-  # the groups refer to the matrices of the parent model
-  shared <- function(x) {
-    paste0(name, ".", x)
-  }
-  expectation <- OpenMx::mxExpectationStateSpace(
-    A = shared("A"),
-    B = shared("B"),
-    C = shared("C"),
-    D = shared("D"),
-    Q = shared("Q"),
-    R = shared("R"),
-    x0 = shared("x0"),
-    P0 = shared("P0"),
-    u = shared("u")
-  )
-  # OpenMx needs the names of the observed variables and of the states on C
-  for (i in seq_along(matrices)) {
-    if (matrices[[i]]$name == "C") {
-      dimnames(matrices[[i]]) <- list(
-        observed,
-        paste0("eta_", seq_len(ncol(matrices[[i]]$values)))
-      )
-    }
-  }
-  persons <- split(
-    x = data[, observed, drop = FALSE],
-    f = data[, "id"]
-  )
-  groups <- paste0("id_", names(persons))
-  submodels <- lapply(
-    X = seq_along(persons),
-    FUN = function(i) {
-      OpenMx::mxModel(
-        name = groups[i],
-        expectation,
-        OpenMx::mxFitFunctionML(),
-        OpenMx::mxData(
-          observed = persons[[i]],
-          type = "raw"
-        )
-      )
-    }
-  )
-  model <- OpenMx::mxModel(
-    name = name,
-    matrices,
-    OpenMx::mxMatrix(
-      type = "Unit",
-      nrow = 1,
-      ncol = 1,
-      name = "u"
-    ),
-    # the first occasion gets the initial condition of the model
-    OpenMx::mxAlgebra(
-      expression = solve(A) %*% (mu0 - B %*% u),
-      name = "x0"
-    ),
-    OpenMx::mxAlgebra(
-      expression = solve(A) %*% (sigma0 - Q) %*% t(solve(A)),
-      name = "P0"
-    ),
-    submodels,
-    OpenMx::mxFitFunctionMultigroup(groups = groups)
-  )
-  # retries from perturbed starting values only if the first run fails
-  OpenMx::mxTryHard(
-    model = model,
-    extraTries = 5,
-    silent = TRUE
-  )
-}
-```
+Each matrix is an `OpenMx::mxMatrix()` object.
+`free` marks the free elements,
+`labels` holds their dynr names (`NA` for a fixed element),
+and `values` holds the starting values of the free elements
+and the values of the fixed ones.
+The rows of `C` are the observed variables and its columns are the states,
+as OpenMx needs.
 
 The matrices of the model, with the dynr labels.
 
 ```{r}
+observed <- c("y1", "y2", "y3")
+states <- c("eta_1", "eta_2", "eta_3")
 labels_beta <- matrix(
   data = c(
     "beta_1_1", "beta_2_1", "beta_3_1",
@@ -891,9 +827,9 @@ labels_psi <- matrix(
 )
 labels_theta <- matrix(
   data = c(
-    "theta_1_1", "fixed", "fixed",
-    "fixed", "theta_2_2", "fixed",
-    "fixed", "fixed", "theta_3_3"
+    "theta_1_1", NA, NA,
+    NA, "theta_2_2", NA,
+    NA, NA, "theta_3_3"
   ),
   nrow = 3
 )
@@ -905,32 +841,159 @@ labels_sigma0 <- matrix(
   ),
   nrow = 3
 )
-mx_matrices <- list(
-  MxMat(values = beta, labels = labels_beta, name = "A"),
-  MxMat(
-    values = alpha,
-    labels = c("alpha_1_1", "alpha_2_1", "alpha_3_1"),
-    name = "B"
-  ),
-  MxMat(values = lambda, labels = "fixed", name = "C"),
-  MxMat(values = nu, labels = "fixed", name = "D"),
-  MxMat(values = psi, labels = labels_psi, name = "Q"),
-  MxMat(values = theta, labels = labels_theta, name = "R"),
-  MxMat(
-    values = mu0,
-    labels = c("mu0_1_1", "mu0_2_1", "mu0_3_1"),
-    name = "mu0"
-  ),
-  MxMat(values = sigma0, labels = labels_sigma0, name = "sigma0")
+mx_a <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 3,
+  free = TRUE,
+  values = beta,
+  labels = labels_beta,
+  name = "A"
+)
+mx_b <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 1,
+  free = TRUE,
+  values = alpha,
+  labels = c("alpha_1_1", "alpha_2_1", "alpha_3_1"),
+  name = "B"
+)
+mx_c <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 3,
+  free = FALSE,
+  values = lambda,
+  dimnames = list(observed, states),
+  name = "C"
+)
+mx_d <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 1,
+  free = FALSE,
+  values = nu,
+  name = "D"
+)
+mx_q <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 3,
+  free = TRUE,
+  values = psi,
+  labels = labels_psi,
+  name = "Q"
+)
+mx_r <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 3,
+  free = !is.na(labels_theta),
+  values = theta,
+  labels = labels_theta,
+  name = "R"
+)
+mx_mu0 <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 1,
+  free = TRUE,
+  values = mu0,
+  labels = c("mu0_1_1", "mu0_2_1", "mu0_3_1"),
+  name = "mu0"
+)
+mx_sigma0 <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 3,
+  free = TRUE,
+  values = sigma0,
+  labels = labels_sigma0,
+  name = "sigma0"
 )
 ```
 
+Each individual gets a group.
+Every group has the same expectation,
+whose matrices are those of the parent model (`ssm.A`, and so on),
+and its own data and fit function.
+The parent model holds the matrices,
+the constant input `u`,
+the algebras for $\boldsymbol{x}_{0}$ and $\boldsymbol{P}_{0}$,
+and the groups;
+its multigroup fit function adds the log-likelihoods of the groups.
+`OpenMx::mxTryHard()` retries from perturbed starting values
+only if the first run fails.
+
 ```{r}
-fit_mx_ssm <- FitMxSSM(
-  data = data,
-  observed = c("y1", "y2", "y3"),
-  matrices = mx_matrices,
-  name = "ssm"
+mx_u <- OpenMx::mxMatrix(
+  type = "Unit",
+  nrow = 1,
+  ncol = 1,
+  name = "u"
+)
+# the first occasion gets the initial condition of the model
+mx_x0 <- OpenMx::mxAlgebra(
+  expression = solve(A) %*% (mu0 - B %*% u),
+  name = "x0"
+)
+mx_p0 <- OpenMx::mxAlgebra(
+  expression = solve(A) %*% (sigma0 - Q) %*% t(solve(A)),
+  name = "P0"
+)
+# every group uses the matrices of the parent model
+mx_expectation <- OpenMx::mxExpectationStateSpace(
+  A = "ssm.A",
+  B = "ssm.B",
+  C = "ssm.C",
+  D = "ssm.D",
+  Q = "ssm.Q",
+  R = "ssm.R",
+  x0 = "ssm.x0",
+  P0 = "ssm.P0",
+  u = "ssm.u"
+)
+persons <- split(
+  x = data[, observed, drop = FALSE],
+  f = data[, "id"]
+)
+groups <- paste0("id_", names(persons))
+mx_groups <- lapply(
+  X = seq_along(persons),
+  FUN = function(i) {
+    OpenMx::mxModel(
+      name = groups[i],
+      mx_expectation,
+      OpenMx::mxFitFunctionML(),
+      OpenMx::mxData(
+        observed = persons[[i]],
+        type = "raw"
+      )
+    )
+  }
+)
+mx_ssm <- OpenMx::mxModel(
+  name = "ssm",
+  mx_a,
+  mx_b,
+  mx_c,
+  mx_d,
+  mx_q,
+  mx_r,
+  mx_mu0,
+  mx_sigma0,
+  mx_u,
+  mx_x0,
+  mx_p0,
+  mx_groups,
+  OpenMx::mxFitFunctionMultigroup(groups = groups)
+)
+# retries from perturbed starting values only if the first run fails
+fit_mx_ssm <- OpenMx::mxTryHard(
+  model = mx_ssm,
+  extraTries = 5,
+  silent = TRUE
 )
 summary(fit_mx_ssm)
 ```

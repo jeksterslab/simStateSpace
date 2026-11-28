@@ -74,7 +74,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::lintr, local::.
+          extra-packages: any::lintr, github::ijapesigan/rProject, local::.
           needs: lint
 
       - name: Lint
@@ -117,6 +117,34 @@ jobs:
               nm = rtex
             )
           )
+          # texHelper helpers call each other but are not a package:
+          # object_usage_linter cannot see them. The template's smoke test has
+          # a {{pkg}} placeholder.
+          tex_tools <- list.files(
+            path = ".",
+            pattern = "^texHelper-.*\\.R$",
+            recursive = TRUE,
+            all.files = TRUE
+          )
+          smoke <- file.path("inst", "template", "once", "test-pkg-smoke.R")
+          smoke <- smoke[file.exists(smoke)]
+          exclusions <- c(
+            exclusions,
+            stats::setNames(
+              object = rep(
+                x = list(list(object_usage_linter = Inf)),
+                times = length(tex_tools)
+              ),
+              nm = tex_tools
+            ),
+            stats::setNames(
+              object = rep(
+                x = list(list(commented_code_linter = Inf)),
+                times = length(smoke)
+              ),
+              nm = smoke
+            )
+          )
           if (length(exclusions) == 0L) {
             lintr::lint_dir(
               path = ".",
@@ -132,3 +160,18 @@ jobs:
         shell: Rscript {0}
         env:
           LINTR_ERROR_ON_LINT: true
+
+      # the style guides' checks; warnings are reported, errors fail once the
+      # project has lint_error <- TRUE in .setup/scripts/project.R
+      - name: House checks
+        if: always()
+        run: |
+          house <- rProject:::.LintHouse(
+            path = getwd(),
+            type = rProject:::.TemplateType(path = getwd())
+          )
+          rProject:::.LintReport(rows = house)
+          if (any(house$level == "error")) {
+            stop("house checks failed")
+          }
+        shell: Rscript {0}

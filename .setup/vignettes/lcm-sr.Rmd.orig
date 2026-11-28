@@ -9,7 +9,7 @@ nocite: |
   @Ou-Hunter-Chow-2019
   @Chow-Ho-Hamaker-etal-2010
   @Rosseel-2012
-  @Pesigan-Russell-Chow-2025o
+  @Pesigan-Russell-Chow-2025a
 output:
   rmarkdown::html_vignette:
     toc: true
@@ -31,6 +31,26 @@ knitr::opts_chunk$set(
   dpi = 300,
   comment = "#>"
 )
+# dynr prints the compiler with curly quotes; keep the vignette ASCII
+for (type in c("output", "message", "warning")) {
+  local({
+    hook <- knitr::knit_hooks$get(type)
+    knitr::knit_hooks$set(
+      stats::setNames(
+        object = list(
+          function(x, options) {
+            hook(
+              x = chartr(old = "\u2018\u2019", new = "''", x = x),
+              options = options
+            )
+          }
+        ),
+        nm = type
+      )
+    )
+  })
+}
+rm(type)
 ```
 
 ## Overview
@@ -72,7 +92,7 @@ explains the growth part in more detail.
 #| echo = FALSE
 options(scipen = 999)
 set.seed(42)
-n <- 5000
+n <- 2000
 time <- 5
 k <- 2
 p <- 6
@@ -241,7 +261,7 @@ $$
   \sim
   \mathcal{N}
   \left(
-  \mathbf{0},
+  \boldsymbol{0},
   \left(
   \begin{array}{cc}
     \psi_{55} & \psi_{56} \\
@@ -308,7 +328,7 @@ The structured residuals $\eta_{5}$ and $\eta_{6}$ carry the dynamics: the horiz
 $\zeta_{5}$ and $\zeta_{6}$ are the new parts of the residuals on each occasion, with variances $\psi_{55}$ and $\psi_{66}$ and covariance $\psi_{56}$;
 $\sigma_{55}$, $\sigma_{66}$, and $\sigma_{56}$ are the variances and covariance of the structured residuals at $t = 0$.
 A loop on a variable is its variance and a curved two-headed arrow a covariance.
-The intercepts and slopes have variances $\sigma_{11}$ to $\sigma_{44}$ and all covary; to keep the diagram readable, only the covariances $\sigma_{12}$, $\sigma_{13}$, and $\sigma_{24}$ are drawn.
+The intercepts and slopes have means (the arrows from the triangles (the constant 1)), variances $\sigma_{11}$ to $\sigma_{44}$, and all six covariances.
 
 ![State space form of the LCM-SR.](fig-vignettes-lcm-sr-ssm.png){width=100%}
 
@@ -317,8 +337,8 @@ In the state space form, $\eta_{1, t}$ and $\eta_{2, t}$ are the current levels 
 the transition adds the slope to the level at each occasion, and the slopes are states with a transition of 1, so $\eta_{3, t} = \eta_{3}$ and $\eta_{4, t} = \eta_{4}$ for all $t$.
 Each observed variable $Y_{j, t}$ is its level plus its structured residual, both with a loading of 1.
 Only the structured residuals $\eta_{5, t}$ and $\eta_{6, t}$ receive process noise, from $t = 1$ on.
-At $t = 0$, the initial condition $\boldsymbol{\eta}_{0} \sim \mathcal{N} \left( \boldsymbol{\mu}_{0}, \boldsymbol{\Sigma}_{0} \right)$ gives the variances and covariances at $t = 0$: the intercepts and slopes all covary, and the structured residuals covary with each other but not with the growth part.
-Below the diagram, all the latent variables at one occasion form the state vector $\boldsymbol{\eta}_{t}$, and all the observed variables form $\mathbf{y}_{t}$:
+At $t = 0$, the initial condition $\boldsymbol{\eta}_{0} \sim \mathcal{N} \left( \boldsymbol{\mu}_{0}, \boldsymbol{\Sigma}_{0} \right)$ gives the means (the arrows from the triangles (the constant 1)) and the variances and covariances at $t = 0$: the intercepts and slopes all covary, and the structured residuals covary with each other but not with the growth part.
+In matrix form, all the latent variables at one occasion form the state vector $\boldsymbol{\eta}_{t}$, and all the observed variables form $\boldsymbol{y}_{t}$:
 $\boldsymbol{\beta}$ carries the state from one occasion to the next, $\boldsymbol{\Lambda}$ maps the state to the observed variables, and $\boldsymbol{\Psi}$ is the covariance matrix of the process noise $\boldsymbol{\zeta}_{t}$.
 `SimSSMFixed()` takes `beta`, `lambda`, `mu0`, and the Cholesky factors of $\boldsymbol{\Psi}$ and $\boldsymbol{\Sigma}_{0}$ (`psi_l` and `sigma0_l`);
 `theta_l` is a matrix of zeros.
@@ -645,6 +665,11 @@ results <- dynr::dynr.cook(
 )
 ```
 
+```{r}
+# keep the dynr model for the refit in All Methods
+dynr_model <- model
+```
+
 #### Summary
 
 The summary lists each estimate with its standard error,
@@ -676,145 +701,190 @@ each individual gets a group,
 and all groups use the matrices of one parent model,
 so every individual has the same parameters.
 Second, OpenMx starts the filter one occasion before the first row,
-so the first row has the state mean $\mathbf{A} \mathbf{x}_{0} + \mathbf{B} \mathbf{u}$
-and the state covariance $\mathbf{A} \mathbf{P}_{0} \mathbf{A}^{\prime} + \mathbf{Q}$,
-with the constant input $\mathbf{u} = 1$.
+so the first row has the state mean $\boldsymbol{A} \boldsymbol{x}_{0} + \boldsymbol{B} \boldsymbol{u}$
+and the state covariance $\boldsymbol{A} \boldsymbol{P}_{0} \boldsymbol{A}^{\prime} + \boldsymbol{Q}$,
+with the constant input $\boldsymbol{u} = 1$.
 Setting
-$\mathbf{x}_{0} = \mathbf{A}^{-1} \left( \boldsymbol{\mu}_{0} - \mathbf{B} \mathbf{u} \right)$
+$\boldsymbol{x}_{0} = \boldsymbol{A}^{-1} \left( \boldsymbol{\mu}_{0} - \boldsymbol{B} \boldsymbol{u} \right)$
 and
-$\mathbf{P}_{0} = \mathbf{A}^{-1} \left( \boldsymbol{\Sigma}_{0} - \mathbf{Q} \right) \left( \mathbf{A}^{-1} \right)^{\prime}$
+$\boldsymbol{P}_{0} = \boldsymbol{A}^{-1} \left( \boldsymbol{\Sigma}_{0} - \boldsymbol{Q} \right) \left( \boldsymbol{A}^{-1} \right)^{\prime}$
 gives the first occasion the initial condition of the model,
 so the likelihood is the same as in dynr.
-This needs an invertible $\mathbf{A}$, which holds here.
+This needs an invertible $\boldsymbol{A}$, which holds here.
 
-The two helper functions below are the same in every vignette of the package.
-`MxMat()` makes an OpenMx matrix from values and dynr-style labels
-(`"fixed"` marks a fixed element),
-and `FitMxSSM()` builds the groups and fits the model.
-
-```{r}
-MxMat <- function(values, labels, name) {
-  values <- as.matrix(values)
-  labels <- matrix(
-    data = labels,
-    nrow = nrow(values),
-    ncol = ncol(values)
-  )
-  free <- labels != "fixed"
-  labels[!free] <- NA
-  OpenMx::mxMatrix(
-    type = "Full",
-    values = values,
-    free = free,
-    labels = labels,
-    name = name
-  )
-}
-FitMxSSM <- function(data, observed, matrices, name) {
-  # the groups refer to the matrices of the parent model
-  shared <- function(x) {
-    paste0(name, ".", x)
-  }
-  expectation <- OpenMx::mxExpectationStateSpace(
-    A = shared("A"),
-    B = shared("B"),
-    C = shared("C"),
-    D = shared("D"),
-    Q = shared("Q"),
-    R = shared("R"),
-    x0 = shared("x0"),
-    P0 = shared("P0"),
-    u = shared("u")
-  )
-  # OpenMx needs the names of the observed variables and of the states on C
-  for (i in seq_along(matrices)) {
-    if (matrices[[i]]$name == "C") {
-      dimnames(matrices[[i]]) <- list(
-        observed,
-        paste0("eta_", seq_len(ncol(matrices[[i]]$values)))
-      )
-    }
-  }
-  persons <- split(
-    x = data[, observed, drop = FALSE],
-    f = data[, "id"]
-  )
-  groups <- paste0("id_", names(persons))
-  submodels <- lapply(
-    X = seq_along(persons),
-    FUN = function(i) {
-      OpenMx::mxModel(
-        name = groups[i],
-        expectation,
-        OpenMx::mxFitFunctionML(),
-        OpenMx::mxData(
-          observed = persons[[i]],
-          type = "raw"
-        )
-      )
-    }
-  )
-  model <- OpenMx::mxModel(
-    name = name,
-    matrices,
-    OpenMx::mxMatrix(
-      type = "Unit",
-      nrow = 1,
-      ncol = 1,
-      name = "u"
-    ),
-    # the first occasion gets the initial condition of the model
-    OpenMx::mxAlgebra(
-      expression = solve(A) %*% (mu0 - B %*% u),
-      name = "x0"
-    ),
-    OpenMx::mxAlgebra(
-      expression = solve(A) %*% (sigma0 - Q) %*% t(solve(A)),
-      name = "P0"
-    ),
-    submodels,
-    OpenMx::mxFitFunctionMultigroup(groups = groups)
-  )
-  # retries from perturbed starting values only if the first run fails
-  OpenMx::mxTryHard(
-    model = model,
-    extraTries = 5,
-    silent = TRUE
-  )
-}
-```
+Each matrix is an `OpenMx::mxMatrix()` object.
+`free` marks the free elements,
+`labels` holds their dynr names (`NA` for a fixed element),
+and `values` holds the starting values of the free elements
+and the values of the fixed ones.
+The rows of `C` are the observed variables and its columns are the states,
+as OpenMx needs.
 
 The matrices of the model, with the dynr labels
 (`params_sigma0` and `params_psi` are the label matrices made for dynr).
 There is no measurement error (`R` is zero).
 
 ```{r}
-labels_beta <- matrix(data = "fixed", nrow = p, ncol = p)
+observed <- c("y1", "y2")
+states <- paste0("eta_", 1:6)
+labels_beta <- matrix(data = NA_character_, nrow = 6, ncol = 6)
 labels_beta[5:6, 5:6] <- c("beta_5_5", "beta_6_5", "beta_5_6", "beta_6_6")
-mx_matrices <- list(
-  MxMat(values = beta, labels = labels_beta, name = "A"),
-  MxMat(values = alpha, labels = "fixed", name = "B"),
-  MxMat(values = lambda, labels = "fixed", name = "C"),
-  MxMat(values = nu, labels = "fixed", name = "D"),
-  MxMat(values = psi, labels = params_psi, name = "Q"),
-  MxMat(values = theta, labels = "fixed", name = "R"),
-  MxMat(
-    values = mu0,
-    labels = c(
-      "mu0_1_1", "mu0_2_1", "mu0_3_1", "mu0_4_1", "fixed", "fixed"
-    ),
-    name = "mu0"
-  ),
-  MxMat(values = sigma0, labels = params_sigma0, name = "sigma0")
+# the dynr label matrices, with NA for a fixed element
+labels_psi <- params_psi
+labels_psi[labels_psi == "fixed"] <- NA
+labels_sigma0 <- params_sigma0
+labels_sigma0[labels_sigma0 == "fixed"] <- NA
+mx_a <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 6,
+  ncol = 6,
+  free = !is.na(labels_beta),
+  values = beta,
+  labels = labels_beta,
+  name = "A"
+)
+mx_b <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 6,
+  ncol = 1,
+  free = FALSE,
+  values = alpha,
+  name = "B"
+)
+mx_c <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 2,
+  ncol = 6,
+  free = FALSE,
+  values = lambda,
+  dimnames = list(observed, states),
+  name = "C"
+)
+mx_d <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 2,
+  ncol = 1,
+  free = FALSE,
+  values = nu,
+  name = "D"
+)
+mx_q <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 6,
+  ncol = 6,
+  free = !is.na(labels_psi),
+  values = psi,
+  labels = labels_psi,
+  name = "Q"
+)
+mx_r <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 2,
+  ncol = 2,
+  free = FALSE,
+  values = theta,
+  name = "R"
+)
+mx_mu0 <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 6,
+  ncol = 1,
+  free = c(TRUE, TRUE, TRUE, TRUE, FALSE, FALSE),
+  values = mu0,
+  labels = c("mu0_1_1", "mu0_2_1", "mu0_3_1", "mu0_4_1", NA, NA),
+  name = "mu0"
+)
+mx_sigma0 <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 6,
+  ncol = 6,
+  free = !is.na(labels_sigma0),
+  values = sigma0,
+  labels = labels_sigma0,
+  name = "sigma0"
 )
 ```
 
+Each individual gets a group.
+Every group has the same expectation,
+whose matrices are those of the parent model (`lcm_sr.A`, and so on),
+and its own data and fit function.
+The parent model holds the matrices,
+the constant input `u`,
+the algebras for $\boldsymbol{x}_{0}$ and $\boldsymbol{P}_{0}$,
+and the groups;
+its multigroup fit function adds the log-likelihoods of the groups.
+`OpenMx::mxTryHard()` retries from perturbed starting values
+only if the first run fails.
+
 ```{r}
-fit_mx_ssm <- FitMxSSM(
-  data = data,
-  observed = c("y1", "y2"),
-  matrices = mx_matrices,
-  name = "lcm_sr"
+mx_u <- OpenMx::mxMatrix(
+  type = "Unit",
+  nrow = 1,
+  ncol = 1,
+  name = "u"
+)
+# the first occasion gets the initial condition of the model
+mx_x0 <- OpenMx::mxAlgebra(
+  expression = solve(A) %*% (mu0 - B %*% u),
+  name = "x0"
+)
+mx_p0 <- OpenMx::mxAlgebra(
+  expression = solve(A) %*% (sigma0 - Q) %*% t(solve(A)),
+  name = "P0"
+)
+# every group uses the matrices of the parent model
+mx_expectation <- OpenMx::mxExpectationStateSpace(
+  A = "lcm_sr.A",
+  B = "lcm_sr.B",
+  C = "lcm_sr.C",
+  D = "lcm_sr.D",
+  Q = "lcm_sr.Q",
+  R = "lcm_sr.R",
+  x0 = "lcm_sr.x0",
+  P0 = "lcm_sr.P0",
+  u = "lcm_sr.u"
+)
+persons <- split(
+  x = data[, observed, drop = FALSE],
+  f = data[, "id"]
+)
+groups <- paste0("id_", names(persons))
+mx_groups <- lapply(
+  X = seq_along(persons),
+  FUN = function(i) {
+    OpenMx::mxModel(
+      name = groups[i],
+      mx_expectation,
+      OpenMx::mxFitFunctionML(),
+      OpenMx::mxData(
+        observed = persons[[i]],
+        type = "raw"
+      )
+    )
+  }
+)
+mx_ssm <- OpenMx::mxModel(
+  name = "lcm_sr",
+  mx_a,
+  mx_b,
+  mx_c,
+  mx_d,
+  mx_q,
+  mx_r,
+  mx_mu0,
+  mx_sigma0,
+  mx_u,
+  mx_x0,
+  mx_p0,
+  mx_groups,
+  OpenMx::mxFitFunctionMultigroup(groups = groups)
+)
+# retries from perturbed starting values only if the first run fails
+fit_mx_ssm <- OpenMx::mxTryHard(
+  model = mx_ssm,
+  extraTries = 5,
+  silent = TRUE
 )
 summary(fit_mx_ssm)
 ```
@@ -918,22 +988,23 @@ lavaan::summary(fit_lavaan)
 
 ### OpenMx: Structural Equation Model
 
-The same SEM in `OpenMx`, written with `OpenMx::mxPath()`
+The same SEM in `OpenMx`, written with the RAM matrices
 on the wide data.
-One-headed arrows are loadings and regressions,
-two-headed arrows are variances and covariances,
-and arrows from `"one"` are means.
-A path that is not written is fixed at zero,
+`A` holds the one-headed arrows (loadings and regressions),
+from the variable of the column to the variable of the row;
+`S` holds the two-headed arrows (variances and covariances);
+`M` holds the means;
+and `F` picks the observed variables out of all the variables.
+Each is an `OpenMx::mxMatrix()` object.
+An element with a label is free,
+and an element without one (`NA`) is fixed at its value,
 so the zero residual variances, covariances, and intercepts
-of the lavaan model need no lines here.
+of the lavaan model are the zeros of the matrices.
 The labels are the dynr names,
 and the starting values are the population values.
-
-`connect = "unique.pairs"` adds every variance and covariance
-among the growth factors;
-their labels and values are the lower triangle of the first four rows and columns
-of the label matrix and of $\boldsymbol{\Sigma}_{0}$,
-in the same order.
+The variances and covariances of the growth factors are one block of `S`:
+the first four rows and columns of the label matrix
+and of $\boldsymbol{\Sigma}_{0}$.
 
 ```{r}
 waves <- 0:(time - 1)
@@ -942,71 +1013,129 @@ y2 <- paste0("y2_", waves)
 r1 <- paste0("r1_", waves)
 r2 <- paste0("r2_", waves)
 growth <- c("i1", "i2", "s1", "s2")
-labels_growth <- params_sigma0[1:4, 1:4]
-sigma_growth <- sigma0[1:4, 1:4]
+manifest <- c(y1, y2)
+latent <- c(growth, r1, r2)
+variables <- c(manifest, latent)
+v <- length(variables)
+square <- list(variables, variables)
+# A: one-headed arrows, from the column variable to the row variable
+a_values <- matrix(data = 0, nrow = v, ncol = v, dimnames = square)
+a_labels <- matrix(data = NA_character_, nrow = v, ncol = v, dimnames = square)
+# S: two-headed arrows
+s_values <- matrix(data = 0, nrow = v, ncol = v, dimnames = square)
+s_labels <- matrix(data = NA_character_, nrow = v, ncol = v, dimnames = square)
+# M: means
+m_values <- matrix(
+  data = 0,
+  nrow = 1,
+  ncol = v,
+  dimnames = list(NULL, variables)
+)
+m_labels <- matrix(
+  data = NA_character_,
+  nrow = 1,
+  ncol = v,
+  dimnames = list(NULL, variables)
+)
+# F: picks the observed variables
+f_values <- matrix(
+  data = 0,
+  nrow = length(manifest),
+  ncol = v,
+  dimnames = list(manifest, variables)
+)
+f_values[cbind(manifest, manifest)] <- 1
+# growth factors
+a_values[y1, "i1"] <- 1
+a_values[y2, "i2"] <- 1
+a_values[y1, "s1"] <- waves
+a_values[y2, "s2"] <- waves
+# structured residuals
+a_values[cbind(y1, r1)] <- 1
+a_values[cbind(y2, r2)] <- 1
+# autoregressive and cross-lagged effects of the residuals
+a_labels[cbind(r1[-1], r1[-time])] <- "beta_5_5"
+a_values[cbind(r1[-1], r1[-time])] <- beta[5, 5]
+a_labels[cbind(r1[-1], r2[-time])] <- "beta_5_6"
+a_values[cbind(r1[-1], r2[-time])] <- beta[5, 6]
+a_labels[cbind(r2[-1], r1[-time])] <- "beta_6_5"
+a_values[cbind(r2[-1], r1[-time])] <- beta[6, 5]
+a_labels[cbind(r2[-1], r2[-time])] <- "beta_6_6"
+a_values[cbind(r2[-1], r2[-time])] <- beta[6, 6]
+# residuals at the first occasion
+first <- c("r1_0", "r2_0")
+s_labels[first, first] <- params_sigma0[5:6, 5:6]
+s_values[first, first] <- sigma0[5:6, 5:6]
+# process noise at later occasions
+s_labels[cbind(r1[-1], r1[-1])] <- "psi_5_5"
+s_values[cbind(r1[-1], r1[-1])] <- psi[5, 5]
+s_labels[cbind(r2[-1], r2[-1])] <- "psi_6_6"
+s_values[cbind(r2[-1], r2[-1])] <- psi[6, 6]
+s_labels[cbind(r2[-1], r1[-1])] <- "psi_6_5"
+s_values[cbind(r2[-1], r1[-1])] <- psi[6, 5]
+s_labels[cbind(r1[-1], r2[-1])] <- "psi_6_5"
+s_values[cbind(r1[-1], r2[-1])] <- psi[6, 5]
+# growth factors: means
+m_labels[1, growth] <- c("mu0_1_1", "mu0_2_1", "mu0_3_1", "mu0_4_1")
+m_values[1, growth] <- mu0[1:4]
+# growth factors: variances and covariances
+s_labels[growth, growth] <- params_sigma0[1:4, 1:4]
+s_values[growth, growth] <- sigma0[1:4, 1:4]
+mx_a <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = v,
+  ncol = v,
+  free = !is.na(a_labels),
+  values = a_values,
+  labels = a_labels,
+  dimnames = square,
+  name = "A"
+)
+mx_s <- OpenMx::mxMatrix(
+  type = "Symm",
+  nrow = v,
+  ncol = v,
+  free = !is.na(s_labels),
+  values = s_values,
+  labels = s_labels,
+  dimnames = square,
+  name = "S"
+)
+mx_m <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 1,
+  ncol = v,
+  free = !is.na(m_labels),
+  values = m_values,
+  labels = m_labels,
+  dimnames = list(NULL, variables),
+  name = "M"
+)
+mx_f <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = length(manifest),
+  ncol = v,
+  free = FALSE,
+  values = f_values,
+  dimnames = list(manifest, variables),
+  name = "F"
+)
 mx_sem <- OpenMx::mxModel(
   name = "lcm_sr_sem",
-  type = "RAM",
-  manifestVars = c(y1, y2),
-  latentVars = c(growth, r1, r2),
-  OpenMx::mxData(observed = data_wide[, c(y1, y2)], type = "raw"),
-  # growth factors
-  OpenMx::mxPath(from = "i1", to = y1, free = FALSE, values = 1),
-  OpenMx::mxPath(from = "i2", to = y2, free = FALSE, values = 1),
-  OpenMx::mxPath(from = "s1", to = y1, free = FALSE, values = waves),
-  OpenMx::mxPath(from = "s2", to = y2, free = FALSE, values = waves),
-  # structured residuals
-  OpenMx::mxPath(from = r1, to = y1, free = FALSE, values = 1),
-  OpenMx::mxPath(from = r2, to = y2, free = FALSE, values = 1),
-  # autoregressive and cross-lagged effects of the residuals
-  OpenMx::mxPath(
-    from = r1[-time], to = r1[-1], labels = "beta_5_5", values = beta[5, 5]
+  mx_a,
+  mx_s,
+  mx_m,
+  mx_f,
+  OpenMx::mxExpectationRAM(
+    A = "A",
+    S = "S",
+    F = "F",
+    M = "M"
   ),
-  OpenMx::mxPath(
-    from = r2[-time], to = r1[-1], labels = "beta_5_6", values = beta[5, 6]
-  ),
-  OpenMx::mxPath(
-    from = r1[-time], to = r2[-1], labels = "beta_6_5", values = beta[6, 5]
-  ),
-  OpenMx::mxPath(
-    from = r2[-time], to = r2[-1], labels = "beta_6_6", values = beta[6, 6]
-  ),
-  # residuals at the first occasion
-  OpenMx::mxPath(
-    from = c("r1_0", "r2_0", "r1_0"),
-    to = c("r1_0", "r2_0", "r2_0"),
-    arrows = 2,
-    labels = c("sigma0_5_5", "sigma0_6_6", "sigma0_6_5"),
-    values = c(sigma0[5, 5], sigma0[6, 6], sigma0[6, 5])
-  ),
-  # process noise at later occasions
-  OpenMx::mxPath(
-    from = r1[-1], arrows = 2, labels = "psi_5_5", values = psi[5, 5]
-  ),
-  OpenMx::mxPath(
-    from = r2[-1], arrows = 2, labels = "psi_6_6", values = psi[6, 6]
-  ),
-  OpenMx::mxPath(
-    from = r1[-1],
-    to = r2[-1],
-    arrows = 2,
-    labels = "psi_6_5",
-    values = psi[6, 5]
-  ),
-  # growth factors: means
-  OpenMx::mxPath(
-    from = "one",
-    to = growth,
-    labels = c("mu0_1_1", "mu0_2_1", "mu0_3_1", "mu0_4_1"),
-    values = mu0[1:4]
-  ),
-  # growth factors: variances and covariances
-  OpenMx::mxPath(
-    from = growth,
-    arrows = 2,
-    connect = "unique.pairs",
-    labels = labels_growth[lower.tri(labels_growth, diag = TRUE)],
-    values = sigma_growth[lower.tri(sigma_growth, diag = TRUE)]
+  OpenMx::mxFitFunctionML(),
+  OpenMx::mxData(
+    observed = data_wide[, manifest],
+    type = "raw"
   )
 )
 ```
@@ -1160,6 +1289,25 @@ knitr::kable(
 The estimates of every method side by side.
 The methods maximize the same likelihood,
 so their estimates should agree closely.
+From the starting values above,
+the `dynr` optimizer stops slightly before the optimum:
+its estimates of the initial covariance matrix $\boldsymbol{\Sigma}_{0}$
+differ from those of the other methods in the third decimal,
+and its $-2$ log-likelihood is about 0.002 higher.
+Started from the `OpenMx` estimates,
+`dynr` stays at the optimum and agrees with the other methods.
+The table uses this refit,
+so its `dynr` column is not an independent fit.
+
+```{r}
+dynr_model$xstart <- mx_ssm_est[dynr_model$param.names]
+dynr_refit <- dynr::dynr.cook(
+  dynr_model,
+  debug_flag = TRUE,
+  verbose = FALSE
+)
+dynr_est <- coef(dynr_refit)
+```
 
 ```{r}
 knitr::kable(

@@ -24,6 +24,8 @@
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMFixed references
+//'
 //' @param x Numeric square matrix.
 //' @param margin Double in \eqn{(0, 1)}.
 //'   Target upper bound for the spectral
@@ -37,7 +39,7 @@
 //'   scaled if necessary to satisfy the stability constraint.
 //'
 //' @examples
-//' # Matrix with eigenvalues greater than 1
+//' # Matrix with eigenvalues greater than 1 -----------------------------------
 //' x <- matrix(
 //'   data = c(
 //'     1.2, 0.3,
@@ -48,7 +50,7 @@
 //' SpectralRadius(x = x) # > 1
 //' SpectralRadius(x = ProjectToStability(x = x))  # < 1
 //'
-//' # Matrix already stable is returned unchanged
+//' # Matrix already stable is returned unchanged ------------------------------
 //' x <- matrix(
 //'   data = c(
 //'     0.5, 0.3,
@@ -58,14 +60,16 @@
 //' )
 //' identical(ProjectToStability(x = x), x)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family State Space Model Functions
 //' @keywords simStateSpace stability ssm
 //' @export
 // [[Rcpp::export]]
 arma::mat ProjectToStability(const arma::mat& x, const double margin = 0.98,
                              const double tol = 1e-12) {
   double rho = SpectralRadius(x);
-  if (rho < margin) return x;
+  if (rho < margin) {
+    return x;
+  }
   double c = margin / (rho + tol);
   return c * x;
 }

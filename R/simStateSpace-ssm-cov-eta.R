@@ -2,21 +2,25 @@
 #' Latent Variables in the
 #' State Space Model
 #'
+#' Computes the steady-state covariance matrix for the latent
+#' variables in the state space model.
+#'
+#' @details
 #' The steady-state covariance matrix
 #' for the latent variables
 #' in the state space model
-#' \eqn{\mathrm{Cov} \left( \boldsymbol{\eta} \right)}
+#' \eqn{\operatorname{Cov} \left( \boldsymbol{\eta} \right)}
 #' is given by
 #' \deqn{
-#'   \mathrm{vec}
+#'   \operatorname{vec}
 #'   \left(
-#'     \mathrm{Cov} \left( \boldsymbol{\eta} \right)
+#'     \operatorname{Cov} \left( \boldsymbol{\eta} \right)
 #'   \right)
 #'   =
 #'   \left(
-#'     \mathbf{I} - \boldsymbol{\beta} \otimes \boldsymbol{\beta}
+#'     \boldsymbol{I} - \boldsymbol{\beta} \otimes \boldsymbol{\beta}
 #'   \right)^{-1}
-#'   \mathrm{vec} \left( \boldsymbol{\Psi} \right)
+#'   \operatorname{vec} \left( \boldsymbol{\Psi} \right)
 #' }
 #' where
 #' \eqn{\boldsymbol{\beta}}
@@ -28,6 +32,10 @@
 #' of volatility or randomness in the process.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMFixed references
+#'
+#' @return Returns a numeric matrix.
 #'
 #' @param psi Numeric matrix.
 #'   The covariance matrix
@@ -50,7 +58,7 @@
 #'   psi = psi
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family State Space Model Functions
 #' @keywords simStateSpace ssm
 #' @export
 SSMCovEta <- function(beta, psi) {

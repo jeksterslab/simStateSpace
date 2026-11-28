@@ -152,11 +152,63 @@ If the length of any of the parameters
 \code{theta_l},
 \code{gamma}, or
 \code{kappa})
-is less the \code{n},
+is less than \code{n},
 the function will cycle through the available values.
+
+For individual \eqn{i},
+the type 0 model of \code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}} becomes
+\deqn{
+    \boldsymbol{y}_{i, t}
+    =
+    \boldsymbol{\nu}_{i}
+    +
+    \boldsymbol{\Lambda}_{i}
+    \boldsymbol{\eta}_{i, t}
+    +
+    \boldsymbol{\varepsilon}_{i, t},
+    \quad
+    \mathrm{with}
+    \quad
+    \boldsymbol{\varepsilon}_{i, t}
+    \sim
+    \mathcal{N}
+    \left(
+    \boldsymbol{0},
+    \boldsymbol{\Theta}_{i}
+    \right)
+  }
+and
+\deqn{
+    \mathrm{d} \boldsymbol{\eta}_{i, t}
+    =
+    \left(
+    \boldsymbol{\iota}_{i}
+    +
+    \boldsymbol{\Phi}_{i}
+    \boldsymbol{\eta}_{i, t}
+    \right)
+    \mathrm{d}t
+    +
+    \boldsymbol{\Sigma}_{i}^{\frac{1}{2}}
+    \mathrm{d} \boldsymbol{W}_{i, t}
+  }
+with the initial condition
+\eqn{
+    \boldsymbol{\eta}_{i, 0}
+    \sim
+    \mathcal{N}
+    \left(
+    \boldsymbol{\mu}_{0, i},
+    \boldsymbol{\Sigma}_{0, i}
+    \right)
+  }.
+
+The covariate coefficients of types 1 and 2
+(\eqn{\boldsymbol{\Gamma}_{i}} and \eqn{\boldsymbol{\kappa}_{i}})
+vary across individuals in the same way.
 }
 \examples{
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 # In this example, phi varies across individuals.
 set.seed(42)
 ## number of individuals
@@ -226,7 +278,7 @@ kappa <- list(
   diag(x = 0.10, nrow = k, ncol = j)
 )
 
-# Type 0
+# Type 0 --------------------------------------------------------------------
 ssm <- SimSSMLinSDEIVary(
   n = n,
   time = time,
@@ -244,7 +296,7 @@ ssm <- SimSSMLinSDEIVary(
 
 plot(ssm)
 
-# Type 1
+# Type 1 --------------------------------------------------------------------
 ssm <- SimSSMLinSDEIVary(
   n = n,
   time = time,
@@ -264,7 +316,7 @@ ssm <- SimSSMLinSDEIVary(
 
 plot(ssm)
 
-# Type 2
+# Type 2 --------------------------------------------------------------------
 ssm <- SimSSMLinSDEIVary(
   n = n,
   time = time,
@@ -307,8 +359,7 @@ Cambridge University Press.
 \doi{10.1017/cbo9781107049994}
 }
 \seealso{
-Other Simulation of State Space Models Data Functions:
-\code{\link[=CompanionMat]{CompanionMat()}},
+Other Linear Stochastic Differential Equation Model Functions:
 \code{\link[=ExpMat]{ExpMat()}},
 \code{\link[=LinSDECovDeltaT]{LinSDECovDeltaT()}},
 \code{\link[=LinSDECovEta]{LinSDECovEta()}},
@@ -319,45 +370,15 @@ Other Simulation of State Space Models Data Functions:
 \code{\link[=LinSDEMeanY]{LinSDEMeanY()}},
 \code{\link[=LogMat]{LogMat()}},
 \code{\link[=ProjectToHurwitz]{ProjectToHurwitz()}},
-\code{\link[=ProjectToStability]{ProjectToStability()}},
-\code{\link[=SSMCovEta]{SSMCovEta()}},
-\code{\link[=SSMCovY]{SSMCovY()}},
-\code{\link[=SSMInterceptEta]{SSMInterceptEta()}},
-\code{\link[=SSMInterceptY]{SSMInterceptY()}},
-\code{\link[=SSMMeanEta]{SSMMeanEta()}},
-\code{\link[=SSMMeanY]{SSMMeanY()}},
-\code{\link[=SimAlphaN]{SimAlphaN()}},
-\code{\link[=SimBetaN]{SimBetaN()}},
-\code{\link[=SimBetaN2]{SimBetaN2()}},
-\code{\link[=SimBetaNCovariate]{SimBetaNCovariate()}},
-\code{\link[=SimCovDiagN]{SimCovDiagN()}},
-\code{\link[=SimCovN]{SimCovN()}},
-\code{\link[=SimIotaN]{SimIotaN()}},
-\code{\link[=SimMVN]{SimMVN()}},
-\code{\link[=SimMuN]{SimMuN()}},
-\code{\link[=SimNuN]{SimNuN()}},
 \code{\link[=SimPhiN]{SimPhiN()}},
 \code{\link[=SimPhiN2]{SimPhiN2()}},
 \code{\link[=SimPhiNCovariate]{SimPhiNCovariate()}},
-\code{\link[=SimSSMFixed]{SimSSMFixed()}},
-\code{\link[=SimSSMIVary]{SimSSMIVary()}},
-\code{\link[=SimSSMLinGrowth]{SimSSMLinGrowth()}},
-\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}},
-\code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}},
-\code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}},
-\code{\link[=SimSSMOUIVary]{SimSSMOUIVary()}},
-\code{\link[=SimSSMVARFixed]{SimSSMVARFixed()}},
-\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}},
-\code{\link[=SpectralRadius]{SpectralRadius()}},
-\code{\link[=TestPhi]{TestPhi()}},
-\code{\link[=TestPhiHurwitz]{TestPhiHurwitz()}},
-\code{\link[=TestStability]{TestStability()}},
-\code{\link[=TestStationarity]{TestStationarity()}}
+\code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Simulation of State Space Models Data Functions}
+\concept{Linear Stochastic Differential Equation Model Functions}
 \keyword{linsde}
 \keyword{sim}
 \keyword{simStateSpace}

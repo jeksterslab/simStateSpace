@@ -6,8 +6,6 @@
 #'
 #' @param path Character string.
 #'   Path to `*.bib` files.
-#' @param output_path Character string.
-#'   Output path.
 #' @param style Character string.
 #'   `"apa"` or `"reading"`.
 #' @param sortcites Logical.
@@ -25,28 +23,22 @@
 #' @param maxcitenames Logical.
 #'   If `maxcitenames = TRUE`,
 #'   maxcitenames is set to 100.
-#' @param fn_bib Character string.
-#'   Biblatex filename.
 #'
 #' @family Bibliography Functions
-#' @keywords texTools biblatex internal
+#' @keywords texHelper biblatex internal
 #' @noRd
-.PreambleBiblatexCombined <- function(path,
-                                      output_path,
-                                      style = "apa",
-                                      sortcites = TRUE,
-                                      sorting = "nyt",
-                                      map = TRUE,
-                                      maxcitenames = FALSE,
-                                      fn_bib = "bib.bib") {
-  if (dir.exists(path)) {
-    bibs <- list.files(
-      path = path,
-      pattern = "\\.bib$",
-      full.names = TRUE,
-      all.files = TRUE
+.PreambleBiblatex <- function(path,
+                              style = "apa",
+                              sortcites = TRUE,
+                              sorting = "nyt",
+                              map = TRUE,
+                              maxcitenames = FALSE) {
+  if (dir.exists(paths = path)) {
+    bibs <- file.path(
+      path,
+      "bib.bib"
     )
-    if (length(bibs) > 0) {
+    if (file.exists(bibs)) {
       if (sortcites) {
         sortcites <- "true"
       } else {
@@ -59,26 +51,6 @@
       } else {
         maxcitenames <- ""
       }
-      bibs <- unlist(
-        lapply(
-          X = bibs,
-          FUN = readLines
-        )
-      )
-      dir.create(
-        path = output_path,
-        showWarnings = FALSE
-      )
-      output_file <- file.path(
-        output_path,
-        fn_bib
-      )
-      con <- file(output_file)
-      writeLines(
-        text = bibs,
-        con = con
-      )
-      close(con)
       biblatex <- paste0(
         "\n",
         "\\usepackage[",
@@ -131,7 +103,7 @@
         paste0(
           "\n",
           "\\addbibresource{",
-          output_file,
+          bibs,
           "}",
           "\n",
           collapse = ""

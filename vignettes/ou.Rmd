@@ -1,7 +1,7 @@
 ---
 title: "The Ornstein-Uhlenbeck Model"
 author: "Ivan Jacob Agaloos Pesigan"
-date: "2026-11-05"
+date: "2026-11-27"
 bibliography: "vignettes.bib"
 csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl
 nocite: |
@@ -12,7 +12,7 @@ nocite: |
   @Chow-Ho-Hamaker-etal-2010
   @Deboeck-Preacher-2015
   @Oravecz-Tuerlinckx-Vandekerckhove-2011
-  @Pesigan-Russell-Chow-2025o
+  @Pesigan-Russell-Chow-2025a
 output:
   rmarkdown::html_vignette:
     toc: true
@@ -60,7 +60,7 @@ cover the discrete-time versions.
 
 The measurement model is given by
 $$
-  \mathbf{y}_{i, t}
+  \boldsymbol{y}_{i, t}
   =
   \boldsymbol{\nu}
   +
@@ -75,12 +75,12 @@ $$
   \sim
   \mathcal{N}
   \left(
-  \mathbf{0},
+  \boldsymbol{0},
   \boldsymbol{\Theta}
   \right)
 $$
 where
-$\mathbf{y}_{i, t}$,
+$\boldsymbol{y}_{i, t}$,
 $\boldsymbol{\eta}_{i, t}$,
 and
 $\boldsymbol{\varepsilon}_{i, t}$
@@ -91,7 +91,7 @@ $\boldsymbol{\Lambda}$,
 and
 $\boldsymbol{\Theta}$
 are model parameters.
-$\mathbf{y}_{i, t}$
+$\boldsymbol{y}_{i, t}$
 represents a vector of observed random variables,
 $\boldsymbol{\eta}_{i, t}$
 a vector of latent random variables,
@@ -114,7 +114,7 @@ plus a weighted combination of the latent variables
 plus measurement error.
 The latent variables $\boldsymbol{\eta}_{i, t}$
 are the quantities we care about (for example, a person's true stress level),
-and the observed variables $\mathbf{y}_{i, t}$
+and the observed variables $\boldsymbol{y}_{i, t}$
 are noisy measurements of them.
 Separating measurement error from true change is
 the main reason to use a state space model:
@@ -127,20 +127,20 @@ $$
   \boldsymbol{\varepsilon}_{i, t}
   =
   \boldsymbol{\Theta}^{\frac{1}{2}}
-  \mathbf{z}_{i, t},
+  \boldsymbol{z}_{i, t},
   \quad
   \mathrm{with}
   \quad
-  \mathbf{z}_{i, t}
+  \boldsymbol{z}_{i, t}
   \sim
   \mathcal{N}
   \left(
-  \mathbf{0},
-  \mathbf{I}
+  \boldsymbol{0},
+  \boldsymbol{I}
   \right)
 $$
 where
-$\mathbf{z}_{i, t}$ is a vector of
+$\boldsymbol{z}_{i, t}$ is a vector of
 independent standard normal random variables and
 $\left( \boldsymbol{\Theta}^{\frac{1}{2}} \right) \left( \boldsymbol{\Theta}^{\frac{1}{2}} \right)^{\prime} = \boldsymbol{\Theta}$ .
 
@@ -158,7 +158,7 @@ $$
   +
   \boldsymbol{\Sigma}^{\frac{1}{2}}
   \mathrm{d}
-  \mathbf{W}_{i, t}
+  \boldsymbol{W}_{i, t}
 $$
 where
 $\boldsymbol{\mu}$
@@ -207,17 +207,14 @@ so no approximation error is introduced.
 
 ![State space diagram of the OU model.](fig-vignettes-ou-ssm.png){width=100%}
 
-The model in state space form, at the first three occasions of measurement, $\Delta t$ apart ($t = 0, \Delta t, 2 \Delta t$), with every element of the state drawn.
-Squares are observed variables and circles are latent variables.
+The fitted model in state space form, at the first two occasions of measurement, $\Delta t$ apart (labelled $t = 0$ and $t = 1$); later occasions repeat the second.
+Every parameter the model estimates is drawn, including those that are zero in this example.
+Squares are observed variables, circles are latent variables, and the triangle is the constant 1.
 Each latent variable $\eta_{j, t}$ has one indicator $Y_{j, t}$ with a loading of 1, and measurement error $\varepsilon_{j, t}$ with variance $\theta_{jj}$.
-The arrows between occasions are the elements of $\boldsymbol{\beta} = \exp \left( \boldsymbol{\Phi} \Delta t \right)$.
-Because $\boldsymbol{\Phi}$ is lower triangular in this example, so is $\boldsymbol{\beta}$:
-$\eta_{1}$ affects $\eta_{2}$ and $\eta_{3}$, and $\eta_{2}$ affects $\eta_{3}$.
-$\zeta_{j, t}$ is the process noise from $t = \Delta t$ on.
-Its covariance matrix $\boldsymbol{\Psi}$ follows from $\boldsymbol{\Phi}$, $\boldsymbol{\Sigma}$, and $\Delta t$ and is full, so the process noise terms covary (the gray arrows $\psi_{jk}$).
+The model estimates $\boldsymbol{\Phi}$, $\boldsymbol{\mu}$, and $\boldsymbol{\Sigma}$; between occasions they enter as $\boldsymbol{\beta} = \exp \left( \boldsymbol{\Phi} \Delta t \right)$ (the arrows between occasions), $\boldsymbol{\alpha} = \left( \boldsymbol{I} - \boldsymbol{\beta} \right) \boldsymbol{\mu}$ (the arrows from the triangle at the second occasion), and $\boldsymbol{\Psi}$, the covariance matrix of the process noise $\zeta_{j, 1}$ (the note under the diagram).
+Because $\boldsymbol{\Phi}$ is lower triangular in this example, so is $\boldsymbol{\beta}$: $\eta_{1}$ affects $\eta_{2}$ and $\eta_{3}$, and $\eta_{2}$ affects $\eta_{3}$; $\boldsymbol{\Psi}$ is full.
 A loop on a variable is its variance and a curved two-headed arrow a covariance.
-At $t = 0$, the initial condition $\boldsymbol{\eta}_{0} \sim \mathcal{N} \left( \boldsymbol{\mu}_{0}, \boldsymbol{\Sigma}_{0} \right)$ gives the variances $\sigma_{jj}$ and covariances $\sigma_{jk}$ of the latent variables.
-The exact discretization gives $\boldsymbol{\beta}$ and $\boldsymbol{\Psi}$ from $\boldsymbol{\Phi}$, $\boldsymbol{\Sigma}$, and $\Delta t$;
+At $t = 0$, the initial condition $\boldsymbol{\eta}_{0} \sim \mathcal{N} \left( \boldsymbol{\mu}_{0}, \boldsymbol{\Sigma}_{0} \right)$ gives the means $\mu_{\eta_{j, 0}}$ (the arrows from the triangle) and the variances $\sigma_{jj}$ and covariances $\sigma_{jk}$ of the latent variables.
 $\boldsymbol{\Lambda}$ maps the state to the observed variables, and $\boldsymbol{\Theta}$ is the covariance matrix of the measurement error.
 `SimSSMOUFixed()` takes `phi`, `lambda`, `delta_t`, `mu0`, and the Cholesky factors of $\boldsymbol{\Sigma}$, $\boldsymbol{\Theta}$, and $\boldsymbol{\Sigma}_{0}$ (`sigma_l`, `theta_l`, and `sigma0_l`), and does the discretization itself.
 
@@ -269,7 +266,7 @@ $$
 \right) .
 $$
 
-With $\boldsymbol{\nu} = \mathbf{0}$ and $\boldsymbol{\Lambda} = \mathbf{I}$,
+With $\boldsymbol{\nu} = \boldsymbol{0}$ and $\boldsymbol{\Lambda} = \boldsymbol{I}$,
 each observed variable measures one latent variable,
 and $\boldsymbol{\Theta}$ adds measurement error with variance
 0.2 to each.
@@ -697,29 +694,35 @@ results <- dynr::dynr.cook(
   verbose = FALSE
 )
 #> [1] "Get ready!!!!"
-#> using C compiler: ‘gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0’
+#> using C compiler: 'gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0'
 #> Optimization function called.
 #> Starting Hessian calculation ...
 #> Finished Hessian calculation.
 #> Original exit flag:  3 
 #> Modified exit flag:  3 
 #> Optimization terminated successfully: ftol_rel or ftol_abs was reached. 
-#> Original fitted parameters:  -0.001501749 -0.003500332 0.001443768 -0.387694 
-#> 0.04972841 -0.05067678 0.7575061 -0.5020862 -0.001011028 -0.4483795 0.716618 
-#> -0.6816484 -1.397822 0.08916094 -0.2066129 -2.670704 0.2873742 -2.880182 
-#> -1.615788 -1.611792 -1.602987 0.01193983 -0.03513501 -0.02020655 -1.023031 
-#> 0.9898482 0.1951355 -1.49308 0.8762691 -2.10898 
+#> Original fitted parameters:  -0.001488392 -0.003478036 0.001457502 -0.3876941 
+#> 0.04972917 -0.05068155 0.7575192 -0.5020972 -0.00100339 -0.4483663 0.7166069 
+#> -0.6816387 -1.397824 0.08915837 -0.2066155 -2.670695 0.2873722 -2.880187 
+#> -1.615788 -1.611792 -1.602986 0.01193942 -0.03516397 -0.02023856 -1.022996 
+#> 0.9898702 0.195123 -1.492937 0.8763007 -2.109161 
 #> 
-#> Transformed fitted parameters:  -0.001501749 -0.003500332 0.001443768 -0.387694 
-#> 0.04972841 -0.05067678 0.7575061 -0.5020862 -0.001011028 -0.4483795 0.716618 
-#> -0.6816484 0.2471347 0.02203476 -0.05106122 0.07116811 0.01533463 0.07238957 
-#> 0.1987341 0.1995297 0.2012943 0.01193983 -0.03513501 -0.02020655 0.3595035 
-#> 0.3558538 0.07015187 0.5769208 0.2663194 0.3075704 
+#> Transformed fitted parameters:  -0.001488392 -0.003478036 0.001457502 
+#> -0.3876941 0.04972917 -0.05068155 0.7575192 -0.5020972 -0.00100339 -0.4483663 
+#> 0.7166069 -0.6816387 0.2471341 0.02203407 -0.05106173 0.07116866 0.01533477 
+#> 0.07238948 0.1987341 0.1995297 0.2012945 0.01193942 -0.03516397 -0.02023856 
+#> 0.3595163 0.3558745 0.07014991 0.5769813 0.2663544 0.3075844 
 #> 
 #> Doing end processing
 #> Successful trial
-#> Total Time: 37.3343 
-#> Backend Time: 37.32591
+#> Total Time: 1.224639 
+#> Backend Time: 1.224411
+```
+
+
+``` r
+# keep the dynr model for the refit in All Methods
+dynr_model <- model
 ```
 
 #### Summary
@@ -731,68 +734,68 @@ $t$ value, confidence interval, and $p$ value.
 ``` r
 summary(results)
 #> Coefficients:
-#>             Estimate Std. Error t value  ci.lower  ci.upper            Pr(>|t|)
-#> mu_1_1     -0.001502   0.014185  -0.106 -0.029303  0.026300              0.4578
-#> mu_2_1     -0.003500   0.022729  -0.154 -0.048049  0.041049              0.4388
-#> mu_3_1      0.001444   0.014422   0.100 -0.026823  0.029711              0.4601
-#> phi_1_1    -0.387694   0.047641  -8.138 -0.481068 -0.294320 <0.0000000000000002
-#> phi_1_2     0.049728   0.041464   1.199 -0.031539  0.130996              0.1152
-#> phi_1_3    -0.050677   0.030656  -1.653 -0.110761  0.009408              0.0492
-#> phi_2_1     0.757506   0.023804  31.823  0.710851  0.804161 <0.0000000000000002
-#> phi_2_2    -0.502086   0.021038 -23.865 -0.543321 -0.460852 <0.0000000000000002
-#> phi_2_3    -0.001011   0.016016  -0.063 -0.032402  0.030380              0.4748
-#> phi_3_1    -0.448379   0.025326 -17.705 -0.498017 -0.398742 <0.0000000000000002
-#> phi_3_2     0.716618   0.022333  32.088  0.672847  0.760389 <0.0000000000000002
-#> phi_3_3    -0.681648   0.017091 -39.883 -0.715146 -0.648150 <0.0000000000000002
-#> sigma_1_1   0.247135   0.008071  30.618  0.231315  0.262954 <0.0000000000000002
-#> sigma_2_1   0.022035   0.002742   8.036  0.016660  0.027409 <0.0000000000000002
-#> sigma_3_1  -0.051061   0.002865 -17.822 -0.056677 -0.045446 <0.0000000000000002
-#> sigma_2_2   0.071168   0.001947  36.546  0.067351  0.074985 <0.0000000000000002
-#> sigma_3_2   0.015335   0.001380  11.116  0.012631  0.018038 <0.0000000000000002
-#> sigma_3_3   0.072390   0.002097  34.526  0.068280  0.076499 <0.0000000000000002
-#> theta_1_1   0.198734   0.001209 164.343  0.196364  0.201104 <0.0000000000000002
-#> theta_2_2   0.199530   0.001002 199.200  0.197567  0.201493 <0.0000000000000002
-#> theta_3_3   0.201294   0.001017 198.023  0.199302  0.203287 <0.0000000000000002
-#> mu0_1_1     0.011940   0.066584   0.179 -0.118562  0.142441              0.4288
-#> mu0_2_1    -0.035135   0.081884  -0.429 -0.195625  0.125355              0.3339
-#> mu0_3_1    -0.020207   0.060242  -0.335 -0.138279  0.097866              0.3687
-#> sigma0_1_1  0.359503   0.060954   5.898  0.240035  0.478972 <0.0000000000000002
-#> sigma0_2_1  0.355854   0.064701   5.500  0.229042  0.482665 <0.0000000000000002
-#> sigma0_3_1  0.070152   0.040074   1.751 -0.008392  0.148696              0.0400
-#> sigma0_2_2  0.576921   0.091953   6.274  0.396697  0.757145 <0.0000000000000002
-#> sigma0_3_2  0.266319   0.056148   4.743  0.156272  0.376367 <0.0000000000000002
-#> sigma0_3_3  0.307570   0.051144   6.014  0.207330  0.407811 <0.0000000000000002
-#>               
-#> mu_1_1        
-#> mu_2_1        
-#> mu_3_1        
-#> phi_1_1    ***
-#> phi_1_2       
-#> phi_1_3    *  
-#> phi_2_1    ***
-#> phi_2_2    ***
-#> phi_2_3       
-#> phi_3_1    ***
-#> phi_3_2    ***
-#> phi_3_3    ***
-#> sigma_1_1  ***
-#> sigma_2_1  ***
-#> sigma_3_1  ***
-#> sigma_2_2  ***
-#> sigma_3_2  ***
-#> sigma_3_3  ***
-#> theta_1_1  ***
-#> theta_2_2  ***
-#> theta_3_3  ***
-#> mu0_1_1       
-#> mu0_2_1       
-#> mu0_3_1       
-#> sigma0_1_1 ***
-#> sigma0_2_1 ***
-#> sigma0_3_1 *  
-#> sigma0_2_2 ***
-#> sigma0_3_2 ***
-#> sigma0_3_3 ***
+#>              Estimate Std. Error t value   ci.lower   ci.upper
+#> mu_1_1     -0.0014884  0.0142735  -0.104 -0.0294640  0.0264872
+#> mu_2_1     -0.0034780  0.0229132  -0.152 -0.0483871  0.0414310
+#> mu_3_1      0.0014575  0.0145722   0.100 -0.0271036  0.0300186
+#> phi_1_1    -0.3876941  0.0360227 -10.763 -0.4582972 -0.3170910
+#> phi_1_2     0.0497292  0.0314708   1.580 -0.0119524  0.1114108
+#> phi_1_3    -0.0506815  0.0242368  -2.091 -0.0981849 -0.0031782
+#> phi_2_1     0.7575192  0.0227030  33.366  0.7130222  0.8020163
+#> phi_2_2    -0.5020972  0.0200018 -25.103 -0.5413000 -0.4628945
+#> phi_2_3    -0.0010034  0.0152643  -0.066 -0.0309209  0.0289141
+#> phi_3_1    -0.4483663  0.0240315 -18.657 -0.4954673 -0.4012654
+#> phi_3_2     0.7166069  0.0212464  33.728  0.6749649  0.7582490
+#> phi_3_3    -0.6816387  0.0163268 -41.750 -0.7136386 -0.6496388
+#> sigma_1_1   0.2471341  0.0066899  36.941  0.2340221  0.2602461
+#> sigma_2_1   0.0220341  0.0026372   8.355  0.0168652  0.0272029
+#> sigma_3_1  -0.0510617  0.0027715 -18.424 -0.0564937 -0.0456298
+#> sigma_2_2   0.0711687  0.0019215  37.039  0.0674026  0.0749347
+#> sigma_3_2   0.0153348  0.0013606  11.270  0.0126680  0.0180016
+#> sigma_3_3   0.0723895  0.0020818  34.772  0.0683091  0.0764698
+#> theta_1_1   0.1987341  0.0011618 171.064  0.1964571  0.2010111
+#> theta_2_2   0.1995297  0.0009992 199.686  0.1975712  0.2014881
+#> theta_3_3   0.2012945  0.0010148 198.367  0.1993056  0.2032834
+#> mu0_1_1     0.0119394  0.0684115   0.175 -0.1221447  0.1460235
+#> mu0_2_1    -0.0351640  0.0851694  -0.413 -0.2020930  0.1317650
+#> mu0_3_1    -0.0202386  0.0616104  -0.328 -0.1409926  0.1005155
+#> sigma0_1_1  0.3595163  0.0529374   6.791  0.2557609  0.4632717
+#> sigma0_2_1  0.3558745  0.0629130   5.657  0.2325673  0.4791816
+#> sigma0_3_1  0.0701499  0.0419315   1.673 -0.0120343  0.1523342
+#> sigma0_2_2  0.5769813  0.0949480   6.077  0.3908865  0.7630760
+#> sigma0_3_2  0.2663544  0.0574009   4.640  0.1538506  0.3788581
+#> sigma0_3_3  0.3075844  0.0550118   5.591  0.1997632  0.4154055
+#>                       Pr(>|t|)    
+#> mu_1_1                  0.4585    
+#> mu_2_1                  0.4397    
+#> mu_3_1                  0.4602    
+#> phi_1_1    <0.0000000000000002 ***
+#> phi_1_2                 0.0570 .  
+#> phi_1_3                 0.0183 *  
+#> phi_2_1    <0.0000000000000002 ***
+#> phi_2_2    <0.0000000000000002 ***
+#> phi_2_3                 0.4738    
+#> phi_3_1    <0.0000000000000002 ***
+#> phi_3_2    <0.0000000000000002 ***
+#> phi_3_3    <0.0000000000000002 ***
+#> sigma_1_1  <0.0000000000000002 ***
+#> sigma_2_1  <0.0000000000000002 ***
+#> sigma_3_1  <0.0000000000000002 ***
+#> sigma_2_2  <0.0000000000000002 ***
+#> sigma_3_2  <0.0000000000000002 ***
+#> sigma_3_3  <0.0000000000000002 ***
+#> theta_1_1  <0.0000000000000002 ***
+#> theta_2_2  <0.0000000000000002 ***
+#> theta_3_3  <0.0000000000000002 ***
+#> mu0_1_1                 0.4307    
+#> mu0_2_1                 0.3399    
+#> mu0_3_1                 0.3713    
+#> sigma0_1_1 <0.0000000000000002 ***
+#> sigma0_2_1 <0.0000000000000002 ***
+#> sigma0_3_1              0.0472 *  
+#> sigma0_2_2 <0.0000000000000002 ***
+#> sigma0_3_2 <0.0000000000000002 ***
+#> sigma0_3_3 <0.0000000000000002 ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
@@ -823,114 +826,24 @@ each individual gets a group,
 and all groups use the matrices of one parent model,
 so every individual has the same parameters.
 Second, OpenMx starts the filter one occasion before the first row,
-so the first row has the state mean $\mathbf{A} \mathbf{x}_{0} + \mathbf{B} \mathbf{u}$
-and the state covariance $\mathbf{A} \mathbf{P}_{0} \mathbf{A}^{\prime} + \mathbf{Q}$,
-with the constant input $\mathbf{u} = 1$.
+so the first row has the state mean $\boldsymbol{A} \boldsymbol{x}_{0} + \boldsymbol{B} \boldsymbol{u}$
+and the state covariance $\boldsymbol{A} \boldsymbol{P}_{0} \boldsymbol{A}^{\prime} + \boldsymbol{Q}$,
+with the constant input $\boldsymbol{u} = 1$.
 Setting
-$\mathbf{x}_{0} = \mathbf{A}^{-1} \left( \boldsymbol{\mu}_{0} - \mathbf{B} \mathbf{u} \right)$
+$\boldsymbol{x}_{0} = \boldsymbol{A}^{-1} \left( \boldsymbol{\mu}_{0} - \boldsymbol{B} \boldsymbol{u} \right)$
 and
-$\mathbf{P}_{0} = \mathbf{A}^{-1} \left( \boldsymbol{\Sigma}_{0} - \mathbf{Q} \right) \left( \mathbf{A}^{-1} \right)^{\prime}$
+$\boldsymbol{P}_{0} = \boldsymbol{A}^{-1} \left( \boldsymbol{\Sigma}_{0} - \boldsymbol{Q} \right) \left( \boldsymbol{A}^{-1} \right)^{\prime}$
 gives the first occasion the initial condition of the model,
 so the likelihood is the same as in dynr.
-This needs an invertible $\mathbf{A}$, which holds here.
+This needs an invertible $\boldsymbol{A}$, which holds here.
 
-The two helper functions below are the same in every vignette of the package.
-`MxMat()` makes an OpenMx matrix from values and dynr-style labels
-(`"fixed"` marks a fixed element),
-and `FitMxSSM()` builds the groups and fits the model.
-
-
-``` r
-MxMat <- function(values, labels, name) {
-  values <- as.matrix(values)
-  labels <- matrix(
-    data = labels,
-    nrow = nrow(values),
-    ncol = ncol(values)
-  )
-  free <- labels != "fixed"
-  labels[!free] <- NA
-  OpenMx::mxMatrix(
-    type = "Full",
-    values = values,
-    free = free,
-    labels = labels,
-    name = name
-  )
-}
-FitMxSSM <- function(data, observed, matrices, name) {
-  # the groups refer to the matrices of the parent model
-  shared <- function(x) {
-    paste0(name, ".", x)
-  }
-  expectation <- OpenMx::mxExpectationStateSpace(
-    A = shared("A"),
-    B = shared("B"),
-    C = shared("C"),
-    D = shared("D"),
-    Q = shared("Q"),
-    R = shared("R"),
-    x0 = shared("x0"),
-    P0 = shared("P0"),
-    u = shared("u")
-  )
-  # OpenMx needs the names of the observed variables and of the states on C
-  for (i in seq_along(matrices)) {
-    if (matrices[[i]]$name == "C") {
-      dimnames(matrices[[i]]) <- list(
-        observed,
-        paste0("eta_", seq_len(ncol(matrices[[i]]$values)))
-      )
-    }
-  }
-  persons <- split(
-    x = data[, observed, drop = FALSE],
-    f = data[, "id"]
-  )
-  groups <- paste0("id_", names(persons))
-  submodels <- lapply(
-    X = seq_along(persons),
-    FUN = function(i) {
-      OpenMx::mxModel(
-        name = groups[i],
-        expectation,
-        OpenMx::mxFitFunctionML(),
-        OpenMx::mxData(
-          observed = persons[[i]],
-          type = "raw"
-        )
-      )
-    }
-  )
-  model <- OpenMx::mxModel(
-    name = name,
-    matrices,
-    OpenMx::mxMatrix(
-      type = "Unit",
-      nrow = 1,
-      ncol = 1,
-      name = "u"
-    ),
-    # the first occasion gets the initial condition of the model
-    OpenMx::mxAlgebra(
-      expression = solve(A) %*% (mu0 - B %*% u),
-      name = "x0"
-    ),
-    OpenMx::mxAlgebra(
-      expression = solve(A) %*% (sigma0 - Q) %*% t(solve(A)),
-      name = "P0"
-    ),
-    submodels,
-    OpenMx::mxFitFunctionMultigroup(groups = groups)
-  )
-  # retries from perturbed starting values only if the first run fails
-  OpenMx::mxTryHard(
-    model = model,
-    extraTries = 5,
-    silent = TRUE
-  )
-}
-```
+Each matrix is an `OpenMx::mxMatrix()` object.
+`free` marks the free elements,
+`labels` holds their dynr names (`NA` for a fixed element),
+and `values` holds the starting values of the free elements
+and the values of the fixed ones.
+The rows of `C` are the observed variables and its columns are the states,
+as OpenMx needs.
 
 The model is in continuous time,
 so the discrete-time matrices `A`, `B`, and `Q`
@@ -939,9 +852,9 @@ the equilibrium $\boldsymbol{\mu}$,
 and the diffusion matrix $\boldsymbol{\Sigma}$
 over the interval $\Delta_{t}$,
 written as OpenMx algebras:
-$\mathbf{A} = \exp \left( \boldsymbol{\Phi} \Delta_{t} \right)$,
-$\mathbf{B} = \left( \mathbf{I} - \mathbf{A} \right) \boldsymbol{\mu}$,
-and $\mathbf{Q}$ from the matrix exponential of a block matrix
+$\boldsymbol{A} = \exp \left( \boldsymbol{\Phi} \Delta_{t} \right)$,
+$\boldsymbol{B} = \left( \boldsymbol{I} - \boldsymbol{A} \right) \boldsymbol{\mu}$,
+and $\boldsymbol{Q}$ from the matrix exponential of a block matrix
 [@VanLoan-1978].
 The free parameters are still $\boldsymbol{\Phi}$, $\boldsymbol{\mu}$, and $\boldsymbol{\Sigma}$,
 with the dynr labels.
@@ -956,9 +869,8 @@ is also evaluated in R, so OpenMx is attached.
 
 ``` r
 library(OpenMx)
-#> To take full advantage of multiple cores, use:
-#>   mxOption(key='Number of Threads', value=parallel::detectCores()) #now
-#>   Sys.setenv(OMP_NUM_THREADS=parallel::detectCores()) #before library(OpenMx)
+observed <- c("y1", "y2", "y3")
+states <- c("eta_1", "eta_2", "eta_3")
 labels_phi <- matrix(
   data = c(
     "phi_1_1", "phi_2_1", "phi_3_1",
@@ -977,9 +889,9 @@ labels_sigma <- matrix(
 )
 labels_theta <- matrix(
   data = c(
-    "theta_1_1", "fixed", "fixed",
-    "fixed", "theta_2_2", "fixed",
-    "fixed", "fixed", "theta_3_3"
+    "theta_1_1", NA, NA,
+    NA, "theta_2_2", NA,
+    NA, NA, "theta_3_3"
   ),
   nrow = 3
 )
@@ -991,59 +903,210 @@ labels_sigma0 <- matrix(
   ),
   nrow = 3
 )
-mx_matrices <- list(
-  MxMat(values = phi, labels = labels_phi, name = "phi"),
-  MxMat(
-    values = mu,
-    labels = c("mu_1_1", "mu_2_1", "mu_3_1"),
-    name = "mu"
+mx_phi <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 3,
+  free = TRUE,
+  values = phi,
+  labels = labels_phi,
+  name = "phi"
+)
+mx_mu <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 1,
+  free = TRUE,
+  values = mu,
+  labels = c("mu_1_1", "mu_2_1", "mu_3_1"),
+  name = "mu"
+)
+mx_sigma <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 3,
+  free = TRUE,
+  values = sigma,
+  labels = labels_sigma,
+  name = "sigma"
+)
+mx_delta_t <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 1,
+  ncol = 1,
+  free = FALSE,
+  values = delta_t,
+  name = "delta_t"
+)
+mx_i <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 3,
+  free = FALSE,
+  values = diag(3),
+  name = "I"
+)
+mx_z <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 3,
+  free = FALSE,
+  values = 0,
+  name = "Z"
+)
+# exact discretization over delta_t
+mx_a <- OpenMx::mxAlgebra(
+  expression = omxExponential(phi * delta_t),
+  name = "A"
+)
+mx_b <- OpenMx::mxAlgebra(
+  expression = (I - A) %*% mu,
+  name = "B"
+)
+mx_vanloan <- OpenMx::mxAlgebra(
+  expression = omxExponential(
+    rbind(cbind(-phi, sigma), cbind(Z, t(phi))) * delta_t
   ),
-  MxMat(values = sigma, labels = labels_sigma, name = "sigma"),
-  MxMat(values = delta_t, labels = "fixed", name = "delta_t"),
-  MxMat(values = diag(3), labels = "fixed", name = "I"),
-  MxMat(
-    values = matrix(data = 0, nrow = 3, ncol = 3),
-    labels = "fixed",
-    name = "Z"
-  ),
-  # exact discretization over delta_t
-  OpenMx::mxAlgebra(
-    expression = omxExponential(phi * delta_t),
-    name = "A"
-  ),
-  OpenMx::mxAlgebra(
-    expression = (I - A) %*% mu,
-    name = "B"
-  ),
-  OpenMx::mxAlgebra(
-    expression = omxExponential(
-      rbind(cbind(-phi, sigma), cbind(Z, t(phi))) * delta_t
-    ),
-    name = "vanloan"
-  ),
-  OpenMx::mxAlgebra(
-    expression = t(vanloan[4:6, 4:6]) %*% vanloan[1:3, 4:6],
-    name = "Q"
-  ),
-  MxMat(values = lambda, labels = "fixed", name = "C"),
-  MxMat(values = nu, labels = "fixed", name = "D"),
-  MxMat(values = theta, labels = labels_theta, name = "R"),
-  MxMat(
-    values = mu0,
-    labels = c("mu0_1_1", "mu0_2_1", "mu0_3_1"),
-    name = "mu0"
-  ),
-  MxMat(values = sigma0, labels = labels_sigma0, name = "sigma0")
+  name = "vanloan"
+)
+mx_q <- OpenMx::mxAlgebra(
+  expression = t(vanloan[4:6, 4:6]) %*% vanloan[1:3, 4:6],
+  name = "Q"
+)
+mx_c <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 3,
+  free = FALSE,
+  values = lambda,
+  dimnames = list(observed, states),
+  name = "C"
+)
+mx_d <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 1,
+  free = FALSE,
+  values = nu,
+  name = "D"
+)
+mx_r <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 3,
+  free = !is.na(labels_theta),
+  values = theta,
+  labels = labels_theta,
+  name = "R"
+)
+mx_mu0 <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 1,
+  free = TRUE,
+  values = mu0,
+  labels = c("mu0_1_1", "mu0_2_1", "mu0_3_1"),
+  name = "mu0"
+)
+mx_sigma0 <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 3,
+  ncol = 3,
+  free = TRUE,
+  values = sigma0,
+  labels = labels_sigma0,
+  name = "sigma0"
 )
 ```
 
+Each individual gets a group.
+Every group has the same expectation,
+whose matrices are those of the parent model (`ou.A`, and so on),
+and its own data and fit function.
+The parent model holds the matrices,
+the constant input `u`,
+the algebras for $\boldsymbol{x}_{0}$ and $\boldsymbol{P}_{0}$,
+and the groups;
+its multigroup fit function adds the log-likelihoods of the groups.
+`OpenMx::mxTryHard()` retries from perturbed starting values
+only if the first run fails.
+
 
 ``` r
-fit_mx_ssm <- FitMxSSM(
-  data = data,
-  observed = c("y1", "y2", "y3"),
-  matrices = mx_matrices,
-  name = "ou"
+mx_u <- OpenMx::mxMatrix(
+  type = "Unit",
+  nrow = 1,
+  ncol = 1,
+  name = "u"
+)
+# the first occasion gets the initial condition of the model
+mx_x0 <- OpenMx::mxAlgebra(
+  expression = solve(A) %*% (mu0 - B %*% u),
+  name = "x0"
+)
+mx_p0 <- OpenMx::mxAlgebra(
+  expression = solve(A) %*% (sigma0 - Q) %*% t(solve(A)),
+  name = "P0"
+)
+# every group uses the matrices of the parent model
+mx_expectation <- OpenMx::mxExpectationStateSpace(
+  A = "ou.A",
+  B = "ou.B",
+  C = "ou.C",
+  D = "ou.D",
+  Q = "ou.Q",
+  R = "ou.R",
+  x0 = "ou.x0",
+  P0 = "ou.P0",
+  u = "ou.u"
+)
+persons <- split(
+  x = data[, observed, drop = FALSE],
+  f = data[, "id"]
+)
+groups <- paste0("id_", names(persons))
+mx_groups <- lapply(
+  X = seq_along(persons),
+  FUN = function(i) {
+    OpenMx::mxModel(
+      name = groups[i],
+      mx_expectation,
+      OpenMx::mxFitFunctionML(),
+      OpenMx::mxData(
+        observed = persons[[i]],
+        type = "raw"
+      )
+    )
+  }
+)
+mx_ssm <- OpenMx::mxModel(
+  name = "ou",
+  mx_phi,
+  mx_mu,
+  mx_sigma,
+  mx_delta_t,
+  mx_i,
+  mx_z,
+  mx_a,
+  mx_b,
+  mx_vanloan,
+  mx_q,
+  mx_c,
+  mx_d,
+  mx_r,
+  mx_mu0,
+  mx_sigma0,
+  mx_u,
+  mx_x0,
+  mx_p0,
+  mx_groups,
+  OpenMx::mxFitFunctionMultigroup(groups = groups)
+)
+# retries from perturbed starting values only if the first run fails
+fit_mx_ssm <- OpenMx::mxTryHard(
+  model = mx_ssm,
+  extraTries = 5,
+  silent = TRUE
 )
 #> Beginning initial fit attemptFit attempt 0, fit=429162.257745944, new current best! (was 429184.902237525)                                                                             
 #> 
@@ -1053,36 +1116,36 @@ summary(fit_mx_ssm)
 #>  
 #> free parameters:
 #>          name matrix row col      Estimate   Std.Error A
-#> 1     phi_1_1    phi   1   1 -0.3876142685 0.041090784  
-#> 2     phi_2_1    phi   2   1  0.7564797795 0.024744397  
-#> 3     phi_3_1    phi   3   1 -0.4493657358 0.025727412  
-#> 4     phi_1_2    phi   1   2  0.0496573336 0.035923115  
-#> 5     phi_2_2    phi   2   2 -0.5011723369 0.021856780  
-#> 6     phi_3_2    phi   3   2  0.7174890345 0.022731054  
-#> 7     phi_1_3    phi   1   3 -0.0504219199 0.027204763  
-#> 8     phi_2_3    phi   2   3 -0.0015903359 0.016533167  
-#> 9     phi_3_3    phi   3   3 -0.6823026726 0.017315388  
-#> 10     mu_1_1     mu   1   1  0.0008306255 0.014154852  
-#> 11     mu_2_1     mu   2   1  0.0002917752 0.022696175  
-#> 12     mu_3_1     mu   3   1  0.0036714673 0.014420179  
-#> 13  sigma_1_1  sigma   1   1  0.2471544063 0.007307699  
-#> 14  sigma_2_1  sigma   2   1  0.0221096642 0.002747339  
-#> 15  sigma_3_1  sigma   3   1 -0.0510023578 0.002889058  
-#> 16  sigma_2_2  sigma   2   2  0.0711179381 0.001960206  
-#> 17  sigma_3_2  sigma   3   2  0.0153221843 0.001390911  
-#> 18  sigma_3_3  sigma   3   3  0.0723817345 0.002097979  
-#> 19  theta_1_1      R   1   1  0.1987425563 0.001185074  
-#> 20  theta_2_2      R   2   2  0.1995466169 0.001002319  
-#> 21  theta_3_3      R   3   3  0.2012982670 0.001016362  
-#> 22    mu0_1_1    mu0   1   1  0.0116946094 0.064916505  
-#> 23    mu0_2_1    mu0   2   1 -0.0329125661 0.078379186  
-#> 24    mu0_3_1    mu0   3   1 -0.0176158984 0.059478265  
-#> 25 sigma0_1_1 sigma0   1   1  0.3589129909 0.060030605  
-#> 26 sigma0_2_1 sigma0   2   1  0.3546565100 0.062562117  
-#> 27 sigma0_3_1 sigma0   3   1  0.0705331603 0.039799018  
-#> 28 sigma0_2_2 sigma0   2   2  0.5741280922 0.088664241  
-#> 29 sigma0_3_2 sigma0   3   2  0.2649873050 0.054409295  
-#> 30 sigma0_3_3 sigma0   3   3  0.3071755288 0.050536772  
+#> 1     phi_1_1    phi   1   1 -0.3876142605 0.041359372  
+#> 2     phi_2_1    phi   2   1  0.7564797843 0.024780117  
+#> 3     phi_3_1    phi   3   1 -0.4493657333 0.025775438  
+#> 4     phi_1_2    phi   1   2  0.0496573275 0.036159327  
+#> 5     phi_2_2    phi   2   2 -0.5011723414 0.021887920  
+#> 6     phi_3_2    phi   3   2  0.7174890323 0.022772909  
+#> 7     phi_1_3    phi   1   3 -0.0504219165 0.027355636  
+#> 8     phi_2_3    phi   2   3 -0.0015903325 0.016553581  
+#> 9     phi_3_3    phi   3   3 -0.6823026711 0.017343411  
+#> 10     mu_1_1     mu   1   1  0.0008306252 0.014149548  
+#> 11     mu_2_1     mu   2   1  0.0002917748 0.022686541  
+#> 12     mu_3_1     mu   3   1  0.0036714672 0.014414333  
+#> 13  sigma_1_1  sigma   1   1  0.2471544049 0.007338204  
+#> 14  sigma_2_1  sigma   2   1  0.0221096640 0.002750540  
+#> 15  sigma_3_1  sigma   3   1 -0.0510023579 0.002891402  
+#> 16  sigma_2_2  sigma   2   2  0.0711179384 0.001960703  
+#> 17  sigma_3_2  sigma   3   2  0.0153221844 0.001391143  
+#> 18  sigma_3_3  sigma   3   3  0.0723817346 0.002097984  
+#> 19  theta_1_1      R   1   1  0.1987425564 0.001186163  
+#> 20  theta_2_2      R   2   2  0.1995466169 0.001002346  
+#> 21  theta_3_3      R   3   3  0.2012982670 0.001016364  
+#> 22    mu0_1_1    mu0   1   1  0.0116946212 0.065102112  
+#> 23    mu0_2_1    mu0   2   1 -0.0329125752 0.078710954  
+#> 24    mu0_3_1    mu0   3   1 -0.0176159146 0.059644350  
+#> 25 sigma0_1_1 sigma0   1   1  0.3589130187 0.059972722  
+#> 26 sigma0_2_1 sigma0   2   1  0.3546565368 0.062044677  
+#> 27 sigma0_3_1 sigma0   3   1  0.0705331543 0.039387315  
+#> 28 sigma0_2_2 sigma0   2   2  0.5741281112 0.087470560  
+#> 29 sigma0_3_2 sigma0   3   2  0.2649872945 0.053604405  
+#> 30 sigma0_3_3 sigma0   3   3  0.3071755257 0.050226426  
 #> 
 #> Model Statistics: 
 #>                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)
@@ -1096,10 +1159,10 @@ summary(fit_mx_ssm)
 #> AIC:      -170777.7               429222.3                 429222.3
 #> BIC:     -3024370.0               429507.6                 429412.3
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-11-05 06:31:43 
-#> Wall clock time: 593.3018 secs 
+#> timestamp: 2026-11-27 23:10:08 
+#> Wall clock time: 1106.422 secs 
 #> optimizer:  SLSQP 
-#> OpenMx version number: 2.22.11 
+#> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
 ```
 
@@ -1178,36 +1241,36 @@ Table: Population values and dynr estimates (one simulated data set)
 
 |Parameter  | Population| Estimate|    SE|   Bias|   2.5%|  97.5%|Covers |
 |:----------|----------:|--------:|-----:|------:|------:|------:|:------|
-|mu_1_1     |      0.000|   -0.002| 0.014| -0.002| -0.029|  0.026|TRUE   |
-|mu_2_1     |      0.000|   -0.004| 0.023| -0.004| -0.048|  0.041|TRUE   |
-|mu_3_1     |      0.000|    0.001| 0.014|  0.001| -0.027|  0.030|TRUE   |
-|phi_1_1    |     -0.357|   -0.388| 0.048| -0.031| -0.481| -0.294|TRUE   |
-|phi_1_2    |      0.000|    0.050| 0.041|  0.050| -0.032|  0.131|TRUE   |
-|phi_1_3    |      0.000|   -0.051| 0.031| -0.051| -0.111|  0.009|TRUE   |
-|phi_2_1    |      0.771|    0.758| 0.024| -0.013|  0.711|  0.804|TRUE   |
-|phi_2_2    |     -0.511|   -0.502| 0.021|  0.009| -0.543| -0.461|TRUE   |
-|phi_2_3    |      0.000|   -0.001| 0.016| -0.001| -0.032|  0.030|TRUE   |
-|phi_3_1    |     -0.450|   -0.448| 0.025|  0.002| -0.498| -0.399|TRUE   |
-|phi_3_2    |      0.729|    0.717| 0.022| -0.012|  0.673|  0.760|TRUE   |
-|phi_3_3    |     -0.693|   -0.682| 0.017|  0.011| -0.715| -0.648|TRUE   |
-|sigma_1_1  |      0.245|    0.247| 0.008|  0.003|  0.231|  0.263|TRUE   |
+|mu_1_1     |      0.000|   -0.001| 0.014| -0.001| -0.029|  0.026|TRUE   |
+|mu_2_1     |      0.000|   -0.003| 0.023| -0.003| -0.048|  0.041|TRUE   |
+|mu_3_1     |      0.000|    0.001| 0.015|  0.001| -0.027|  0.030|TRUE   |
+|phi_1_1    |     -0.357|   -0.388| 0.036| -0.031| -0.458| -0.317|TRUE   |
+|phi_1_2    |      0.000|    0.050| 0.031|  0.050| -0.012|  0.111|TRUE   |
+|phi_1_3    |      0.000|   -0.051| 0.024| -0.051| -0.098| -0.003|FALSE  |
+|phi_2_1    |      0.771|    0.758| 0.023| -0.013|  0.713|  0.802|TRUE   |
+|phi_2_2    |     -0.511|   -0.502| 0.020|  0.009| -0.541| -0.463|TRUE   |
+|phi_2_3    |      0.000|   -0.001| 0.015| -0.001| -0.031|  0.029|TRUE   |
+|phi_3_1    |     -0.450|   -0.448| 0.024|  0.002| -0.495| -0.401|TRUE   |
+|phi_3_2    |      0.729|    0.717| 0.021| -0.012|  0.675|  0.758|TRUE   |
+|phi_3_3    |     -0.693|   -0.682| 0.016|  0.011| -0.714| -0.650|TRUE   |
+|sigma_1_1  |      0.245|    0.247| 0.007|  0.003|  0.234|  0.260|TRUE   |
 |sigma_2_1  |      0.022|    0.022| 0.003|  0.000|  0.017|  0.027|TRUE   |
-|sigma_3_1  |     -0.050|   -0.051| 0.003| -0.001| -0.057| -0.045|TRUE   |
+|sigma_3_1  |     -0.050|   -0.051| 0.003| -0.001| -0.056| -0.046|TRUE   |
 |sigma_2_2  |      0.071|    0.071| 0.002|  0.000|  0.067|  0.075|TRUE   |
 |sigma_3_2  |      0.015|    0.015| 0.001|  0.000|  0.013|  0.018|TRUE   |
 |sigma_3_3  |      0.076|    0.072| 0.002| -0.003|  0.068|  0.076|TRUE   |
 |theta_1_1  |      0.200|    0.199| 0.001| -0.001|  0.196|  0.201|TRUE   |
 |theta_2_2  |      0.200|    0.200| 0.001|  0.000|  0.198|  0.201|TRUE   |
 |theta_3_3  |      0.200|    0.201| 0.001|  0.001|  0.199|  0.203|TRUE   |
-|mu0_1_1    |      0.000|    0.012| 0.067|  0.012| -0.119|  0.142|TRUE   |
-|mu0_2_1    |      0.000|   -0.035| 0.082| -0.035| -0.196|  0.125|TRUE   |
-|mu0_3_1    |      0.000|   -0.020| 0.060| -0.020| -0.138|  0.098|TRUE   |
-|sigma0_1_1 |      0.343|    0.360| 0.061|  0.017|  0.240|  0.479|TRUE   |
-|sigma0_2_1 |      0.330|    0.356| 0.065|  0.026|  0.229|  0.483|TRUE   |
-|sigma0_3_1 |      0.034|    0.070| 0.040|  0.036| -0.008|  0.149|TRUE   |
-|sigma0_2_2 |      0.566|    0.577| 0.092|  0.010|  0.397|  0.757|TRUE   |
-|sigma0_3_2 |      0.255|    0.266| 0.056|  0.012|  0.156|  0.376|TRUE   |
-|sigma0_3_3 |      0.300|    0.308| 0.051|  0.008|  0.207|  0.408|TRUE   |
+|mu0_1_1    |      0.000|    0.012| 0.068|  0.012| -0.122|  0.146|TRUE   |
+|mu0_2_1    |      0.000|   -0.035| 0.085| -0.035| -0.202|  0.132|TRUE   |
+|mu0_3_1    |      0.000|   -0.020| 0.062| -0.020| -0.141|  0.101|TRUE   |
+|sigma0_1_1 |      0.343|    0.360| 0.053|  0.017|  0.256|  0.463|TRUE   |
+|sigma0_2_1 |      0.330|    0.356| 0.063|  0.026|  0.233|  0.479|TRUE   |
+|sigma0_3_1 |      0.034|    0.070| 0.042|  0.036| -0.012|  0.152|TRUE   |
+|sigma0_2_2 |      0.566|    0.577| 0.095|  0.011|  0.391|  0.763|TRUE   |
+|sigma0_3_2 |      0.255|    0.266| 0.057|  0.012|  0.154|  0.379|TRUE   |
+|sigma0_3_3 |      0.300|    0.308| 0.055|  0.008|  0.200|  0.415|TRUE   |
 
 
 
@@ -1240,8 +1303,8 @@ Table: Population values and OpenMx state space estimates (one simulated data se
 |mu_1_1     |      0.000|    0.001| 0.014|  0.001| -0.027|  0.029|TRUE   |
 |mu_2_1     |      0.000|    0.000| 0.023|  0.000| -0.044|  0.045|TRUE   |
 |mu_3_1     |      0.000|    0.004| 0.014|  0.004| -0.025|  0.032|TRUE   |
-|phi_1_1    |     -0.357|   -0.388| 0.041| -0.031| -0.468| -0.307|TRUE   |
-|phi_1_2    |      0.000|    0.050| 0.036|  0.050| -0.021|  0.120|TRUE   |
+|phi_1_1    |     -0.357|   -0.388| 0.041| -0.031| -0.469| -0.307|TRUE   |
+|phi_1_2    |      0.000|    0.050| 0.036|  0.050| -0.021|  0.121|TRUE   |
 |phi_1_3    |      0.000|   -0.050| 0.027| -0.050| -0.104|  0.003|TRUE   |
 |phi_2_1    |      0.771|    0.756| 0.025| -0.015|  0.708|  0.805|TRUE   |
 |phi_2_2    |     -0.511|   -0.501| 0.022|  0.010| -0.544| -0.458|TRUE   |
@@ -1249,8 +1312,8 @@ Table: Population values and OpenMx state space estimates (one simulated data se
 |phi_3_1    |     -0.450|   -0.449| 0.026|  0.001| -0.500| -0.399|TRUE   |
 |phi_3_2    |      0.729|    0.717| 0.023| -0.012|  0.673|  0.762|TRUE   |
 |phi_3_3    |     -0.693|   -0.682| 0.017|  0.011| -0.716| -0.648|TRUE   |
-|sigma_1_1  |      0.245|    0.247| 0.007|  0.003|  0.233|  0.261|TRUE   |
-|sigma_2_1  |      0.022|    0.022| 0.003|  0.000|  0.017|  0.027|TRUE   |
+|sigma_1_1  |      0.245|    0.247| 0.007|  0.003|  0.233|  0.262|TRUE   |
+|sigma_2_1  |      0.022|    0.022| 0.003|  0.000|  0.017|  0.028|TRUE   |
 |sigma_3_1  |     -0.050|   -0.051| 0.003| -0.001| -0.057| -0.045|TRUE   |
 |sigma_2_2  |      0.071|    0.071| 0.002|  0.000|  0.067|  0.075|TRUE   |
 |sigma_3_2  |      0.015|    0.015| 0.001|  0.000|  0.013|  0.018|TRUE   |
@@ -1259,14 +1322,14 @@ Table: Population values and OpenMx state space estimates (one simulated data se
 |theta_2_2  |      0.200|    0.200| 0.001|  0.000|  0.198|  0.202|TRUE   |
 |theta_3_3  |      0.200|    0.201| 0.001|  0.001|  0.199|  0.203|TRUE   |
 |mu0_1_1    |      0.000|    0.012| 0.065|  0.012| -0.116|  0.139|TRUE   |
-|mu0_2_1    |      0.000|   -0.033| 0.078| -0.033| -0.187|  0.121|TRUE   |
-|mu0_3_1    |      0.000|   -0.018| 0.059| -0.018| -0.134|  0.099|TRUE   |
-|sigma0_1_1 |      0.343|    0.359| 0.060|  0.016|  0.241|  0.477|TRUE   |
-|sigma0_2_1 |      0.330|    0.355| 0.063|  0.025|  0.232|  0.477|TRUE   |
-|sigma0_3_1 |      0.034|    0.071| 0.040|  0.036| -0.007|  0.149|TRUE   |
-|sigma0_2_2 |      0.566|    0.574| 0.089|  0.008|  0.400|  0.748|TRUE   |
-|sigma0_3_2 |      0.255|    0.265| 0.054|  0.010|  0.158|  0.372|TRUE   |
-|sigma0_3_3 |      0.300|    0.307| 0.051|  0.007|  0.208|  0.406|TRUE   |
+|mu0_2_1    |      0.000|   -0.033| 0.079| -0.033| -0.187|  0.121|TRUE   |
+|mu0_3_1    |      0.000|   -0.018| 0.060| -0.018| -0.135|  0.099|TRUE   |
+|sigma0_1_1 |      0.343|    0.359| 0.060|  0.016|  0.241|  0.476|TRUE   |
+|sigma0_2_1 |      0.330|    0.355| 0.062|  0.025|  0.233|  0.476|TRUE   |
+|sigma0_3_1 |      0.034|    0.071| 0.039|  0.036| -0.007|  0.148|TRUE   |
+|sigma0_2_2 |      0.566|    0.574| 0.087|  0.008|  0.403|  0.746|TRUE   |
+|sigma0_3_2 |      0.255|    0.265| 0.054|  0.010|  0.160|  0.370|TRUE   |
+|sigma0_3_3 |      0.300|    0.307| 0.050|  0.007|  0.209|  0.406|TRUE   |
 
 
 
@@ -1275,6 +1338,53 @@ Table: Population values and OpenMx state space estimates (one simulated data se
 The estimates of every method side by side.
 The methods maximize the same likelihood,
 so their estimates should agree closely.
+From the starting values above,
+the `dynr` optimizer stops slightly before the optimum:
+the likelihood is flat in the means,
+so some of its estimates differ from those of `OpenMx` in the third decimal
+at the same $-2$ log-likelihood.
+Started from the `OpenMx` estimates,
+`dynr` stays at the optimum and agrees with `OpenMx`.
+The table uses this refit,
+so its `dynr` column is not an independent fit.
+
+
+``` r
+dynr_model$xstart <- mx_ssm_est[dynr_model$param.names]
+dynr_refit <- dynr::dynr.cook(
+  dynr_model,
+  debug_flag = TRUE,
+  verbose = FALSE
+)
+#> [1] "Get ready!!!!"
+#> using C compiler: 'gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0'
+#> Optimization function called.
+#> Starting Hessian calculation ...
+#> Finished Hessian calculation.
+#> Original exit flag:  3 
+#> Modified exit flag:  3 
+#> Optimization terminated successfully: ftol_rel or ftol_abs was reached. 
+#> Original fitted parameters:  0.0008306252 0.0002917748 0.003671467 -0.3876143 
+#> 0.04965733 -0.05042192 0.7564798 -0.5011723 -0.001590333 -0.4493657 0.717489 
+#> -0.6823027 -1.397742 0.08945689 -0.2063583 -2.671621 0.2876002 -2.87994 
+#> -1.615745 -1.611707 -1.602968 0.01169462 -0.03291258 -0.01761591 -1.024675 
+#> 0.9881406 0.1965188 -1.49755 0.8730898 -2.097132 
+#> 
+#> Transformed fitted parameters:  0.0008306252 0.0002917748 0.003671467 
+#> -0.3876143 0.04965733 -0.05042192 0.7564798 -0.5011723 -0.001590333 -0.4493657 
+#> 0.717489 -0.6823027 0.2471544 0.02210966 -0.05100236 0.07111794 0.01532218 
+#> 0.07238173 0.1987426 0.1995466 0.2012983 0.01169462 -0.03291258 -0.01761591 
+#> 0.358913 0.3546565 0.07053315 0.5741281 0.2649873 0.3071755 
+#> 
+#> Doing end processing
+#> Successful trial
+#> Warning: Some parameters were left at their starting values.
+#> Model might not be identified, need bounds, or need different starting values.
+#> Parameters that were unmoved: mu_1_1, mu_2_1, mu_3_1, phi_1_1, phi_1_2, phi_1_3, phi_2_1, phi_2_2, phi_2_3, phi_3_1, phi_3_2, phi_3_3, sigma_1_1, sigma_2_1, sigma_3_1, sigma_2_2, sigma_3_2, sigma_3_3, theta_1_1, theta_2_2, theta_3_3, mu0_1_1, mu0_2_1, mu0_3_1, sigma0_1_1, sigma0_2_1, sigma0_3_1, sigma0_2_2, sigma0_3_2, sigma0_3_3
+#> Total Time: 53.496 
+#> Backend Time: 53.48398
+dynr_est <- coef(dynr_refit)
+```
 
 
 ``` r
@@ -1297,16 +1407,16 @@ Table: Population values and the estimates of every method
 
 |Parameter  | Population|   dynr| OpenMx (SSM)|
 |:----------|----------:|------:|------------:|
-|mu_1_1     |      0.000| -0.002|        0.001|
-|mu_2_1     |      0.000| -0.004|        0.000|
-|mu_3_1     |      0.000|  0.001|        0.004|
+|mu_1_1     |      0.000|  0.001|        0.001|
+|mu_2_1     |      0.000|  0.000|        0.000|
+|mu_3_1     |      0.000|  0.004|        0.004|
 |phi_1_1    |     -0.357| -0.388|       -0.388|
 |phi_1_2    |      0.000|  0.050|        0.050|
-|phi_1_3    |      0.000| -0.051|       -0.050|
-|phi_2_1    |      0.771|  0.758|        0.756|
-|phi_2_2    |     -0.511| -0.502|       -0.501|
-|phi_2_3    |      0.000| -0.001|       -0.002|
-|phi_3_1    |     -0.450| -0.448|       -0.449|
+|phi_1_3    |      0.000| -0.050|       -0.050|
+|phi_2_1    |      0.771|  0.756|        0.756|
+|phi_2_2    |     -0.511| -0.501|       -0.501|
+|phi_2_3    |      0.000| -0.002|       -0.002|
+|phi_3_1    |     -0.450| -0.449|       -0.449|
 |phi_3_2    |      0.729|  0.717|        0.717|
 |phi_3_3    |     -0.693| -0.682|       -0.682|
 |sigma_1_1  |      0.245|  0.247|        0.247|
@@ -1319,14 +1429,14 @@ Table: Population values and the estimates of every method
 |theta_2_2  |      0.200|  0.200|        0.200|
 |theta_3_3  |      0.200|  0.201|        0.201|
 |mu0_1_1    |      0.000|  0.012|        0.012|
-|mu0_2_1    |      0.000| -0.035|       -0.033|
-|mu0_3_1    |      0.000| -0.020|       -0.018|
-|sigma0_1_1 |      0.343|  0.360|        0.359|
-|sigma0_2_1 |      0.330|  0.356|        0.355|
-|sigma0_3_1 |      0.034|  0.070|        0.071|
-|sigma0_2_2 |      0.566|  0.577|        0.574|
-|sigma0_3_2 |      0.255|  0.266|        0.265|
-|sigma0_3_3 |      0.300|  0.308|        0.307|
+|mu0_2_1    |      0.000| -0.033|       -0.033|
+|mu0_3_1    |      0.000| -0.018|       -0.018|
+|sigma0_1_1 |      0.343|  0.359|        0.359|
+|sigma0_2_1 |      0.330|  0.355|        0.355|
+|sigma0_3_1 |      0.034|  0.071|        0.071|
+|sigma0_2_2 |      0.566|  0.574|        0.574|
+|sigma0_3_2 |      0.255|  0.265|        0.265|
+|sigma0_3_3 |      0.300|  0.307|        0.307|
 
 
 

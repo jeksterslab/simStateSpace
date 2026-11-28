@@ -3,6 +3,11 @@
 #' Latent Variables in the
 #' Linear Stochastic Differential Equation Model
 #'
+#' Computes the intercept vector of the dynamic model in the
+#' linear stochastic differential equation model from the
+#' steady-state mean vector of the latent variables.
+#'
+#' @details
 #' The intercept vector
 #' for the latent variables
 #' in the linear stochastic differential equation model
@@ -21,6 +26,10 @@
 #' for the latent variables.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMLinSDEFixed references
+#'
+#' @return Returns a numeric vector.
 #'
 #' @inheritParams LinSDE2SSM
 #' @inheritParams LinSDEInterceptY
@@ -42,25 +51,27 @@
 #'   iota = iota
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Linear Stochastic Differential Equation Model Functions
 #' @keywords simStateSpace linsde
 #' @export
 LinSDEInterceptEta <- function(phi,
                                mean_eta) {
-  if (is.matrix(mean_eta)) {
-    dim(mean_eta) <- NULL
+  if (is.matrix(x = mean_eta)) {
+    dim(x = mean_eta) <- NULL
   }
   stopifnot(
-    "`phi` must be a matrix." = is.matrix(phi),
-    "`phi` must be numeric." = is.numeric(phi),
-    "`phi` must contain only finite values." = all(is.finite(phi)),
-    "`phi` must be a square matrix." = nrow(phi) == ncol(phi),
-    "`mean_eta` must be a vector." = is.null(dim(mean_eta)),
-    "`mean_eta` must be numeric." = is.numeric(mean_eta),
-    "`mean_eta` must contain only finite values." = all(is.finite(mean_eta)),
+    "`phi` must be a matrix." = is.matrix(x = phi),
+    "`phi` must be numeric." = is.numeric(x = phi),
+    "`phi` must contain only finite values." = all(is.finite(x = phi)),
+    "`phi` must be a square matrix." = nrow(x = phi) == ncol(x = phi),
+    "`mean_eta` must be a vector." = is.null(x = dim(x = mean_eta)),
+    "`mean_eta` must be numeric." = is.numeric(x = mean_eta),
+    "`mean_eta` must contain only finite values." = all(
+      is.finite(x = mean_eta)
+    ),
     "`nrow(phi)` and `length(mean_eta)` must match." = identical(
-      x = nrow(phi),
-      y = length(mean_eta)
+      x = nrow(x = phi),
+      y = length(x = mean_eta)
     )
   )
   .LinSDEInterceptEta(

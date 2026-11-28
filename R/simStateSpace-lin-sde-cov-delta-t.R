@@ -28,7 +28,7 @@
 #' composed over subintervals
 #' so that strongly decaying drifts do not overflow.
 #' The drift may be singular
-#' (for example, \eqn{\boldsymbol{\Phi} = \mathbf{0}}
+#' (for example, \eqn{\boldsymbol{\Phi} = \boldsymbol{0}}
 #' gives \eqn{\Delta t \boldsymbol{\Sigma}}).
 #' The map is linear in \eqn{\boldsymbol{\Sigma}},
 #' so `sigma` may be any symmetric matrix,
@@ -78,40 +78,40 @@
 #'   delta_t = 1.0
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Linear Stochastic Differential Equation Model Functions
 #' @keywords simStateSpace linsde
 #' @export
 LinSDECovDeltaT <- function(phi,
                             sigma,
                             delta_t = 1.0) {
   stopifnot(
-    "`phi` must be a matrix." = is.matrix(phi),
-    "`phi` must be numeric." = is.numeric(phi),
-    "`phi` must contain only finite values." = all(is.finite(phi)),
-    "`phi` must have positive dimensions." = nrow(phi) > 0L,
-    "`phi` must be a square matrix." = nrow(phi) == ncol(phi),
-    "`sigma` must be a matrix." = is.matrix(sigma),
-    "`sigma` must be numeric." = is.numeric(sigma),
-    "`sigma` must contain only finite values." = all(is.finite(sigma)),
+    "`phi` must be a matrix." = is.matrix(x = phi),
+    "`phi` must be numeric." = is.numeric(x = phi),
+    "`phi` must contain only finite values." = all(is.finite(x = phi)),
+    "`phi` must have positive dimensions." = nrow(x = phi) > 0L,
+    "`phi` must be a square matrix." = nrow(x = phi) == ncol(x = phi),
+    "`sigma` must be a matrix." = is.matrix(x = sigma),
+    "`sigma` must be numeric." = is.numeric(x = sigma),
+    "`sigma` must contain only finite values." = all(is.finite(x = sigma)),
     "`phi` and `sigma` must have the same dimensions." = identical(
-      x = dim(phi),
-      y = dim(sigma)
+      x = dim(x = phi),
+      y = dim(x = sigma)
     ),
     "`sigma` must be symmetric." = isTRUE(
-      all.equal(
+      x = all.equal(
         target = sigma,
-        current = t(sigma),
-        tolerance = sqrt(.Machine$double.eps)
+        current = t(x = sigma),
+        tolerance = sqrt(x = .Machine$double.eps)
       )
     ),
-    "`delta_t` must be numeric." = is.numeric(delta_t),
-    "`delta_t` must have length 1." = length(delta_t) == 1L,
-    "`delta_t` must be finite." = is.finite(delta_t),
+    "`delta_t` must be numeric." = is.numeric(x = delta_t),
+    "`delta_t` must have length 1." = length(x = delta_t) == 1L,
+    "`delta_t` must be finite." = is.finite(x = delta_t),
     "`delta_t` must be positive." = delta_t > 0.0
   )
   .LinSDECovDeltaT(
     phi = phi,
-    sigma = (sigma + t(sigma)) / 2,
+    sigma = (sigma + t(x = sigma)) / 2,
     delta_t = delta_t
   )
 }

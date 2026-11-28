@@ -39,7 +39,7 @@ where \eqn{\rho} is the spectral radius and \code{tol}
 is a small positive number to prevent division by zero.
 }
 \examples{
-# Matrix with eigenvalues greater than 1
+# Matrix with eigenvalues greater than 1 -----------------------------------
 x <- matrix(
   data = c(
     1.2, 0.3,
@@ -50,7 +50,7 @@ x <- matrix(
 SpectralRadius(x = x) # > 1
 SpectralRadius(x = ProjectToStability(x = x))  # < 1
 
-# Matrix already stable is returned unchanged
+# Matrix already stable is returned unchanged ------------------------------
 x <- matrix(
   data = c(
     0.5, 0.3,
@@ -61,19 +61,16 @@ x <- matrix(
 identical(ProjectToStability(x = x), x)
 
 }
+\references{
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling
+and state-space modeling techniques.
+\emph{Structural Equation Modeling: A Multidisciplinary Journal},
+17(2), 303-332.
+\doi{10.1080/10705511003661553}
+}
 \seealso{
-Other Simulation of State Space Models Data Functions:
-\code{\link[=CompanionMat]{CompanionMat()}},
-\code{\link[=ExpMat]{ExpMat()}},
-\code{\link[=LinSDECovDeltaT]{LinSDECovDeltaT()}},
-\code{\link[=LinSDECovEta]{LinSDECovEta()}},
-\code{\link[=LinSDECovY]{LinSDECovY()}},
-\code{\link[=LinSDEInterceptEta]{LinSDEInterceptEta()}},
-\code{\link[=LinSDEInterceptY]{LinSDEInterceptY()}},
-\code{\link[=LinSDEMeanEta]{LinSDEMeanEta()}},
-\code{\link[=LinSDEMeanY]{LinSDEMeanY()}},
-\code{\link[=LogMat]{LogMat()}},
-\code{\link[=ProjectToHurwitz]{ProjectToHurwitz()}},
+Other State Space Model Functions:
 \code{\link[=SSMCovEta]{SSMCovEta()}},
 \code{\link[=SSMCovY]{SSMCovY()}},
 \code{\link[=SSMInterceptEta]{SSMInterceptEta()}},
@@ -90,29 +87,14 @@ Other Simulation of State Space Models Data Functions:
 \code{\link[=SimMVN]{SimMVN()}},
 \code{\link[=SimMuN]{SimMuN()}},
 \code{\link[=SimNuN]{SimNuN()}},
-\code{\link[=SimPhiN]{SimPhiN()}},
-\code{\link[=SimPhiN2]{SimPhiN2()}},
-\code{\link[=SimPhiNCovariate]{SimPhiNCovariate()}},
 \code{\link[=SimSSMFixed]{SimSSMFixed()}},
 \code{\link[=SimSSMIVary]{SimSSMIVary()}},
-\code{\link[=SimSSMLinGrowth]{SimSSMLinGrowth()}},
-\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}},
-\code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}},
-\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}},
-\code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}},
-\code{\link[=SimSSMOUIVary]{SimSSMOUIVary()}},
-\code{\link[=SimSSMVARFixed]{SimSSMVARFixed()}},
-\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}},
-\code{\link[=SpectralRadius]{SpectralRadius()}},
-\code{\link[=TestPhi]{TestPhi()}},
-\code{\link[=TestPhiHurwitz]{TestPhiHurwitz()}},
-\code{\link[=TestStability]{TestStability()}},
-\code{\link[=TestStationarity]{TestStationarity()}}
+\code{\link[=SpectralRadius]{SpectralRadius()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Simulation of State Space Models Data Functions}
+\concept{State Space Model Functions}
 \keyword{simStateSpace}
 \keyword{ssm}
 \keyword{stability}

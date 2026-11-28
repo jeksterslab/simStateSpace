@@ -2,13 +2,17 @@
 #' Observed Variables in the
 #' State Space Model
 #'
+#' Computes the steady-state mean vector for the observed
+#' variables in the state space model.
+#'
+#' @details
 #' The steady-state mean vector
 #' for the observed variables
 #' in the state space model
-#' \eqn{\mathrm{Mean} \left( \mathbf{y} \right)}
+#' \eqn{\mathrm{Mean} \left( \boldsymbol{y} \right)}
 #' is given by
 #' \deqn{
-#'   \mathrm{Mean} \left( \mathbf{y} \right)
+#'   \mathrm{Mean} \left( \boldsymbol{y} \right)
 #'   =
 #'   \boldsymbol{\nu}
 #'   +
@@ -27,6 +31,10 @@
 #' for the latent variables.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMFixed references
+#'
+#' @return Returns a numeric vector.
 #'
 #' @inheritParams SimSSMFixed
 #' @inheritParams SSMInterceptY
@@ -53,7 +61,7 @@
 #'   mean_eta = mean_eta
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family State Space Model Functions
 #' @keywords simStateSpace ssm
 #' @export
 SSMMeanY <- function(nu, lambda, mean_eta) {

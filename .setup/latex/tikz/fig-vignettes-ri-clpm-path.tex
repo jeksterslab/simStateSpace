@@ -2,11 +2,18 @@
 \documentclass[tikz, border = 6pt]{standalone}
 \usepackage{amsmath}
 \usepackage{bm}
-\usetikzlibrary{arrows.meta, positioning, calc}
+\usetikzlibrary{arrows.meta, positioning, calc, shapes.geometric}
 \tikzset{
   lat/.style = {circle, draw, thick, minimum size = 12mm, inner sep = 0pt},
   obs/.style = {rectangle, draw, thick, minimum size = 10mm, inner sep = 1pt},
   noise/.style = {circle, draw, minimum size = 7mm, inner sep = 0pt},
+  constant/.style = {
+    regular polygon,
+    regular polygon sides = 3,
+    draw, thick,
+    minimum size = 7mm,
+    inner sep = 0pt
+  },
   reg/.style = {-{Stealth[length = 2.5mm]}, thick},
   cov/.style = {{Stealth[length = 2mm]}-{Stealth[length = 2mm]}},
   var/.style = {cov, looseness = 5},
@@ -17,10 +24,10 @@
 \begin{tikzpicture}
   % occasions
   \foreach \t/\x/\l in {1/0/0, 2/4/1, 3/8/2} {
-    \node[obs] (y1\t) at (\x, 2) {$Y_{1}$};
-    \node[lat] (w1\t) at (\x, 0) {$\eta_{3}$};
-    \node[lat] (w2\t) at (\x, -3) {$\eta_{4}$};
-    \node[obs] (y2\t) at (\x, -5) {$Y_{2}$};
+    \node[obs] (y1\t) at (\x, 2) {$Y_{1, \l}$};
+    \node[lat] (w1\t) at (\x, 0) {$\eta_{3, \l}$};
+    \node[lat] (w2\t) at (\x, -3) {$\eta_{4, \l}$};
+    \node[obs] (y2\t) at (\x, -5) {$Y_{2, \l}$};
     \draw[reg] (w1\t) -- node[lab] {1} (y1\t);
     \draw[reg] (w2\t) -- node[lab] {1} (y2\t);
     \node[font = \small] at (\x, -9.6) {$t = \l$};
@@ -47,9 +54,9 @@
     \draw[reg] (w1\s) -- node[lab, pos = 0.3] {$\beta_{43}$} (w2\t);
   }
   % process noise
-  \foreach \t/\x in {2/4, 3/8} {
-    \node[noise] (z1\t) at (\x + 1.3, 0.9) {$\zeta_{3}$};
-    \node[noise] (z2\t) at (\x + 1.3, -3.9) {$\zeta_{4}$};
+  \foreach \t/\x/\l in {2/4/1, 3/8/2} {
+    \node[noise] (z1\t) at (\x + 1.3, 0.9) {$\zeta_{3, \l}$};
+    \node[noise] (z2\t) at (\x + 1.3, -3.9) {$\zeta_{4, \l}$};
     \draw[reg] (z1\t) -- (w1\t);
     \draw[reg] (z2\t) -- (w2\t);
     \draw[cov] (z1\t.east) to[out = 0, in = 0, looseness = 0.9]
@@ -70,5 +77,16 @@
   \foreach \r in {2, 0, -3, -5} {
     \node[dots] at (10.5, \r) {$\cdots$};
   }
+  % Constant triangle for trait means
+\node[constant] (onet1) at (6, 4.5) {$1$};
+\node[constant] (onet2) at (6, -7.5) {$1$};
+  \draw[var] (onet1.150) to[out = 110, in = 70, looseness = 5]
+    node[lab, above] {$0$} (onet1.30);
+  \draw[var] (onet2.150) to[out = 110, in = 70, looseness = 5]
+    node[lab, above] {$0$} (onet2.30);
+  \draw[reg] (onet1.west) --
+    node[lab, above] {$\mu_{\eta_{1}}$} (t1.east);
+  \draw[reg] (onet2.west) --
+    node[lab, above] {$\mu_{\eta_{2}}$} (t2.east);
 \end{tikzpicture}
 \end{document}

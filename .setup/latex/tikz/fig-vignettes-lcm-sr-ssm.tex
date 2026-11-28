@@ -2,11 +2,18 @@
 \documentclass[tikz, border = 6pt]{standalone}
 \usepackage{amsmath}
 \usepackage{bm}
-\usetikzlibrary{arrows.meta, positioning, calc}
+\usetikzlibrary{arrows.meta, positioning, calc, shapes.geometric}
 \tikzset{
   lat/.style = {circle, draw, thick, minimum size = 13mm, inner sep = 0pt},
   obs/.style = {rectangle, draw, thick, minimum size = 11mm, inner sep = 1pt},
   noise/.style = {circle, draw, minimum size = 9mm, inner sep = 0pt},
+  constant/.style = {
+    regular polygon,
+    regular polygon sides = 3,
+    draw, thick,
+    minimum size = 7mm,
+    inner sep = 0pt
+  },
   reg/.style = {-{Stealth[length = 2.5mm]}, thick},
   cov/.style = {{Stealth[length = 2mm]}-{Stealth[length = 2mm]}},
   var/.style = {cov, looseness = 5},
@@ -91,49 +98,70 @@
     node[lab, pos = 0.22] {$\sigma_{14}$} (a0.185);
   \draw[cov] (c0.180) .. controls (-5.0, 9.0) and (-5.0, -9.0) ..
     node[lab] {$\sigma_{34}$} (d0.180);
+  % initial condition: means
+  \node[constant] (onec) at (1.9, 10.2) {$1$};
+  \draw[var] (onec.0) to[out = 20, in = -20, looseness = 6]
+    node[lab, right] {$0$} (onec.-30);
+  \draw[reg] (onec) --
+    node[lab, above, sloped] {$\mu_{\eta_{3, 0}}$} (c0.north east);
+  \node[constant] (onea) at (1.6, 4.9) {$1$};
+  \draw[var] (onea.0) to[out = 20, in = -20, looseness = 6]
+    node[lab, right] {$0$} (onea.-30);
+  \draw[reg] (onea) --
+    node[lab, below, sloped] {$\mu_{\eta_{1, 0}}$} (a0.south east);
+  \node[constant] (oneb) at (1.6, -4.9) {$1$};
+  \draw[var] (oneb.0) to[out = 20, in = -20, looseness = 6]
+    node[lab, right] {$0$} (oneb.-30);
+  \draw[reg] (oneb) --
+    node[lab, above, sloped] {$\mu_{\eta_{2, 0}}$} (b0.north east);
+  \node[constant] (oned) at (1.9, -10.2) {$1$};
+  \draw[var] (oned.0) to[out = 20, in = -20, looseness = 6]
+    node[lab, right] {$0$} (oned.-30);
+  \draw[reg] (oned) --
+    node[lab, below, sloped] {$\mu_{\eta_{4, 0}}$} (d0.south east);
   % matrices
-  \node[mat, align = center, below] at (4.8, -11.6) {%
-    $\bm{\eta}_{t} = \left( \eta_{1, t}, \ldots, \eta_{6, t}
-      \right)^{\prime}$, \quad
-    $\mathbf{y}_{t} = \left( Y_{1, t}, Y_{2, t} \right)^{\prime}$;
-    no measurement error \\[1mm]
-    levels $\eta_{1, t}, \eta_{2, t}$; slopes $\eta_{3, t} = \eta_{3}$,
-    $\eta_{4, t} = \eta_{4}$ for all $t$;
-    structured residuals $\eta_{5, t}, \eta_{6, t}$ \\[1mm]
-    $\eta_{1, t} = \eta_{1, 0} + t \eta_{3}$, \quad
-    $\eta_{2, t} = \eta_{2, 0} + t \eta_{4}$, \quad
-    $Y_{1, t} = \eta_{1, t} + \eta_{5, t}$, \quad
-    $Y_{2, t} = \eta_{2, t} + \eta_{6, t}$ \\[3mm]
-    $\bm{\beta} = \begin{pmatrix}
-      1 & 0 & 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 1 & 0 & 0 \\
-      0 & 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 & 0 \\
-      0 & 0 & 0 & 0 & \beta_{55} & \beta_{56} \\
-      0 & 0 & 0 & 0 & \beta_{65} & \beta_{66}
-    \end{pmatrix}$
-    \qquad $\bm{\Lambda} = \begin{pmatrix}
-      1 & 0 & 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 & 0 & 1
-    \end{pmatrix}$
-    \qquad $\bm{\Psi} = \begin{pmatrix}
-      \mathbf{0} & \mathbf{0} \\ \mathbf{0} & \bm{\Psi}_{\mathrm{SR}}
-    \end{pmatrix}, \ \bm{\Psi}_{\mathrm{SR}} = \begin{pmatrix}
-      \psi_{55} & \psi_{56} \\ \psi_{65} & \psi_{66}
-    \end{pmatrix}$ \\[3mm]
-    $\bm{\eta}_{0} \sim \mathcal{N} \left( \bm{\mu}_{0},
-      \bm{\Sigma}_{0} \right)$, \quad
-    $\bm{\mu}_{0} = \left( \mu_{1}, \mu_{2}, \mu_{3}, \mu_{4}, 0, 0
-      \right)^{\prime}$, \quad
-    $\bm{\Sigma}_{0} = \begin{pmatrix}
-      \bm{\Sigma}_{\mathrm{G}} & \mathbf{0} \\
-      \mathbf{0} & \bm{\Sigma}_{\mathrm{SR}}
-    \end{pmatrix}$ \\[3mm]
-    $\bm{\Sigma}_{\mathrm{G}} = \begin{pmatrix}
-      \sigma_{11} & \sigma_{12} & \sigma_{13} & \sigma_{14} \\
-      \sigma_{21} & \sigma_{22} & \sigma_{23} & \sigma_{24} \\
-      \sigma_{31} & \sigma_{32} & \sigma_{33} & \sigma_{34} \\
-      \sigma_{41} & \sigma_{42} & \sigma_{43} & \sigma_{44}
-    \end{pmatrix}$, \quad
-    $\bm{\Sigma}_{\mathrm{SR}} = \begin{pmatrix}
-      \sigma_{55} & \sigma_{56} \\ \sigma_{65} & \sigma_{66}
-    \end{pmatrix}$};
+  % \node[mat, align = center, below] at (4.8, -11.6) {%
+  %   $\boldsymbol{\eta}_{t} = \left( \eta_{1, t}, \ldots, \eta_{6, t}
+  %     \right)^{\prime}$, \quad
+  %   $\boldsymbol{y}_{t} = \left( Y_{1, t}, Y_{2, t} \right)^{\prime}$;
+  %   no measurement error \\[1mm]
+  %   levels $\eta_{1, t}, \eta_{2, t}$; slopes $\eta_{3, t} = \eta_{3}$,
+  %   $\eta_{4, t} = \eta_{4}$ for all $t$;
+  %   structured residuals $\eta_{5, t}, \eta_{6, t}$ \\[1mm]
+  %   $\eta_{1, t} = \eta_{1, 0} + t \eta_{3}$, \quad
+  %   $\eta_{2, t} = \eta_{2, 0} + t \eta_{4}$, \quad
+  %   $Y_{1, t} = \eta_{1, t} + \eta_{5, t}$, \quad
+  %   $Y_{2, t} = \eta_{2, t} + \eta_{6, t}$ \\[3mm]
+  %   $\boldsymbol{\beta} = \begin{pmatrix}
+  %     1 & 0 & 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 1 & 0 & 0 \\
+  %     0 & 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 & 0 \\
+  %     0 & 0 & 0 & 0 & \beta_{55} & \beta_{56} \\
+  %     0 & 0 & 0 & 0 & \beta_{65} & \beta_{66}
+  %   \end{pmatrix}$
+  %   \qquad $\boldsymbol{\Lambda} = \begin{pmatrix}
+  %     1 & 0 & 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 & 0 & 1
+  %   \end{pmatrix}$
+  %   \qquad $\boldsymbol{\Psi} = \begin{pmatrix}
+  %     \boldsymbol{0} & \boldsymbol{0} \\ \boldsymbol{0} & \boldsymbol{\Psi}_{\mathrm{SR}}
+  %   \end{pmatrix}, \ \boldsymbol{\Psi}_{\mathrm{SR}} = \begin{pmatrix}
+  %     \psi_{55} & \psi_{56} \\ \psi_{65} & \psi_{66}
+  %   \end{pmatrix}$ \\[3mm]
+  %   $\boldsymbol{\eta}_{0} \sim \mathcal{N} \left( \boldsymbol{\mu}_{0},
+  %     \boldsymbol{\Sigma}_{0} \right)$, \quad
+  %   $\boldsymbol{\mu}_{0} = \left( \mu_{1}, \mu_{2}, \mu_{3}, \mu_{4}, 0, 0
+  %     \right)^{\prime}$, \quad
+  %   $\boldsymbol{\Sigma}_{0} = \begin{pmatrix}
+  %     \boldsymbol{\Sigma}_{\mathrm{G}} & \boldsymbol{0} \\
+  %     \boldsymbol{0} & \boldsymbol{\Sigma}_{\mathrm{SR}}
+  %   \end{pmatrix}$ \\[3mm]
+  %   $\boldsymbol{\Sigma}_{\mathrm{G}} = \begin{pmatrix}
+  %     \sigma_{11} & \sigma_{12} & \sigma_{13} & \sigma_{14} \\
+  %     \sigma_{21} & \sigma_{22} & \sigma_{23} & \sigma_{24} \\
+  %     \sigma_{31} & \sigma_{32} & \sigma_{33} & \sigma_{34} \\
+  %     \sigma_{41} & \sigma_{42} & \sigma_{43} & \sigma_{44}
+  %   \end{pmatrix}$, \quad
+  %   $\boldsymbol{\Sigma}_{\mathrm{SR}} = \begin{pmatrix}
+  %     \sigma_{55} & \sigma_{56} \\ \sigma_{65} & \sigma_{66}
+  %   \end{pmatrix}$};
 \end{tikzpicture}
 \end{document}

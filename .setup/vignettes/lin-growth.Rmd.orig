@@ -9,7 +9,7 @@ nocite: |
   @Ou-Hunter-Chow-2019
   @Chow-Ho-Hamaker-etal-2010
   @Rosseel-2012
-  @Pesigan-Russell-Chow-2025o
+  @Pesigan-Russell-Chow-2025a
 output:
   rmarkdown::html_vignette:
     toc: true
@@ -31,6 +31,26 @@ knitr::opts_chunk$set(
   dpi = 300,
   comment = "#>"
 )
+# dynr prints the compiler with curly quotes; keep the vignette ASCII
+for (type in c("output", "message", "warning")) {
+  local({
+    hook <- knitr::knit_hooks$get(type)
+    knitr::knit_hooks$set(
+      stats::setNames(
+        object = list(
+          function(x, options) {
+            hook(
+              x = chartr(old = "\u2018\u2019", new = "''", x = x),
+              options = options
+            )
+          }
+        ),
+        nm = type
+      )
+    )
+  })
+}
+rm(type)
 ```
 
 ## Overview
@@ -67,7 +87,7 @@ No prior knowledge of state space models is needed.
 #| echo = FALSE
 options(scipen = 999)
 set.seed(42)
-n <- 5000
+n <- 2000
 mu0 <- c(0.615, 1.006)
 sigma0 <- matrix(
   data = c(
@@ -239,7 +259,7 @@ The model as a path diagram, for the occasions $t = 0, 1, \ldots, T - 1$.
 The intercept $\eta_{0}$ loads on every occasion with a loading of 1, and the slope $\eta_{1}$ with loadings $0, 1, 2, \ldots, T - 1$, so the slope is the change per occasion.
 $\varepsilon_{t}$ is the measurement error, with variance $\theta$.
 A loop on a variable is its variance and a curved two-headed arrow a covariance.
-$\sigma^{2}_{\eta_{0}}$ and $\sigma^{2}_{\eta_{1}}$ are the variances of the intercept and the slope, and $\sigma_{\eta_{0}, \eta_{1}}$ their covariance.
+$\mu_{\eta_{0}}$ and $\mu_{\eta_{1}}$ are the means of the intercept and the slope (the arrows from the triangle, the constant 1), $\sigma^{2}_{\eta_{0}}$ and $\sigma^{2}_{\eta_{1}}$ their variances, and $\sigma_{\eta_{0}, \eta_{1}}$ their covariance.
 
 ![State space form of the linear growth curve model.](fig-vignettes-lin-growth-ssm.png){width=100%}
 
@@ -249,7 +269,7 @@ The transition adds the slope to the level at each occasion and keeps the slope,
 the level is measured by $Y_{t}$ with a loading of 1 and measurement error $\varepsilon_{t}$, with variance $\theta$.
 There is no process noise: the loadings of the path diagram are produced by the transition, and the differences between individuals come from the initial condition.
 At $t = 0$, the initial condition $\boldsymbol{\eta}_{0} \sim \mathcal{N} \left( \boldsymbol{\mu}_{0}, \boldsymbol{\Sigma}_{0} \right)$ holds the means, variances, and covariance of the intercept and the slope.
-Below the diagram, $\boldsymbol{\beta}$, $\boldsymbol{\Lambda}$, and $\boldsymbol{\Theta}$ are the same matrices in compact form.
+In matrix form, $\boldsymbol{\beta}$, $\boldsymbol{\Lambda}$, and $\boldsymbol{\Theta}$ hold the same paths in compact form.
 `SimSSMLinGrowth()` fixes $\boldsymbol{\beta}$ and $\boldsymbol{\Lambda}$ and takes `mu0` and the Cholesky factors of $\boldsymbol{\Sigma}_{0}$ and of $\theta$ (`sigma0_l` and `theta_l`).
 
 ## Data Generation
@@ -378,7 +398,7 @@ using the Kalman filter.
 A `dynr` model is built from pieces that match the equations above:
 the data, the initial condition, the measurement model,
 the dynamic model, and the noise.
-Each parameter gets a name (for example, `sigma0_01` for $\sigma_{\eta_{0}, \eta_{1}}$`),
+Each parameter gets a name (for example, `sigma_eta_1_eta_0` for $\sigma_{\eta_{1}, \eta_{0}}$),
 and the same name used in two places means one shared parameter.
 The starting values are set to the population values for convenience;
 with real data, they would be rough guesses.
@@ -403,17 +423,20 @@ The mean and covariance of the initial state are
 the means, variances, and covariance of the intercept and slope,
 so these are the main parameters of the growth model.
 The covariance matrix is symmetric,
-so `sigma0_01` appears both above and below the diagonal.
+so `sigma_eta_1_eta_0` appears both above and below the diagonal.
 
 ```{r}
 dynr_initial <- dynr::prep.initial(
   values.inistate = mu0,
-  params.inistate = c("mu0_0", "mu0_1"),
+  params.inistate = c(
+    "mu_eta_0",
+    "mu_eta_1"
+  ),
   values.inicov = sigma0,
   params.inicov = matrix(
     data = c(
-      "sigma0_00", "sigma0_01",
-      "sigma0_01", "sigma0_11"
+      "sigma_eta_0_eta_0", "sigma_eta_1_eta_0",
+      "sigma_eta_1_eta_0", "sigma_eta_1_eta_1"
     ),
     nrow = 2
   )
@@ -426,9 +449,19 @@ The loadings $\left( 1, 0 \right)$ are fixed.
 
 ```{r}
 dynr_measurement <- dynr::prep.measurement(
-  values.load = matrix(data = c(1, 0), nrow = 1),
-  params.load = matrix(data = "fixed", nrow = 1, ncol = 2),
-  state.names = c("eta_0", "eta_1"),
+  values.load = matrix(
+    data = c(1, 0),
+    nrow = 1
+  ),
+  params.load = matrix(
+    data = "fixed",
+    nrow = 1,
+    ncol = 2
+  ),
+  state.names = c(
+    "eta_0",
+    "eta_1"
+  ),
   obs.names = "y1"
 )
 ```
@@ -448,6 +481,11 @@ dynr_dynamics <- dynr::prep.formulaDynamics(
 )
 ```
 
+`dynr` warns because the dynamic model has no free parameters:
+the transition matrix of the linear growth curve model is fixed,
+and every parameter is in the initial condition and the measurement model.
+The warning can be ignored here.
+
 #### Prepare Process Noise
 
 The process noise is fixed at zero,
@@ -455,8 +493,16 @@ and the measurement error variance $\theta$ is estimated.
 
 ```{r}
 dynr_noise <- dynr::prep.noise(
-  values.latent = matrix(data = 0, nrow = 2, ncol = 2),
-  params.latent = matrix(data = "fixed", nrow = 2, ncol = 2),
+  values.latent = matrix(
+    data = 0,
+    nrow = 2,
+    ncol = 2
+  ),
+  params.latent = matrix(
+    data = "fixed",
+    nrow = 2,
+    ncol = 2
+  ),
   values.observed = theta,
   params.observed = "theta"
 )
@@ -531,159 +577,185 @@ each individual gets a group,
 and all groups use the matrices of one parent model,
 so every individual has the same parameters.
 Second, OpenMx starts the filter one occasion before the first row,
-so the first row has the state mean $\mathbf{A} \mathbf{x}_{0} + \mathbf{B} \mathbf{u}$
-and the state covariance $\mathbf{A} \mathbf{P}_{0} \mathbf{A}^{\prime} + \mathbf{Q}$,
-with the constant input $\mathbf{u} = 1$.
+so the first row has the state mean $\boldsymbol{A} \boldsymbol{x}_{0} + \boldsymbol{B} \boldsymbol{u}$
+and the state covariance $\boldsymbol{A} \boldsymbol{P}_{0} \boldsymbol{A}^{\prime} + \boldsymbol{Q}$,
+with the constant input $\boldsymbol{u} = 1$.
 Setting
-$\mathbf{x}_{0} = \mathbf{A}^{-1} \left( \boldsymbol{\mu}_{0} - \mathbf{B} \mathbf{u} \right)$
+$\boldsymbol{x}_{0} = \boldsymbol{A}^{-1} \left( \boldsymbol{\mu}_{0} - \boldsymbol{B} \boldsymbol{u} \right)$
 and
-$\mathbf{P}_{0} = \mathbf{A}^{-1} \left( \boldsymbol{\Sigma}_{0} - \mathbf{Q} \right) \left( \mathbf{A}^{-1} \right)^{\prime}$
+$\boldsymbol{P}_{0} = \boldsymbol{A}^{-1} \left( \boldsymbol{\Sigma}_{0} - \boldsymbol{Q} \right) \left( \boldsymbol{A}^{-1} \right)^{\prime}$
 gives the first occasion the initial condition of the model,
 so the likelihood is the same as in dynr.
-This needs an invertible $\mathbf{A}$, which holds here.
+This needs an invertible $\boldsymbol{A}$, which holds here.
 
-The two helper functions below are the same in every vignette of the package.
-`MxMat()` makes an OpenMx matrix from values and dynr-style labels
-(`"fixed"` marks a fixed element),
-and `FitMxSSM()` builds the groups and fits the model.
-
-```{r}
-MxMat <- function(values, labels, name) {
-  values <- as.matrix(values)
-  labels <- matrix(
-    data = labels,
-    nrow = nrow(values),
-    ncol = ncol(values)
-  )
-  free <- labels != "fixed"
-  labels[!free] <- NA
-  OpenMx::mxMatrix(
-    type = "Full",
-    values = values,
-    free = free,
-    labels = labels,
-    name = name
-  )
-}
-FitMxSSM <- function(data, observed, matrices, name) {
-  # the groups refer to the matrices of the parent model
-  shared <- function(x) {
-    paste0(name, ".", x)
-  }
-  expectation <- OpenMx::mxExpectationStateSpace(
-    A = shared("A"),
-    B = shared("B"),
-    C = shared("C"),
-    D = shared("D"),
-    Q = shared("Q"),
-    R = shared("R"),
-    x0 = shared("x0"),
-    P0 = shared("P0"),
-    u = shared("u")
-  )
-  # OpenMx needs the names of the observed variables and of the states on C
-  for (i in seq_along(matrices)) {
-    if (matrices[[i]]$name == "C") {
-      dimnames(matrices[[i]]) <- list(
-        observed,
-        paste0("eta_", seq_len(ncol(matrices[[i]]$values)))
-      )
-    }
-  }
-  persons <- split(
-    x = data[, observed, drop = FALSE],
-    f = data[, "id"]
-  )
-  groups <- paste0("id_", names(persons))
-  submodels <- lapply(
-    X = seq_along(persons),
-    FUN = function(i) {
-      OpenMx::mxModel(
-        name = groups[i],
-        expectation,
-        OpenMx::mxFitFunctionML(),
-        OpenMx::mxData(
-          observed = persons[[i]],
-          type = "raw"
-        )
-      )
-    }
-  )
-  model <- OpenMx::mxModel(
-    name = name,
-    matrices,
-    OpenMx::mxMatrix(
-      type = "Unit",
-      nrow = 1,
-      ncol = 1,
-      name = "u"
-    ),
-    # the first occasion gets the initial condition of the model
-    OpenMx::mxAlgebra(
-      expression = solve(A) %*% (mu0 - B %*% u),
-      name = "x0"
-    ),
-    OpenMx::mxAlgebra(
-      expression = solve(A) %*% (sigma0 - Q) %*% t(solve(A)),
-      name = "P0"
-    ),
-    submodels,
-    OpenMx::mxFitFunctionMultigroup(groups = groups)
-  )
-  # retries from perturbed starting values only if the first run fails
-  OpenMx::mxTryHard(
-    model = model,
-    extraTries = 5,
-    silent = TRUE
-  )
-}
-```
+Each matrix is an `OpenMx::mxMatrix()` object.
+`free` marks the free elements,
+`labels` holds their dynr names (`NA` for a fixed element),
+and `values` holds the starting values of the free elements
+and the values of the fixed ones.
+The rows of `C` are the observed variables and its columns are the states,
+as OpenMx needs.
 
 The matrices of the model, with the dynr labels.
 The transition matrix carries the intercept and adds the slope,
 and there is no process noise (`Q` is zero).
 
 ```{r}
-mx_matrices <- list(
-  MxMat(
-    values = matrix(data = c(1, 0, 1, 1), nrow = 2),
-    labels = "fixed",
-    name = "A"
+observed <- "y1"
+states <- c("eta_1", "eta_2")
+mx_a <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 2,
+  ncol = 2,
+  free = FALSE,
+  values = c(1, 0, 1, 1),
+  name = "A"
+)
+mx_b <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 2,
+  ncol = 1,
+  free = FALSE,
+  values = 0,
+  name = "B"
+)
+mx_c <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 1,
+  ncol = 2,
+  free = FALSE,
+  values = c(1, 0),
+  dimnames = list(observed, states),
+  name = "C"
+)
+mx_d <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 1,
+  ncol = 1,
+  free = FALSE,
+  values = 0,
+  name = "D"
+)
+mx_q <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 2,
+  ncol = 2,
+  free = FALSE,
+  values = 0,
+  name = "Q"
+)
+mx_r <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 1,
+  ncol = 1,
+  free = TRUE,
+  values = theta,
+  labels = "theta",
+  name = "R"
+)
+mx_mu0 <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 2,
+  ncol = 1,
+  free = TRUE,
+  values = mu0,
+  labels = c("mu0_0", "mu0_1"),
+  name = "mu0"
+)
+mx_sigma0 <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 2,
+  ncol = 2,
+  free = TRUE,
+  values = sigma0,
+  labels = c(
+    "sigma_eta_0_eta_0", "sigma_eta_1_eta_0",
+    "sigma_eta_1_eta_0", "sigma_eta_1_eta_1"
   ),
-  MxMat(values = c(0, 0), labels = "fixed", name = "B"),
-  MxMat(
-    values = matrix(data = c(1, 0), nrow = 1),
-    labels = "fixed",
-    name = "C"
-  ),
-  MxMat(values = 0, labels = "fixed", name = "D"),
-  MxMat(
-    values = matrix(data = 0, nrow = 2, ncol = 2),
-    labels = "fixed",
-    name = "Q"
-  ),
-  MxMat(values = theta, labels = "theta", name = "R"),
-  MxMat(values = mu0, labels = c("mu0_0", "mu0_1"), name = "mu0"),
-  MxMat(
-    values = sigma0,
-    labels = matrix(
-      data = c(
-        "sigma0_00", "sigma0_01",
-        "sigma0_01", "sigma0_11"
-      ),
-      nrow = 2
-    ),
-    name = "sigma0"
-  )
+  name = "sigma0"
 )
 ```
 
+Each individual gets a group.
+Every group has the same expectation,
+whose matrices are those of the parent model (`lin_growth.A`, and so on),
+and its own data and fit function.
+The parent model holds the matrices,
+the constant input `u`,
+the algebras for $\boldsymbol{x}_{0}$ and $\boldsymbol{P}_{0}$,
+and the groups;
+its multigroup fit function adds the log-likelihoods of the groups.
+`OpenMx::mxTryHard()` retries from perturbed starting values
+only if the first run fails.
+
 ```{r}
-fit_mx_ssm <- FitMxSSM(
-  data = data,
-  observed = "y1",
-  matrices = mx_matrices,
-  name = "lin_growth"
+mx_u <- OpenMx::mxMatrix(
+  type = "Unit",
+  nrow = 1,
+  ncol = 1,
+  name = "u"
+)
+# the first occasion gets the initial condition of the model
+mx_x0 <- OpenMx::mxAlgebra(
+  expression = solve(A) %*% (mu0 - B %*% u),
+  name = "x0"
+)
+mx_p0 <- OpenMx::mxAlgebra(
+  expression = solve(A) %*% (sigma0 - Q) %*% t(solve(A)),
+  name = "P0"
+)
+# every group uses the matrices of the parent model
+mx_expectation <- OpenMx::mxExpectationStateSpace(
+  A = "lin_growth.A",
+  B = "lin_growth.B",
+  C = "lin_growth.C",
+  D = "lin_growth.D",
+  Q = "lin_growth.Q",
+  R = "lin_growth.R",
+  x0 = "lin_growth.x0",
+  P0 = "lin_growth.P0",
+  u = "lin_growth.u"
+)
+persons <- split(
+  x = data[, observed, drop = FALSE],
+  f = data[, "id"]
+)
+groups <- paste0("id_", names(persons))
+mx_groups <- lapply(
+  X = seq_along(persons),
+  FUN = function(i) {
+    OpenMx::mxModel(
+      name = groups[i],
+      mx_expectation,
+      OpenMx::mxFitFunctionML(),
+      OpenMx::mxData(
+        observed = persons[[i]],
+        type = "raw"
+      )
+    )
+  }
+)
+mx_ssm <- OpenMx::mxModel(
+  name = "lin_growth",
+  mx_a,
+  mx_b,
+  mx_c,
+  mx_d,
+  mx_q,
+  mx_r,
+  mx_mu0,
+  mx_sigma0,
+  mx_u,
+  mx_x0,
+  mx_p0,
+  mx_groups,
+  OpenMx::mxFitFunctionMultigroup(groups = groups)
+)
+# retries from perturbed starting values only if the first run fails
+fit_mx_ssm <- OpenMx::mxTryHard(
+  model = mx_ssm,
+  extraTries = 5,
+  silent = TRUE
 )
 summary(fit_mx_ssm)
 ```
@@ -702,7 +774,10 @@ and the slope factor has loadings 0, 1, 2, 3, and 4.
 `as.data.frame()` with `long = FALSE` returns the data in wide format.
 
 ```{r}
-data_wide <- as.data.frame(sim, long = FALSE)
+data_wide <- as.data.frame(
+  sim,
+  long = FALSE
+)
 head(data_wide)
 ```
 
@@ -721,9 +796,9 @@ model <- "
   eta0 ~ mu0_0 * 1
   eta1 ~ mu0_1 * 1
   # variances and covariances of latent variables
-  eta0 ~~ sigma0_00 * eta0
-  eta0 ~~ sigma0_01 * eta1
-  eta1 ~~ sigma0_11 * eta1
+  eta0 ~~ sigma_eta_0_eta_0 * eta0
+  eta0 ~~ sigma_eta_1_eta_0 * eta1
+  eta1 ~~ sigma_eta_1_eta_1 * eta1
   # constrain error variance theta to be equal
   y1_0 ~~ theta * y1_0
   y1_1 ~~ theta * y1_1
@@ -743,46 +818,126 @@ lavaan::summary(fit_lavaan)
 
 ### OpenMx: Structural Equation Model
 
-The same SEM in `OpenMx`, written with `OpenMx::mxPath()`
+The same SEM in `OpenMx`, written with the RAM matrices
 on the wide data.
-One-headed arrows are loadings and regressions,
-two-headed arrows are variances and covariances,
-and arrows from `"one"` are means.
-A path that is not written is fixed at zero,
+`A` holds the one-headed arrows (loadings and regressions),
+from the variable of the column to the variable of the row;
+`S` holds the two-headed arrows (variances and covariances);
+`M` holds the means;
+and `F` picks the observed variables out of all the variables.
+Each is an `OpenMx::mxMatrix()` object.
+An element with a label is free,
+and an element without one (`NA`) is fixed at its value,
 so the zero residual variances, covariances, and intercepts
-of the lavaan model need no lines here.
+of the lavaan model are the zeros of the matrices.
 The labels are the dynr names,
 and the starting values are the population values.
 
 ```{r}
 waves <- 0:(time - 1)
 manifest <- paste0("y1_", waves)
+latent <- c("eta0", "eta1")
+variables <- c(manifest, latent)
+v <- length(variables)
+square <- list(variables, variables)
+# A: one-headed arrows, from the column variable to the row variable
+a_values <- matrix(data = 0, nrow = v, ncol = v, dimnames = square)
+a_labels <- matrix(data = NA_character_, nrow = v, ncol = v, dimnames = square)
+# S: two-headed arrows
+s_values <- matrix(data = 0, nrow = v, ncol = v, dimnames = square)
+s_labels <- matrix(data = NA_character_, nrow = v, ncol = v, dimnames = square)
+# M: means
+m_values <- matrix(
+  data = 0,
+  nrow = 1,
+  ncol = v,
+  dimnames = list(NULL, variables)
+)
+m_labels <- matrix(
+  data = NA_character_,
+  nrow = 1,
+  ncol = v,
+  dimnames = list(NULL, variables)
+)
+# F: picks the observed variables
+f_values <- matrix(
+  data = 0,
+  nrow = length(manifest),
+  ncol = v,
+  dimnames = list(manifest, variables)
+)
+f_values[cbind(manifest, manifest)] <- 1
+# factor loadings
+a_values[manifest, "eta0"] <- 1
+a_values[manifest, "eta1"] <- waves
+# means of latent variables
+m_labels[1, latent] <- c("mu0_0", "mu0_1")
+m_values[1, latent] <- mu0
+# variances and covariances of latent variables
+s_labels[latent, latent] <- c(
+  "sigma_eta_0_eta_0", "sigma_eta_1_eta_0",
+  "sigma_eta_1_eta_0", "sigma_eta_1_eta_1"
+)
+s_values[latent, latent] <- sigma0
+# error variance theta, equal over time
+s_labels[cbind(manifest, manifest)] <- "theta"
+s_values[cbind(manifest, manifest)] <- theta
+mx_a <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = v,
+  ncol = v,
+  free = !is.na(a_labels),
+  values = a_values,
+  labels = a_labels,
+  dimnames = square,
+  name = "A"
+)
+mx_s <- OpenMx::mxMatrix(
+  type = "Symm",
+  nrow = v,
+  ncol = v,
+  free = !is.na(s_labels),
+  values = s_values,
+  labels = s_labels,
+  dimnames = square,
+  name = "S"
+)
+mx_m <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = 1,
+  ncol = v,
+  free = !is.na(m_labels),
+  values = m_values,
+  labels = m_labels,
+  dimnames = list(NULL, variables),
+  name = "M"
+)
+mx_f <- OpenMx::mxMatrix(
+  type = "Full",
+  nrow = length(manifest),
+  ncol = v,
+  free = FALSE,
+  values = f_values,
+  dimnames = list(manifest, variables),
+  name = "F"
+)
 mx_sem <- OpenMx::mxModel(
   name = "lin_growth_sem",
-  type = "RAM",
-  manifestVars = manifest,
-  latentVars = c("eta0", "eta1"),
-  OpenMx::mxData(observed = data_wide[, manifest], type = "raw"),
-  # factor loadings
-  OpenMx::mxPath(from = "eta0", to = manifest, free = FALSE, values = 1),
-  OpenMx::mxPath(from = "eta1", to = manifest, free = FALSE, values = waves),
-  # means of latent variables
-  OpenMx::mxPath(
-    from = "one",
-    to = c("eta0", "eta1"),
-    labels = c("mu0_0", "mu0_1"),
-    values = mu0
+  mx_a,
+  mx_s,
+  mx_m,
+  mx_f,
+  OpenMx::mxExpectationRAM(
+    A = "A",
+    S = "S",
+    F = "F",
+    M = "M"
   ),
-  # variances and covariances of latent variables
-  OpenMx::mxPath(
-    from = c("eta0", "eta0", "eta1"),
-    to = c("eta0", "eta1", "eta1"),
-    arrows = 2,
-    labels = c("sigma0_00", "sigma0_01", "sigma0_11"),
-    values = c(sigma0[1, 1], sigma0[1, 2], sigma0[2, 2])
-  ),
-  # error variance theta, equal over time
-  OpenMx::mxPath(from = manifest, arrows = 2, labels = "theta", values = theta)
+  OpenMx::mxFitFunctionML(),
+  OpenMx::mxData(
+    observed = data_wide[, manifest],
+    type = "raw"
+  )
 )
 ```
 
@@ -803,7 +958,7 @@ the fixed intercept and slope are the means
 $\mu_{\eta_{0}}$ and $\mu_{\eta_{1}}$ (`mu0_0` and `mu0_1`),
 the random intercept and slope have the covariance matrix
 $\boldsymbol{\Sigma}_{0}$
-(`sigma0_00`, `sigma0_01`, and `sigma0_11`),
+(`sigma_eta_0_eta_0`, `sigma_eta_1_eta_0`, and `sigma_eta_1_eta_1`),
 and the residual variance is $\theta$.
 `lme4::lmer()` fits it with a random intercept and a random slope of `time`
 for each `id` [@Bates-Machler-Bolker-etal-2015].
@@ -860,9 +1015,9 @@ EstimatesTable <- function(population, estimate, se, ll = NULL, ul = NULL) {
 population <- c(
   mu0_0 = mu0[1],
   mu0_1 = mu0[2],
-  sigma0_00 = sigma0[1, 1],
-  sigma0_01 = sigma0[1, 2],
-  sigma0_11 = sigma0[2, 2],
+  sigma_eta_0_eta_0 = sigma0[1, 1],
+  sigma_eta_1_eta_0 = sigma0[1, 2],
+  sigma_eta_1_eta_1 = sigma0[2, 2],
   theta = theta
 )
 ```
@@ -950,9 +1105,9 @@ random <- vc[vc$grp == "id", ]
 lme4_est <- c(
   mu0_0 = unname(lme4::fixef(fit_lme4)["(Intercept)"]),
   mu0_1 = unname(lme4::fixef(fit_lme4)["time"]),
-  sigma0_00 = random$vcov[random$var1 == "(Intercept)" & is.na(random$var2)],
-  sigma0_01 = random$vcov[!is.na(random$var2)],
-  sigma0_11 = random$vcov[random$var1 == "time" & is.na(random$var2)],
+  sigma_eta_0_eta_0 = random$vcov[random$var1 == "(Intercept)" & is.na(random$var2)],
+  sigma_eta_1_eta_0 = random$vcov[!is.na(random$var2)],
+  sigma_eta_1_eta_1 = random$vcov[random$var1 == "time" & is.na(random$var2)],
   theta = vc$vcov[vc$grp == "Residual"]
 )
 lme4_se <- c(
@@ -968,16 +1123,16 @@ profile_ci <- stats::confint(
 z <- stats::qnorm(p = 0.975)
 lme4_ll <- c(
   lme4_est[1:2] - z * lme4_se[1:2],
-  sigma0_00 = profile_ci["sd_(Intercept)|id", 1]^2,
-  sigma0_01 = NA,
-  sigma0_11 = profile_ci["sd_time|id", 1]^2,
+  sigma_eta_0_eta_0 = profile_ci["sd_(Intercept)|id", 1]^2,
+  sigma_eta_1_eta_0 = NA,
+  sigma_eta_1_eta_1 = profile_ci["sd_time|id", 1]^2,
   theta = profile_ci["sigma", 1]^2
 )
 lme4_ul <- c(
   lme4_est[1:2] + z * lme4_se[1:2],
-  sigma0_00 = profile_ci["sd_(Intercept)|id", 2]^2,
-  sigma0_01 = NA,
-  sigma0_11 = profile_ci["sd_time|id", 2]^2,
+  sigma_eta_0_eta_0 = profile_ci["sd_(Intercept)|id", 2]^2,
+  sigma_eta_1_eta_0 = NA,
+  sigma_eta_1_eta_1 = profile_ci["sd_time|id", 2]^2,
   theta = profile_ci["sigma", 2]^2
 )
 knitr::kable(
@@ -1023,7 +1178,14 @@ knitr::kable(
 
 ```{r}
 #| include = FALSE
-unlink(c("lin-growth.c", "lin-growth.s", "lin-growth.so", "lin-growth.o"))
+unlink(
+  c(
+    "lin-growth.c",
+    "lin-growth.s",
+    "lin-growth.so",
+    "lin-growth.o"
+  )
+)
 ```
 
 ```{r}

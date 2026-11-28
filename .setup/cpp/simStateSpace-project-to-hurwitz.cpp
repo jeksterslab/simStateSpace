@@ -22,6 +22,8 @@
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMLinSDEFixed references
+//'
 //' @param x Numeric square matrix.
 //' @param margin Positive numeric.
 //'   Target buffer inside the Hurwitz region;
@@ -33,7 +35,7 @@
 //'   shifted if necessary to satisfy the Hurwitz stability constraint.
 //'
 //' @examples
-//' # Unstable (spectral abscissa >= 0):
+//' # Unstable (spectral abscissa >= 0) ----------------------------------------
 //' x <- matrix(
 //'   data = c(
 //'     0.10, -0.40,
@@ -44,7 +46,7 @@
 //' SpectralAbscissa(x = x) # >= 0
 //' SpectralAbscissa(x = ProjectToHurwitz(x = x)) # <= -1e-3 (default margin)
 //'
-//' # Already Hurwitz-stable is returned unchanged up to numerics:
+//' # Already Hurwitz-stable is returned unchanged up to numerics --------------
 //' x <- matrix(
 //'   data = c(
 //'     -0.50, -0.20,
@@ -55,7 +57,7 @@
 //' SpectralAbscissa(x = x) # < 0
 //' identical(ProjectToHurwitz(x = x), x)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Linear Stochastic Differential Equation Model Functions
 //' @keywords simStateSpace stability linsde
 //' @export
 // [[Rcpp::export]]

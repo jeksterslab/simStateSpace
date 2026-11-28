@@ -97,11 +97,11 @@ across individuals and over time.
 
 The measurement model is given by
 \deqn{
-    \mathbf{y}_{i, t}
+    \boldsymbol{y}_{i, t}
     =
     \boldsymbol{\eta}_{i, t}
   }
-where \eqn{\mathbf{y}_{i, t}}
+where \eqn{\boldsymbol{y}_{i, t}}
 represents a vector of observed variables
 and \eqn{\boldsymbol{\eta}_{i, t}}
 a vector of latent variables
@@ -127,7 +127,7 @@ The dynamic structure is given by
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
+    \boldsymbol{0},
     \boldsymbol{\Psi}
     \right)
   }
@@ -170,16 +170,16 @@ is given by
     \boldsymbol{\zeta}_{i, t}
     =
     \boldsymbol{\Psi}^{\frac{1}{2}}
-    \mathbf{z}_{i, t},
+    \boldsymbol{z}_{i, t},
     \quad
     \mathrm{with}
     \quad
-    \mathbf{z}_{i, t}
+    \boldsymbol{z}_{i, t}
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
-    \mathbf{I}
+    \boldsymbol{0},
+    \boldsymbol{I}
     \right)
   }
 where
@@ -195,7 +195,7 @@ where
 
 The measurement model is given by
 \deqn{
-    \mathbf{y}_{i, t}
+    \boldsymbol{y}_{i, t}
     =
     \boldsymbol{\eta}_{i, t} .
   }
@@ -210,7 +210,7 @@ The dynamic structure is given by
     \boldsymbol{\eta}_{i, t - 1}
     +
     \boldsymbol{\Gamma}
-    \mathbf{x}_{i, t}
+    \boldsymbol{x}_{i, t}
     +
     \boldsymbol{\zeta}_{i, t},
     \quad
@@ -220,19 +220,19 @@ The dynamic structure is given by
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
+    \boldsymbol{0},
     \boldsymbol{\Psi}
     \right)
   }
 where
-\eqn{\mathbf{x}_{i, t}} represents a vector of covariates
+\eqn{\boldsymbol{x}_{i, t}} represents a vector of covariates
 at time \eqn{t} and individual \eqn{i},
 and \eqn{\boldsymbol{\Gamma}} the coefficient matrix
 linking the covariates to the latent variables.
 }
 }
 \examples{
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 set.seed(42)
 ## number of individuals
 n <- 5
@@ -261,7 +261,7 @@ x <- lapply(
 )
 gamma <- diag(x = 0.10, nrow = p, ncol = j)
 
-# Type 0
+# Type 0 --------------------------------------------------------------------
 ssm <- SimSSMVARFixed(
   n = n,
   time = time,
@@ -275,7 +275,7 @@ ssm <- SimSSMVARFixed(
 
 plot(ssm)
 
-# Type 1
+# Type 1 --------------------------------------------------------------------
 ssm <- SimSSMVARFixed(
   n = n,
   time = time,
@@ -299,59 +299,22 @@ and state-space modeling techniques.
 \emph{Structural Equation Modeling: A Multidisciplinary Journal},
 17(2), 303-332.
 \doi{10.1080/10705511003661553}
+
+Shumway, R. H., & Stoffer, D. S. (2017).
+\emph{Time series analysis and its applications: With R examples}
+(4th ed.).
+Springer International Publishing.
+\doi{10.1007/978-3-319-52452-8}
 }
 \seealso{
-Other Simulation of State Space Models Data Functions:
+Other Vector Autoregressive Model Functions:
 \code{\link[=CompanionMat]{CompanionMat()}},
-\code{\link[=ExpMat]{ExpMat()}},
-\code{\link[=LinSDECovDeltaT]{LinSDECovDeltaT()}},
-\code{\link[=LinSDECovEta]{LinSDECovEta()}},
-\code{\link[=LinSDECovY]{LinSDECovY()}},
-\code{\link[=LinSDEInterceptEta]{LinSDEInterceptEta()}},
-\code{\link[=LinSDEInterceptY]{LinSDEInterceptY()}},
-\code{\link[=LinSDEMeanEta]{LinSDEMeanEta()}},
-\code{\link[=LinSDEMeanY]{LinSDEMeanY()}},
-\code{\link[=LogMat]{LogMat()}},
-\code{\link[=ProjectToHurwitz]{ProjectToHurwitz()}},
-\code{\link[=ProjectToStability]{ProjectToStability()}},
-\code{\link[=SSMCovEta]{SSMCovEta()}},
-\code{\link[=SSMCovY]{SSMCovY()}},
-\code{\link[=SSMInterceptEta]{SSMInterceptEta()}},
-\code{\link[=SSMInterceptY]{SSMInterceptY()}},
-\code{\link[=SSMMeanEta]{SSMMeanEta()}},
-\code{\link[=SSMMeanY]{SSMMeanY()}},
-\code{\link[=SimAlphaN]{SimAlphaN()}},
-\code{\link[=SimBetaN]{SimBetaN()}},
-\code{\link[=SimBetaN2]{SimBetaN2()}},
-\code{\link[=SimBetaNCovariate]{SimBetaNCovariate()}},
-\code{\link[=SimCovDiagN]{SimCovDiagN()}},
-\code{\link[=SimCovN]{SimCovN()}},
-\code{\link[=SimIotaN]{SimIotaN()}},
-\code{\link[=SimMVN]{SimMVN()}},
-\code{\link[=SimMuN]{SimMuN()}},
-\code{\link[=SimNuN]{SimNuN()}},
-\code{\link[=SimPhiN]{SimPhiN()}},
-\code{\link[=SimPhiN2]{SimPhiN2()}},
-\code{\link[=SimPhiNCovariate]{SimPhiNCovariate()}},
-\code{\link[=SimSSMFixed]{SimSSMFixed()}},
-\code{\link[=SimSSMIVary]{SimSSMIVary()}},
-\code{\link[=SimSSMLinGrowth]{SimSSMLinGrowth()}},
-\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}},
-\code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}},
-\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}},
-\code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}},
-\code{\link[=SimSSMOUIVary]{SimSSMOUIVary()}},
-\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}},
-\code{\link[=SpectralRadius]{SpectralRadius()}},
-\code{\link[=TestPhi]{TestPhi()}},
-\code{\link[=TestPhiHurwitz]{TestPhiHurwitz()}},
-\code{\link[=TestStability]{TestStability()}},
-\code{\link[=TestStationarity]{TestStationarity()}}
+\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Simulation of State Space Models Data Functions}
+\concept{Vector Autoregressive Model Functions}
 \keyword{sim}
 \keyword{simStateSpace}
 \keyword{var}

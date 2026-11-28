@@ -1,5 +1,7 @@
-name: rhub (additional CRAN checks - 01)
+name: rhub 1 (essential)
 
+# CRAN's flavors and the checks that block a submission: fix a failure before
+# the release. Runs at every PUB.
 on:
   workflow_run:
     workflows: [ "Source Code" ]
@@ -11,6 +13,9 @@ on:
         description: "Run in the latest image and packages, not the lock's"
         type: boolean
         default: false
+
+permissions:
+  contents: read
 
 jobs:
   # the image and packages of the release (.setup/scripts/rproject.lock);
@@ -46,22 +51,18 @@ jobs:
       fail-fast: false
       matrix:
         container:
-          - name: atlas
-            image: ghcr.io/r-hub/containers/atlas:latest
-          - name: c23
-            image: ghcr.io/r-hub/containers/c23:latest
-          - name: clang-asan
-            image: ghcr.io/r-hub/containers/clang-asan:latest
-          - name: clang16
-            image: ghcr.io/r-hub/containers/clang16:latest
-          - name: clang17
-            image: ghcr.io/r-hub/containers/clang17:latest
-          - name: clang18
-            image: ghcr.io/r-hub/containers/clang18:latest
-          - name: clang19
-            image: ghcr.io/r-hub/containers/clang19:latest
-          - name: clang20
-            image: ghcr.io/r-hub/containers/clang20:latest
+          - name: ubuntu-release
+            image: ghcr.io/r-hub/containers/ubuntu-release:latest
+          - name: ubuntu-next
+            image: ghcr.io/r-hub/containers/ubuntu-next:latest
+          - name: ubuntu-clang
+            image: ghcr.io/r-hub/containers/ubuntu-clang:latest
+          - name: ubuntu-gcc16
+            image: ghcr.io/r-hub/containers/ubuntu-gcc16:latest
+          - name: donttest
+            image: ghcr.io/r-hub/containers/donttest:latest
+          - name: nosuggests
+            image: ghcr.io/r-hub/containers/nosuggests:latest
     name: ${{ matrix.container.name }}
     container:
       image: ${{ matrix.container.image }}
@@ -91,6 +92,18 @@ jobs:
             message("Packages from ", repo)
           }
 
+      - name: Build packages from source outside Ubuntu
+        shell: bash
+        run: |
+          # P3M's binaries for other distributions (fedora-44) need libraries
+          # that r-hub's R builds lack (libRlapack.so, libopenblasp.so.0)
+          if [ -f /etc/os-release ]; then
+            . /etc/os-release
+            if [ "${ID:-}" != "ubuntu" ]; then
+              echo "PKG_PLATFORMS=source" >> "$GITHUB_ENV"
+            fi
+          fi
+
       - name: Install dependencies
         run: |
           R -q -e 'if (!require("pak")) install.packages("pak", repos = sprintf("https://r-lib.github.io/p/pak/stable/%s/%s/%s", .Platform$pkgType, R.Version()$os, R.Version()$arch))'
@@ -100,3 +113,6 @@ jobs:
         uses: r-lib/actions/check-r-package@v2
         with:
           error-on: '"error"'
+          # nosuggests has no Suggests packages, so no rmarkdown to rebuild the vignettes
+          args: ${{ matrix.container.name == 'nosuggests' && 'c("--no-manual", "--as-cran", "--ignore-vignettes")' || 'c("--no-manual", "--as-cran")' }}
+          build_args: ${{ matrix.container.name == 'nosuggests' && 'c("--no-manual", "--no-build-vignettes")' || '"--no-manual"' }}

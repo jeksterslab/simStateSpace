@@ -24,6 +24,8 @@
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMLinSDEFixed references
+#'
 #' @param x A square numeric matrix.
 #'
 #' @return
@@ -45,7 +47,7 @@
 #' a <- LogMat(x = b)
 #' a
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Linear Stochastic Differential Equation Model Functions
 #' @keywords simStateSpace linsde
 #' @export
 ExpMat <- function(x) {
@@ -85,6 +87,10 @@ ExpMat <- function(x) {
 #' Computes the real-valued principal matrix logarithm of a square numeric
 #' matrix using the Armadillo linear algebra library.
 #'
+#' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMLinSDEFixed references
+#'
 #' @param x A square numeric matrix.
 #' @param tol A positive numeric scalar giving the tolerance used to determine
 #'   whether the imaginary component of the matrix logarithm is negligible.
@@ -109,7 +115,7 @@ ExpMat <- function(x) {
 #' a <- LogMat(x = b)
 #' a
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Linear Stochastic Differential Equation Model Functions
 #' @keywords simStateSpace linsde
 #' @export
 LogMat <- function(x, tol = 1e-10) {
@@ -132,6 +138,8 @@ LogMat <- function(x, tol = 1e-10) {
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMLinSDEFixed references
+#'
 #' @param x Numeric square matrix.
 #' @param margin Positive numeric.
 #'   Target buffer inside the Hurwitz region;
@@ -143,7 +151,7 @@ LogMat <- function(x, tol = 1e-10) {
 #'   shifted if necessary to satisfy the Hurwitz stability constraint.
 #'
 #' @examples
-#' # Unstable (spectral abscissa >= 0):
+#' # Unstable (spectral abscissa >= 0) ----------------------------------------
 #' x <- matrix(
 #'   data = c(
 #'     0.10, -0.40,
@@ -154,7 +162,7 @@ LogMat <- function(x, tol = 1e-10) {
 #' SpectralAbscissa(x = x) # >= 0
 #' SpectralAbscissa(x = ProjectToHurwitz(x = x)) # <= -1e-3 (default margin)
 #'
-#' # Already Hurwitz-stable is returned unchanged up to numerics:
+#' # Already Hurwitz-stable is returned unchanged up to numerics --------------
 #' x <- matrix(
 #'   data = c(
 #'     -0.50, -0.20,
@@ -165,7 +173,7 @@ LogMat <- function(x, tol = 1e-10) {
 #' SpectralAbscissa(x = x) # < 0
 #' identical(ProjectToHurwitz(x = x), x)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Linear Stochastic Differential Equation Model Functions
 #' @keywords simStateSpace stability linsde
 #' @export
 ProjectToHurwitz <- function(x, margin = 1e-3) {
@@ -190,6 +198,8 @@ ProjectToHurwitz <- function(x, margin = 1e-3) {
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMFixed references
+#'
 #' @param x Numeric square matrix.
 #' @param margin Double in \eqn{(0, 1)}.
 #'   Target upper bound for the spectral
@@ -203,7 +213,7 @@ ProjectToHurwitz <- function(x, margin = 1e-3) {
 #'   scaled if necessary to satisfy the stability constraint.
 #'
 #' @examples
-#' # Matrix with eigenvalues greater than 1
+#' # Matrix with eigenvalues greater than 1 -----------------------------------
 #' x <- matrix(
 #'   data = c(
 #'     1.2, 0.3,
@@ -214,7 +224,7 @@ ProjectToHurwitz <- function(x, margin = 1e-3) {
 #' SpectralRadius(x = x) # > 1
 #' SpectralRadius(x = ProjectToStability(x = x))  # < 1
 #'
-#' # Matrix already stable is returned unchanged
+#' # Matrix already stable is returned unchanged ------------------------------
 #' x <- matrix(
 #'   data = c(
 #'     0.5, 0.3,
@@ -224,7 +234,7 @@ ProjectToHurwitz <- function(x, margin = 1e-3) {
 #' )
 #' identical(ProjectToStability(x = x), x)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family State Space Model Functions
 #' @keywords simStateSpace stability ssm
 #' @export
 ProjectToStability <- function(x, margin = 0.98, tol = 1e-12) {
@@ -242,6 +252,8 @@ ProjectToStability <- function(x, margin = 0.98, tol = 1e-12) {
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMFixed references
+#'
 #' @param n Positive integer.
 #'   Number of replications.
 #' @param beta Numeric matrix.
@@ -249,7 +261,7 @@ ProjectToStability <- function(x, margin = 0.98, tol = 1e-12) {
 #' @param vcov_beta_vec_l Numeric matrix.
 #'   Cholesky factorization (`t(chol(vcov_beta_vec))`)
 #'   of the sampling variance-covariance matrix of
-#'   \eqn{\mathrm{vec} \left( \boldsymbol{\beta} \right)}.
+#'   \eqn{\operatorname{vec} \left( \boldsymbol{\beta} \right)}.
 #' @param margin Double in \eqn{(0, 1)}.
 #'   Target upper bound for the spectral radius
 #'   (default = 0.98).
@@ -271,7 +283,7 @@ ProjectToStability <- function(x, margin = 0.98, tol = 1e-12) {
 #' vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
 #' SimBetaN2(n = n, beta = beta, vcov_beta_vec_l = vcov_beta_vec_l)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family State Space Model Functions
 #' @keywords simStateSpace ssm
 #' @export
 SimBetaN2 <- function(n, beta, vcov_beta_vec_l, margin = 0.98, tol = 1e-12) {
@@ -289,18 +301,20 @@ SimBetaN2 <- function(n, beta, vcov_beta_vec_l, margin = 0.98, tol = 1e-12) {
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMFixed references
+#'
 #' @param n Positive integer.
 #'   Number of replications.
 #' @param beta0 Numeric matrix.
 #'   Baseline transition matrix \eqn{\boldsymbol{\beta}_0}
-#'   corresponding to \eqn{\mathbf{x} = \mathbf{0}}.
+#'   corresponding to \eqn{\boldsymbol{x} = \boldsymbol{0}}.
 #' @param vcov_beta_vec_l Numeric matrix.
 #'   Cholesky factorization (`t(chol(vcov_beta_vec))`)
 #'   of the sampling variance-covariance matrix of
-#'   \eqn{\mathrm{vec} \left( \boldsymbol{\beta} \right)}.
+#'   \eqn{\operatorname{vec} \left( \boldsymbol{\beta} \right)}.
 #' @param beta1 Numeric matrix.
-#'   Matrix of covariate effects mapping \eqn{\mathbf{x}} to
-#'   \eqn{\mathrm{vec}(\boldsymbol{\beta})}.
+#'   Matrix of covariate effects mapping \eqn{\boldsymbol{x}} to
+#'   \eqn{\operatorname{vec}(\boldsymbol{\beta})}.
 #' @param x List of numeric vectors.
 #'   Covariate values.
 #' @param margin Numeric scalar specifying the stationarity threshold.
@@ -325,7 +339,7 @@ SimBetaN2 <- function(n, beta, vcov_beta_vec_l, margin = 0.98, tol = 1e-12) {
 #'   nrow = 3
 #' )
 #' vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
-#' # One scalar covariate per replication
+#' # One scalar covariate per replication -------------------------------------
 #' beta1 <- matrix(data = 0, nrow = 9, ncol = 1)
 #' beta1[1, 1] <- 0.10  # x shifts beta[1,1]
 #' x <- list(c(0), c(1), c(-1), c(0.5), c(2))
@@ -338,7 +352,7 @@ SimBetaN2 <- function(n, beta, vcov_beta_vec_l, margin = 0.98, tol = 1e-12) {
 #'   x = x
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family State Space Model Functions
 #' @keywords simStateSpace ssm
 #' @export
 SimBetaNCovariate <- function(n, beta0, vcov_beta_vec_l, beta1, x, margin = 1.0, beta_lbound = NULL, beta_ubound = NULL, bound = FALSE, max_iter = 100000L) {
@@ -355,6 +369,8 @@ SimBetaNCovariate <- function(n, beta0, vcov_beta_vec_l, beta1, x, margin = 1.0,
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMFixed references
+#'
 #' @param n Positive integer.
 #'   Number of replications.
 #' @param beta Numeric matrix.
@@ -362,7 +378,7 @@ SimBetaNCovariate <- function(n, beta0, vcov_beta_vec_l, beta1, x, margin = 1.0,
 #' @param vcov_beta_vec_l Numeric matrix.
 #'   Cholesky factorization (`t(chol(vcov_beta_vec))`)
 #'   of the sampling variance-covariance matrix of
-#'   \eqn{\mathrm{vec} \left( \boldsymbol{\beta} \right)}.
+#'   \eqn{\operatorname{vec} \left( \boldsymbol{\beta} \right)}.
 #' @param margin Numeric scalar specifying the stationarity threshold.
 #'   Values less than 1 indicate stricter stationarity criteria.
 #' @param beta_lbound Optional numeric matrix of same dim as `beta`.
@@ -387,7 +403,7 @@ SimBetaNCovariate <- function(n, beta0, vcov_beta_vec_l, beta1, x, margin = 1.0,
 #' vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
 #' SimBetaN(n = n, beta = beta, vcov_beta_vec_l = vcov_beta_vec_l)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family State Space Model Functions
 #' @keywords simStateSpace ssm
 #' @export
 SimBetaN <- function(n, beta, vcov_beta_vec_l, margin = 1.0, beta_lbound = NULL, beta_ubound = NULL, bound = FALSE, max_iter = 100000L) {
@@ -404,6 +420,8 @@ SimBetaN <- function(n, beta, vcov_beta_vec_l, margin = 1.0, beta_lbound = NULL,
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMFixed references
+#'
 #' @param n Positive integer.
 #'   Number of replications.
 #' @param sigma_diag Numeric matrix.
@@ -412,7 +430,7 @@ SimBetaN <- function(n, beta, vcov_beta_vec_l, margin = 1.0, beta_lbound = NULL,
 #' @param vcov_sigma_diag_l Numeric matrix.
 #'   Cholesky factorization (`t(chol(vcov_sigma_vech))`)
 #'   of the sampling variance-covariance matrix of
-#'   \eqn{\mathrm{vech} \left( \boldsymbol{\Sigma} \right)}.
+#'   \eqn{\operatorname{vech} \left( \boldsymbol{\Sigma} \right)}.
 #' @return Returns a list of random diagonal covariance matrices.
 #'
 #' @examples
@@ -425,7 +443,7 @@ SimBetaN <- function(n, beta, vcov_beta_vec_l, margin = 1.0, beta_lbound = NULL,
 #'   vcov_sigma_diag_l = vcov_sigma_diag_l
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family State Space Model Functions
 #' @keywords simStateSpace ssm
 #' @export
 SimCovDiagN <- function(n, sigma_diag, vcov_sigma_diag_l) {
@@ -442,6 +460,8 @@ SimCovDiagN <- function(n, sigma_diag, vcov_sigma_diag_l) {
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMFixed references
+#'
 #' @param n Positive integer.
 #'   Number of replications.
 #' @param sigma Numeric matrix.
@@ -450,7 +470,7 @@ SimCovDiagN <- function(n, sigma_diag, vcov_sigma_diag_l) {
 #' @param vcov_sigma_vech_l Numeric matrix.
 #'   Cholesky factorization (`t(chol(vcov_sigma_vech))`)
 #'   of the sampling variance-covariance matrix of
-#'   \eqn{\mathrm{vech} \left( \boldsymbol{\Sigma} \right)}.
+#'   \eqn{\operatorname{vech} \left( \boldsymbol{\Sigma} \right)}.
 #' @return Returns a list of random covariance matrices.
 #'
 #' @examples
@@ -474,7 +494,7 @@ SimCovDiagN <- function(n, sigma_diag, vcov_sigma_diag_l) {
 #'   vcov_sigma_vech_l = vcov_sigma_vech_l
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family State Space Model Functions
 #' @keywords simStateSpace ssm
 #' @export
 SimCovN <- function(n, sigma, vcov_sigma_vech_l) {
@@ -496,6 +516,8 @@ SimCovN <- function(n, sigma, vcov_sigma_vech_l) {
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMLinSDEFixed references
+#'
 #' @param n Positive integer.
 #'   Number of replications.
 #' @param phi Numeric matrix.
@@ -503,7 +525,7 @@ SimCovN <- function(n, sigma, vcov_sigma_vech_l) {
 #' @param vcov_phi_vec_l Numeric matrix.
 #'   Cholesky factorization (`t(chol(vcov_phi_vec))`)
 #'   of the sampling variance-covariance matrix of
-#'   \eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)}.
+#'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)}.
 #' @param margin Positive numeric.
 #'   Target buffer so that the spectral abscissa
 #'   is \eqn{\le -\text{margin}} (default `1e-3`).
@@ -522,7 +544,7 @@ SimCovN <- function(n, sigma, vcov_sigma_vech_l) {
 #' vcov_phi_vec_l <- t(chol(0.001 * diag(9)))
 #' SimPhiN2(n = n, phi = phi, vcov_phi_vec_l = vcov_phi_vec_l)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Linear Stochastic Differential Equation Model Functions
 #' @keywords simStateSpace linsde
 #' @export
 SimPhiN2 <- function(n, phi, vcov_phi_vec_l, margin = 1e-3) {
@@ -541,6 +563,8 @@ SimPhiN2 <- function(n, phi, vcov_phi_vec_l, margin = 1e-3) {
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMLinSDEFixed references
+#'
 #' @param n Positive integer.
 #'   Number of replications.
 #' @param phi0 Numeric matrix.
@@ -548,10 +572,10 @@ SimPhiN2 <- function(n, phi, vcov_phi_vec_l, margin = 1e-3) {
 #' @param vcov_phi_vec_l Numeric matrix.
 #'   Cholesky factorization (`t(chol(vcov_phi_vec))`)
 #'   of the sampling variance-covariance matrix of
-#'   \eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)}.
+#'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)}.
 #' @param phi1 Numeric matrix.
-#'   Matrix of covariate effects mapping \eqn{\mathbf{x}} to
-#'   \eqn{\mathrm{vec}(\boldsymbol{\Phi})}.
+#'   Matrix of covariate effects mapping \eqn{\boldsymbol{x}} to
+#'   \eqn{\operatorname{vec}(\boldsymbol{\Phi})}.
 #' @param x List of numeric vectors.
 #'   Covariate values.
 #' @param margin Numeric scalar specifying the stability threshold
@@ -581,7 +605,7 @@ SimPhiN2 <- function(n, phi, vcov_phi_vec_l, margin = 1e-3) {
 #'   nrow = 3
 #' )
 #' vcov_phi_vec_l <- t(chol(0.001 * diag(9)))
-#' # One scalar covariate per replication
+#' # One scalar covariate per replication -------------------------------------
 #' phi1 <- matrix(data = 0, nrow = 9, ncol = 1)
 #' phi1[1, 1] <- 0.10  # x shifts phi[1,1]
 #' x <- list(c(0), c(1), c(-1), c(0.5), c(2))
@@ -593,7 +617,7 @@ SimPhiN2 <- function(n, phi, vcov_phi_vec_l, margin = 1e-3) {
 #'   x = x
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Linear Stochastic Differential Equation Model Functions
 #' @keywords simStateSpace linsde
 #' @export
 SimPhiNCovariate <- function(n, phi0, vcov_phi_vec_l, phi1, x, margin = 0.0, auto_ubound = 0.0, phi_lbound = NULL, phi_ubound = NULL, bound = FALSE, max_iter = 100000L) {
@@ -610,6 +634,8 @@ SimPhiNCovariate <- function(n, phi0, vcov_phi_vec_l, phi1, x, margin = 0.0, aut
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMLinSDEFixed references
+#'
 #' @param n Positive integer.
 #'   Number of replications.
 #' @param phi Numeric matrix.
@@ -617,7 +643,7 @@ SimPhiNCovariate <- function(n, phi0, vcov_phi_vec_l, phi1, x, margin = 0.0, aut
 #' @param vcov_phi_vec_l Numeric matrix.
 #'   Cholesky factorization (`t(chol(vcov_phi_vec))`)
 #'   of the sampling variance-covariance matrix of
-#'   \eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)}.
+#'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)}.
 #' @param margin Numeric scalar specifying the stability threshold
 #'   for the real part of the eigenvalues.
 #'   The default `0.0` corresponds to the imaginary axis;
@@ -647,7 +673,7 @@ SimPhiNCovariate <- function(n, phi0, vcov_phi_vec_l, phi1, x, margin = 0.0, aut
 #' vcov_phi_vec_l <- t(chol(0.001 * diag(9)))
 #' SimPhiN(n = n, phi = phi, vcov_phi_vec_l = vcov_phi_vec_l)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Linear Stochastic Differential Equation Model Functions
 #' @keywords simStateSpace linsde
 #' @export
 SimPhiN <- function(n, phi, vcov_phi_vec_l, margin = 0.0, auto_ubound = 0.0, phi_lbound = NULL, phi_ubound = NULL, bound = FALSE, max_iter = 100000L) {
@@ -674,12 +700,14 @@ SimPhiN <- function(n, phi, vcov_phi_vec_l, margin = 0.0, auto_ubound = 0.0, phi
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMLinSDEFixed references
+#'
 #' @param x Numeric square matrix.
 #'
 #' @return Numeric value \eqn{\alpha(x) = \max \Re(\lambda_i(x))}.
 #'
 #' @examples
-#' # Hurwitz-stable (spectral abscissa < 0):
+#' # Hurwitz-stable (spectral abscissa < 0) -----------------------------------
 #' x <- matrix(
 #'   data = c(
 #'     -0.5, -0.2,
@@ -689,7 +717,7 @@ SimPhiN <- function(n, phi, vcov_phi_vec_l, margin = 0.0, auto_ubound = 0.0, phi
 #' )
 #' SpectralAbscissa(x = x) # < 0
 #'
-#' # Unstable (spectral abscissa > 0):
+#' # Unstable (spectral abscissa > 0) -----------------------------------------
 #' x <- matrix(
 #'   data = c(
 #'      0.10, 0.50,
@@ -716,12 +744,14 @@ SpectralAbscissa <- function(x) {
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMFixed references
+#'
 #' @param x Numeric square matrix.
 #'
 #' @return Numeric value representing the spectral radius of `x`.
 #'
 #' @examples
-#' # Matrix with eigenvalues less than 1
+#' # Matrix with eigenvalues less than 1 --------------------------------------
 #' x <- matrix(
 #'   data = c(
 #'     0.5, 0.3,
@@ -731,7 +761,7 @@ SpectralAbscissa <- function(x) {
 #' )
 #' SpectralRadius(x)
 #'
-#' # Matrix with eigenvalues greater than 1
+#' # Matrix with eigenvalues greater than 1 -----------------------------------
 #' y <- matrix(
 #'   data = c(
 #'     1.2, 0.3,
@@ -741,7 +771,7 @@ SpectralAbscissa <- function(x) {
 #' )
 #' SpectralRadius(y)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family State Space Model Functions
 #' @keywords simStateSpace stability ssm
 #' @export
 SpectralRadius <- function(x) {
@@ -774,23 +804,33 @@ SpectralRadius <- function(x) {
 
 #' Test Hurwitz Stability of a Drift Matrix
 #'
-#' Returns `TRUE` iff the drift matrix \eqn{\boldsymbol{\Phi}}
-#' is Hurwitz-stable,
-#' i.e., all eigenvalues have real parts strictly less than `-eps`.
-#' Setting `eps = 0` enforces the usual strict condition
-#' \eqn{\max \Re\{\lambda_i(\boldsymbol{\Phi})\} < 0}.
-#' A small positive `eps` (e.g., `1e-12`) can be used
-#' to guard against floating-point round-off.
+#' Tests whether a drift matrix is Hurwitz stable.
+#'
+#' @details
+#'   The function returns `TRUE` when
+#'   \deqn{
+#'     \max_{j} \mathrm{Re} \left( \lambda_{j} \right) < - \epsilon
+#'   }
+#'   where \eqn{\lambda_{j}} are the eigenvalues
+#'   of the drift matrix \eqn{\boldsymbol{\Phi}}
+#'   and \eqn{\epsilon} is `eps`.
+#'   Setting `eps = 0` gives the usual strict condition.
+#'   A small positive `eps` (for example, `1e-12`)
+#'   guards against floating-point round-off.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMLinSDEFixed references
+#'
+#' @return Returns a logical scalar.
 #'
 #' @param phi Numeric matrix.
 #'   The drift matrix (\eqn{\boldsymbol{\Phi}}).
 #' @param eps Nonnegative numeric tolerance (default `0.0`).
-#'   The test checks \eqn{\Re(\lambda_i) < -\text{eps}} for all eigenvalues.
+#'   The test checks that all eigenvalues have real parts below `-eps`.
 #'
 #' @examples
-#' # Unstable example (spectral abscissa >= 0):
+#' # Unstable example (spectral abscissa >= 0) --------------------------------
 #' phi <- matrix(
 #'   data = c(
 #'     0.10, -0.40,
@@ -800,7 +840,7 @@ SpectralRadius <- function(x) {
 #' )
 #' TestPhiHurwitz(phi = phi) # FALSE
 #'
-#' # Stable example (all real parts < 0):
+#' # Stable example (all real parts < 0) --------------------------------------
 #' phi <- matrix(
 #'   data = c(
 #'     -0.50, -0.20,
@@ -811,7 +851,7 @@ SpectralRadius <- function(x) {
 #' TestPhiHurwitz(phi = phi) # TRUE
 #' TestPhiHurwitz(phi = phi, eps = 1e-12) # also TRUE with tolerance
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Test Functions
 #' @keywords simStateSpace test linsde
 #' @export
 TestPhiHurwitz <- function(phi, eps = 0.0) {
@@ -820,13 +860,31 @@ TestPhiHurwitz <- function(phi, eps = 0.0) {
 
 #' Test the Drift Matrix
 #'
-#' Both have to be true for the function to return `TRUE`.
-#'   - Test that the real part of all eigenvalues of \eqn{\boldsymbol{\Phi}}
-#'     are less than zero.
-#'   - Test that the diagonal values of \eqn{\boldsymbol{\Phi}}
-#'     are between 0 to negative inifinity.
+#' Tests whether a drift matrix is stable
+#' and has nonpositive diagonal elements.
+#'
+#' @details
+#'   The function returns `TRUE` when both conditions hold:
+#'   \deqn{
+#'     \max_{j} \mathrm{Re} \left( \lambda_{j} \right) < m
+#'     \quad
+#'     \mathrm{and}
+#'     \quad
+#'     \phi_{jj} \leq u
+#'     \quad
+#'     \mathrm{for \ all} \ j
+#'   }
+#'   where \eqn{\lambda_{j}} are the eigenvalues
+#'   and \eqn{\phi_{jj}} the diagonal elements
+#'   of the drift matrix \eqn{\boldsymbol{\Phi}},
+#'   \eqn{m} is `margin`,
+#'   and \eqn{u} is `auto_ubound`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMLinSDEFixed references
+#'
+#' @return Returns a logical scalar.
 #'
 #' @param phi Numeric matrix.
 #'   The drift matrix (\eqn{\boldsymbol{\Phi}}).
@@ -849,7 +907,7 @@ TestPhiHurwitz <- function(phi, eps = 0.0) {
 #' )
 #' TestPhi(phi = phi)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Test Functions
 #' @keywords simStateSpace test linsde
 #' @export
 TestPhi <- function(phi, margin = 0.0, auto_ubound = 0.0) {
@@ -858,12 +916,24 @@ TestPhi <- function(phi, margin = 0.0, auto_ubound = 0.0) {
 
 #' Test Stability
 #'
-#' The function computes the eigenvalues of the input matrix `x`.
-#' It checks if the real part of all eigenvalues is negative.
-#' If all eigenvalues have negative real parts,
-#' the system is considered stable.
+#' Tests whether a matrix is stable,
+#' that is, whether the real parts of all its eigenvalues are negative.
+#'
+#' @details
+#'   The function returns `TRUE` when
+#'   \deqn{
+#'     \max_{j} \mathrm{Re} \left( \lambda_{j} \right) < m
+#'   }
+#'   where \eqn{\lambda_{j}} are the eigenvalues of `x`
+#'   and \eqn{m} is `margin`.
+#'   For a drift matrix \eqn{\boldsymbol{\Phi}},
+#'   a stable matrix gives a stable continuous-time process.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMLinSDEFixed references
+#'
+#' @return Returns a logical scalar.
 #'
 #' @param x Numeric matrix.
 #' @param margin Numeric scalar specifying the stability threshold
@@ -882,7 +952,7 @@ TestPhi <- function(phi, margin = 0.0, auto_ubound = 0.0) {
 #' )
 #' TestStability(x)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Test Functions
 #' @keywords simStateSpace test linsde
 #' @export
 TestStability <- function(x, margin = 0.0) {
@@ -891,12 +961,24 @@ TestStability <- function(x, margin = 0.0) {
 
 #' Test Stationarity
 #'
-#' The function computes the eigenvalues of the input matrix `x`.
-#' It checks if all eigenvalues have moduli less than 1.
-#' If all eigenvalues have moduli less than 1,
-#' the system is considered stationary.
+#' Tests whether a matrix is stationary,
+#' that is, whether the moduli of all its eigenvalues are less than one.
+#'
+#' @details
+#'   The function returns `TRUE` when
+#'   \deqn{
+#'     \max_{j} \left| \lambda_{j} \right| < m
+#'   }
+#'   where \eqn{\lambda_{j}} are the eigenvalues of `x`
+#'   and \eqn{m} is `margin`.
+#'   For a transition matrix \eqn{\boldsymbol{\beta}},
+#'   a stationary matrix gives a stationary discrete-time process.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMFixed references
+#'
+#' @return Returns a logical scalar.
 #'
 #' @param x Numeric matrix.
 #' @param margin Numeric scalar specifying the stationarity threshold.
@@ -915,7 +997,7 @@ TestStability <- function(x, margin = 0.0) {
 #' )
 #' TestStationarity(x)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Test Functions
 #' @keywords simStateSpace test ssm
 #' @export
 TestStationarity <- function(x, margin = 1.0) {

@@ -8,12 +8,24 @@
 
 //' Test Stationarity
 //'
-//' The function computes the eigenvalues of the input matrix `x`.
-//' It checks if all eigenvalues have moduli less than 1.
-//' If all eigenvalues have moduli less than 1,
-//' the system is considered stationary.
+//' Tests whether a matrix is stationary,
+//' that is, whether the moduli of all its eigenvalues are less than one.
+//'
+//' @details
+//'   The function returns `TRUE` when
+//'   \deqn{
+//'     \max_{j} \left| \lambda_{j} \right| < m
+//'   }
+//'   where \eqn{\lambda_{j}} are the eigenvalues of `x`
+//'   and \eqn{m} is `margin`.
+//'   For a transition matrix \eqn{\boldsymbol{\beta}},
+//'   a stationary matrix gives a stationary discrete-time process.
 //'
 //' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @inherit SimSSMFixed references
+//'
+//' @return Returns a logical scalar.
 //'
 //' @param x Numeric matrix.
 //' @param margin Numeric scalar specifying the stationarity threshold.
@@ -32,7 +44,7 @@
 //' )
 //' TestStationarity(x)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Test Functions
 //' @keywords simStateSpace test ssm
 //' @export
 // [[Rcpp::export]]

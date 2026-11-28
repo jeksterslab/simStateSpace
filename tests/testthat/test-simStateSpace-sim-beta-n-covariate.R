@@ -14,14 +14,14 @@ lapply(
     beta1[1, 1] <- 0.1
     beta1[2, 2] <- -0.2
     beta1[5, 1] <- 0.05
-    vcov_beta_vec_l <- t(chol(0.01 * diag(9)))
+    vcov_beta_vec_l <- t(x = chol(x = 0.01 * diag(x = 9)))
     testthat::test_that(
-      paste(text, "stationarity and bounds"),
-      {
+      desc = paste(text, "stationarity and bounds"),
+      code = {
         testthat::skip_on_cran()
-        set.seed(1)
+        set.seed(seed = 1)
         x <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             stats::rnorm(n = 2)
           }
@@ -31,7 +31,7 @@ lapply(
         beta_ubound <- matrix(data = NA, nrow = 3, ncol = 3)
         beta_ubound[2, 1] <- 1
         for (bound in c(FALSE, TRUE)) {
-          set.seed(42)
+          set.seed(seed = 42)
           draws <- SimBetaNCovariate(
             n = n,
             beta0 = beta0,
@@ -43,7 +43,7 @@ lapply(
             beta_ubound = beta_ubound,
             bound = bound
           )
-          set.seed(42)
+          set.seed(seed = 42)
           z <- .RefStdNormal(n = 50 * n, q = 9)
           ref <- .RefDraw(
             n = n,
@@ -64,9 +64,9 @@ lapply(
             }
           )
           testthat::expect_true(
-            attr(ref, "attempts") > n
+            object = attr(x = ref, which = "attempts") > n
           )
-          attr(ref, "attempts") <- NULL
+          attr(x = ref, which = "attempts") <- NULL
           testthat::expect_equal(
             object = draws,
             expected = ref,
@@ -76,38 +76,38 @@ lapply(
       }
     )
     testthat::test_that(
-      paste(text, "errors"),
-      {
+      desc = paste(text, "errors"),
+      code = {
         testthat::skip_on_cran()
         x <- rep(x = list(c(0, 0)), times = 5)
         testthat::expect_error(
-          SimBetaNCovariate(
+          object = SimBetaNCovariate(
             n = 5,
             beta0 = beta0,
             vcov_beta_vec_l = vcov_beta_vec_l,
             beta1 = beta1,
             x = x,
-            beta_lbound = diag(2),
+            beta_lbound = diag(x = 2),
             bound = TRUE
           ),
           regexp = "beta_lbound dims must match beta0."
         )
         testthat::expect_error(
-          SimBetaNCovariate(
+          object = SimBetaNCovariate(
             n = 5,
             beta0 = beta0,
             vcov_beta_vec_l = vcov_beta_vec_l,
             beta1 = beta1,
             x = x,
-            beta_ubound = diag(2),
+            beta_ubound = diag(x = 2),
             bound = TRUE
           ),
           regexp = "beta_ubound dims must match beta0."
         )
         testthat::expect_error(
-          SimBetaNCovariate(
+          object = SimBetaNCovariate(
             n = 5,
-            beta0 = 5 * diag(3),
+            beta0 = 5 * diag(x = 3),
             vcov_beta_vec_l = vcov_beta_vec_l,
             beta1 = beta1,
             x = x,

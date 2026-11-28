@@ -5,8 +5,8 @@ lapply(
                  text) {
     message(text)
     testthat::test_that(
-      paste0(text, "< 1"),
-      {
+      desc = paste0(text, "< 1"),
+      code = {
         testthat::skip_on_cran()
         x <- matrix(
           data = c(
@@ -16,13 +16,13 @@ lapply(
           nrow = 2
         )
         testthat::expect_true(
-          SpectralRadius(x = x) < 1
+          object = SpectralRadius(x = x) < 1
         )
       }
     )
     testthat::test_that(
-      paste0(text, "> 1"),
-      {
+      desc = paste0(text, "> 1"),
+      code = {
         testthat::skip_on_cran()
         x <- matrix(
           data = c(
@@ -32,7 +32,7 @@ lapply(
           nrow = 2
         )
         testthat::expect_true(
-          SpectralRadius(x = x) > 1
+          object = SpectralRadius(x = x) > 1
         )
       }
     )

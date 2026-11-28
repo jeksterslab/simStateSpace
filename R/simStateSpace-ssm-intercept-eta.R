@@ -3,6 +3,11 @@
 #' Latent Variables in the
 #' State Space Model
 #'
+#' Computes the intercept vector of the dynamic model in the
+#' state space model from the steady-state mean vector of the
+#' latent variables.
+#'
+#' @details
 #' The intercept vector
 #' for the latent variables
 #' in the state space model
@@ -23,6 +28,10 @@
 #' for the latent variables.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMFixed references
+#'
+#' @return Returns a numeric vector.
 #'
 #' @inheritParams SimSSMFixed
 #' @inheritParams SSMInterceptY
@@ -46,7 +55,7 @@
 #'   mean_eta = mean_eta
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family State Space Model Functions
 #' @keywords simStateSpace ssm
 #' @export
 SSMInterceptEta <- function(beta, mean_eta) {

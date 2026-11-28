@@ -18,7 +18,7 @@ For continuous-time stability (Hurwitz),
 a matrix is stable if the spectral abscissa is strictly less than 0.
 }
 \examples{
-# Hurwitz-stable (spectral abscissa < 0):
+# Hurwitz-stable (spectral abscissa < 0) -----------------------------------
 x <- matrix(
   data = c(
     -0.5, -0.2,
@@ -28,7 +28,7 @@ x <- matrix(
 )
 SpectralAbscissa(x = x) # < 0
 
-# Unstable (spectral abscissa > 0):
+# Unstable (spectral abscissa > 0) -----------------------------------------
 x <- matrix(
   data = c(
      0.10, 0.50,
@@ -38,6 +38,26 @@ x <- matrix(
 )
 SpectralAbscissa(x = x) # > 0
 
+}
+\references{
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling
+and state-space modeling techniques.
+\emph{Structural Equation Modeling: A Multidisciplinary Journal},
+17(2), 303-332.
+\doi{10.1080/10705511003661553}
+
+Chow, S.-M., Losardo, D., Park, J., & Molenaar, P. C. M. (2023).
+Continuous-time dynamic models:
+Connections to structural equation models and other discrete-time models.
+In R. H. Hoyle (Ed.),
+Handbook of structural equation modeling (2nd ed.).
+The Guilford Press.
+
+Harvey, A. C. (1990).
+Forecasting, structural time series models and the Kalman filter.
+Cambridge University Press.
+\doi{10.1017/cbo9781107049994}
 }
 \author{
 Ivan Jacob Agaloos Pesigan

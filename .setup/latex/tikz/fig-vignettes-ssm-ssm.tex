@@ -1,12 +1,23 @@
 % State space diagram of the state space model (vignette ssm).
+% The fitted model: every parameter the vignette estimates is a path or a
+% label (beta, alpha, psi, theta, mu0, sigma0); fixed paths are labelled 1.
 \documentclass[tikz, border = 6pt]{standalone}
 \usepackage{amsmath}
 \usepackage{bm}
-\usetikzlibrary{arrows.meta, positioning, calc}
+\usetikzlibrary{
+  arrows.meta, positioning, calc, shapes.geometric
+}
 \tikzset{
   lat/.style = {circle, draw, thick, minimum size = 13mm, inner sep = 0pt},
   obs/.style = {rectangle, draw, thick, minimum size = 11mm, inner sep = 1pt},
   noise/.style = {circle, draw, minimum size = 8mm, inner sep = 0pt},
+  constant/.style = {
+    regular polygon,
+    regular polygon sides = 3,
+    draw, thick,
+    minimum size = 7mm,
+    inner sep = 0pt
+  },
   reg/.style = {-{Stealth[length = 2.5mm]}, thick},
   cov/.style = {{Stealth[length = 2mm]}-{Stealth[length = 2mm]}},
   var/.style = {cov, looseness = 5},
@@ -17,8 +28,8 @@
 \begin{document}
 \begin{tikzpicture}
   % occasions: eta_j at row \r, Y_j above it, epsilon_j above Y_j
-  \foreach \t/\x in {0/0, 1/5.5, 2/11} {
-    \foreach \j/\r in {1/0, 2/-6.6, 3/-13.2} {
+  \foreach \t/\x in {0/0, 1/9} {
+    \foreach \j/\r in {1/0, 2/-6, 3/-12} {
       \node[lat] (e\j\t) at (\x, \r) {$\eta_{\j, \t}$};
       \node[obs] (y\j\t) at (\x, \r + 1.7) {$Y_{\j, \t}$};
       \node[noise] (u\j\t) at (\x, \r + 3.0) {$\varepsilon_{\j, \t}$};
@@ -27,71 +38,74 @@
       \draw[var] (u\j\t.60) to[out = 60, in = 120]
         node[lab, above] {$\theta_{\j\j}$} (u\j\t.120);
     }
-    \node[font = \small] at (\x, -15.4) {$t = \t$};
+    \node[font = \small] at (\x, -14.2) {$t = \t$};
   }
-  % transitions
-  \foreach \s/\t in {0/1, 1/2} {
-    \foreach \j in {1, 2, 3} {
-      \draw[reg] (e\j\s) -- node[lab, pos = 0.3] {$\beta_{\j\j}$} (e\j\t);
-    }
-    \draw[reg] (e1\s) -- node[lab, pos = 0.3] {$\beta_{21}$} (e2\t);
-    \draw[reg] (e1\s) -- node[lab, pos = 0.45] {$\beta_{31}$} (e3\t);
-    \draw[reg] (e2\s) -- node[lab, pos = 0.3] {$\beta_{32}$} (e3\t);
+  % transitions: the full beta (beta_{kj} from eta_j to eta_k)
+  \foreach \j in {1, 2, 3} {
+    \draw[reg] (e\j0) -- node[lab, pos = 0.2] {$\beta_{\j\j}$} (e\j1);
   }
-  % process noise
-  \foreach \t/\x in {1/5.5, 2/11} {
-    \foreach \j/\r in {1/0, 2/-6.6, 3/-13.2} {
-      \node[noise] (z\j\t) at (\x, \r - 1.45) {$\zeta_{\j, \t}$};
-      \draw[reg] (z\j\t) -- (e\j\t);
-      \draw[var] (z\j\t.160) to[out = 160, in = 200]
-        node[lab, left] {$\psi_{\j\j}$} (z\j\t.200);
-    }
+  \draw[reg] (e10) -- node[lab, pos = 0.25] {$\beta_{21}$} (e21);
+  \draw[reg] (e10) -- node[lab, pos = 0.4] {$\beta_{31}$} (e31);
+  \draw[reg] (e20) -- node[lab, pos = 0.25] {$\beta_{32}$} (e31);
+  \draw[reg] (e20) -- node[lab, pos = 0.75] {$\beta_{12}$} (e11);
+  \draw[reg] (e30) -- node[lab, pos = 0.6] {$\beta_{13}$} (e11);
+  \draw[reg] (e30) -- node[lab, pos = 0.75] {$\beta_{23}$} (e21);
+  % process noise at t = 1, with its full covariance matrix
+  \foreach \j/\r in {1/0, 2/-6, 3/-12} {
+    \node[noise] (z\j) at (10.9, \r + 1.0) {$\zeta_{\j, 1}$};
+    \draw[reg] (z\j) -- node[lab, above = 0.5mm] {1} (e\j1);
+    \draw[var] (z\j.30) to[out = 30, in = 75]
+      node[lab, above right] {$\psi_{\j\j}$} (z\j.75);
   }
-  \foreach \r in {0, 1.7, -6.6, -4.9, -13.2, -11.5} {
-    \node[dots] at (13.3, \r) {$\cdots$};
+  \draw[cov] (z1.east) to[out = 0, in = 0, looseness = 0.9]
+    node[lab] {$\psi_{21}$} (z2.east);
+  \draw[cov] (z2.east) to[out = 0, in = 0, looseness = 0.9]
+    node[lab] {$\psi_{32}$} (z3.east);
+  \draw[cov] (z1.north east) .. controls (14.4, 2) and (14.4, -10) ..
+    node[lab] {$\psi_{31}$} (z3.south east);
+  % intercepts alpha at t = 1
+  \node[constant] (one1) at (15.6, -6) {$1$};
+  \draw[var] (one1.0) to[out = 20, in = -20, looseness = 6]
+    node[lab, right] {$0$} (one1.-30);
+  \draw[reg] (one1.north) |- node[lab, pos = 0.3] {$\alpha_{1}$} (e11.east);
+  \draw[reg] (one1) -- node[lab, pos = 0.25] {$\alpha_{2}$} (e21);
+  \draw[reg] (one1.south) |- node[lab, pos = 0.3] {$\alpha_{3}$} (e31.east);
+  \foreach \r in {0, 1.7, -6, -4.3, -12, -10.3} {
+    \node[dots] at (17.6, \r) {$\cdots$};
   }
-  % initial condition
+  % initial condition: means mu0 from the constant, covariance sigma0
+  \node[constant] (one0) at (-2.2, -6) {$1$};
+  \draw[var] (one0.150) to[out = 110, in = 70, looseness = 5]
+    node[lab, above] {$0$} (one0.30);
+  \draw[reg] (one0) -- node[lab, pos = 0.6] {$\mu_{\eta_{1, 0}}$} (e10);
+  \draw[reg] (one0) -- node[lab, pos = 0.6] {$\mu_{\eta_{2, 0}}$} (e20);
+  \draw[reg] (one0) -- node[lab, pos = 0.6] {$\mu_{\eta_{3, 0}}$} (e30);
   \draw[var] (e10.110) to[out = 110, in = 150]
     node[lab, above left] {$\sigma_{11}$} (e10.150);
-  \draw[var] (e20.235) to[out = 235, in = 275]
-    node[lab, below] {$\sigma_{22}$} (e20.275);
+  \draw[var] (e20.250) to[out = 250, in = 290]
+    node[lab, below] {$\sigma_{22}$} (e20.290);
   \draw[var] (e30.210) to[out = 210, in = 250]
     node[lab, below left] {$\sigma_{33}$} (e30.250);
-  \draw[cov] (e10.200) to[out = 200, in = 150, looseness = 1.2]
-    node[lab, left] {$\sigma_{12}$} (e20.150);
-  \draw[cov] (e20.200) to[out = 200, in = 150, looseness = 1.2]
-    node[lab, left] {$\sigma_{23}$} (e30.160);
-  \draw[cov] (e10.west) .. controls (-4.2, 0) and (-4.2, -13.2) ..
-    node[lab] {$\sigma_{13}$} (e30.west);
+  \draw[cov] (e10.west) .. controls (-3.6, 0) and (-3.6, -6) ..
+    node[lab] {$\sigma_{21}$} (e20.120);
+  \draw[cov] (e20.240) .. controls (-3.6, -6) and (-3.6, -12) ..
+    node[lab] {$\sigma_{32}$} (e30.west);
+  \draw[cov] (e10.north west) .. controls (-6, 1) and (-6, -13) ..
+    node[lab] {$\sigma_{31}$} (e30.south west);
   % matrices
-  \node[mat, align = center, below] at (5.5, -15.9) {%
-    $\bm{\eta}_{t} = \left( \eta_{1, t}, \eta_{2, t}, \eta_{3, t}
-      \right)^{\prime}$ (latent), \quad
-    $\mathbf{y}_{t} = \left( Y_{1, t}, Y_{2, t}, Y_{3, t}
-      \right)^{\prime}$ (observed) \\[3mm]
-    $\bm{\beta} = \begin{pmatrix}
-      \beta_{11} & 0 & 0 \\
-      \beta_{21} & \beta_{22} & 0 \\
-      \beta_{31} & \beta_{32} & \beta_{33}
-    \end{pmatrix}$
-    \qquad $\bm{\Lambda} = \begin{pmatrix}
-      1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1
-    \end{pmatrix}$
-    \qquad $\bm{\Psi} = \begin{pmatrix}
-      \psi_{11} & 0 & 0 \\ 0 & \psi_{22} & 0 \\ 0 & 0 & \psi_{33}
-    \end{pmatrix}$
-    \qquad $\bm{\Theta} = \begin{pmatrix}
-      \theta_{11} & 0 & 0 \\ 0 & \theta_{22} & 0 \\ 0 & 0 & \theta_{33}
-    \end{pmatrix}$ \\[3mm]
-    $\bm{\eta}_{0} \sim \mathcal{N} \left( \bm{\mu}_{0},
-      \bm{\Sigma}_{0} \right)$, \quad
-    $\bm{\mu}_{0} = \begin{pmatrix}
-      \mu_{1} \\ \mu_{2} \\ \mu_{3}
-    \end{pmatrix}$, \quad
-    $\bm{\Sigma}_{0} = \begin{pmatrix}
-      \sigma_{11} & \sigma_{12} & \sigma_{13} \\
-      \sigma_{21} & \sigma_{22} & \sigma_{23} \\
-      \sigma_{31} & \sigma_{32} & \sigma_{33}
-    \end{pmatrix}$};
+  % \node[mat, align = center, below] at (4.5, -14.9) {%
+  %   $\boldsymbol{\eta}_{t} = \left( \eta_{1, t}, \eta_{2, t}, \eta_{3, t}
+  %     \right)^{\prime}$ (latent), \quad
+  %   $\boldsymbol{y}_{t} = \left( Y_{1, t}, Y_{2, t}, Y_{3, t}
+  %     \right)^{\prime}$ (observed) \\[3mm]
+  %   $\boldsymbol{\eta}_{t} = \boldsymbol{\alpha}
+  %     + \boldsymbol{\beta} \boldsymbol{\eta}_{t - 1}
+  %     + \boldsymbol{\zeta}_{t}$, \quad
+  %   $\boldsymbol{y}_{t} = \boldsymbol{\Lambda} \boldsymbol{\eta}_{t}
+  %     + \boldsymbol{\varepsilon}_{t}$, \quad
+  %   $\boldsymbol{\Lambda} = \boldsymbol{I}$, \quad
+  %   $\boldsymbol{\Theta}$ diagonal \\[3mm]
+  %   $\boldsymbol{\eta}_{0} \sim \mathcal{N} \left( \boldsymbol{\mu}_{0},
+  %     \boldsymbol{\Sigma}_{0} \right)$};
 \end{tikzpicture}
 \end{document}

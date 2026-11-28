@@ -2,6 +2,10 @@
 #' Latent Variables in the
 #' State Space Model
 #'
+#' Computes the steady-state mean vector for the latent
+#' variables in the state space model.
+#'
+#' @details
 #' The steady-state mean vector
 #' for the latent variables
 #' in the state space model
@@ -11,7 +15,7 @@
 #'   \mathrm{Mean} \left( \boldsymbol{\eta} \right)
 #'   =
 #'   \left(
-#'     \mathbf{I} - \boldsymbol{\beta}
+#'     \boldsymbol{I} - \boldsymbol{\beta}
 #'   \right)^{-1}
 #'   \boldsymbol{\alpha}
 #' }
@@ -22,10 +26,14 @@
 #' \eqn{\boldsymbol{\alpha}}
 #' is a vector of constant values for the dynamic model,
 #' and
-#' \eqn{\mathbf{I}}
+#' \eqn{\boldsymbol{I}}
 #' is an identity matrix.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMFixed references
+#'
+#' @return Returns a numeric vector.
 #'
 #' @inheritParams SimSSMFixed
 #'
@@ -44,7 +52,7 @@
 #'   alpha = alpha
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family State Space Model Functions
 #' @keywords simStateSpace ssm
 #' @export
 SSMMeanEta <- function(beta, alpha) {

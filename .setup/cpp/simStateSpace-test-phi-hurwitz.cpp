@@ -8,23 +8,33 @@
 
 //' Test Hurwitz Stability of a Drift Matrix
 //'
-//' Returns `TRUE` iff the drift matrix \eqn{\boldsymbol{\Phi}}
-//' is Hurwitz-stable,
-//' i.e., all eigenvalues have real parts strictly less than `-eps`.
-//' Setting `eps = 0` enforces the usual strict condition
-//' \eqn{\max \Re\{\lambda_i(\boldsymbol{\Phi})\} < 0}.
-//' A small positive `eps` (e.g., `1e-12`) can be used
-//' to guard against floating-point round-off.
+//' Tests whether a drift matrix is Hurwitz stable.
+//'
+//' @details
+//'   The function returns `TRUE` when
+//'   \deqn{
+//'     \max_{j} \mathrm{Re} \left( \lambda_{j} \right) < - \epsilon
+//'   }
+//'   where \eqn{\lambda_{j}} are the eigenvalues
+//'   of the drift matrix \eqn{\boldsymbol{\Phi}}
+//'   and \eqn{\epsilon} is `eps`.
+//'   Setting `eps = 0` gives the usual strict condition.
+//'   A small positive `eps` (for example, `1e-12`)
+//'   guards against floating-point round-off.
 //'
 //' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @inherit SimSSMLinSDEFixed references
+//'
+//' @return Returns a logical scalar.
 //'
 //' @param phi Numeric matrix.
 //'   The drift matrix (\eqn{\boldsymbol{\Phi}}).
 //' @param eps Nonnegative numeric tolerance (default `0.0`).
-//'   The test checks \eqn{\Re(\lambda_i) < -\text{eps}} for all eigenvalues.
+//'   The test checks that all eigenvalues have real parts below `-eps`.
 //'
 //' @examples
-//' # Unstable example (spectral abscissa >= 0):
+//' # Unstable example (spectral abscissa >= 0) --------------------------------
 //' phi <- matrix(
 //'   data = c(
 //'     0.10, -0.40,
@@ -34,7 +44,7 @@
 //' )
 //' TestPhiHurwitz(phi = phi) # FALSE
 //'
-//' # Stable example (all real parts < 0):
+//' # Stable example (all real parts < 0) --------------------------------------
 //' phi <- matrix(
 //'   data = c(
 //'     -0.50, -0.20,
@@ -45,7 +55,7 @@
 //' TestPhiHurwitz(phi = phi) # TRUE
 //' TestPhiHurwitz(phi = phi, eps = 1e-12) # also TRUE with tolerance
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Test Functions
 //' @keywords simStateSpace test linsde
 //' @export
 // [[Rcpp::export]]

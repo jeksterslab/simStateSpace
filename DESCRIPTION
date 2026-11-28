@@ -23,15 +23,15 @@ Description: Provides a streamlined and user-friendly framework
     particularly when the number of subjects/units (n) exceeds one,
     a scenario commonly encountered in social and behavioral sciences.
     This package was designed to generate data for the simulations
-    performed in Pesigan, Russell, and Chow (2025) <doi:10.1037/met0000779>.    
+    performed in Pesigan, Russell, and Chow (2025) <doi:10.1037/met0000779>.
 URL: https://github.com/jeksterslab/simStateSpace, https://jeksterslab.github.io/simStateSpace/
 BugReports: https://github.com/jeksterslab/simStateSpace/issues
-License: GPL (>= 3)
+License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
 Depends:
-    R (>= 4.1.0)
+    R (>= 4.3.0)
 LinkingTo: 
     Rcpp (>= 1.0.12),
     RcppArmadillo (>= 15.0.2-2)

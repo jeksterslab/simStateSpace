@@ -26,7 +26,7 @@
   par <- lapply(
     X = par,
     FUN = function(i) {
-      if (is.null(i)) {
+      if (is.null(x = i)) {
         list()
       } else if (fixed) {
         list(i)
@@ -47,7 +47,11 @@
     nu = par$nu,
     lambda = par$lambda,
     theta_l = par$theta_l,
-    x = if (type > 0) x else list(),
+    x = if (type > 0) {
+      x
+    } else {
+      list()
+    },
     gamma = par$gamma,
     kappa = par$kappa
   )

@@ -47,7 +47,9 @@ arma::mat AccumulatedCovariance(const arma::mat& a, const arma::mat& q,
   for (int j = 0; j < steps; ++j) {
     out = out + exp_a * out * exp_a.t();
     out = 0.5 * (out + out.t());
-    if (j + 1 < steps) exp_a = exp_a * exp_a;
+    if (j + 1 < steps) {
+      exp_a = exp_a * exp_a;
+    }
   }
 
   return out;
@@ -56,13 +58,19 @@ arma::mat AccumulatedCovariance(const arma::mat& a, const arma::mat& q,
 // A semidefinite lower factor, without adding artificial process noise.
 arma::mat LowerCholPSD(const arma::mat& x, const std::string& name) {
   const arma::mat sym = 0.5 * (x + x.t());
-  if (!sym.is_finite()) Rcpp::stop(name + " must be finite.");
+  if (!sym.is_finite()) {
+    Rcpp::stop(name + " must be finite.");
+  }
   const arma::uword n = sym.n_rows;
   arma::mat out;
-  if (arma::chol(out, sym, "lower")) return out;
+  if (arma::chol(out, sym, "lower")) {
+    return out;
+  }
   const double scale = arma::norm(sym, "inf");
   out.zeros(n, n);
-  if (scale == 0.0) return out;
+  if (scale == 0.0) {
+    return out;
+  }
   const double tol = 100.0 * std::numeric_limits<double>::epsilon() * n * scale;
   arma::vec values;
   arma::mat vectors;
@@ -80,7 +88,9 @@ arma::mat LowerCholPSD(const arma::mat& x, const std::string& name) {
   }
   out = arma::trimatl(r.t());
   for (arma::uword j = 0; j < n; ++j) {
-    if (out(j, j) < 0.0) out.col(j) *= -1.0;
+    if (out(j, j) < 0.0) {
+      out.col(j) *= -1.0;
+    }
   }
   if (arma::norm(out * out.t() - sym, "inf") > 10.0 * tol) {
     Rcpp::stop(name + " factorization residual is too large.");  // # nocov
@@ -126,9 +136,10 @@ arma::mat DerivativeCompanion(const Rcpp::List& phi) {
   for (arma::uword j = 0; j < p; ++j) {
     a.submat(n - q, j * q, n - 1, (j + 1) * q - 1) =
         Rcpp::as<arma::mat>(phi[j]);
-    if (j + 1 < p)
+    if (j + 1 < p) {
       a.submat(j * q, (j + 1) * q, (j + 1) * q - 1, (j + 2) * q - 1) =
           arma::eye(q, q);
+    }
   }
   return a;
 }

@@ -129,7 +129,7 @@ across individuals and over time.
 
 The measurement model is given by
 \deqn{
-    \mathbf{y}_{i, t}
+    \boldsymbol{y}_{i, t}
     =
     \boldsymbol{\nu}
     +
@@ -144,12 +144,12 @@ The measurement model is given by
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
+    \boldsymbol{0},
     \boldsymbol{\Theta}
     \right)
   }
 where
-\eqn{\mathbf{y}_{i, t}},
+\eqn{\boldsymbol{y}_{i, t}},
 \eqn{\boldsymbol{\eta}_{i, t}},
 and
 \eqn{\boldsymbol{\varepsilon}_{i, t}}
@@ -160,7 +160,7 @@ and
 and
 \eqn{\boldsymbol{\Theta}}
 are model parameters.
-\eqn{\mathbf{y}_{i, t}}
+\eqn{\boldsymbol{y}_{i, t}}
 represents a vector of observed random variables,
 \eqn{\boldsymbol{\eta}_{i, t}}
 a vector of latent random variables,
@@ -183,20 +183,20 @@ is given by
     \boldsymbol{\varepsilon}_{i, t}
     =
     \boldsymbol{\Theta}^{\frac{1}{2}}
-    \mathbf{z}_{i, t},
+    \boldsymbol{z}_{i, t},
     \quad
     \mathrm{with}
     \quad
-    \mathbf{z}_{i, t}
+    \boldsymbol{z}_{i, t}
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
-    \mathbf{I}
+    \boldsymbol{0},
+    \boldsymbol{I}
     \right)
   }
 where
-\eqn{\mathbf{z}_{i, t}} is a vector of
+\eqn{\boldsymbol{z}_{i, t}} is a vector of
 independent standard normal random variables and
 \eqn{
     \left( \boldsymbol{\Theta}^{\frac{1}{2}} \right)
@@ -219,7 +219,7 @@ The dynamic structure is given by
     +
     \boldsymbol{\Sigma}^{\frac{1}{2}}
     \mathrm{d}
-    \mathbf{W}_{i, t}
+    \boldsymbol{W}_{i, t}
   }
 where
 \eqn{\boldsymbol{\iota}}
@@ -240,7 +240,7 @@ which represents random fluctuations.
 
 The measurement model is given by
 \deqn{
-    \mathbf{y}_{i, t}
+    \boldsymbol{y}_{i, t}
     =
     \boldsymbol{\nu}
     +
@@ -255,7 +255,7 @@ The measurement model is given by
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
+    \boldsymbol{0},
     \boldsymbol{\Theta}
     \right) .
   }
@@ -273,14 +273,14 @@ The dynamic structure is given by
     \mathrm{d}t
     +
     \boldsymbol{\Gamma}
-    \mathbf{x}_{i, t}
+    \boldsymbol{x}_{i, t}
     +
     \boldsymbol{\Sigma}^{\frac{1}{2}}
     \mathrm{d}
-    \mathbf{W}_{i, t}
+    \boldsymbol{W}_{i, t}
   }
 where
-\eqn{\mathbf{x}_{i, t}} represents a vector of covariates
+\eqn{\boldsymbol{x}_{i, t}} represents a vector of covariates
 at time \eqn{t} and individual \eqn{i},
 and \eqn{\boldsymbol{\Gamma}} the coefficient matrix
 linking the covariates to the latent variables.
@@ -290,7 +290,7 @@ linking the covariates to the latent variables.
 
 The measurement model is given by
 \deqn{
-    \mathbf{y}_{i, t}
+    \boldsymbol{y}_{i, t}
     =
     \boldsymbol{\nu}
     +
@@ -298,7 +298,7 @@ The measurement model is given by
     \boldsymbol{\eta}_{i, t}
     +
     \boldsymbol{\kappa}
-    \mathbf{x}_{i, t}
+    \boldsymbol{x}_{i, t}
     +
     \boldsymbol{\varepsilon}_{i, t},
     \quad
@@ -308,7 +308,7 @@ The measurement model is given by
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
+    \boldsymbol{0},
     \boldsymbol{\Theta}
     \right)
   }
@@ -329,11 +329,11 @@ The dynamic structure is given by
     \mathrm{d}t
     +
     \boldsymbol{\Gamma}
-    \mathbf{x}_{i, t}
+    \boldsymbol{x}_{i, t}
     +
     \boldsymbol{\Sigma}^{\frac{1}{2}}
     \mathrm{d}
-    \mathbf{W}_{i, t} .
+    \boldsymbol{W}_{i, t} .
   }
 }
 
@@ -359,24 +359,24 @@ are given by
       =
       \boldsymbol{\Phi}^{-1}
       \left(
-        \boldsymbol{\beta} - \mathbf{I}_{p}
+        \boldsymbol{\beta} - \boldsymbol{I}_{p}
       \right)
       \boldsymbol{\iota}
   }
 
 \deqn{
-      \mathrm{vec}
+      \operatorname{vec}
       \left(
         \boldsymbol{\Psi}_{\Delta t_{{l_{i}}}}
       \right)
       =
       \left[
         \left(
-          \boldsymbol{\Phi} \otimes \mathbf{I}_{p}
+          \boldsymbol{\Phi} \otimes \boldsymbol{I}_{p}
         \right)
         +
         \left(
-          \mathbf{I}_{p} \otimes \boldsymbol{\Phi}
+          \boldsymbol{I}_{p} \otimes \boldsymbol{\Phi}
         \right)
       \right]
       \left[
@@ -384,19 +384,19 @@ are given by
         \left(
           \left[
             \left(
-              \boldsymbol{\Phi} \otimes \mathbf{I}_{p}
+              \boldsymbol{\Phi} \otimes \boldsymbol{I}_{p}
             \right)
             +
             \left(
-              \mathbf{I}_{p} \otimes \boldsymbol{\Phi}
+              \boldsymbol{I}_{p} \otimes \boldsymbol{\Phi}
             \right)
           \right]
           \Delta t
         \right)
         -
-        \mathbf{I}_{p \times p}
+        \boldsymbol{I}_{p \times p}
       \right]
-      \mathrm{vec}
+      \operatorname{vec}
       \left(
         \boldsymbol{\Sigma}
       \right)
@@ -406,7 +406,7 @@ where \eqn{p} is the number of latent variables and
 }
 }
 \examples{
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 set.seed(42)
 ## number of individuals
 n <- 5
@@ -459,7 +459,7 @@ x <- lapply(
 gamma <- diag(x = 0.10, nrow = p, ncol = j)
 kappa <- diag(x = 0.10, nrow = k, ncol = j)
 
-# Type 0
+# Type 0 --------------------------------------------------------------------
 ssm <- SimSSMLinSDEFixed(
   n = n,
   time = time,
@@ -477,7 +477,7 @@ ssm <- SimSSMLinSDEFixed(
 
 plot(ssm)
 
-# Type 1
+# Type 1 --------------------------------------------------------------------
 ssm <- SimSSMLinSDEFixed(
   n = n,
   time = time,
@@ -497,7 +497,7 @@ ssm <- SimSSMLinSDEFixed(
 
 plot(ssm)
 
-# Type 2
+# Type 2 --------------------------------------------------------------------
 ssm <- SimSSMLinSDEFixed(
   n = n,
   time = time,
@@ -540,8 +540,7 @@ Cambridge University Press.
 \doi{10.1017/cbo9781107049994}
 }
 \seealso{
-Other Simulation of State Space Models Data Functions:
-\code{\link[=CompanionMat]{CompanionMat()}},
+Other Linear Stochastic Differential Equation Model Functions:
 \code{\link[=ExpMat]{ExpMat()}},
 \code{\link[=LinSDECovDeltaT]{LinSDECovDeltaT()}},
 \code{\link[=LinSDECovEta]{LinSDECovEta()}},
@@ -552,45 +551,15 @@ Other Simulation of State Space Models Data Functions:
 \code{\link[=LinSDEMeanY]{LinSDEMeanY()}},
 \code{\link[=LogMat]{LogMat()}},
 \code{\link[=ProjectToHurwitz]{ProjectToHurwitz()}},
-\code{\link[=ProjectToStability]{ProjectToStability()}},
-\code{\link[=SSMCovEta]{SSMCovEta()}},
-\code{\link[=SSMCovY]{SSMCovY()}},
-\code{\link[=SSMInterceptEta]{SSMInterceptEta()}},
-\code{\link[=SSMInterceptY]{SSMInterceptY()}},
-\code{\link[=SSMMeanEta]{SSMMeanEta()}},
-\code{\link[=SSMMeanY]{SSMMeanY()}},
-\code{\link[=SimAlphaN]{SimAlphaN()}},
-\code{\link[=SimBetaN]{SimBetaN()}},
-\code{\link[=SimBetaN2]{SimBetaN2()}},
-\code{\link[=SimBetaNCovariate]{SimBetaNCovariate()}},
-\code{\link[=SimCovDiagN]{SimCovDiagN()}},
-\code{\link[=SimCovN]{SimCovN()}},
-\code{\link[=SimIotaN]{SimIotaN()}},
-\code{\link[=SimMVN]{SimMVN()}},
-\code{\link[=SimMuN]{SimMuN()}},
-\code{\link[=SimNuN]{SimNuN()}},
 \code{\link[=SimPhiN]{SimPhiN()}},
 \code{\link[=SimPhiN2]{SimPhiN2()}},
 \code{\link[=SimPhiNCovariate]{SimPhiNCovariate()}},
-\code{\link[=SimSSMFixed]{SimSSMFixed()}},
-\code{\link[=SimSSMIVary]{SimSSMIVary()}},
-\code{\link[=SimSSMLinGrowth]{SimSSMLinGrowth()}},
-\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}},
-\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}},
-\code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}},
-\code{\link[=SimSSMOUIVary]{SimSSMOUIVary()}},
-\code{\link[=SimSSMVARFixed]{SimSSMVARFixed()}},
-\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}},
-\code{\link[=SpectralRadius]{SpectralRadius()}},
-\code{\link[=TestPhi]{TestPhi()}},
-\code{\link[=TestPhiHurwitz]{TestPhiHurwitz()}},
-\code{\link[=TestStability]{TestStability()}},
-\code{\link[=TestStationarity]{TestStationarity()}}
+\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Simulation of State Space Models Data Functions}
+\concept{Linear Stochastic Differential Equation Model Functions}
 \keyword{linsde}
 \keyword{sim}
 \keyword{simStateSpace}

@@ -1,5 +1,7 @@
-name: rhub (additional CRAN checks - 04)
+name: rhub 4 (compilers)
 
+# Current compilers and build options, and help-page HTML (vnu). Runs at every
+# PUB, for review: a failure does not fail the run.
 on:
   workflow_run:
     workflows: [ "Source Code" ]
@@ -11,6 +13,9 @@ on:
         description: "Run in the latest image and packages, not the lock's"
         type: boolean
         default: false
+
+permissions:
+  contents: read
 
 jobs:
   # the image and packages of the release (.setup/scripts/rproject.lock);
@@ -37,6 +42,7 @@ jobs:
 
   check:
     needs: image
+    continue-on-error: true
     runs-on: ubuntu-latest
     env:
       RPROJECT_SNAPSHOT: ${{ needs.image.outputs.snapshot }}
@@ -46,12 +52,18 @@ jobs:
       fail-fast: false
       matrix:
         container:
+          - name: gcc16
+            image: ghcr.io/r-hub/containers/gcc16:latest
+          - name: clang23
+            image: ghcr.io/r-hub/containers/clang23:latest
+          - name: debian-clang
+            image: ghcr.io/r-hub/containers/debian-clang:latest
+          - name: lto
+            image: ghcr.io/r-hub/containers/lto:latest
           - name: nold
             image: ghcr.io/r-hub/containers/nold:latest
-          - name: noremap
-            image: ghcr.io/r-hub/containers/noremap:latest
-          - name: nosuggests
-            image: ghcr.io/r-hub/containers/nosuggests:latest
+          - name: vnu
+            image: ghcr.io/r-hub/containers/vnu:latest
     name: ${{ matrix.container.name }}
     container:
       image: ${{ matrix.container.image }}
@@ -80,6 +92,18 @@ jobs:
             )
             message("Packages from ", repo)
           }
+
+      - name: Build packages from source outside Ubuntu
+        shell: bash
+        run: |
+          # P3M's binaries for other distributions (fedora-44) need libraries
+          # that r-hub's R builds lack (libRlapack.so, libopenblasp.so.0)
+          if [ -f /etc/os-release ]; then
+            . /etc/os-release
+            if [ "${ID:-}" != "ubuntu" ]; then
+              echo "PKG_PLATFORMS=source" >> "$GITHUB_ENV"
+            fi
+          fi
 
       - name: Install dependencies
         run: |

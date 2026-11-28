@@ -14,7 +14,7 @@
 #'
 #'   The measurement model is given by
 #'   \deqn{
-#'     \mathbf{y}_{i, t}
+#'     \boldsymbol{y}_{i, t}
 #'     =
 #'     \boldsymbol{\nu}
 #'     +
@@ -29,12 +29,12 @@
 #'     \sim
 #'     \mathcal{N}
 #'     \left(
-#'     \mathbf{0},
+#'     \boldsymbol{0},
 #'     \boldsymbol{\Theta}
 #'     \right)
 #'   }
 #'   where
-#'   \eqn{\mathbf{y}_{i, t}},
+#'   \eqn{\boldsymbol{y}_{i, t}},
 #'   \eqn{\boldsymbol{\eta}_{i, t}},
 #'   and
 #'   \eqn{\boldsymbol{\varepsilon}_{i, t}}
@@ -45,7 +45,7 @@
 #'   and
 #'   \eqn{\boldsymbol{\Theta}}
 #'   are model parameters.
-#'   \eqn{\mathbf{y}_{i, t}}
+#'   \eqn{\boldsymbol{y}_{i, t}}
 #'   represents a vector of observed random variables,
 #'   \eqn{\boldsymbol{\eta}_{i, t}}
 #'   a vector of latent random variables,
@@ -68,20 +68,20 @@
 #'     \boldsymbol{\varepsilon}_{i, t}
 #'     =
 #'     \boldsymbol{\Theta}^{\frac{1}{2}}
-#'     \mathbf{z}_{i, t},
+#'     \boldsymbol{z}_{i, t},
 #'     \quad
 #'     \mathrm{with}
 #'     \quad
-#'     \mathbf{z}_{i, t}
+#'     \boldsymbol{z}_{i, t}
 #'     \sim
 #'     \mathcal{N}
 #'     \left(
-#'     \mathbf{0},
-#'     \mathbf{I}
+#'     \boldsymbol{0},
+#'     \boldsymbol{I}
 #'     \right)
 #'   }
 #'   where
-#'   \eqn{\mathbf{z}_{i, t}} is a vector of
+#'   \eqn{\boldsymbol{z}_{i, t}} is a vector of
 #'   independent standard normal random variables and
 #'   \eqn{
 #'     \left( \boldsymbol{\Theta}^{\frac{1}{2}} \right)
@@ -104,7 +104,7 @@
 #'     +
 #'     \boldsymbol{\Sigma}^{\frac{1}{2}}
 #'     \mathrm{d}
-#'     \mathbf{W}_{i, t}
+#'     \boldsymbol{W}_{i, t}
 #'   }
 #'   where
 #'   \eqn{\boldsymbol{\mu}}
@@ -123,7 +123,7 @@
 #'
 #'   The measurement model is given by
 #'   \deqn{
-#'     \mathbf{y}_{i, t}
+#'     \boldsymbol{y}_{i, t}
 #'     =
 #'     \boldsymbol{\nu}
 #'     +
@@ -138,7 +138,7 @@
 #'     \sim
 #'     \mathcal{N}
 #'     \left(
-#'     \mathbf{0},
+#'     \boldsymbol{0},
 #'     \boldsymbol{\Theta}
 #'     \right) .
 #'   }
@@ -156,14 +156,14 @@
 #'     \mathrm{d}t
 #'     +
 #'     \boldsymbol{\Gamma}
-#'     \mathbf{x}_{i, t}
+#'     \boldsymbol{x}_{i, t}
 #'     +
 #'     \boldsymbol{\Sigma}^{\frac{1}{2}}
 #'     \mathrm{d}
-#'     \mathbf{W}_{i, t}
+#'     \boldsymbol{W}_{i, t}
 #'   }
 #'   where
-#'   \eqn{\mathbf{x}_{i, t}} represents a vector of covariates
+#'   \eqn{\boldsymbol{x}_{i, t}} represents a vector of covariates
 #'   at time \eqn{t} and individual \eqn{i},
 #'   and \eqn{\boldsymbol{\Gamma}} the coefficient matrix
 #'   linking the covariates to the latent variables.
@@ -172,7 +172,7 @@
 #'
 #'   The measurement model is given by
 #'   \deqn{
-#'     \mathbf{y}_{i, t}
+#'     \boldsymbol{y}_{i, t}
 #'     =
 #'     \boldsymbol{\nu}
 #'     +
@@ -180,7 +180,7 @@
 #'     \boldsymbol{\eta}_{i, t}
 #'     +
 #'     \boldsymbol{\kappa}
-#'     \mathbf{x}_{i, t}
+#'     \boldsymbol{x}_{i, t}
 #'     +
 #'     \boldsymbol{\varepsilon}_{i, t},
 #'     \quad
@@ -190,7 +190,7 @@
 #'     \sim
 #'     \mathcal{N}
 #'     \left(
-#'     \mathbf{0},
+#'     \boldsymbol{0},
 #'     \boldsymbol{\Theta}
 #'     \right)
 #'   }
@@ -211,11 +211,11 @@
 #'     \mathrm{d}t
 #'     +
 #'     \boldsymbol{\Gamma}
-#'     \mathbf{x}_{i, t}
+#'     \boldsymbol{x}_{i, t}
 #'     +
 #'     \boldsymbol{\Sigma}^{\frac{1}{2}}
 #'     \mathrm{d}
-#'     \mathbf{W}_{i, t} .
+#'     \boldsymbol{W}_{i, t} .
 #'   }
 #'
 #' ## The OU model as a linear stochastic differential equation model
@@ -237,7 +237,7 @@
 #'     +
 #'     \boldsymbol{\Sigma}^{\frac{1}{2}}
 #'     \mathrm{d}
-#'     \mathbf{W}_{i, t}
+#'     \boldsymbol{W}_{i, t}
 #'   }
 #'   where
 #'   \eqn{\boldsymbol{\mu} = - \boldsymbol{\Phi}^{-1} \boldsymbol{\iota}}
@@ -267,14 +267,14 @@
 #'   Oravecz, Z., Tuerlinckx, F., & Vandekerckhove, J. (2011).
 #'   A hierarchical latent stochastic differential equation model
 #'   for affective dynamics.
-#'   Psychological Methods,
-#'   16 (4), 468-490.
+#'   *Psychological Methods*,
+#'   16(4), 468-490.
 #'   \doi{10.1037/a0024375}
 #'
 #'   Uhlenbeck, G. E., & Ornstein, L. S. (1930).
-#'   On the theory of the brownian motion.
-#'   Physical Review,
-#'   36 (5), 823-841.
+#'   On the theory of the Brownian motion.
+#'   *Physical Review*,
+#'   36(5), 823-841.
 #'   \doi{10.1103/physrev.36.823}
 #'
 #' @author Ivan Jacob Agaloos Pesigan
@@ -293,7 +293,7 @@
 #' @inherit SimSSMFixed return
 #'
 #' @examples
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' set.seed(42)
 #' ## number of individuals
 #' n <- 5
@@ -346,7 +346,7 @@
 #' gamma <- diag(x = 0.10, nrow = p, ncol = j)
 #' kappa <- diag(x = 0.10, nrow = k, ncol = j)
 #'
-#' # Type 0
+#' # Type 0 --------------------------------------------------------------------
 #' ssm <- SimSSMOUFixed(
 #'   n = n,
 #'   time = time,
@@ -364,7 +364,7 @@
 #'
 #' plot(ssm)
 #'
-#' # Type 1
+#' # Type 1 --------------------------------------------------------------------
 #' ssm <- SimSSMOUFixed(
 #'   n = n,
 #'   time = time,
@@ -384,7 +384,7 @@
 #'
 #' plot(ssm)
 #'
-#' # Type 2
+#' # Type 2 --------------------------------------------------------------------
 #' ssm <- SimSSMOUFixed(
 #'   n = n,
 #'   time = time,
@@ -405,7 +405,7 @@
 #'
 #' plot(ssm)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Ornstein-Uhlenbeck Model Functions
 #' @keywords simStateSpace sim ou
 #' @export
 SimSSMOUFixed <- function(n, time, delta_t = 1.0,

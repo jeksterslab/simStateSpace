@@ -1,5 +1,7 @@
-name: rhub (etc)
+name: rhub 3 (numerics)
 
+# Results under other linear algebra libraries. Runs at every PUB, for review: a
+# failure does not fail the run.
 on:
   workflow_run:
     workflows: [ "Source Code" ]
@@ -11,6 +13,9 @@ on:
         description: "Run in the latest image and packages, not the lock's"
         type: boolean
         default: false
+
+permissions:
+  contents: read
 
 jobs:
   # the image and packages of the release (.setup/scripts/rproject.lock);
@@ -37,6 +42,7 @@ jobs:
 
   check:
     needs: image
+    continue-on-error: true
     runs-on: ubuntu-latest
     env:
       RPROJECT_SNAPSHOT: ${{ needs.image.outputs.snapshot }}
@@ -46,16 +52,12 @@ jobs:
       fail-fast: false
       matrix:
         container:
-          - name: rhel7
-            image: ghcr.io/r-hub/containers/rhel7:latest
-          - name: rhel8
-            image: ghcr.io/r-hub/containers/rhel8:latest
-          - name: rhel9
-            image: ghcr.io/r-hub/containers/rhel9:latest
-          - name: s390x
-            image: ghcr.io/r-hub/containers/s390x:latest
-          - name: centos7
-            image: ghcr.io/r-hub/containers/centos7:latest
+          - name: atlas
+            image: ghcr.io/r-hub/containers/atlas:latest
+          - name: mkl
+            image: ghcr.io/r-hub/containers/mkl:latest
+          - name: blis
+            image: ghcr.io/r-hub/containers/blis:latest
     name: ${{ matrix.container.name }}
     container:
       image: ${{ matrix.container.image }}
@@ -84,6 +86,18 @@ jobs:
             )
             message("Packages from ", repo)
           }
+
+      - name: Build packages from source outside Ubuntu
+        shell: bash
+        run: |
+          # P3M's binaries for other distributions (fedora-44) need libraries
+          # that r-hub's R builds lack (libRlapack.so, libopenblasp.so.0)
+          if [ -f /etc/os-release ]; then
+            . /etc/os-release
+            if [ "${ID:-}" != "ubuntu" ]; then
+              echo "PKG_PLATFORMS=source" >> "$GITHUB_ENV"
+            fi
+          fi
 
       - name: Install dependencies
         run: |

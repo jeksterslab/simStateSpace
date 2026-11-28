@@ -73,7 +73,9 @@ arma::mat AccumulatedCovariance(const arma::mat& a, const arma::mat& q,
   for (int j = 0; j < steps; ++j) {
     out = out + exp_a * out * exp_a.t();
     out = 0.5 * (out + out.t());
-    if (j + 1 < steps) exp_a = exp_a * exp_a;
+    if (j + 1 < steps) {
+      exp_a = exp_a * exp_a;
+    }
   }
 
   return out;
@@ -82,13 +84,19 @@ arma::mat AccumulatedCovariance(const arma::mat& a, const arma::mat& q,
 // A semidefinite lower factor, without adding artificial process noise.
 arma::mat LowerCholPSD(const arma::mat& x, const std::string& name) {
   const arma::mat sym = 0.5 * (x + x.t());
-  if (!sym.is_finite()) Rcpp::stop(name + " must be finite.");
+  if (!sym.is_finite()) {
+    Rcpp::stop(name + " must be finite.");
+  }
   const arma::uword n = sym.n_rows;
   arma::mat out;
-  if (arma::chol(out, sym, "lower")) return out;
+  if (arma::chol(out, sym, "lower")) {
+    return out;
+  }
   const double scale = arma::norm(sym, "inf");
   out.zeros(n, n);
-  if (scale == 0.0) return out;
+  if (scale == 0.0) {
+    return out;
+  }
   const double tol = 100.0 * std::numeric_limits<double>::epsilon() * n * scale;
   arma::vec values;
   arma::mat vectors;
@@ -106,7 +114,9 @@ arma::mat LowerCholPSD(const arma::mat& x, const std::string& name) {
   }
   out = arma::trimatl(r.t());
   for (arma::uword j = 0; j < n; ++j) {
-    if (out(j, j) < 0.0) out.col(j) *= -1.0;
+    if (out(j, j) < 0.0) {
+      out.col(j) *= -1.0;
+    }
   }
   if (arma::norm(out * out.t() - sym, "inf") > 10.0 * tol) {
     Rcpp::stop(name + " factorization residual is too large.");  // # nocov
@@ -152,9 +162,10 @@ arma::mat DerivativeCompanion(const Rcpp::List& phi) {
   for (arma::uword j = 0; j < p; ++j) {
     a.submat(n - q, j * q, n - 1, (j + 1) * q - 1) =
         Rcpp::as<arma::mat>(phi[j]);
-    if (j + 1 < p)
+    if (j + 1 < p) {
       a.submat(j * q, (j + 1) * q, (j + 1) * q - 1, (j + 2) * q - 1) =
           arma::eye(q, q);
+    }
   }
   return a;
 }
@@ -285,6 +296,8 @@ Rcpp::List SSM2LinSDE(const arma::vec& alpha, const arma::mat& beta,
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMLinSDEFixed references
+//'
 //' @param x A square numeric matrix.
 //'
 //' @return
@@ -306,7 +319,7 @@ Rcpp::List SSM2LinSDE(const arma::vec& alpha, const arma::mat& beta,
 //' a <- LogMat(x = b)
 //' a
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Linear Stochastic Differential Equation Model Functions
 //' @keywords simStateSpace linsde
 //' @export
 // [[Rcpp::export]]
@@ -356,7 +369,9 @@ Rcpp::List LinSDE2SSMSets(const arma::uword n, const Rcpp::List& iota,
   for (arma::uword s = 0; s < m; ++s) {
     const arma::mat phi_s = phi[s % phi.size()];
     arma::vec iota_s = Rcpp::as<arma::vec>(iota[s % iota.size()]);
-    if (ou && !iota_s.is_zero()) iota_s = -phi_s * iota_s;
+    if (ou && !iota_s.is_zero()) {
+      iota_s = -phi_s * iota_s;
+    }
     arma::vec alpha_s;
     arma::mat beta_s, psi_l_s;
     DiscretizeLinSDE(iota_s, phi_s,
@@ -459,6 +474,10 @@ Rcpp::NumericVector LinSDEMeanY(const arma::vec& nu, const arma::mat& lambda,
 //' Computes the real-valued principal matrix logarithm of a square numeric
 //' matrix using the Armadillo linear algebra library.
 //'
+//' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @inherit SimSSMLinSDEFixed references
+//'
 //' @param x A square numeric matrix.
 //' @param tol A positive numeric scalar giving the tolerance used to determine
 //'   whether the imaginary component of the matrix logarithm is negligible.
@@ -483,7 +502,7 @@ Rcpp::NumericVector LinSDEMeanY(const arma::vec& nu, const arma::mat& lambda,
 //' a <- LogMat(x = b)
 //' a
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Linear Stochastic Differential Equation Model Functions
 //' @keywords simStateSpace linsde
 //' @export
 // [[Rcpp::export]]
@@ -535,6 +554,8 @@ arma::mat LogMat(const arma::mat& x, const double tol = 1e-10) {
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMLinSDEFixed references
+//'
 //' @param x Numeric square matrix.
 //' @param margin Positive numeric.
 //'   Target buffer inside the Hurwitz region;
@@ -546,7 +567,7 @@ arma::mat LogMat(const arma::mat& x, const double tol = 1e-10) {
 //'   shifted if necessary to satisfy the Hurwitz stability constraint.
 //'
 //' @examples
-//' # Unstable (spectral abscissa >= 0):
+//' # Unstable (spectral abscissa >= 0) ----------------------------------------
 //' x <- matrix(
 //'   data = c(
 //'     0.10, -0.40,
@@ -557,7 +578,7 @@ arma::mat LogMat(const arma::mat& x, const double tol = 1e-10) {
 //' SpectralAbscissa(x = x) # >= 0
 //' SpectralAbscissa(x = ProjectToHurwitz(x = x)) # <= -1e-3 (default margin)
 //'
-//' # Already Hurwitz-stable is returned unchanged up to numerics:
+//' # Already Hurwitz-stable is returned unchanged up to numerics --------------
 //' x <- matrix(
 //'   data = c(
 //'     -0.50, -0.20,
@@ -568,7 +589,7 @@ arma::mat LogMat(const arma::mat& x, const double tol = 1e-10) {
 //' SpectralAbscissa(x = x) # < 0
 //' identical(ProjectToHurwitz(x = x), x)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Linear Stochastic Differential Equation Model Functions
 //' @keywords simStateSpace stability linsde
 //' @export
 // [[Rcpp::export]]
@@ -606,6 +627,8 @@ arma::mat ProjectToHurwitz(const arma::mat& x, const double margin = 1e-3) {
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMFixed references
+//'
 //' @param x Numeric square matrix.
 //' @param margin Double in \eqn{(0, 1)}.
 //'   Target upper bound for the spectral
@@ -619,7 +642,7 @@ arma::mat ProjectToHurwitz(const arma::mat& x, const double margin = 1e-3) {
 //'   scaled if necessary to satisfy the stability constraint.
 //'
 //' @examples
-//' # Matrix with eigenvalues greater than 1
+//' # Matrix with eigenvalues greater than 1 -----------------------------------
 //' x <- matrix(
 //'   data = c(
 //'     1.2, 0.3,
@@ -630,7 +653,7 @@ arma::mat ProjectToHurwitz(const arma::mat& x, const double margin = 1e-3) {
 //' SpectralRadius(x = x) # > 1
 //' SpectralRadius(x = ProjectToStability(x = x))  # < 1
 //'
-//' # Matrix already stable is returned unchanged
+//' # Matrix already stable is returned unchanged ------------------------------
 //' x <- matrix(
 //'   data = c(
 //'     0.5, 0.3,
@@ -640,14 +663,16 @@ arma::mat ProjectToHurwitz(const arma::mat& x, const double margin = 1e-3) {
 //' )
 //' identical(ProjectToStability(x = x), x)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family State Space Model Functions
 //' @keywords simStateSpace stability ssm
 //' @export
 // [[Rcpp::export]]
 arma::mat ProjectToStability(const arma::mat& x, const double margin = 0.98,
                              const double tol = 1e-12) {
   double rho = SpectralRadius(x);
-  if (rho < margin) return x;
+  if (rho < margin) {
+    return x;
+  }
   double c = margin / (rho + tol);
   return c * x;
 }
@@ -663,21 +688,29 @@ inline bool in_bounds_element(double x, double lb, double ub, bool has_lb,
                               bool has_ub) {
   // Treat non-finite bounds (NA/NaN/Inf) as "no bound" on that side
   bool lb_ok = true, ub_ok = true;
-  if (has_lb && std::isfinite(lb)) lb_ok = (x >= lb);
-  if (has_ub && std::isfinite(ub)) ub_ok = (x <= ub);
+  if (has_lb && std::isfinite(lb)) {
+    lb_ok = (x >= lb);
+  }
+  if (has_ub && std::isfinite(ub)) {
+    ub_ok = (x <= ub);
+  }
   return lb_ok && ub_ok;
 }
 
 inline bool matrix_in_bounds(const arma::mat& x, const arma::mat* lb_ptr,
                              const arma::mat* ub_ptr, bool has_lb,
                              bool has_ub) {
-  if (!has_lb && !has_ub) return true;  // nothing to check
+  if (!has_lb && !has_ub) {
+    return true;  // nothing to check
+  }
   const arma::uword nr = x.n_rows, nc = x.n_cols;
   for (arma::uword i = 0; i < nr; ++i) {
     for (arma::uword j = 0; j < nc; ++j) {
       double lb = has_lb ? (*lb_ptr)(i, j) : NA_REAL;
       double ub = has_ub ? (*ub_ptr)(i, j) : NA_REAL;
-      if (!in_bounds_element(x(i, j), lb, ub, has_lb, has_ub)) return false;
+      if (!in_bounds_element(x(i, j), lb, ub, has_lb, has_ub)) {
+        return false;
+      }
     }
   }
   return true;
@@ -701,6 +734,8 @@ inline bool matrix_in_bounds(const arma::mat& x, const arma::mat* lb_ptr,
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMFixed references
+//'
 //' @param n Positive integer.
 //'   Number of replications.
 //' @param beta Numeric matrix.
@@ -708,7 +743,7 @@ inline bool matrix_in_bounds(const arma::mat& x, const arma::mat* lb_ptr,
 //' @param vcov_beta_vec_l Numeric matrix.
 //'   Cholesky factorization (`t(chol(vcov_beta_vec))`)
 //'   of the sampling variance-covariance matrix of
-//'   \eqn{\mathrm{vec} \left( \boldsymbol{\beta} \right)}.
+//'   \eqn{\operatorname{vec} \left( \boldsymbol{\beta} \right)}.
 //' @param margin Double in \eqn{(0, 1)}.
 //'   Target upper bound for the spectral radius
 //'   (default = 0.98).
@@ -730,7 +765,7 @@ inline bool matrix_in_bounds(const arma::mat& x, const arma::mat* lb_ptr,
 //' vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
 //' SimBetaN2(n = n, beta = beta, vcov_beta_vec_l = vcov_beta_vec_l)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family State Space Model Functions
 //' @keywords simStateSpace ssm
 //' @export
 // [[Rcpp::export]]
@@ -766,18 +801,20 @@ Rcpp::List SimBetaN2(const arma::uword& n, const arma::mat& beta,
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMFixed references
+//'
 //' @param n Positive integer.
 //'   Number of replications.
 //' @param beta0 Numeric matrix.
 //'   Baseline transition matrix \eqn{\boldsymbol{\beta}_0}
-//'   corresponding to \eqn{\mathbf{x} = \mathbf{0}}.
+//'   corresponding to \eqn{\boldsymbol{x} = \boldsymbol{0}}.
 //' @param vcov_beta_vec_l Numeric matrix.
 //'   Cholesky factorization (`t(chol(vcov_beta_vec))`)
 //'   of the sampling variance-covariance matrix of
-//'   \eqn{\mathrm{vec} \left( \boldsymbol{\beta} \right)}.
+//'   \eqn{\operatorname{vec} \left( \boldsymbol{\beta} \right)}.
 //' @param beta1 Numeric matrix.
-//'   Matrix of covariate effects mapping \eqn{\mathbf{x}} to
-//'   \eqn{\mathrm{vec}(\boldsymbol{\beta})}.
+//'   Matrix of covariate effects mapping \eqn{\boldsymbol{x}} to
+//'   \eqn{\operatorname{vec}(\boldsymbol{\beta})}.
 //' @param x List of numeric vectors.
 //'   Covariate values.
 //' @param margin Numeric scalar specifying the stationarity threshold.
@@ -802,7 +839,7 @@ Rcpp::List SimBetaN2(const arma::uword& n, const arma::mat& beta,
 //'   nrow = 3
 //' )
 //' vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
-//' # One scalar covariate per replication
+//' # One scalar covariate per replication -------------------------------------
 //' beta1 <- matrix(data = 0, nrow = 9, ncol = 1)
 //' beta1[1, 1] <- 0.10  # x shifts beta[1,1]
 //' x <- list(c(0), c(1), c(-1), c(0.5), c(2))
@@ -815,7 +852,7 @@ Rcpp::List SimBetaN2(const arma::uword& n, const arma::mat& beta,
 //'   x = x
 //' )
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family State Space Model Functions
 //' @keywords simStateSpace ssm
 //' @export
 // [[Rcpp::export]]
@@ -838,8 +875,9 @@ Rcpp::List SimBetaNCovariate(
 
   if (has_lb) {
     lb = Rcpp::as<arma::mat>(beta_lbound);
-    if (lb.n_rows != nr || lb.n_cols != nc)
+    if (lb.n_rows != nr || lb.n_cols != nc) {
       Rcpp::stop("beta_lbound dims must match beta0.");
+    }
     // Build mask: 1 where finite lower bound exists
     for (arma::uword i = 0; i < nr; ++i) {
       for (arma::uword j = 0; j < nc; ++j) {
@@ -853,8 +891,9 @@ Rcpp::List SimBetaNCovariate(
 
   if (has_ub) {
     ub = Rcpp::as<arma::mat>(beta_ubound);
-    if (ub.n_rows != nr || ub.n_cols != nc)
+    if (ub.n_rows != nr || ub.n_cols != nc) {
       Rcpp::stop("beta_ubound dims must match beta0.");
+    }
     // Build mask: 1 where finite upper bound exists
     for (arma::uword i = 0; i < nr; ++i) {
       for (arma::uword j = 0; j < nc; ++j) {
@@ -868,7 +907,9 @@ Rcpp::List SimBetaNCovariate(
 
   // Vectorized bounds check with masks; quick-reject
   auto bounds_ok = [&](const arma::mat& x) -> bool {
-    if (!bound) return true;
+    if (!bound) {
+      return true;
+    }
     arma::umat low_violate = (x < lb) % has_lb_el;
     arma::umat high_violate = (x > ub) % has_ub_el;
     return !(arma::any(arma::vectorise(low_violate)) ||
@@ -894,9 +935,13 @@ Rcpp::List SimBetaNCovariate(
       beta_vec_i = beta_vec + (beta1 * x_i) + (vcov_beta_vec_l * z);
       beta_i = arma::reshape(beta_vec_i, nr, nc);
 
-      if (!bounds_ok(beta_i)) continue;
+      if (!bounds_ok(beta_i)) {
+        continue;
+      }
 
-      if (!TestStationarity(beta_i, margin)) continue;
+      if (!TestStationarity(beta_i, margin)) {
+        continue;
+      }
 
       out[i] = beta_i;
       break;
@@ -920,6 +965,8 @@ Rcpp::List SimBetaNCovariate(
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMFixed references
+//'
 //' @param n Positive integer.
 //'   Number of replications.
 //' @param beta Numeric matrix.
@@ -927,7 +974,7 @@ Rcpp::List SimBetaNCovariate(
 //' @param vcov_beta_vec_l Numeric matrix.
 //'   Cholesky factorization (`t(chol(vcov_beta_vec))`)
 //'   of the sampling variance-covariance matrix of
-//'   \eqn{\mathrm{vec} \left( \boldsymbol{\beta} \right)}.
+//'   \eqn{\operatorname{vec} \left( \boldsymbol{\beta} \right)}.
 //' @param margin Numeric scalar specifying the stationarity threshold.
 //'   Values less than 1 indicate stricter stationarity criteria.
 //' @param beta_lbound Optional numeric matrix of same dim as `beta`.
@@ -952,7 +999,7 @@ Rcpp::List SimBetaNCovariate(
 //' vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
 //' SimBetaN(n = n, beta = beta, vcov_beta_vec_l = vcov_beta_vec_l)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family State Space Model Functions
 //' @keywords simStateSpace ssm
 //' @export
 // [[Rcpp::export]]
@@ -974,8 +1021,9 @@ Rcpp::List SimBetaN(
 
   if (has_lb) {
     lb = Rcpp::as<arma::mat>(beta_lbound);
-    if (lb.n_rows != nr || lb.n_cols != nc)
+    if (lb.n_rows != nr || lb.n_cols != nc) {
       Rcpp::stop("beta_lbound dims must match beta.");
+    }
     // Build mask: 1 where finite lower bound exists
     for (arma::uword i = 0; i < nr; ++i) {
       for (arma::uword j = 0; j < nc; ++j) {
@@ -989,8 +1037,9 @@ Rcpp::List SimBetaN(
 
   if (has_ub) {
     ub = Rcpp::as<arma::mat>(beta_ubound);
-    if (ub.n_rows != nr || ub.n_cols != nc)
+    if (ub.n_rows != nr || ub.n_cols != nc) {
       Rcpp::stop("beta_ubound dims must match beta.");
+    }
     // Build mask: 1 where finite upper bound exists
     for (arma::uword i = 0; i < nr; ++i) {
       for (arma::uword j = 0; j < nc; ++j) {
@@ -1004,7 +1053,9 @@ Rcpp::List SimBetaN(
 
   // Vectorized bounds check with masks; quick-reject
   auto bounds_ok = [&](const arma::mat& x) -> bool {
-    if (!bound) return true;
+    if (!bound) {
+      return true;
+    }
     arma::umat low_violate = (x < lb) % has_lb_el;
     arma::umat high_violate = (x > ub) % has_ub_el;
     return !(arma::any(arma::vectorise(low_violate)) ||
@@ -1029,9 +1080,13 @@ Rcpp::List SimBetaN(
       beta_vec_i = beta_vec + (vcov_beta_vec_l * z);
       beta_i = arma::reshape(beta_vec_i, nr, nc);
 
-      if (!bounds_ok(beta_i)) continue;
+      if (!bounds_ok(beta_i)) {
+        continue;
+      }
 
-      if (!TestStationarity(beta_i, margin)) continue;
+      if (!TestStationarity(beta_i, margin)) {
+        continue;
+      }
 
       out[i] = beta_i;
       break;
@@ -1058,6 +1113,8 @@ Rcpp::List SimBetaN(
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMFixed references
+//'
 //' @param n Positive integer.
 //'   Number of replications.
 //' @param sigma_diag Numeric matrix.
@@ -1066,7 +1123,7 @@ Rcpp::List SimBetaN(
 //' @param vcov_sigma_diag_l Numeric matrix.
 //'   Cholesky factorization (`t(chol(vcov_sigma_vech))`)
 //'   of the sampling variance-covariance matrix of
-//'   \eqn{\mathrm{vech} \left( \boldsymbol{\Sigma} \right)}.
+//'   \eqn{\operatorname{vech} \left( \boldsymbol{\Sigma} \right)}.
 //' @return Returns a list of random diagonal covariance matrices.
 //'
 //' @examples
@@ -1079,7 +1136,7 @@ Rcpp::List SimBetaN(
 //'   vcov_sigma_diag_l = vcov_sigma_diag_l
 //' )
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family State Space Model Functions
 //' @keywords simStateSpace ssm
 //' @export
 // [[Rcpp::export]]
@@ -1117,6 +1174,8 @@ Rcpp::List SimCovDiagN(const arma::uword& n, const arma::vec& sigma_diag,
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMFixed references
+//'
 //' @param n Positive integer.
 //'   Number of replications.
 //' @param sigma Numeric matrix.
@@ -1125,7 +1184,7 @@ Rcpp::List SimCovDiagN(const arma::uword& n, const arma::vec& sigma_diag,
 //' @param vcov_sigma_vech_l Numeric matrix.
 //'   Cholesky factorization (`t(chol(vcov_sigma_vech))`)
 //'   of the sampling variance-covariance matrix of
-//'   \eqn{\mathrm{vech} \left( \boldsymbol{\Sigma} \right)}.
+//'   \eqn{\operatorname{vech} \left( \boldsymbol{\Sigma} \right)}.
 //' @return Returns a list of random covariance matrices.
 //'
 //' @examples
@@ -1149,7 +1208,7 @@ Rcpp::List SimCovDiagN(const arma::uword& n, const arma::vec& sigma_diag,
 //'   vcov_sigma_vech_l = vcov_sigma_vech_l
 //' )
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family State Space Model Functions
 //' @keywords simStateSpace ssm
 //' @export
 // [[Rcpp::export]]
@@ -1225,6 +1284,8 @@ Rcpp::List SimMVN(const arma::uword& n, const arma::vec& mu,
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMLinSDEFixed references
+//'
 //' @param n Positive integer.
 //'   Number of replications.
 //' @param phi Numeric matrix.
@@ -1232,7 +1293,7 @@ Rcpp::List SimMVN(const arma::uword& n, const arma::vec& mu,
 //' @param vcov_phi_vec_l Numeric matrix.
 //'   Cholesky factorization (`t(chol(vcov_phi_vec))`)
 //'   of the sampling variance-covariance matrix of
-//'   \eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)}.
+//'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)}.
 //' @param margin Positive numeric.
 //'   Target buffer so that the spectral abscissa
 //'   is \eqn{\le -\text{margin}} (default `1e-3`).
@@ -1251,7 +1312,7 @@ Rcpp::List SimMVN(const arma::uword& n, const arma::vec& mu,
 //' vcov_phi_vec_l <- t(chol(0.001 * diag(9)))
 //' SimPhiN2(n = n, phi = phi, vcov_phi_vec_l = vcov_phi_vec_l)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Linear Stochastic Differential Equation Model Functions
 //' @keywords simStateSpace linsde
 //' @export
 // [[Rcpp::export]]
@@ -1291,6 +1352,8 @@ Rcpp::List SimPhiN2(const arma::uword& n, const arma::mat& phi,
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMLinSDEFixed references
+//'
 //' @param n Positive integer.
 //'   Number of replications.
 //' @param phi0 Numeric matrix.
@@ -1298,10 +1361,10 @@ Rcpp::List SimPhiN2(const arma::uword& n, const arma::mat& phi,
 //' @param vcov_phi_vec_l Numeric matrix.
 //'   Cholesky factorization (`t(chol(vcov_phi_vec))`)
 //'   of the sampling variance-covariance matrix of
-//'   \eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)}.
+//'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)}.
 //' @param phi1 Numeric matrix.
-//'   Matrix of covariate effects mapping \eqn{\mathbf{x}} to
-//'   \eqn{\mathrm{vec}(\boldsymbol{\Phi})}.
+//'   Matrix of covariate effects mapping \eqn{\boldsymbol{x}} to
+//'   \eqn{\operatorname{vec}(\boldsymbol{\Phi})}.
 //' @param x List of numeric vectors.
 //'   Covariate values.
 //' @param margin Numeric scalar specifying the stability threshold
@@ -1331,7 +1394,7 @@ Rcpp::List SimPhiN2(const arma::uword& n, const arma::mat& phi,
 //'   nrow = 3
 //' )
 //' vcov_phi_vec_l <- t(chol(0.001 * diag(9)))
-//' # One scalar covariate per replication
+//' # One scalar covariate per replication -------------------------------------
 //' phi1 <- matrix(data = 0, nrow = 9, ncol = 1)
 //' phi1[1, 1] <- 0.10  # x shifts phi[1,1]
 //' x <- list(c(0), c(1), c(-1), c(0.5), c(2))
@@ -1343,7 +1406,7 @@ Rcpp::List SimPhiN2(const arma::uword& n, const arma::mat& phi,
 //'   x = x
 //' )
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Linear Stochastic Differential Equation Model Functions
 //' @keywords simStateSpace linsde
 //' @export
 // [[Rcpp::export]]
@@ -1367,11 +1430,14 @@ Rcpp::List SimPhiNCovariate(
 
   if (has_lb) {
     lb = Rcpp::as<arma::mat>(phi_lbound);
-    if (lb.n_rows != nr || lb.n_cols != nc)
+    if (lb.n_rows != nr || lb.n_cols != nc) {
       Rcpp::stop("phi_lbound dims must match phi0.");
-    for (arma::uword i = 0; i < nr; ++i)
-      for (arma::uword j = 0; j < nc; ++j)
+    }
+    for (arma::uword i = 0; i < nr; ++i) {
+      for (arma::uword j = 0; j < nc; ++j) {
         has_lb_el(i, j) = std::isfinite(lb(i, j)) ? 1u : 0u;
+      }
+    }
   } else {
     lb.set_size(nr, nc);
     lb.fill(0.0);
@@ -1379,18 +1445,23 @@ Rcpp::List SimPhiNCovariate(
 
   if (has_ub) {
     ub = Rcpp::as<arma::mat>(phi_ubound);
-    if (ub.n_rows != nr || ub.n_cols != nc)
+    if (ub.n_rows != nr || ub.n_cols != nc) {
       Rcpp::stop("phi_ubound dims must match phi0.");
-    for (arma::uword i = 0; i < nr; ++i)
-      for (arma::uword j = 0; j < nc; ++j)
+    }
+    for (arma::uword i = 0; i < nr; ++i) {
+      for (arma::uword j = 0; j < nc; ++j) {
         has_ub_el(i, j) = std::isfinite(ub(i, j)) ? 1u : 0u;
+      }
+    }
   } else {
     ub.set_size(nr, nc);
     ub.fill(0.0);
   }
 
   auto bounds_ok = [&](const arma::mat& x) -> bool {
-    if (!bound) return true;
+    if (!bound) {
+      return true;
+    }
     arma::umat low_violate = (x < lb) % has_lb_el;
     arma::umat high_violate = (x > ub) % has_ub_el;
     return !(arma::any(arma::vectorise(low_violate)) ||
@@ -1416,9 +1487,13 @@ Rcpp::List SimPhiNCovariate(
       phi_vec_i = phi_vec + (phi1 * x_i) + (vcov_phi_vec_l * z);
       phi_i = arma::reshape(phi_vec_i, nr, nc);
 
-      if (!bounds_ok(phi_i)) continue;
+      if (!bounds_ok(phi_i)) {
+        continue;
+      }
 
-      if (!TestPhi(phi_i, margin, auto_ubound)) continue;
+      if (!TestPhi(phi_i, margin, auto_ubound)) {
+        continue;
+      }
 
       output[i] = phi_i;
       break;
@@ -1445,6 +1520,8 @@ Rcpp::List SimPhiNCovariate(
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMLinSDEFixed references
+//'
 //' @param n Positive integer.
 //'   Number of replications.
 //' @param phi Numeric matrix.
@@ -1452,7 +1529,7 @@ Rcpp::List SimPhiNCovariate(
 //' @param vcov_phi_vec_l Numeric matrix.
 //'   Cholesky factorization (`t(chol(vcov_phi_vec))`)
 //'   of the sampling variance-covariance matrix of
-//'   \eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)}.
+//'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)}.
 //' @param margin Numeric scalar specifying the stability threshold
 //'   for the real part of the eigenvalues.
 //'   The default `0.0` corresponds to the imaginary axis;
@@ -1482,7 +1559,7 @@ Rcpp::List SimPhiNCovariate(
 //' vcov_phi_vec_l <- t(chol(0.001 * diag(9)))
 //' SimPhiN(n = n, phi = phi, vcov_phi_vec_l = vcov_phi_vec_l)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Linear Stochastic Differential Equation Model Functions
 //' @keywords simStateSpace linsde
 //' @export
 // [[Rcpp::export]]
@@ -1506,11 +1583,14 @@ Rcpp::List SimPhiN(const arma::uword& n, const arma::mat& phi,
 
   if (has_lb) {
     lb = Rcpp::as<arma::mat>(phi_lbound);
-    if (lb.n_rows != nr || lb.n_cols != nc)
+    if (lb.n_rows != nr || lb.n_cols != nc) {
       Rcpp::stop("phi_lbound dims must match phi.");
-    for (arma::uword i = 0; i < nr; ++i)
-      for (arma::uword j = 0; j < nc; ++j)
+    }
+    for (arma::uword i = 0; i < nr; ++i) {
+      for (arma::uword j = 0; j < nc; ++j) {
         has_lb_el(i, j) = std::isfinite(lb(i, j)) ? 1u : 0u;
+      }
+    }
   } else {
     lb.set_size(nr, nc);
     lb.fill(0.0);
@@ -1518,18 +1598,23 @@ Rcpp::List SimPhiN(const arma::uword& n, const arma::mat& phi,
 
   if (has_ub) {
     ub = Rcpp::as<arma::mat>(phi_ubound);
-    if (ub.n_rows != nr || ub.n_cols != nc)
+    if (ub.n_rows != nr || ub.n_cols != nc) {
       Rcpp::stop("phi_ubound dims must match phi.");
-    for (arma::uword i = 0; i < nr; ++i)
-      for (arma::uword j = 0; j < nc; ++j)
+    }
+    for (arma::uword i = 0; i < nr; ++i) {
+      for (arma::uword j = 0; j < nc; ++j) {
         has_ub_el(i, j) = std::isfinite(ub(i, j)) ? 1u : 0u;
+      }
+    }
   } else {
     ub.set_size(nr, nc);
     ub.fill(0.0);
   }
 
   auto bounds_ok = [&](const arma::mat& x) -> bool {
-    if (!bound) return true;
+    if (!bound) {
+      return true;
+    }
     arma::umat low_violate = (x < lb) % has_lb_el;
     arma::umat high_violate = (x > ub) % has_ub_el;
     return !(arma::any(arma::vectorise(low_violate)) ||
@@ -1554,9 +1639,13 @@ Rcpp::List SimPhiN(const arma::uword& n, const arma::mat& phi,
       phi_vec_i = phi_vec + (vcov_phi_vec_l * z);
       phi_i = arma::reshape(phi_vec_i, nr, nc);
 
-      if (!bounds_ok(phi_i)) continue;
+      if (!bounds_ok(phi_i)) {
+        continue;
+      }
 
-      if (!TestPhi(phi_i, margin, auto_ubound)) continue;
+      if (!TestPhi(phi_i, margin, auto_ubound)) {
+        continue;
+      }
 
       output[i] = phi_i;
       break;
@@ -1654,7 +1743,9 @@ Rcpp::List SimSSMKernel(const arma::uword n, const arma::uword time,
       for (arma::uword c = 0; c < p; ++c) {
         const double prev_c = prev[c];
         const double* b_c = b + c * p;
-        for (arma::uword r = 0; r < p; ++r) curr[r] += b_c[r] * prev_c;
+        for (arma::uword r = 0; r < p; ++r) {
+          curr[r] += b_c[r] * prev_c;
+        }
       }
     }
     const arma::mat eta_t = eta.t();
@@ -1726,12 +1817,14 @@ arma::mat SolveSyl(const arma::mat A, const arma::mat B, const arma::mat C) {
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMLinSDEFixed references
+//'
 //' @param x Numeric square matrix.
 //'
 //' @return Numeric value \eqn{\alpha(x) = \max \Re(\lambda_i(x))}.
 //'
 //' @examples
-//' # Hurwitz-stable (spectral abscissa < 0):
+//' # Hurwitz-stable (spectral abscissa < 0) -----------------------------------
 //' x <- matrix(
 //'   data = c(
 //'     -0.5, -0.2,
@@ -1741,7 +1834,7 @@ arma::mat SolveSyl(const arma::mat A, const arma::mat B, const arma::mat C) {
 //' )
 //' SpectralAbscissa(x = x) # < 0
 //'
-//' # Unstable (spectral abscissa > 0):
+//' # Unstable (spectral abscissa > 0) -----------------------------------------
 //' x <- matrix(
 //'   data = c(
 //'      0.10, 0.50,
@@ -1777,12 +1870,14 @@ double SpectralAbscissa(const arma::mat& x) {
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMFixed references
+//'
 //' @param x Numeric square matrix.
 //'
 //' @return Numeric value representing the spectral radius of `x`.
 //'
 //' @examples
-//' # Matrix with eigenvalues less than 1
+//' # Matrix with eigenvalues less than 1 --------------------------------------
 //' x <- matrix(
 //'   data = c(
 //'     0.5, 0.3,
@@ -1792,7 +1887,7 @@ double SpectralAbscissa(const arma::mat& x) {
 //' )
 //' SpectralRadius(x)
 //'
-//' # Matrix with eigenvalues greater than 1
+//' # Matrix with eigenvalues greater than 1 -----------------------------------
 //' y <- matrix(
 //'   data = c(
 //'     1.2, 0.3,
@@ -1802,7 +1897,7 @@ double SpectralAbscissa(const arma::mat& x) {
 //' )
 //' SpectralRadius(y)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family State Space Model Functions
 //' @keywords simStateSpace stability ssm
 //' @export
 // [[Rcpp::export]]
@@ -1902,23 +1997,33 @@ Rcpp::NumericVector SSMMeanY(const arma::vec& nu, const arma::mat& lambda,
 
 //' Test Hurwitz Stability of a Drift Matrix
 //'
-//' Returns `TRUE` iff the drift matrix \eqn{\boldsymbol{\Phi}}
-//' is Hurwitz-stable,
-//' i.e., all eigenvalues have real parts strictly less than `-eps`.
-//' Setting `eps = 0` enforces the usual strict condition
-//' \eqn{\max \Re\{\lambda_i(\boldsymbol{\Phi})\} < 0}.
-//' A small positive `eps` (e.g., `1e-12`) can be used
-//' to guard against floating-point round-off.
+//' Tests whether a drift matrix is Hurwitz stable.
+//'
+//' @details
+//'   The function returns `TRUE` when
+//'   \deqn{
+//'     \max_{j} \mathrm{Re} \left( \lambda_{j} \right) < - \epsilon
+//'   }
+//'   where \eqn{\lambda_{j}} are the eigenvalues
+//'   of the drift matrix \eqn{\boldsymbol{\Phi}}
+//'   and \eqn{\epsilon} is `eps`.
+//'   Setting `eps = 0` gives the usual strict condition.
+//'   A small positive `eps` (for example, `1e-12`)
+//'   guards against floating-point round-off.
 //'
 //' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @inherit SimSSMLinSDEFixed references
+//'
+//' @return Returns a logical scalar.
 //'
 //' @param phi Numeric matrix.
 //'   The drift matrix (\eqn{\boldsymbol{\Phi}}).
 //' @param eps Nonnegative numeric tolerance (default `0.0`).
-//'   The test checks \eqn{\Re(\lambda_i) < -\text{eps}} for all eigenvalues.
+//'   The test checks that all eigenvalues have real parts below `-eps`.
 //'
 //' @examples
-//' # Unstable example (spectral abscissa >= 0):
+//' # Unstable example (spectral abscissa >= 0) --------------------------------
 //' phi <- matrix(
 //'   data = c(
 //'     0.10, -0.40,
@@ -1928,7 +2033,7 @@ Rcpp::NumericVector SSMMeanY(const arma::vec& nu, const arma::mat& lambda,
 //' )
 //' TestPhiHurwitz(phi = phi) # FALSE
 //'
-//' # Stable example (all real parts < 0):
+//' # Stable example (all real parts < 0) --------------------------------------
 //' phi <- matrix(
 //'   data = c(
 //'     -0.50, -0.20,
@@ -1939,7 +2044,7 @@ Rcpp::NumericVector SSMMeanY(const arma::vec& nu, const arma::mat& lambda,
 //' TestPhiHurwitz(phi = phi) # TRUE
 //' TestPhiHurwitz(phi = phi, eps = 1e-12) # also TRUE with tolerance
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Test Functions
 //' @keywords simStateSpace test linsde
 //' @export
 // [[Rcpp::export]]
@@ -1957,13 +2062,31 @@ bool TestPhiHurwitz(const arma::mat& phi, const double eps = 0.0) {
 
 //' Test the Drift Matrix
 //'
-//' Both have to be true for the function to return `TRUE`.
-//'   - Test that the real part of all eigenvalues of \eqn{\boldsymbol{\Phi}}
-//'     are less than zero.
-//'   - Test that the diagonal values of \eqn{\boldsymbol{\Phi}}
-//'     are between 0 to negative inifinity.
+//' Tests whether a drift matrix is stable
+//' and has nonpositive diagonal elements.
+//'
+//' @details
+//'   The function returns `TRUE` when both conditions hold:
+//'   \deqn{
+//'     \max_{j} \mathrm{Re} \left( \lambda_{j} \right) < m
+//'     \quad
+//'     \mathrm{and}
+//'     \quad
+//'     \phi_{jj} \leq u
+//'     \quad
+//'     \mathrm{for \ all} \ j
+//'   }
+//'   where \eqn{\lambda_{j}} are the eigenvalues
+//'   and \eqn{\phi_{jj}} the diagonal elements
+//'   of the drift matrix \eqn{\boldsymbol{\Phi}},
+//'   \eqn{m} is `margin`,
+//'   and \eqn{u} is `auto_ubound`.
 //'
 //' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @inherit SimSSMLinSDEFixed references
+//'
+//' @return Returns a logical scalar.
 //'
 //' @param phi Numeric matrix.
 //'   The drift matrix (\eqn{\boldsymbol{\Phi}}).
@@ -1986,7 +2109,7 @@ bool TestPhiHurwitz(const arma::mat& phi, const double eps = 0.0) {
 //' )
 //' TestPhi(phi = phi)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Test Functions
 //' @keywords simStateSpace test linsde
 //' @export
 // [[Rcpp::export]]
@@ -2007,12 +2130,24 @@ bool TestPhi(const arma::mat& phi, const double margin = 0.0,
 
 //' Test Stability
 //'
-//' The function computes the eigenvalues of the input matrix `x`.
-//' It checks if the real part of all eigenvalues is negative.
-//' If all eigenvalues have negative real parts,
-//' the system is considered stable.
+//' Tests whether a matrix is stable,
+//' that is, whether the real parts of all its eigenvalues are negative.
+//'
+//' @details
+//'   The function returns `TRUE` when
+//'   \deqn{
+//'     \max_{j} \mathrm{Re} \left( \lambda_{j} \right) < m
+//'   }
+//'   where \eqn{\lambda_{j}} are the eigenvalues of `x`
+//'   and \eqn{m} is `margin`.
+//'   For a drift matrix \eqn{\boldsymbol{\Phi}},
+//'   a stable matrix gives a stable continuous-time process.
 //'
 //' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @inherit SimSSMLinSDEFixed references
+//'
+//' @return Returns a logical scalar.
 //'
 //' @param x Numeric matrix.
 //' @param margin Numeric scalar specifying the stability threshold
@@ -2031,7 +2166,7 @@ bool TestPhi(const arma::mat& phi, const double margin = 0.0,
 //' )
 //' TestStability(x)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Test Functions
 //' @keywords simStateSpace test linsde
 //' @export
 // [[Rcpp::export]]
@@ -2049,12 +2184,24 @@ bool TestStability(const arma::mat& x, const double margin = 0.0) {
 
 //' Test Stationarity
 //'
-//' The function computes the eigenvalues of the input matrix `x`.
-//' It checks if all eigenvalues have moduli less than 1.
-//' If all eigenvalues have moduli less than 1,
-//' the system is considered stationary.
+//' Tests whether a matrix is stationary,
+//' that is, whether the moduli of all its eigenvalues are less than one.
+//'
+//' @details
+//'   The function returns `TRUE` when
+//'   \deqn{
+//'     \max_{j} \left| \lambda_{j} \right| < m
+//'   }
+//'   where \eqn{\lambda_{j}} are the eigenvalues of `x`
+//'   and \eqn{m} is `margin`.
+//'   For a transition matrix \eqn{\boldsymbol{\beta}},
+//'   a stationary matrix gives a stationary discrete-time process.
 //'
 //' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @inherit SimSSMFixed references
+//'
+//' @return Returns a logical scalar.
 //'
 //' @param x Numeric matrix.
 //' @param margin Numeric scalar specifying the stationarity threshold.
@@ -2073,7 +2220,7 @@ bool TestStability(const arma::mat& x, const double margin = 0.0) {
 //' )
 //' TestStationarity(x)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Test Functions
 //' @keywords simStateSpace test ssm
 //' @export
 // [[Rcpp::export]]

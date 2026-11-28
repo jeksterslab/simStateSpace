@@ -12,8 +12,8 @@ lapply(
                  tol) {
     message(text)
     testthat::test_that(
-      paste(text, delta_t),
-      {
+      desc = paste(text, delta_t),
+      code = {
         testthat::skip_on_cran()
         # Scalar OU: evaluate closed-form integrals independently of C++.
         drift <- -0.4
@@ -82,8 +82,8 @@ lapply(
                  tol) {
     message(text)
     testthat::test_that(
-      paste(text, delta_t),
-      {
+      desc = paste(text, delta_t),
+      code = {
         testthat::skip_on_cran()
         # Brownian motion with drift: a previously singular solve.
         out <- simStateSpace::LinSDE2SSM(
@@ -258,8 +258,8 @@ lapply(
                  text) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         # exp(A t) for this upper-triangular drift has an analytic expression.
         phi <- matrix(
@@ -299,7 +299,7 @@ lapply(
         )
         for (i in 1:2) {
           for (j in 1:2) {
-            expected[i, j] <- integrate(
+            expected[i, j] <- stats::integrate(
               f = Vectorize(
                 FUN = function(t) {
                   e <- transition(t = t)
@@ -371,8 +371,8 @@ lapply(
                  text) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         testthat::expect_error(
           object = simStateSpace::CTVAR2SSM(
@@ -515,8 +515,8 @@ lapply(
                  text) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         phi <- diag(
           x = c(
@@ -583,8 +583,8 @@ lapply(
                  text) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         # Jordan block: exp(a I + N) = exp(a) (I + N) when N^2 = 0.
         a <- -0.4

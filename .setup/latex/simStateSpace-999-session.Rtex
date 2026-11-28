@@ -29,10 +29,10 @@
 % #| message = FALSE,
 % #| warning = FALSE,
 % #| results = "asis"
-% if (require("rProject")) {
+% if (require(package = "rProject")) {
 %   Bib(
 %     path = dirname(
-%       root$find_file(
+%       path = root$find_file(
 %         "project.Rproj"
 %       )
 %     )
@@ -48,7 +48,7 @@
 %   )
 % } else {
 %   cat(
-%     .PreambleBiblatexCombined(
+%     .PreambleCombined(
 %       path = root$find_file(
 %         ".setup",
 %         "latex",
@@ -89,7 +89,7 @@
 
 \nocite{RCoreTeam-2026}
 
-\nocite{Pesigan-Russell-Chow-2025o}
+\nocite{Pesigan-Russell-Chow-2025a}
 
 \printbibliography
 

@@ -13,6 +13,8 @@
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMFixed references
+//'
 //' @param n Positive integer.
 //'   Number of replications.
 //' @param beta Numeric matrix.
@@ -20,7 +22,7 @@
 //' @param vcov_beta_vec_l Numeric matrix.
 //'   Cholesky factorization (`t(chol(vcov_beta_vec))`)
 //'   of the sampling variance-covariance matrix of
-//'   \eqn{\mathrm{vec} \left( \boldsymbol{\beta} \right)}.
+//'   \eqn{\operatorname{vec} \left( \boldsymbol{\beta} \right)}.
 //' @param margin Numeric scalar specifying the stationarity threshold.
 //'   Values less than 1 indicate stricter stationarity criteria.
 //' @param beta_lbound Optional numeric matrix of same dim as `beta`.
@@ -45,7 +47,7 @@
 //' vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
 //' SimBetaN(n = n, beta = beta, vcov_beta_vec_l = vcov_beta_vec_l)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family State Space Model Functions
 //' @keywords simStateSpace ssm
 //' @export
 // [[Rcpp::export]]
@@ -67,8 +69,9 @@ Rcpp::List SimBetaN(
 
   if (has_lb) {
     lb = Rcpp::as<arma::mat>(beta_lbound);
-    if (lb.n_rows != nr || lb.n_cols != nc)
+    if (lb.n_rows != nr || lb.n_cols != nc) {
       Rcpp::stop("beta_lbound dims must match beta.");
+    }
     // Build mask: 1 where finite lower bound exists
     for (arma::uword i = 0; i < nr; ++i) {
       for (arma::uword j = 0; j < nc; ++j) {
@@ -82,8 +85,9 @@ Rcpp::List SimBetaN(
 
   if (has_ub) {
     ub = Rcpp::as<arma::mat>(beta_ubound);
-    if (ub.n_rows != nr || ub.n_cols != nc)
+    if (ub.n_rows != nr || ub.n_cols != nc) {
       Rcpp::stop("beta_ubound dims must match beta.");
+    }
     // Build mask: 1 where finite upper bound exists
     for (arma::uword i = 0; i < nr; ++i) {
       for (arma::uword j = 0; j < nc; ++j) {
@@ -97,7 +101,9 @@ Rcpp::List SimBetaN(
 
   // Vectorized bounds check with masks; quick-reject
   auto bounds_ok = [&](const arma::mat& x) -> bool {
-    if (!bound) return true;
+    if (!bound) {
+      return true;
+    }
     arma::umat low_violate = (x < lb) % has_lb_el;
     arma::umat high_violate = (x > ub) % has_ub_el;
     return !(arma::any(arma::vectorise(low_violate)) ||
@@ -122,9 +128,13 @@ Rcpp::List SimBetaN(
       beta_vec_i = beta_vec + (vcov_beta_vec_l * z);
       beta_i = arma::reshape(beta_vec_i, nr, nc);
 
-      if (!bounds_ok(beta_i)) continue;
+      if (!bounds_ok(beta_i)) {
+        continue;
+      }
 
-      if (!TestStationarity(beta_i, margin)) continue;
+      if (!TestStationarity(beta_i, margin)) {
+        continue;
+      }
 
       out[i] = beta_i;
       break;

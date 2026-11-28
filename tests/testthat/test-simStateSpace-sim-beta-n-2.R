@@ -6,8 +6,8 @@ lapply(
                  tol) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         n <- 50
         beta <- matrix(
@@ -15,16 +15,16 @@ lapply(
           nrow = 3
         )
         # large enough for some draws to be projected
-        vcov_beta_vec_l <- t(chol(0.04 * diag(9)))
+        vcov_beta_vec_l <- t(x = chol(x = 0.04 * diag(x = 9)))
         for (margin in c(0.98, 0.9)) {
-          set.seed(42)
+          set.seed(seed = 42)
           draws <- SimBetaN2(
             n = n,
             beta = beta,
             vcov_beta_vec_l = vcov_beta_vec_l,
             margin = margin
           )
-          set.seed(42)
+          set.seed(seed = 42)
           z <- .RefStdNormal(n = n, q = 9)
           raw <- .RefDraw(
             n = n,
@@ -33,13 +33,13 @@ lapply(
               beta + matrix(data = vcov_beta_vec_l %*% z_i, nrow = 3)
             }
           )
-          attr(raw, "attempts") <- NULL
+          attr(x = raw, which = "attempts") <- NULL
           testthat::expect_false(
-            all(
+            object = all(
               vapply(
                 X = raw,
                 FUN = .RefStationary,
-                FUN.VALUE = logical(1),
+                FUN.VALUE = logical(length = 1),
                 margin = margin
               )
             )
@@ -55,11 +55,11 @@ lapply(
             tolerance = tol
           )
           testthat::expect_true(
-            all(
+            object = all(
               vapply(
                 X = draws,
                 FUN = .RefStationary,
-                FUN.VALUE = logical(1),
+                FUN.VALUE = logical(length = 1),
                 margin = margin
               )
             )

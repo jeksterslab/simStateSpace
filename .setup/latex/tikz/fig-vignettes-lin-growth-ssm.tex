@@ -2,11 +2,20 @@
 \documentclass[tikz, border = 6pt]{standalone}
 \usepackage{amsmath}
 \usepackage{bm}
-\usetikzlibrary{arrows.meta, positioning, calc}
+\usetikzlibrary{
+  arrows.meta, positioning, calc, shapes.geometric
+}
 \tikzset{
   lat/.style = {circle, draw, thick, minimum size = 13mm, inner sep = 0pt},
   obs/.style = {rectangle, draw, thick, minimum size = 11mm, inner sep = 1pt},
   noise/.style = {circle, draw, minimum size = 8mm, inner sep = 0pt},
+  constant/.style = {
+    regular polygon,
+    regular polygon sides = 3,
+    draw, thick,
+    minimum size = 7mm,
+    inner sep = 0pt
+  },
   reg/.style = {-{Stealth[length = 2.5mm]}, thick},
   cov/.style = {{Stealth[length = 2mm]}-{Stealth[length = 2mm]}},
   var/.style = {cov, looseness = 5},
@@ -19,9 +28,9 @@
   % occasions
   \foreach \t/\x in {0/0, 1/4.5, 2/9} {
     \node[lat] (l\t) at (\x, 0) {$\eta_{0, \t}$};
-    \node[lat] (s\t) at (\x, -2.6) {$\eta_{1, \t}$};
+    \node[lat] (s\t) at (\x, -4.25) {$\eta_{1, \t}$};
     \node[obs] (y\t) at (\x, 2.8) {$Y_{\t}$};
-    \node[noise] (u\t) at (\x, 4.6) {$\varepsilon_{\t}$};
+    \node[noise] (u\t) at (\x, 4.5) {$\varepsilon_{\t}$};
     \draw[reg] (l\t) -- node[lab] {1} (y\t);
     \draw[reg] (u\t) -- node[lab, right = 1mm] {1} (y\t);
     \draw[var] (u\t.60) to[out = 60, in = 120]
@@ -33,7 +42,7 @@
     \draw[reg] (s\a) -- node[lab, pos = 0.3] {1} (l\b);
     \draw[reg] (s\a) -- node[lab, pos = 0.3] {1} (s\b);
   }
-  \foreach \r in {2.8, 0, -2.6} {
+  \foreach \r in {2.8, 0, -4.25} {
     \node[dots] at (10.6, \r) {$\cdots$};
   }
   % initial condition
@@ -42,26 +51,40 @@
   \draw[var] (s0.210) to[out = 210, in = 250]
     node[lab, below left] {$\sigma^{2}_{\eta_{1}}$} (s0.250);
   \draw[cov] (l0.195) to[out = 195, in = 165, looseness = 1.4]
-    node[lab, left] {$\sigma_{\eta_{0}, \eta_{1}}$} (s0.165);
-  \node[font = \small, below = 10mm of s0] {initial condition};
+    node[lab, left] {$\sigma_{\eta_{1}, \eta_{0}}$} (s0.165);
+  % \node[font = \small, below = 10mm of s0] {initial condition};
+  % Constant triangle for initial state means
+  \node[constant] (one) at (-1.6, -2) {$1$};
+  \draw[var] (one.150)
+    to[out = 110, in = 70, looseness = 5]
+    node[lab, above] {$0$}
+    (one.30);
+  \draw[reg] (one.north east) --
+    node[lab, above]
+    {$\mu_{\eta_{0}}$}
+    (l0.south);
+  \draw[reg] (one.south east) --
+    node[lab, below]
+    {$\mu_{\eta_{1}}$}
+    (s0.north);
   % matrices
-  \node[mat, align = center, below] at (4.5, -5.0) {%
-    $\bm{\eta}_{t} = \left( \eta_{0, t}, \eta_{1, t} \right)^{\prime}$
-      (level, slope),
-    \quad $\mathbf{y}_{t} = Y_{t}$; no process noise \\[3mm]
-    $\bm{\beta} = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$
-    \qquad $\bm{\Lambda} = \begin{pmatrix} 1 & 0 \end{pmatrix}$
-    \qquad $\bm{\Theta} = \theta$ \\[3mm]
-    $\bm{\eta}_{0} \sim \mathcal{N} \left( \bm{\mu}_{0},
-      \bm{\Sigma}_{0} \right)$, \quad
-    $\bm{\mu}_{0} = \begin{pmatrix} \mu_{\eta_{0}} \\ \mu_{\eta_{1}}
-      \end{pmatrix}$, \quad
-    $\bm{\Sigma}_{0} = \begin{pmatrix}
-      \sigma^{2}_{\eta_{0}} & \sigma_{\eta_{0}, \eta_{1}} \\
-      \sigma_{\eta_{0}, \eta_{1}} & \sigma^{2}_{\eta_{1}}
-    \end{pmatrix}$ \\[3mm]
-    $\eta_{0, 0} = \eta_{0}$ (intercept), \quad
-    $\eta_{1, t} = \eta_{1}$ for all $t$ (slope), \quad
-    $\eta_{0, t} = \eta_{0} + t \eta_{1}$};
+  % \node[mat, align = center, below] at (4.5, -6.5) {%
+  %   $\boldsymbol{\eta}_{t} = \left( \eta_{0, t}, \eta_{1, t} \right)^{\prime}$
+  %     (level, slope),
+  %   \quad $\boldsymbol{y}_{t} = Y_{t}$; no process noise \\[3mm]
+  %   $\boldsymbol{\beta} = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$
+  %   \qquad $\boldsymbol{\Lambda} = \begin{pmatrix} 1 & 0 \end{pmatrix}$
+  %   \qquad $\boldsymbol{\Theta} = \theta$ \\[3mm]
+  %   $\boldsymbol{\eta}_{0} \sim \mathcal{N} \left( \boldsymbol{\mu}_{0},
+  %     \boldsymbol{\Sigma}_{0} \right)$, \quad
+  %   $\boldsymbol{\mu}_{0} = \begin{pmatrix} \mu_{\eta_{0}} \\ \mu_{\eta_{1}}
+  %     \end{pmatrix}$, \quad
+  %   $\boldsymbol{\Sigma}_{0} = \begin{pmatrix}
+  %     \sigma^{2}_{\eta_{0}} & \sigma_{\eta_{0}, \eta_{1}} \\
+  %     \sigma_{\eta_{0}, \eta_{1}} & \sigma^{2}_{\eta_{1}}
+  %   \end{pmatrix}$ \\[3mm]
+  %   $\eta_{0, 0} = \eta_{0}$ (intercept), \quad
+  %   $\eta_{1, t} = \eta_{1}$ for all $t$ (slope), \quad
+  %   $\eta_{0, t} = \eta_{0} + t \eta_{1}$};
 \end{tikzpicture}
 \end{document}

@@ -17,6 +17,8 @@
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMFixed references
+//'
 //' @param n Positive integer.
 //'   Number of replications.
 //' @param beta Numeric matrix.
@@ -24,7 +26,7 @@
 //' @param vcov_beta_vec_l Numeric matrix.
 //'   Cholesky factorization (`t(chol(vcov_beta_vec))`)
 //'   of the sampling variance-covariance matrix of
-//'   \eqn{\mathrm{vec} \left( \boldsymbol{\beta} \right)}.
+//'   \eqn{\operatorname{vec} \left( \boldsymbol{\beta} \right)}.
 //' @param margin Double in \eqn{(0, 1)}.
 //'   Target upper bound for the spectral radius
 //'   (default = 0.98).
@@ -46,7 +48,7 @@
 //' vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
 //' SimBetaN2(n = n, beta = beta, vcov_beta_vec_l = vcov_beta_vec_l)
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family State Space Model Functions
 //' @keywords simStateSpace ssm
 //' @export
 // [[Rcpp::export]]

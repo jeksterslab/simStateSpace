@@ -14,18 +14,20 @@
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMFixed references
+//'
 //' @param n Positive integer.
 //'   Number of replications.
 //' @param beta0 Numeric matrix.
 //'   Baseline transition matrix \eqn{\boldsymbol{\beta}_0}
-//'   corresponding to \eqn{\mathbf{x} = \mathbf{0}}.
+//'   corresponding to \eqn{\boldsymbol{x} = \boldsymbol{0}}.
 //' @param vcov_beta_vec_l Numeric matrix.
 //'   Cholesky factorization (`t(chol(vcov_beta_vec))`)
 //'   of the sampling variance-covariance matrix of
-//'   \eqn{\mathrm{vec} \left( \boldsymbol{\beta} \right)}.
+//'   \eqn{\operatorname{vec} \left( \boldsymbol{\beta} \right)}.
 //' @param beta1 Numeric matrix.
-//'   Matrix of covariate effects mapping \eqn{\mathbf{x}} to
-//'   \eqn{\mathrm{vec}(\boldsymbol{\beta})}.
+//'   Matrix of covariate effects mapping \eqn{\boldsymbol{x}} to
+//'   \eqn{\operatorname{vec}(\boldsymbol{\beta})}.
 //' @param x List of numeric vectors.
 //'   Covariate values.
 //' @param margin Numeric scalar specifying the stationarity threshold.
@@ -50,7 +52,7 @@
 //'   nrow = 3
 //' )
 //' vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
-//' # One scalar covariate per replication
+//' # One scalar covariate per replication -------------------------------------
 //' beta1 <- matrix(data = 0, nrow = 9, ncol = 1)
 //' beta1[1, 1] <- 0.10  # x shifts beta[1,1]
 //' x <- list(c(0), c(1), c(-1), c(0.5), c(2))
@@ -63,7 +65,7 @@
 //'   x = x
 //' )
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family State Space Model Functions
 //' @keywords simStateSpace ssm
 //' @export
 // [[Rcpp::export]]
@@ -86,8 +88,9 @@ Rcpp::List SimBetaNCovariate(
 
   if (has_lb) {
     lb = Rcpp::as<arma::mat>(beta_lbound);
-    if (lb.n_rows != nr || lb.n_cols != nc)
+    if (lb.n_rows != nr || lb.n_cols != nc) {
       Rcpp::stop("beta_lbound dims must match beta0.");
+    }
     // Build mask: 1 where finite lower bound exists
     for (arma::uword i = 0; i < nr; ++i) {
       for (arma::uword j = 0; j < nc; ++j) {
@@ -101,8 +104,9 @@ Rcpp::List SimBetaNCovariate(
 
   if (has_ub) {
     ub = Rcpp::as<arma::mat>(beta_ubound);
-    if (ub.n_rows != nr || ub.n_cols != nc)
+    if (ub.n_rows != nr || ub.n_cols != nc) {
       Rcpp::stop("beta_ubound dims must match beta0.");
+    }
     // Build mask: 1 where finite upper bound exists
     for (arma::uword i = 0; i < nr; ++i) {
       for (arma::uword j = 0; j < nc; ++j) {
@@ -116,7 +120,9 @@ Rcpp::List SimBetaNCovariate(
 
   // Vectorized bounds check with masks; quick-reject
   auto bounds_ok = [&](const arma::mat& x) -> bool {
-    if (!bound) return true;
+    if (!bound) {
+      return true;
+    }
     arma::umat low_violate = (x < lb) % has_lb_el;
     arma::umat high_violate = (x > ub) % has_ub_el;
     return !(arma::any(arma::vectorise(low_violate)) ||
@@ -142,9 +148,13 @@ Rcpp::List SimBetaNCovariate(
       beta_vec_i = beta_vec + (beta1 * x_i) + (vcov_beta_vec_l * z);
       beta_i = arma::reshape(beta_vec_i, nr, nc);
 
-      if (!bounds_ok(beta_i)) continue;
+      if (!bounds_ok(beta_i)) {
+        continue;
+      }
 
-      if (!TestStationarity(beta_i, margin)) continue;
+      if (!TestStationarity(beta_i, margin)) {
+        continue;
+      }
 
       out[i] = beta_i;
       break;

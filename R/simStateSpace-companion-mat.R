@@ -4,13 +4,35 @@
 #'
 #' @details
 #' Let `x` be a list of coefficient matrices
-#' \eqn{\{\Beta_1, \Beta_2, \ldots, \Beta_p\}},
-#' where each \eqn{\Beta_j} is a \eqn{q \times q} matrix.
+#' \eqn{
+#'   \boldsymbol{\beta}_{1}, \boldsymbol{\beta}_{2}, \ldots,
+#'   \boldsymbol{\beta}_{p}
+#' },
+#' where each \eqn{\boldsymbol{\beta}_{j}} is a \eqn{q \times q} matrix.
 #' This function returns the \eqn{pq \times pq} block companion matrix
-#' whose first block row contains the coefficient matrices and whose
-#' lower block subdiagonal contains identity matrices.
+#' \deqn{
+#'   \left(
+#'   \begin{array}{ccccc}
+#'     \boldsymbol{\beta}_{1} & \boldsymbol{\beta}_{2} & \cdots &
+#'     \boldsymbol{\beta}_{p - 1} & \boldsymbol{\beta}_{p} \\
+#'     \boldsymbol{I} & \boldsymbol{0} & \cdots &
+#'     \boldsymbol{0} & \boldsymbol{0} \\
+#'     \boldsymbol{0} & \boldsymbol{I} & \cdots &
+#'     \boldsymbol{0} & \boldsymbol{0} \\
+#'     \vdots & \vdots & \ddots & \vdots & \vdots \\
+#'     \boldsymbol{0} & \boldsymbol{0} & \cdots &
+#'     \boldsymbol{I} & \boldsymbol{0} \\
+#'   \end{array}
+#'   \right)
+#' }
+#' whose first block row holds the coefficient matrices
+#' and whose block subdiagonal holds \eqn{q \times q} identity matrices,
+#' so that a VAR(\eqn{p}) model can be written as a VAR(1) model
+#' of the stacked state vector.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMVARFixed references
 #'
 #' @param x A list of numeric coefficient matrices.
 #'
@@ -38,17 +60,17 @@
 #'
 #' CompanionMat(x = beta)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Vector Autoregressive Model Functions
 #' @keywords simStateSpace var
 #' @export
 CompanionMat <- function(x) {
   stopifnot(
-    "`x` must be a list." = is.list(x),
+    "`x` must be a list." = is.list(x = x),
     "`x` must not be a data frame." = !inherits(
       x = x,
       what = "data.frame"
     ),
-    "`x` must have at least one element." = length(x) > 0L
+    "`x` must have at least one element." = length(x = x) > 0L
   )
 
   is_matrix <- unlist(
@@ -79,7 +101,7 @@ CompanionMat <- function(x) {
     x = lapply(
       X = x,
       FUN = function(x_i) {
-        all(is.finite(x_i))
+        all(is.finite(x = x_i))
       }
     ),
     use.names = FALSE
@@ -93,7 +115,7 @@ CompanionMat <- function(x) {
     x = lapply(
       X = x,
       FUN = function(x_i) {
-        nrow(x_i) == ncol(x_i)
+        nrow(x = x_i) == ncol(x = x_i)
       }
     ),
     use.names = FALSE
@@ -103,7 +125,7 @@ CompanionMat <- function(x) {
     "Each element of `x` must be a square matrix." = all(is_square)
   )
 
-  dim_x <- dim(x[[1]])
+  dim_x <- dim(x = x[[1]])
 
   stopifnot(
     "The matrices in `x` must have positive dimensions." = dim_x[1] > 0L
@@ -114,7 +136,7 @@ CompanionMat <- function(x) {
       X = x,
       FUN = function(x_i) {
         identical(
-          x = dim(x_i),
+          x = dim(x = x_i),
           y = dim_x
         )
       }
@@ -129,7 +151,7 @@ CompanionMat <- function(x) {
   x <- lapply(
     X = x,
     FUN = function(x_i) {
-      storage.mode(x_i) <- "double"
+      storage.mode(x = x_i) <- "double"
       x_i
     }
   )

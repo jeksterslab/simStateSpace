@@ -12,7 +12,7 @@ SimMVN(n, mu, sigma_l)
 Number of replications.}
 
 \item{mu}{Numeric vector.
-Mean vector (\eqn{\boldsymbol{\nu}}).}
+Mean vector (\eqn{\boldsymbol{\mu}}).}
 
 \item{sigma_l}{Numeric matrix.
 Cholesky factorization (\code{t(chol(sigma))})
@@ -26,6 +26,41 @@ Returns a list of random vectors.
 This function simulates random vectors
 from the multivariate normal distribution.
 }
+\details{
+Each of the \code{n} vectors is generated as
+\deqn{
+    \boldsymbol{x}_{r}
+    =
+    \boldsymbol{\mu}
+    +
+    \boldsymbol{L}
+    \boldsymbol{z}_{r},
+    \quad
+    \mathrm{with}
+    \quad
+    \boldsymbol{z}_{r}
+    \sim
+    \mathcal{N}
+    \left(
+    \boldsymbol{0},
+    \boldsymbol{I}
+    \right)
+  }
+for \eqn{r = 1, \dots, n},
+where \eqn{\boldsymbol{L}} is \code{sigma_l},
+the lower triangular Cholesky factor of
+\eqn{\boldsymbol{\Sigma} = \boldsymbol{L} \boldsymbol{L}^{\prime}},
+so that
+\eqn{
+    \boldsymbol{x}_{r}
+    \sim
+    \mathcal{N}
+    \left(
+    \boldsymbol{\mu},
+    \boldsymbol{\Sigma}
+    \right)
+  }.
+}
 \examples{
 n <- 10
 mu <- c(0, 0, 0)
@@ -33,19 +68,16 @@ sigma_l <- t(chol(0.001 * diag(3)))
 SimMVN(n = n, mu = mu, sigma_l = sigma_l)
 
 }
+\references{
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling
+and state-space modeling techniques.
+\emph{Structural Equation Modeling: A Multidisciplinary Journal},
+17(2), 303-332.
+\doi{10.1080/10705511003661553}
+}
 \seealso{
-Other Simulation of State Space Models Data Functions:
-\code{\link[=CompanionMat]{CompanionMat()}},
-\code{\link[=ExpMat]{ExpMat()}},
-\code{\link[=LinSDECovDeltaT]{LinSDECovDeltaT()}},
-\code{\link[=LinSDECovEta]{LinSDECovEta()}},
-\code{\link[=LinSDECovY]{LinSDECovY()}},
-\code{\link[=LinSDEInterceptEta]{LinSDEInterceptEta()}},
-\code{\link[=LinSDEInterceptY]{LinSDEInterceptY()}},
-\code{\link[=LinSDEMeanEta]{LinSDEMeanEta()}},
-\code{\link[=LinSDEMeanY]{LinSDEMeanY()}},
-\code{\link[=LogMat]{LogMat()}},
-\code{\link[=ProjectToHurwitz]{ProjectToHurwitz()}},
+Other State Space Model Functions:
 \code{\link[=ProjectToStability]{ProjectToStability()}},
 \code{\link[=SSMCovEta]{SSMCovEta()}},
 \code{\link[=SSMCovY]{SSMCovY()}},
@@ -62,28 +94,13 @@ Other Simulation of State Space Models Data Functions:
 \code{\link[=SimIotaN]{SimIotaN()}},
 \code{\link[=SimMuN]{SimMuN()}},
 \code{\link[=SimNuN]{SimNuN()}},
-\code{\link[=SimPhiN]{SimPhiN()}},
-\code{\link[=SimPhiN2]{SimPhiN2()}},
-\code{\link[=SimPhiNCovariate]{SimPhiNCovariate()}},
 \code{\link[=SimSSMFixed]{SimSSMFixed()}},
 \code{\link[=SimSSMIVary]{SimSSMIVary()}},
-\code{\link[=SimSSMLinGrowth]{SimSSMLinGrowth()}},
-\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}},
-\code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}},
-\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}},
-\code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}},
-\code{\link[=SimSSMOUIVary]{SimSSMOUIVary()}},
-\code{\link[=SimSSMVARFixed]{SimSSMVARFixed()}},
-\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}},
-\code{\link[=SpectralRadius]{SpectralRadius()}},
-\code{\link[=TestPhi]{TestPhi()}},
-\code{\link[=TestPhiHurwitz]{TestPhiHurwitz()}},
-\code{\link[=TestStability]{TestStability()}},
-\code{\link[=TestStationarity]{TestStationarity()}}
+\code{\link[=SpectralRadius]{SpectralRadius()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Simulation of State Space Models Data Functions}
+\concept{State Space Model Functions}
 \keyword{simStateSpace}
 \keyword{ssm}

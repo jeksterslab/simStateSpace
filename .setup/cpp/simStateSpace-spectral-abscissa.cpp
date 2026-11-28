@@ -14,12 +14,14 @@
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMLinSDEFixed references
+//'
 //' @param x Numeric square matrix.
 //'
 //' @return Numeric value \eqn{\alpha(x) = \max \Re(\lambda_i(x))}.
 //'
 //' @examples
-//' # Hurwitz-stable (spectral abscissa < 0):
+//' # Hurwitz-stable (spectral abscissa < 0) -----------------------------------
 //' x <- matrix(
 //'   data = c(
 //'     -0.5, -0.2,
@@ -29,7 +31,7 @@
 //' )
 //' SpectralAbscissa(x = x) # < 0
 //'
-//' # Unstable (spectral abscissa > 0):
+//' # Unstable (spectral abscissa > 0) -----------------------------------------
 //' x <- matrix(
 //'   data = c(
 //'      0.10, 0.50,

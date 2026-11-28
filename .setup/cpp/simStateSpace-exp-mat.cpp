@@ -13,6 +13,8 @@
 //'
 //' @author Ivan Jacob Agaloos Pesigan
 //'
+//' @inherit SimSSMLinSDEFixed references
+//'
 //' @param x A square numeric matrix.
 //'
 //' @return
@@ -34,7 +36,7 @@
 //' a <- LogMat(x = b)
 //' a
 //'
-//' @family Simulation of State Space Models Data Functions
+//' @family Linear Stochastic Differential Equation Model Functions
 //' @keywords simStateSpace linsde
 //' @export
 // [[Rcpp::export]]

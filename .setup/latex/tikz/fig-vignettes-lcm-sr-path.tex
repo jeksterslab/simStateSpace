@@ -2,11 +2,18 @@
 \documentclass[tikz, border = 6pt]{standalone}
 \usepackage{amsmath}
 \usepackage{bm}
-\usetikzlibrary{arrows.meta, positioning, calc}
+\usetikzlibrary{arrows.meta, positioning, calc, shapes.geometric}
 \tikzset{
   lat/.style = {circle, draw, thick, minimum size = 12mm, inner sep = 0pt},
   obs/.style = {rectangle, draw, thick, minimum size = 10mm, inner sep = 1pt},
   noise/.style = {circle, draw, minimum size = 7mm, inner sep = 0pt},
+  constant/.style = {
+    regular polygon,
+    regular polygon sides = 3,
+    draw, thick,
+    minimum size = 7mm,
+    inner sep = 0pt
+  },
   reg/.style = {-{Stealth[length = 2.5mm]}, thick},
   cov/.style = {{Stealth[length = 2mm]}-{Stealth[length = 2mm]}},
   var/.style = {cov, looseness = 5},
@@ -17,13 +24,13 @@
 \begin{tikzpicture}
   % occasions
   \foreach \t/\x/\l in {1/0/0, 2/4/1, 3/8/2} {
-    \node[obs] (y1\t) at (\x, 2) {$Y_{1}$};
-    \node[lat] (w1\t) at (\x, 0) {$\eta_{5}$};
-    \node[lat] (w2\t) at (\x, -3) {$\eta_{6}$};
-    \node[obs] (y2\t) at (\x, -5) {$Y_{2}$};
+    \node[obs] (y1\t) at (\x, 2) {$Y_{1, \l}$};
+    \node[lat] (w1\t) at (\x, 0) {$\eta_{5, \l}$};
+    \node[lat] (w2\t) at (\x, -3) {$\eta_{6, \l}$};
+    \node[obs] (y2\t) at (\x, -5) {$Y_{2, \l}$};
     \draw[reg] (w1\t) -- node[lab] {1} (y1\t);
     \draw[reg] (w2\t) -- node[lab] {1} (y2\t);
-    \node[font = \small] at (\x, -10.0) {$t = \l$};
+    \node[font = \small] at (\x, -11.6) {$t = \l$};
   }
   % intercepts and slopes
   \node[lat] (i1) at (1.5, 5) {$\eta_{1}$};
@@ -38,17 +45,44 @@
   }
   \draw[cov] (i1) to[bend left = 30] node[lab] {$\sigma_{13}$} (s1);
   \draw[cov] (i2) to[bend right = 30] node[lab] {$\sigma_{24}$} (s2);
-  \draw[cov] (i1.west) .. controls (-4.5, 5) and (-4.5, -8) ..
-    node[lab] {$\sigma_{12}$} (i2.west);
+  \draw[cov] (i1.210) .. controls (-4.5, 4) and (-4.5, -7) ..
+    node[lab] {$\sigma_{12}$} (i2.150);
+  \draw[cov] (i1.180) .. controls (-7.5, 5) and (-6.5, -12.8) ..
+    node[lab, pos = 0.3] {$\sigma_{14}$} (s2.240);
+  \draw[cov] (s1.0) .. controls (15.5, 5) and (12.5, -12) ..
+    node[lab, pos = 0.3] {$\sigma_{23}$} (i2.300);
+  \draw[cov] (s1.330) .. controls (13, 3) and (13, -6) ..
+    node[lab, pos = 0.5] {$\sigma_{34}$} (s2.30);
+  % means of the intercepts and slopes
+  \node[constant] (onei1) at (1.5, 7.4) {$1$};
+  \draw[var] (onei1.0) to[out = 20, in = -20, looseness = 6]
+    node[lab, right] {$0$} (onei1.-30);
+  \draw[reg] (onei1) --
+    node[lab, left] {$\mu_{\eta_{1}}$} (i1.north);
+  \node[constant] (ones1) at (6.5, 7.4) {$1$};
+  \draw[var] (ones1.0) to[out = 20, in = -20, looseness = 6]
+    node[lab, right] {$0$} (ones1.-30);
+  \draw[reg] (ones1) --
+    node[lab, left] {$\mu_{\eta_{3}}$} (s1.north);
+  \node[constant] (onei2) at (1.5, -10.4) {$1$};
+  \draw[var] (onei2.0) to[out = 20, in = -20, looseness = 6]
+    node[lab, right] {$0$} (onei2.-30);
+  \draw[reg] (onei2) --
+    node[lab, left] {$\mu_{\eta_{2}}$} (i2.south);
+  \node[constant] (ones2) at (6.5, -10.4) {$1$};
+  \draw[var] (ones2.0) to[out = 20, in = -20, looseness = 6]
+    node[lab, right] {$0$} (ones2.-30);
+  \draw[reg] (ones2) --
+    node[lab, left] {$\mu_{\eta_{4}}$} (s2.south);
   % intercept and slope variances
-  \draw[var] (i1.70) to[out = 70, in = 110]
-    node[lab, above] {$\sigma_{11}$} (i1.110);
-  \draw[var] (s1.20) to[out = 20, in = -20]
-    node[lab, right] {$\sigma_{33}$} (s1.-20);
-  \draw[var] (i2.250) to[out = 250, in = 290]
-    node[lab, below] {$\sigma_{22}$} (i2.290);
-  \draw[var] (s2.20) to[out = 20, in = -20]
-    node[lab, right] {$\sigma_{44}$} (s2.-20);
+  \draw[var] (i1.120) to[out = 120, in = 160]
+    node[lab, above left] {$\sigma_{11}$} (i1.160);
+  \draw[var] (s1.20) to[out = 20, in = 60]
+    node[lab, above right] {$\sigma_{33}$} (s1.60);
+  \draw[var] (i2.190) to[out = 190, in = 230]
+    node[lab, below left] {$\sigma_{22}$} (i2.230);
+  \draw[var] (s2.-20) to[out = -20, in = -60]
+    node[lab, below right] {$\sigma_{44}$} (s2.-60);
   % structured residuals
   \foreach \s/\t in {1/2, 2/3} {
     \draw[reg] (w1\s) -- node[lab, pos = 0.25] {$\beta_{55}$} (w1\t);
@@ -56,9 +90,9 @@
     \draw[reg] (w2\s) -- node[lab, pos = 0.3] {$\beta_{56}$} (w1\t);
     \draw[reg] (w1\s) -- node[lab, pos = 0.3] {$\beta_{65}$} (w2\t);
   }
-  \foreach \t/\x in {2/4, 3/8} {
-    \node[noise] (z1\t) at (\x + 1.3, 0.9) {$\zeta_{5}$};
-    \node[noise] (z2\t) at (\x + 1.3, -3.9) {$\zeta_{6}$};
+  \foreach \t/\x/\l in {2/4/1, 3/8/2} {
+    \node[noise] (z1\t) at (\x + 1.3, 0.9) {$\zeta_{5, \l}$};
+    \node[noise] (z2\t) at (\x + 1.3, -3.9) {$\zeta_{6, \l}$};
     \draw[reg] (z1\t) -- (w1\t);
     \draw[reg] (z2\t) -- (w2\t);
     \draw[cov] (z1\t.east) to[out = 0, in = 0, looseness = 0.9]

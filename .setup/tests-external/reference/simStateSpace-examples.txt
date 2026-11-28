@@ -1,0 +1,1677 @@
+# Frozen copies of the roxygen examples (simStateSpace 1.2.17.9000, 2026-11-23),
+# for test-external-simStateSpace-reference.R. Do not edit.
+## ---- CTVAR2SSM
+# Example 1: CTVAR(1) to a state space model
+iota <- c(0.32, 0.23)
+phi <- list(
+  matrix(
+    data = c(
+      -0.10, 0.05,
+      0.05, -0.10
+    ),
+    nrow = 2
+  )
+)
+sigma <- matrix(
+  data = c(
+    2.79, 0.06,
+    0.06, 3.27
+  ),
+  nrow = 2
+)
+sigma_l <- t(chol(sigma))
+CTVAR2SSM(
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  delta_t = 1.0
+)
+# Example 2: CTVAR(2) to a state space model
+iota <- c(0.32, 0.23)
+phi <- list(
+  matrix(
+    data = c(
+      -0.10, 0.05,
+      0.05, -0.10
+    ),
+    nrow = 2
+  ),
+  matrix(
+    data = c(
+      -0.30, 0.02,
+      0.02, -0.30
+    ),
+    nrow = 2
+  )
+)
+sigma <- matrix(
+  data = c(
+    2.79, 0.06,
+    0.06, 3.27
+  ),
+  nrow = 2
+)
+sigma_l <- t(chol(sigma))
+CTVAR2SSM(
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  delta_t = 1.0
+)
+## ---- CompanionMat
+beta <- list(
+  matrix(
+    data = c(
+      0.40, 0.10,
+      0.20, 0.30
+    ),
+    nrow = 2,
+    ncol = 2
+  ),
+  matrix(
+    data = c(
+      0.10, 0.00,
+      0.05, 0.10
+    ),
+    nrow = 2,
+    ncol = 2
+  )
+)
+CompanionMat(x = beta)
+## ---- ExpMat
+a <- matrix(
+  data = c(
+    -0.40,  0.10,
+    -0.05, -0.30
+  ),
+  nrow = 2,
+  ncol = 2
+)
+b <- ExpMat(x = a)
+b
+a <- LogMat(x = b)
+a
+## ---- LinSDE2SSM
+# Example 1: Exact sampling of a bivariate linear SDE
+iota <- c(0.32, 0.23)
+phi <- matrix(
+  data = c(
+    -0.10, 0.05,
+    0.05, -0.10
+  ),
+  nrow = 2
+)
+sigma <- matrix(
+  data = c(
+    2.79, 0.06,
+    0.06, 3.27
+  ),
+  nrow = 2
+)
+sigma_l <- t(chol(sigma))
+delta_t <- 1.0
+LinSDE2SSM(
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  delta_t = delta_t
+)
+# Example 2: Zero drift (Brownian motion with a constant drift term)
+LinSDE2SSM(
+  iota = 0.2,
+  phi = matrix(0),
+  sigma_l = matrix(0.5),
+  delta_t = 0.5
+)
+## ---- LinSDECovDeltaT
+###   Equation Model
+phi <- matrix(
+  data = c(
+    -0.357, 0.771, -0.450,
+    0.0, -0.511, 0.729,
+    0.0, 0.0, -0.693
+  ),
+  nrow = 3
+)
+sigma <- matrix(
+  data = c(
+    0.24455556, 0.02201587, -0.05004762,
+    0.02201587, 0.07067800, 0.01539456,
+    -0.05004762, 0.01539456, 0.07553061
+  ),
+  nrow = 3
+)
+LinSDECovDeltaT(
+  phi = phi,
+  sigma = sigma,
+  delta_t = 1.0
+)
+## ---- LinSDECovEta
+###   Linear Stochastic Differential Equation Model
+phi <- matrix(
+  data = c(
+    -0.357, 0.771, -0.450,
+    0.0, -0.511, 0.729,
+    0.0, 0.0, -0.693
+  ),
+  nrow = 3
+)
+sigma <- matrix(
+  data = c(
+    0.24455556, 0.02201587, -0.05004762,
+    0.02201587, 0.07067800, 0.01539456,
+    -0.05004762, 0.01539456, 0.07553061
+  ),
+  nrow = 3
+)
+LinSDECovEta(
+  phi = phi,
+  sigma = sigma
+)
+## ---- LinSDECovY
+###   Linear Stochastic Differential Equation Model
+phi <- matrix(
+  data = c(
+    -0.357, 0.771, -0.450,
+    0.0, -0.511, 0.729,
+    0.0, 0.0, -0.693
+  ),
+  nrow = 3
+)
+sigma <- matrix(
+  data = c(
+    0.24455556, 0.02201587, -0.05004762,
+    0.02201587, 0.07067800, 0.01539456,
+    -0.05004762, 0.01539456, 0.07553061
+  ),
+  nrow = 3
+)
+lambda <- diag(3)
+theta <- diag(3)
+cov_eta <- LinSDECovEta(
+  phi = phi,
+  sigma = sigma
+)
+LinSDECovY(
+  lambda = lambda,
+  theta = theta,
+  cov_eta = cov_eta
+)
+## ---- LinSDEInterceptEta
+###   in the Linear Stochastic Differential Equation Model
+phi <- matrix(
+  data = c(
+    -0.357, 0.771, -0.450,
+    0.0, -0.511, 0.729,
+    0.0, 0.0, -0.693
+  ),
+  nrow = 3
+)
+iota <- rep(x = 1, times = 3)
+lambda <- diag(3)
+nu <- rep(x = 1, times = 3)
+LinSDEMeanEta(
+  phi = phi,
+  iota = iota
+)
+## ---- LinSDEInterceptY
+###   Variables in the Linear Stochastic Differential Equation Model
+phi <- matrix(
+  data = c(
+    -0.357, 0.771, -0.450,
+    0.0, -0.511, 0.729,
+    0.0, 0.0, -0.693
+  ),
+  nrow = 3
+)
+iota <- rep(x = 1, times = 3)
+lambda <- diag(3)
+nu <- rep(x = 1, times = 3)
+mean_eta <- LinSDEMeanEta(
+  phi = phi,
+  iota = iota
+)
+mean_y <- LinSDEMeanY(
+  nu = nu,
+  lambda = lambda,
+  mean_eta = mean_eta
+)
+LinSDEInterceptY(
+  mean_y = mean_y,
+  mean_eta = mean_eta,
+  lambda = lambda
+)
+## ---- LinSDEMeanEta
+###   Stochastic Differential Equation Model
+phi <- matrix(
+  data = c(
+    -0.357, 0.771, -0.450,
+    0.0, -0.511, 0.729,
+    0.0, 0.0, -0.693
+  ),
+  nrow = 3
+)
+iota <- rep(x = 1, times = 3)
+LinSDEMeanEta(
+  phi = phi,
+  iota = iota
+)
+## ---- LinSDEMeanY
+###   Linear Stochastic Differential Equation Model
+phi <- matrix(
+  data = c(
+    -0.357, 0.771, -0.450,
+    0.0, -0.511, 0.729,
+    0.0, 0.0, -0.693
+  ),
+  nrow = 3
+)
+iota <- rep(x = 1, times = 3)
+lambda <- diag(3)
+nu <- rep(x = 1, times = 3)
+mean_eta <- LinSDEMeanEta(
+  phi = phi,
+  iota = iota
+)
+LinSDEMeanY(
+  nu = nu,
+  lambda = lambda,
+  mean_eta = mean_eta
+)
+## ---- LogMat
+a <- matrix(
+  data = c(
+    -0.40,  0.10,
+    -0.05, -0.30
+  ),
+  nrow = 2,
+  ncol = 2
+)
+b <- ExpMat(x = a)
+b
+a <- LogMat(x = b)
+a
+## ---- ProjectToHurwitz
+# Unstable (spectral abscissa >= 0):
+x <- matrix(
+  data = c(
+    0.10, -0.40,
+    0.50, 0.20
+  ),
+  nrow = 2
+)
+SpectralAbscissa(x = x) # >= 0
+SpectralAbscissa(x = ProjectToHurwitz(x = x)) # <= -1e-3 (default margin)
+# Already Hurwitz-stable is returned unchanged up to numerics:
+x <- matrix(
+  data = c(
+    -0.50, -0.20,
+     1.00, -0.30
+  ),
+  nrow = 2
+)
+SpectralAbscissa(x = x) # < 0
+identical(ProjectToHurwitz(x = x), x)
+## ---- ProjectToStability
+# Matrix with eigenvalues greater than 1
+x <- matrix(
+  data = c(
+    1.2, 0.3,
+    0.4, 0.9
+  ),
+  nrow = 2
+)
+SpectralRadius(x = x) # > 1
+SpectralRadius(x = ProjectToStability(x = x))  # < 1
+# Matrix already stable is returned unchanged
+x <- matrix(
+  data = c(
+    0.5, 0.3,
+    0.2, 0.4
+  ),
+  nrow = 2
+)
+identical(ProjectToStability(x = x), x)
+## ---- SSM2LinSDE
+# Example 1: Recover the parameters of a bivariate linear SDE
+iota <- c(0.32, 0.23)
+phi <- matrix(
+  data = c(
+    -0.10, 0.05,
+    0.05, -0.10
+  ),
+  nrow = 2
+)
+sigma <- matrix(
+  data = c(
+    2.79, 0.06,
+    0.06, 3.27
+  ),
+  nrow = 2
+)
+sigma_l <- t(chol(sigma))
+delta_t <- 1.0
+ssm <- LinSDE2SSM(
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  delta_t = delta_t
+)
+SSM2LinSDE(
+  alpha = ssm$alpha,
+  beta = ssm$beta,
+  psi_l = ssm$psi_l,
+  delta_t = delta_t
+)
+## ---- SSMCovEta
+###   State Space Model
+beta <- matrix(
+  data = c(
+    0.7, 0.5, -0.1,
+    0.0, 0.6, 0.4,
+    0.0, 0.0, 0.5
+  ),
+  nrow = 3
+)
+psi <- 0.1 * diag(3)
+SSMCovEta(
+  beta = beta,
+  psi = psi
+)
+## ---- SSMCovY
+###   State Space Model
+beta <- matrix(
+  data = c(
+    0.7, 0.5, -0.1,
+    0.0, 0.6, 0.4,
+    0.0, 0.0, 0.5
+  ),
+  nrow = 3
+)
+psi <- 0.1 * diag(3)
+lambda <- diag(3)
+theta <- diag(3)
+cov_eta <- SSMCovEta(
+  beta = beta,
+  psi = psi
+)
+SSMCovY(
+  lambda = lambda,
+  theta = theta,
+  cov_eta = cov_eta
+)
+## ---- SSMInterceptEta
+###   in the State Space Model
+beta <- matrix(
+  data = c(
+    0.7, 0.5, -0.1,
+    0.0, 0.6, 0.4,
+    0.0, 0.0, 0.5
+  ),
+  nrow = 3
+)
+alpha <- rep(x = 1, times = 3)
+mean_eta <- SSMMeanEta(
+  beta = beta,
+  alpha = alpha
+)
+SSMInterceptEta(
+  beta = beta,
+  mean_eta = mean_eta
+)
+## ---- SSMInterceptY
+###   Variables in the State Space Model
+beta <- matrix(
+  data = c(
+    0.7, 0.5, -0.1,
+    0.0, 0.6, 0.4,
+    0.0, 0.0, 0.5
+  ),
+  nrow = 3
+)
+alpha <- rep(x = 1, times = 3)
+lambda <- diag(3)
+nu <- rep(x = 1, times = 3)
+mean_eta <- SSMMeanEta(
+  beta = beta,
+  alpha = alpha
+)
+mean_y <- SSMMeanY(
+  nu = nu,
+  lambda = lambda,
+  mean_eta = mean_eta
+)
+SSMInterceptY(
+  mean_y = mean_y,
+  mean_eta = mean_eta,
+  lambda = lambda
+)
+## ---- SSMMeanEta
+###   Space Model
+beta <- matrix(
+  data = c(
+    0.7, 0.5, -0.1,
+    0.0, 0.6, 0.4,
+    0.0, 0.0, 0.5
+  ),
+  nrow = 3
+)
+alpha <- rep(x = 1, times = 3)
+SSMMeanEta(
+  beta = beta,
+  alpha = alpha
+)
+## ---- SSMMeanY
+###   Space Model
+beta <- matrix(
+  data = c(
+    0.7, 0.5, -0.1,
+    0.0, 0.6, 0.4,
+    0.0, 0.0, 0.5
+  ),
+  nrow = 3
+)
+alpha <- rep(x = 1, times = 3)
+lambda <- diag(3)
+nu <- rep(x = 1, times = 3)
+mean_eta <- SSMMeanEta(
+  beta = beta,
+  alpha = alpha
+)
+SSMMeanY(
+  nu = nu,
+  lambda = lambda,
+  mean_eta = mean_eta
+)
+## ---- SimAlphaN
+###   Autoregressive Model from the Multivariate Normal Distribution
+n <- 10
+alpha <- c(0, 0, 0)
+vcov_alpha_l <- t(chol(0.001 * diag(3)))
+SimAlphaN(n = n, alpha = alpha, vcov_alpha_l = vcov_alpha_l)
+## ---- SimBetaN
+###   Distribution
+n <- 10
+beta <- matrix(
+  data = c(
+    0.7, 0.5, -0.1,
+    0.0, 0.6, 0.4,
+    0, 0, 0.5
+  ),
+  nrow = 3
+)
+vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
+SimBetaN(n = n, beta = beta, vcov_beta_vec_l = vcov_beta_vec_l)
+## ---- SimBetaN2
+###   Distribution and Project to Stability
+n <- 10
+beta <- matrix(
+  data = c(
+    0.7, 0.5, -0.1,
+    0.0, 0.6, 0.4,
+    0, 0, 0.5
+  ),
+  nrow = 3
+)
+vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
+SimBetaN2(n = n, beta = beta, vcov_beta_vec_l = vcov_beta_vec_l)
+## ---- SimBetaNCovariate
+###   Multivariate Normal Distribution
+n <- 5
+beta0 <- matrix(
+  data = c(
+    0.7, 0.5, -0.1,
+    0.0, 0.6, 0.4,
+    0, 0, 0.5
+  ),
+  nrow = 3
+)
+vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
+# One scalar covariate per replication
+beta1 <- matrix(data = 0, nrow = 9, ncol = 1)
+beta1[1, 1] <- 0.10  # x shifts beta[1,1]
+x <- list(c(0), c(1), c(-1), c(0.5), c(2))
+SimBetaNCovariate(
+  n = n,
+  beta0 = beta0,
+  vcov_beta_vec_l = vcov_beta_vec_l,
+  beta1 = beta1,
+  x = x
+)
+## ---- SimCovDiagN
+###   Normal Distribution
+n <- 10
+sigma_diag <- c(1, 1, 1)
+vcov_sigma_diag_l <- t(chol(0.001 * diag(3)))
+SimCovDiagN(
+  n = n,
+  sigma_diag = sigma_diag,
+  vcov_sigma_diag_l = vcov_sigma_diag_l
+)
+## ---- SimCovN
+###   Distribution
+n <- 10
+sigma <- matrix(
+  data = c(
+    1.0, 0.5, 0.3,
+    0.5, 1.0, 0.4,
+    0.3, 0.4, 1.0
+  ),
+  nrow = 3
+)
+vcov_sigma_vech_l <- t(
+  chol(
+    0.001 * diag(3 * (3 + 1) / 2)
+  )
+)
+SimCovN(
+  n = n,
+  sigma = sigma,
+  vcov_sigma_vech_l = vcov_sigma_vech_l
+)
+## ---- SimIotaN
+###   Autoregressive Model from the Multivariate Normal Distribution
+n <- 10
+iota <- c(0, 0, 0)
+vcov_iota_l <- t(chol(0.001 * diag(3)))
+SimIotaN(n = n, iota = iota, vcov_iota_l = vcov_iota_l)
+## ---- SimMVN
+n <- 10
+mu <- c(0, 0, 0)
+sigma_l <- t(chol(0.001 * diag(3)))
+SimMVN(n = n, mu = mu, sigma_l = sigma_l)
+## ---- SimMuN
+###   Distribution
+n <- 10
+mu <- c(0, 0, 0)
+vcov_mu_l <- t(chol(0.001 * diag(3)))
+SimMuN(n = n, mu = mu, vcov_mu_l = vcov_mu_l)
+## ---- SimNuN
+###   Autoregressive Model from the Multivariate Normal Distribution
+n <- 10
+nu <- c(0, 0, 0)
+vcov_nu_l <- t(chol(0.001 * diag(3)))
+SimNuN(n = n, nu = nu, vcov_nu_l = vcov_nu_l)
+## ---- SimPhiN
+###   Distribution
+n <- 10
+phi <- matrix(
+  data = c(
+    -0.357, 0.771, -0.450,
+    0.0, -0.511, 0.729,
+    0, 0, -0.693
+  ),
+  nrow = 3
+)
+vcov_phi_vec_l <- t(chol(0.001 * diag(9)))
+SimPhiN(n = n, phi = phi, vcov_phi_vec_l = vcov_phi_vec_l)
+## ---- SimPhiN2
+###   Distribution and Project to Hurwitz
+n <- 10
+phi <- matrix(
+  data = c(
+    -0.357, 0.771, -0.450,
+    0.0, -0.511, 0.729,
+    0, 0, -0.693
+  ),
+  nrow = 3
+)
+vcov_phi_vec_l <- t(chol(0.001 * diag(9)))
+SimPhiN2(n = n, phi = phi, vcov_phi_vec_l = vcov_phi_vec_l)
+## ---- SimPhiNCovariate
+###   Multivariate Normal Distribution
+n <- 5
+phi0 <- matrix(
+  data = c(
+    -0.357, 0.771, -0.450,
+    0.0, -0.511, 0.729,
+    0, 0, -0.693
+  ),
+  nrow = 3
+)
+vcov_phi_vec_l <- t(chol(0.001 * diag(9)))
+# One scalar covariate per replication
+phi1 <- matrix(data = 0, nrow = 9, ncol = 1)
+phi1[1, 1] <- 0.10  # x shifts phi[1,1]
+x <- list(c(0), c(1), c(-1), c(0.5), c(2))
+SimPhiNCovariate(
+  n = n,
+  phi0 = phi0,
+  vcov_phi_vec_l = vcov_phi_vec_l,
+  phi1 = phi1,
+  x = x
+)
+## ---- SimSSMFixed
+# prepare parameters
+set.seed(42)
+## number of individuals
+n <- 5
+## time points
+time <- 50
+## dynamic structure
+p <- 3
+mu0 <- rep(x = 0, times = p)
+sigma0 <- 0.001 * diag(p)
+sigma0_l <- t(chol(sigma0))
+alpha <- rep(x = 0, times = p)
+beta <- 0.50 * diag(p)
+psi <- 0.001 * diag(p)
+psi_l <- t(chol(psi))
+## measurement model
+k <- 3
+nu <- rep(x = 0, times = k)
+lambda <- diag(k)
+theta <- 0.001 * diag(k)
+theta_l <- t(chol(theta))
+## covariates
+j <- 2
+x <- lapply(
+  X = seq_len(n),
+  FUN = function(i) {
+    matrix(
+      data = stats::rnorm(n = time * j),
+      nrow = j,
+      ncol = time
+    )
+  }
+)
+gamma <- diag(x = 0.10, nrow = p, ncol = j)
+kappa <- diag(x = 0.10, nrow = k, ncol = j)
+# Type 0
+ssm <- SimSSMFixed(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 0
+)
+plot(ssm)
+# Type 1
+ssm <- SimSSMFixed(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 1,
+  x = x,
+  gamma = gamma
+)
+plot(ssm)
+# Type 2
+ssm <- SimSSMFixed(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 2,
+  x = x,
+  gamma = gamma,
+  kappa = kappa
+)
+plot(ssm)
+## ---- SimSSMIVary
+###   Parameters)
+# prepare parameters
+# In this example, beta varies across individuals.
+set.seed(42)
+## number of individuals
+n <- 5
+## time points
+time <- 50
+## dynamic structure
+p <- 3
+mu0 <- list(
+  rep(x = 0, times = p)
+)
+sigma0 <- 0.001 * diag(p)
+sigma0_l <- list(
+  t(chol(sigma0))
+)
+alpha <- list(
+  rep(x = 0, times = p)
+)
+beta <- list(
+  0.1 * diag(p),
+  0.2 * diag(p),
+  0.3 * diag(p),
+  0.4 * diag(p),
+  0.5 * diag(p)
+)
+psi <- 0.001 * diag(p)
+psi_l <- list(
+  t(chol(psi))
+)
+## measurement model
+k <- 3
+nu <- list(
+  rep(x = 0, times = k)
+)
+lambda <- list(
+  diag(k)
+)
+theta <- 0.001 * diag(k)
+theta_l <- list(
+  t(chol(theta))
+)
+## covariates
+j <- 2
+x <- lapply(
+  X = seq_len(n),
+  FUN = function(i) {
+    matrix(
+      data = stats::rnorm(n = time * j),
+      nrow = j,
+      ncol = time
+    )
+  }
+)
+gamma <- list(
+  diag(x = 0.10, nrow = p, ncol = j)
+)
+kappa <- list(
+  diag(x = 0.10, nrow = k, ncol = j)
+)
+# Type 0
+ssm <- SimSSMIVary(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 0
+)
+plot(ssm)
+# Type 1
+ssm <- SimSSMIVary(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 1,
+  x = x,
+  gamma = gamma
+)
+plot(ssm)
+# Type 2
+ssm <- SimSSMIVary(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 2,
+  x = x,
+  gamma = gamma,
+  kappa = kappa
+)
+plot(ssm)
+## ---- SimSSMLinGrowth
+# prepare parameters
+set.seed(42)
+## number of individuals
+n <- 5
+## time points
+time <- 5
+## dynamic structure
+p <- 2
+mu0 <- c(0.615, 1.006)
+sigma0 <- matrix(
+  data = c(
+    1.932,
+    0.618,
+    0.618,
+    0.587
+  ),
+  nrow = p
+)
+sigma0_l <- t(chol(sigma0))
+## measurement model
+k <- 1
+theta <- 0.50
+theta_l <- sqrt(theta)
+## covariates
+j <- 2
+x <- lapply(
+  X = seq_len(n),
+  FUN = function(i) {
+    matrix(
+      data = rnorm(n = j * time),
+      nrow = j
+    )
+  }
+)
+gamma <- diag(x = 0.10, nrow = p, ncol = j)
+kappa <- diag(x = 0.10, nrow = k, ncol = j)
+# Type 0
+ssm <- SimSSMLinGrowth(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  theta_l = theta_l,
+  type = 0
+)
+plot(ssm)
+# Type 1
+ssm <- SimSSMLinGrowth(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  theta_l = theta_l,
+  type = 1,
+  x = x,
+  gamma = gamma
+)
+plot(ssm)
+# Type 2
+ssm <- SimSSMLinGrowth(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  theta_l = theta_l,
+  type = 2,
+  x = x,
+  gamma = gamma,
+  kappa = kappa
+)
+plot(ssm)
+## ---- SimSSMLinGrowthIVary
+###   (Individual-Varying Parameters)
+# prepare parameters
+# In this example, the mean vector of the intercept and slope vary.
+# Specifically,
+# there are two sets of values representing two latent classes.
+set.seed(42)
+## number of individuals
+n <- 10
+## time points
+time <- 5
+## dynamic structure
+p <- 2
+mu0_1 <- c(0.615, 1.006) # lower starting point, higher growth
+mu0_2 <- c(1.000, 0.500) # higher starting point, lower growth
+mu0 <- list(mu0_1, mu0_2)
+sigma0 <- matrix(
+  data = c(
+    1.932,
+    0.618,
+    0.618,
+    0.587
+  ),
+  nrow = p
+)
+sigma0_l <- list(t(chol(sigma0)))
+## measurement model
+k <- 1
+theta <- 0.50
+theta_l <- list(sqrt(theta))
+## covariates
+j <- 2
+x <- lapply(
+  X = seq_len(n),
+  FUN = function(i) {
+    matrix(
+      data = stats::rnorm(n = time * j),
+      nrow = j,
+      ncol = time
+    )
+  }
+)
+gamma <- list(
+  diag(x = 0.10, nrow = p, ncol = j)
+)
+kappa <- list(
+  diag(x = 0.10, nrow = k, ncol = j)
+)
+# Type 0
+ssm <- SimSSMLinGrowthIVary(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  theta_l = theta_l,
+  type = 0
+)
+plot(ssm)
+# Type 1
+ssm <- SimSSMLinGrowthIVary(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  theta_l = theta_l,
+  type = 1,
+  x = x,
+  gamma = gamma
+)
+plot(ssm)
+# Type 2
+ssm <- SimSSMLinGrowthIVary(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  theta_l = theta_l,
+  type = 2,
+  x = x,
+  gamma = gamma,
+  kappa = kappa
+)
+plot(ssm)
+## ---- SimSSMLinSDEFixed
+###   Model using a State Space Model Parameterization (Fixed Parameters)
+# prepare parameters
+set.seed(42)
+## number of individuals
+n <- 5
+## time points
+time <- 50
+delta_t <- 0.10
+## dynamic structure
+p <- 2
+mu0 <- c(-3.0, 1.5)
+sigma0 <- 0.001 * diag(p)
+sigma0_l <- t(chol(sigma0))
+iota <- c(0.317, 0.230)
+phi <- matrix(
+  data = c(
+    -0.10,
+    0.05,
+    0.05,
+    -0.10
+  ),
+  nrow = p
+)
+sigma <- matrix(
+  data = c(
+    2.79,
+    0.06,
+    0.06,
+    3.27
+  ),
+  nrow = p
+)
+sigma_l <- t(chol(sigma))
+## measurement model
+k <- 2
+nu <- rep(x = 0, times = k)
+lambda <- diag(k)
+theta <- 0.001 * diag(k)
+theta_l <- t(chol(theta))
+## covariates
+j <- 2
+x <- lapply(
+  X = seq_len(n),
+  FUN = function(i) {
+    matrix(
+      data = stats::rnorm(n = time * j),
+      nrow = j,
+      ncol = time
+    )
+  }
+)
+gamma <- diag(x = 0.10, nrow = p, ncol = j)
+kappa <- diag(x = 0.10, nrow = k, ncol = j)
+# Type 0
+ssm <- SimSSMLinSDEFixed(
+  n = n,
+  time = time,
+  delta_t = delta_t,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 0
+)
+plot(ssm)
+# Type 1
+ssm <- SimSSMLinSDEFixed(
+  n = n,
+  time = time,
+  delta_t = delta_t,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 1,
+  x = x,
+  gamma = gamma
+)
+plot(ssm)
+# Type 2
+ssm <- SimSSMLinSDEFixed(
+  n = n,
+  time = time,
+  delta_t = delta_t,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 2,
+  x = x,
+  gamma = gamma,
+  kappa = kappa
+)
+plot(ssm)
+## ---- SimSSMLinSDEIVary
+###   Model using a State Space Model Parameterization (Individual-Varying
+###   Parameters)
+# prepare parameters
+# In this example, phi varies across individuals.
+set.seed(42)
+## number of individuals
+n <- 5
+## time points
+time <- 50
+delta_t <- 0.10
+## dynamic structure
+p <- 2
+mu0 <- list(
+  c(-3.0, 1.5)
+)
+sigma0 <- 0.001 * diag(p)
+sigma0_l <- list(
+  t(chol(sigma0))
+)
+iota <- list(
+  c(0.317, 0.230)
+)
+phi <- list(
+  -0.1 * diag(p),
+  -0.2 * diag(p),
+  -0.3 * diag(p),
+  -0.4 * diag(p),
+  -0.5 * diag(p)
+)
+sigma <- matrix(
+  data = c(
+    2.79,
+    0.06,
+    0.06,
+    3.27
+  ),
+  nrow = p
+)
+sigma_l <- list(
+  t(chol(sigma))
+)
+## measurement model
+k <- 2
+nu <- list(
+  rep(x = 0, times = k)
+)
+lambda <- list(
+  diag(k)
+)
+theta <- 0.001 * diag(k)
+theta_l <- list(
+  t(chol(theta))
+)
+## covariates
+j <- 2
+x <- lapply(
+  X = seq_len(n),
+  FUN = function(i) {
+    matrix(
+      data = stats::rnorm(n = time * j),
+      nrow = j,
+      ncol = time
+    )
+  }
+)
+gamma <- list(
+  diag(x = 0.10, nrow = p, ncol = j)
+)
+kappa <- list(
+  diag(x = 0.10, nrow = k, ncol = j)
+)
+# Type 0
+ssm <- SimSSMLinSDEIVary(
+  n = n,
+  time = time,
+  delta_t = delta_t,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 0
+)
+plot(ssm)
+# Type 1
+ssm <- SimSSMLinSDEIVary(
+  n = n,
+  time = time,
+  delta_t = delta_t,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 1,
+  x = x,
+  gamma = gamma
+)
+plot(ssm)
+# Type 2
+ssm <- SimSSMLinSDEIVary(
+  n = n,
+  time = time,
+  delta_t = delta_t,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 2,
+  x = x,
+  gamma = gamma,
+  kappa = kappa
+)
+plot(ssm)
+## ---- SimSSMOUFixed
+###   Space Model Parameterization (Fixed Parameters)
+# prepare parameters
+set.seed(42)
+## number of individuals
+n <- 5
+## time points
+time <- 50
+delta_t <- 0.10
+## dynamic structure
+p <- 2
+mu0 <- c(-3.0, 1.5)
+sigma0 <- 0.001 * diag(p)
+sigma0_l <- t(chol(sigma0))
+mu <- c(5.76, 5.18)
+phi <- matrix(
+  data = c(
+    -0.10,
+    0.05,
+    0.05,
+    -0.10
+  ),
+  nrow = p
+)
+sigma <- matrix(
+  data = c(
+    2.79,
+    0.06,
+    0.06,
+    3.27
+  ),
+  nrow = p
+)
+sigma_l <- t(chol(sigma))
+## measurement model
+k <- 2
+nu <- rep(x = 0, times = k)
+lambda <- diag(k)
+theta <- 0.001 * diag(k)
+theta_l <- t(chol(theta))
+## covariates
+j <- 2
+x <- lapply(
+  X = seq_len(n),
+  FUN = function(i) {
+    matrix(
+      data = stats::rnorm(n = time * j),
+      nrow = j,
+      ncol = time
+    )
+  }
+)
+gamma <- diag(x = 0.10, nrow = p, ncol = j)
+kappa <- diag(x = 0.10, nrow = k, ncol = j)
+# Type 0
+ssm <- SimSSMOUFixed(
+  n = n,
+  time = time,
+  delta_t = delta_t,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  mu = mu,
+  phi = phi,
+  sigma_l = sigma_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 0
+)
+plot(ssm)
+# Type 1
+ssm <- SimSSMOUFixed(
+  n = n,
+  time = time,
+  delta_t = delta_t,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  mu = mu,
+  phi = phi,
+  sigma_l = sigma_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 1,
+  x = x,
+  gamma = gamma
+)
+plot(ssm)
+# Type 2
+ssm <- SimSSMOUFixed(
+  n = n,
+  time = time,
+  delta_t = delta_t,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  mu = mu,
+  phi = phi,
+  sigma_l = sigma_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 2,
+  x = x,
+  gamma = gamma,
+  kappa = kappa
+)
+plot(ssm)
+## ---- SimSSMOUIVary
+###   Space Model Parameterization (Individual-Varying Parameters)
+# prepare parameters
+# In this example, phi varies across individuals.
+set.seed(42)
+## number of individuals
+n <- 5
+## time points
+time <- 50
+delta_t <- 0.10
+## dynamic structure
+p <- 2
+mu0 <- list(
+  c(-3.0, 1.5)
+)
+sigma0 <- 0.001 * diag(p)
+sigma0_l <- list(
+  t(chol(sigma0))
+)
+mu <- list(
+  c(5.76, 5.18)
+)
+phi <- list(
+  -0.1 * diag(p),
+  -0.2 * diag(p),
+  -0.3 * diag(p),
+  -0.4 * diag(p),
+  -0.5 * diag(p)
+)
+sigma <- matrix(
+  data = c(
+    2.79,
+    0.06,
+    0.06,
+    3.27
+  ),
+  nrow = p
+)
+sigma_l <- list(
+  t(chol(sigma))
+)
+## measurement model
+k <- 2
+nu <- list(
+  rep(x = 0, times = k)
+)
+lambda <- list(
+  diag(k)
+)
+theta <- 0.001 * diag(k)
+theta_l <- list(
+  t(chol(theta))
+)
+## covariates
+j <- 2
+x <- lapply(
+  X = seq_len(n),
+  FUN = function(i) {
+    matrix(
+      data = stats::rnorm(n = time * j),
+      nrow = j,
+      ncol = time
+    )
+  }
+)
+gamma <- list(
+  diag(x = 0.10, nrow = p, ncol = j)
+)
+kappa <- list(
+  diag(x = 0.10, nrow = k, ncol = j)
+)
+# Type 0
+ssm <- SimSSMOUIVary(
+  n = n,
+  time = time,
+  delta_t = delta_t,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  mu = mu,
+  phi = phi,
+  sigma_l = sigma_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 0
+)
+plot(ssm)
+# Type 1
+ssm <- SimSSMOUIVary(
+  n = n,
+  time = time,
+  delta_t = delta_t,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  mu = mu,
+  phi = phi,
+  sigma_l = sigma_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 1,
+  x = x,
+  gamma = gamma
+)
+plot(ssm)
+# Type 2
+ssm <- SimSSMOUIVary(
+  n = n,
+  time = time,
+  delta_t = delta_t,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  mu = mu,
+  phi = phi,
+  sigma_l = sigma_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 2,
+  x = x,
+  gamma = gamma,
+  kappa = kappa
+)
+plot(ssm)
+## ---- SimSSMVARFixed
+###   Parameters)
+# prepare parameters
+set.seed(42)
+## number of individuals
+n <- 5
+## time points
+time <- 50
+## dynamic structure
+p <- 3
+mu0 <- rep(x = 0, times = p)
+sigma0 <- 0.001 * diag(p)
+sigma0_l <- t(chol(sigma0))
+alpha <- rep(x = 0, times = p)
+beta <- 0.50 * diag(p)
+psi <- 0.001 * diag(p)
+psi_l <- t(chol(psi))
+## covariates
+j <- 2
+x <- lapply(
+  X = seq_len(n),
+  FUN = function(i) {
+    matrix(
+      data = stats::rnorm(n = time * j),
+      nrow = j,
+      ncol = time
+    )
+  }
+)
+gamma <- diag(x = 0.10, nrow = p, ncol = j)
+# Type 0
+ssm <- SimSSMVARFixed(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  type = 0
+)
+plot(ssm)
+# Type 1
+ssm <- SimSSMVARFixed(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  type = 1,
+  x = x,
+  gamma = gamma
+)
+plot(ssm)
+## ---- SimSSMVARIVary
+###   (Individual-Varying Parameters)
+# prepare parameters
+# In this example, beta varies across individuals.
+set.seed(42)
+## number of individuals
+n <- 5
+## time points
+time <- 50
+## dynamic structure
+p <- 3
+mu0 <- list(
+  rep(x = 0, times = p)
+)
+sigma0 <- 0.001 * diag(p)
+sigma0_l <- list(
+  t(chol(sigma0))
+)
+alpha <- list(
+  rep(x = 0, times = p)
+)
+beta <- list(
+  0.1 * diag(p),
+  0.2 * diag(p),
+  0.3 * diag(p),
+  0.4 * diag(p),
+  0.5 * diag(p)
+)
+psi <- 0.001 * diag(p)
+psi_l <- list(
+  t(chol(psi))
+)
+## covariates
+j <- 2
+x <- lapply(
+  X = seq_len(n),
+  FUN = function(i) {
+    matrix(
+      data = stats::rnorm(n = time * j),
+      nrow = j,
+      ncol = time
+    )
+  }
+)
+gamma <- list(
+  diag(x = 0.10, nrow = p, ncol = j)
+)
+# Type 0
+ssm <- SimSSMVARIVary(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  type = 0
+)
+plot(ssm)
+# Type 1
+ssm <- SimSSMVARIVary(
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  type = 1,
+  x = x,
+  gamma = gamma
+)
+plot(ssm)
+## ---- SpectralAbscissa
+# Hurwitz-stable (spectral abscissa < 0):
+x <- matrix(
+  data = c(
+    -0.5, -0.2,
+     1.0, -0.3
+  ),
+  nrow = 2
+)
+SpectralAbscissa(x = x) # < 0
+# Unstable (spectral abscissa > 0):
+x <- matrix(
+  data = c(
+     0.10, 0.50,
+    -0.40, 0.20
+  ),
+  nrow = 2
+)
+SpectralAbscissa(x = x) # > 0
+## ---- SpectralRadius
+# Matrix with eigenvalues less than 1
+x <- matrix(
+  data = c(
+    0.5, 0.3,
+    0.2, 0.4
+  ),
+  nrow = 2
+)
+SpectralRadius(x)
+# Matrix with eigenvalues greater than 1
+y <- matrix(
+  data = c(
+    1.2, 0.3,
+    0.4, 0.9
+  ),
+  nrow = 2
+)
+SpectralRadius(y)
+## ---- TestPhi
+phi <- matrix(
+  data = c(
+    -0.357, 0.771, -0.450,
+    0.0, -0.511, 0.729,
+    0, 0, -0.693
+  ),
+  nrow = 3
+)
+TestPhi(phi = phi)
+## ---- TestPhiHurwitz
+# Unstable example (spectral abscissa >= 0):
+phi <- matrix(
+  data = c(
+    0.10, -0.40,
+    0.50, 0.20
+  ),
+  nrow = 2
+)
+TestPhiHurwitz(phi = phi) # FALSE
+# Stable example (all real parts < 0):
+phi <- matrix(
+  data = c(
+    -0.50, -0.20,
+     1.00, -0.30
+  ),
+  nrow = 2
+)
+TestPhiHurwitz(phi = phi) # TRUE
+TestPhiHurwitz(phi = phi, eps = 1e-12) # also TRUE with tolerance
+## ---- TestStability
+x <- matrix(
+  data = c(
+    -0.357, 0.771, -0.450,
+    0.0, -0.511, 0.729,
+    0, 0, -0.693
+  ),
+  nrow = 3
+)
+TestStability(x)
+## ---- TestStationarity
+x <- matrix(
+  data = c(0.5, 0.3, 0.2, 0.4),
+  nrow = 2
+)
+TestStationarity(x)
+x <- matrix(
+  data = c(0.9, -0.5, 0.8, 0.7),
+  nrow = 2
+)
+TestStationarity(x)

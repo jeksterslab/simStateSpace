@@ -2,6 +2,8 @@
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMFixed references
+#'
 #' @param x Object of class `simstatespace`.
 #' @param row.names `NULL` or character vector giving the row names
 #'   for the data frame.
@@ -22,7 +24,7 @@
 #' @param ... Additional arguments.
 #'
 #' @examples
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' set.seed(42)
 #' ## number of individuals
 #' n <- 5
@@ -58,7 +60,7 @@
 #' gamma <- diag(x = 0.10, nrow = p, ncol = j)
 #' kappa <- diag(x = 0.10, nrow = k, ncol = j)
 #'
-#' # Type 0
+#' # Type 0 --------------------------------------------------------------------
 #' ssm <- SimSSMFixed(
 #'   n = n,
 #'   time = time,
@@ -76,7 +78,7 @@
 #' head(as.data.frame(ssm))
 #' head(as.data.frame(ssm, long = FALSE))
 #'
-#' # Type 1
+#' # Type 1 --------------------------------------------------------------------
 #' ssm <- SimSSMFixed(
 #'   n = n,
 #'   time = time,
@@ -96,7 +98,7 @@
 #' head(as.data.frame(ssm))
 #' head(as.data.frame(ssm, long = FALSE))
 #'
-#' # Type 2
+#' # Type 2 --------------------------------------------------------------------
 #' ssm <- SimSSMFixed(
 #'   n = n,
 #'   time = time,
@@ -119,14 +121,16 @@
 #'
 #' @keywords methods
 #' @export
-as.data.frame.simstatespace <- function(x,
-                                        row.names = NULL, # nolint: object_name_linter
-                                        optional = FALSE,
-                                        eta = FALSE,
-                                        long = TRUE,
-                                        burnin = 0,
-                                        reset_time = TRUE,
-                                        ...) {
+as.data.frame.simstatespace <- function(
+  x,
+  row.names = NULL, # nolint: object_name_linter. Reason: S3 generic.
+  optional = FALSE,
+  eta = FALSE,
+  long = TRUE,
+  burnin = 0,
+  reset_time = TRUE,
+  ...
+) {
   if (long) {
     out <- .Long(
       x = x,
@@ -140,10 +144,10 @@ as.data.frame.simstatespace <- function(x,
       eta = eta
     )
   }
-  attributes(out)$n <- NULL
-  attributes(out)$k <- NULL
-  attributes(out)$p <- NULL
-  attributes(out)$j <- NULL
+  attributes(x = out)$n <- NULL
+  attributes(x = out)$k <- NULL
+  attributes(x = out)$p <- NULL
+  attributes(x = out)$j <- NULL
   as.data.frame.matrix(
     x = out,
     row.names = row.names,
@@ -154,6 +158,8 @@ as.data.frame.simstatespace <- function(x,
 #' Coerce an Object of Class `simstatespace` to a Matrix
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMFixed references
 #'
 #' @param x Object of class `simstatespace`.
 #' @param eta Logical.
@@ -170,7 +176,7 @@ as.data.frame.simstatespace <- function(x,
 #' @param ... Additional arguments.
 #'
 #' @examples
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' set.seed(42)
 #' ## number of individuals
 #' n <- 5
@@ -206,7 +212,7 @@ as.data.frame.simstatespace <- function(x,
 #' gamma <- diag(x = 0.10, nrow = p, ncol = j)
 #' kappa <- diag(x = 0.10, nrow = k, ncol = j)
 #'
-#' # Type 0
+#' # Type 0 --------------------------------------------------------------------
 #' ssm <- SimSSMFixed(
 #'   n = n,
 #'   time = time,
@@ -224,7 +230,7 @@ as.data.frame.simstatespace <- function(x,
 #' head(as.matrix(ssm))
 #' head(as.matrix(ssm, long = FALSE))
 #'
-#' # Type 1
+#' # Type 1 --------------------------------------------------------------------
 #' ssm <- SimSSMFixed(
 #'   n = n,
 #'   time = time,
@@ -244,7 +250,7 @@ as.data.frame.simstatespace <- function(x,
 #' head(as.matrix(ssm))
 #' head(as.matrix(ssm, long = FALSE))
 #'
-#' # Type 2
+#' # Type 2 --------------------------------------------------------------------
 #' ssm <- SimSSMFixed(
 #'   n = n,
 #'   time = time,
@@ -286,16 +292,18 @@ as.matrix.simstatespace <- function(x,
       eta = eta
     )
   }
-  attributes(out)$n <- NULL
-  attributes(out)$k <- NULL
-  attributes(out)$p <- NULL
-  attributes(out)$j <- NULL
+  attributes(x = out)$n <- NULL
+  attributes(x = out)$k <- NULL
+  attributes(x = out)$p <- NULL
+  attributes(x = out)$j <- NULL
   out
 }
 
 #' Plot Method for an Object of Class `simstatespace`
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMFixed references
 #'
 #' @param x Object of class `simstatespace`.
 #' @param id Numeric vector.
@@ -317,7 +325,7 @@ as.matrix.simstatespace <- function(x,
 #' @param ... Additional arguments.
 #'
 #' @examples
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' set.seed(42)
 #' ## number of individuals
 #' n <- 5
@@ -353,7 +361,7 @@ as.matrix.simstatespace <- function(x,
 #' gamma <- diag(x = 0.10, nrow = p, ncol = j)
 #' kappa <- diag(x = 0.10, nrow = k, ncol = j)
 #'
-#' # Type 0
+#' # Type 0 --------------------------------------------------------------------
 #' ssm <- SimSSMFixed(
 #'   n = n,
 #'   time = time,
@@ -371,7 +379,7 @@ as.matrix.simstatespace <- function(x,
 #' plot(ssm)
 #' plot(ssm, id = 1:3, time = 0:9)
 #'
-#' # Type 1
+#' # Type 1 --------------------------------------------------------------------
 #' ssm <- SimSSMFixed(
 #'   n = n,
 #'   time = time,
@@ -391,7 +399,7 @@ as.matrix.simstatespace <- function(x,
 #' plot(ssm)
 #' plot(ssm, id = 1:3, time = 0:9)
 #'
-#' # Type 2
+#' # Type 2 --------------------------------------------------------------------
 #' ssm <- SimSSMFixed(
 #'   n = n,
 #'   time = time,
@@ -429,29 +437,29 @@ plot.simstatespace <- function(x,
     reset_time = reset_time
   )
   if (eta) {
-    n <- attributes(data)$p
-    y <- paste0("eta", seq_len(n))
+    n <- attributes(x = data)$p
+    y <- paste0("eta", seq_len(length.out = n))
   } else {
-    n <- attributes(data)$k
-    y <- paste0("y", seq_len(n))
+    n <- attributes(x = data)$k
+    y <- paste0("y", seq_len(length.out = n))
   }
-  if (!is.null(id)) {
-    data <- data[which(data[, "id"] %in% id), , drop = FALSE]
+  if (!is.null(x = id)) {
+    data <- data[which(x = data[, "id"] %in% id), , drop = FALSE]
   }
-  if (!is.null(time)) {
-    data <- data[which(data[, "time"] %in% time), , drop = FALSE]
+  if (!is.null(x = time)) {
+    data <- data[which(x = data[, "time"] %in% time), , drop = FALSE]
   }
   colfunc <- grDevices::colorRampPalette(
-    c(
+    colors = c(
       "red",
       "yellow",
       "springgreen",
       "royalblue"
     )
   )
-  ids <- unique(data[, "id"])
-  color <- colfunc(length(ids))
-  for (i in seq_along(y)) {
+  ids <- unique(x = data[, "id"])
+  color <- colfunc(length(x = ids))
+  for (i in seq_along(along.with = y)) {
     graphics::plot.default(
       x = 0,
       y = 0,
@@ -462,7 +470,7 @@ plot.simstatespace <- function(x,
       ylab = y[i],
       main = y[i]
     )
-    for (j in seq_along(ids)) {
+    for (j in seq_along(along.with = ids)) {
       subset_data <- subset(
         x = data,
         subset = data[, "id"] == ids[j]
@@ -482,13 +490,15 @@ plot.simstatespace <- function(x,
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMFixed references
+#'
 #' @return Prints simulated data in long format.
 #'
 #' @param x Object of Class `simstatespace`.
 #' @param ... Additional arguments.
 #'
 #' @examples
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' set.seed(42)
 #' ## number of individuals
 #' n <- 5
@@ -524,7 +534,7 @@ plot.simstatespace <- function(x,
 #' gamma <- diag(x = 0.10, nrow = p, ncol = j)
 #' kappa <- diag(x = 0.10, nrow = k, ncol = j)
 #'
-#' # Type 0
+#' # Type 0 --------------------------------------------------------------------
 #' ssm <- SimSSMFixed(
 #'   n = n,
 #'   time = time,
@@ -541,7 +551,7 @@ plot.simstatespace <- function(x,
 #'
 #' print(ssm)
 #'
-#' # Type 1
+#' # Type 1 --------------------------------------------------------------------
 #' ssm <- SimSSMFixed(
 #'   n = n,
 #'   time = time,
@@ -560,7 +570,7 @@ plot.simstatespace <- function(x,
 #'
 #' print(ssm)
 #'
-#' # Type 2
+#' # Type 2 --------------------------------------------------------------------
 #' ssm <- SimSSMFixed(
 #'   n = n,
 #'   time = time,
@@ -585,7 +595,7 @@ plot.simstatespace <- function(x,
 print.simstatespace <- function(x,
                                 ...) {
   cat("Call:\n")
-  base::print(x$call)
+  base::print(x = x$call)
   cat(
     paste0(
       "Use `as.data.frame` or `as.matrix` on the output of",

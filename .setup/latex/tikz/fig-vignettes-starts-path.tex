@@ -2,11 +2,18 @@
 \documentclass[tikz, border = 6pt]{standalone}
 \usepackage{amsmath}
 \usepackage{bm}
-\usetikzlibrary{arrows.meta, positioning, calc}
+\usetikzlibrary{arrows.meta, positioning, calc, shapes.geometric}
 \tikzset{
   lat/.style = {circle, draw, thick, minimum size = 12mm, inner sep = 0pt},
   obs/.style = {rectangle, draw, thick, minimum size = 10mm, inner sep = 1pt},
   noise/.style = {circle, draw, minimum size = 7mm, inner sep = 0pt},
+  constant/.style = {
+    regular polygon,
+    regular polygon sides = 3,
+    draw, thick,
+    minimum size = 7mm,
+    inner sep = 0pt
+  },
   reg/.style = {-{Stealth[length = 2.5mm]}, thick},
   cov/.style = {{Stealth[length = 2mm]}-{Stealth[length = 2mm]}},
   var/.style = {cov, looseness = 5},
@@ -17,9 +24,9 @@
 \begin{tikzpicture}
   % occasions
   \foreach \t/\x/\l in {1/0/0, 2/4/1, 3/8/2} {
-    \node[obs] (y\t) at (\x, 2.4) {$Y$};
-    \node[noise] (u\t) at (\x + 1.4, 2.4) {$\varepsilon$};
-    \node[lat] (a\t) at (\x, 0) {$\eta_{2}$};
+    \node[obs] (y\t) at (\x, 2.4) {$Y_{\l}$};
+    \node[noise] (u\t) at (\x + 1.4, 2.4) {$\varepsilon_{\l}$};
+    \node[lat] (a\t) at (\x, 0) {$\eta_{2, \l}$};
     \draw[reg] (a\t) -- node[lab] {1} (y\t);
     \draw[reg] (u\t) -- node[lab, above = 0.5mm] {1} (y\t);
     % state variance
@@ -34,14 +41,18 @@
   }
   \draw[var] (s.60) to[out = 60, in = 120]
     node[lab, above] {$\sigma_{11}$} (s.120);
+  \node[constant] (one) at (6.2, 5.4) {$1$};
+  \draw[var] (one.0) to[out = 20, in = -20, looseness = 6]
+    node[lab, right] {$0$} (one.-30);
+  \draw[reg] (one.west) -- node[lab, above] {$\mu_{\eta_{1}}$} (s);
   % autoregressive trait
   \foreach \s/\t in {1/2, 2/3} {
     \draw[reg] (a\s) -- node[lab] {$\beta_{22}$} (a\t);
   }
   \draw[var] (a1.160) to[out = 160, in = 200]
     node[lab, left] {$\sigma_{22}$} (a1.200);
-  \foreach \t/\x in {2/4, 3/8} {
-    \node[noise] (z\t) at (\x + 1.2, -1.2) {$\zeta_{2}$};
+  \foreach \t/\x/\l in {2/4/1, 3/8/2} {
+    \node[noise] (z\t) at (\x + 1.2, -1.2) {$\zeta_{2, \l}$};
     \draw[reg] (z\t) -- (a\t);
     \draw[var] (z\t.240) to[out = 240, in = 300]
       node[lab, below] {$\psi_{22}$} (z\t.300);

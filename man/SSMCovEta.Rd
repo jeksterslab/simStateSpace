@@ -19,22 +19,29 @@ The covariance matrix
 of the process noise
 (\eqn{\boldsymbol{\Psi}}).}
 }
+\value{
+Returns a numeric matrix.
+}
 \description{
+Computes the steady-state covariance matrix for the latent
+variables in the state space model.
+}
+\details{
 The steady-state covariance matrix
 for the latent variables
 in the state space model
-\eqn{\mathrm{Cov} \left( \boldsymbol{\eta} \right)}
+\eqn{\operatorname{Cov} \left( \boldsymbol{\eta} \right)}
 is given by
 \deqn{
-  \mathrm{vec}
+  \operatorname{vec}
   \left(
-    \mathrm{Cov} \left( \boldsymbol{\eta} \right)
+    \operatorname{Cov} \left( \boldsymbol{\eta} \right)
   \right)
   =
   \left(
-    \mathbf{I} - \boldsymbol{\beta} \otimes \boldsymbol{\beta}
+    \boldsymbol{I} - \boldsymbol{\beta} \otimes \boldsymbol{\beta}
   \right)^{-1}
-  \mathrm{vec} \left( \boldsymbol{\Psi} \right)
+  \operatorname{vec} \left( \boldsymbol{\Psi} \right)
 }
 where
 \eqn{\boldsymbol{\beta}}
@@ -61,19 +68,16 @@ SSMCovEta(
 )
 
 }
+\references{
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling
+and state-space modeling techniques.
+\emph{Structural Equation Modeling: A Multidisciplinary Journal},
+17(2), 303-332.
+\doi{10.1080/10705511003661553}
+}
 \seealso{
-Other Simulation of State Space Models Data Functions:
-\code{\link[=CompanionMat]{CompanionMat()}},
-\code{\link[=ExpMat]{ExpMat()}},
-\code{\link[=LinSDECovDeltaT]{LinSDECovDeltaT()}},
-\code{\link[=LinSDECovEta]{LinSDECovEta()}},
-\code{\link[=LinSDECovY]{LinSDECovY()}},
-\code{\link[=LinSDEInterceptEta]{LinSDEInterceptEta()}},
-\code{\link[=LinSDEInterceptY]{LinSDEInterceptY()}},
-\code{\link[=LinSDEMeanEta]{LinSDEMeanEta()}},
-\code{\link[=LinSDEMeanY]{LinSDEMeanY()}},
-\code{\link[=LogMat]{LogMat()}},
-\code{\link[=ProjectToHurwitz]{ProjectToHurwitz()}},
+Other State Space Model Functions:
 \code{\link[=ProjectToStability]{ProjectToStability()}},
 \code{\link[=SSMCovY]{SSMCovY()}},
 \code{\link[=SSMInterceptEta]{SSMInterceptEta()}},
@@ -90,28 +94,13 @@ Other Simulation of State Space Models Data Functions:
 \code{\link[=SimMVN]{SimMVN()}},
 \code{\link[=SimMuN]{SimMuN()}},
 \code{\link[=SimNuN]{SimNuN()}},
-\code{\link[=SimPhiN]{SimPhiN()}},
-\code{\link[=SimPhiN2]{SimPhiN2()}},
-\code{\link[=SimPhiNCovariate]{SimPhiNCovariate()}},
 \code{\link[=SimSSMFixed]{SimSSMFixed()}},
 \code{\link[=SimSSMIVary]{SimSSMIVary()}},
-\code{\link[=SimSSMLinGrowth]{SimSSMLinGrowth()}},
-\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}},
-\code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}},
-\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}},
-\code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}},
-\code{\link[=SimSSMOUIVary]{SimSSMOUIVary()}},
-\code{\link[=SimSSMVARFixed]{SimSSMVARFixed()}},
-\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}},
-\code{\link[=SpectralRadius]{SpectralRadius()}},
-\code{\link[=TestPhi]{TestPhi()}},
-\code{\link[=TestPhiHurwitz]{TestPhiHurwitz()}},
-\code{\link[=TestStability]{TestStability()}},
-\code{\link[=TestStationarity]{TestStationarity()}}
+\code{\link[=SpectralRadius]{SpectralRadius()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Simulation of State Space Models Data Functions}
+\concept{State Space Model Functions}
 \keyword{simStateSpace}
 \keyword{ssm}

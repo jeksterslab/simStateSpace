@@ -53,17 +53,17 @@ The linear stochastic differential equation is
 \deqn{
   \mathrm{d}\boldsymbol{\eta}(t)
   = (\boldsymbol{\iota} + \boldsymbol{\Phi}\boldsymbol{\eta}(t))
-    \mathrm{d}t + \mathbf{L}\,\mathrm{d}\mathbf{W}(t),
+    \mathrm{d}t + \boldsymbol{L}\,\mathrm{d}\boldsymbol{W}(t),
 }
-where \eqn{\mathbf{L}} is \code{sigma_l} and
-\eqn{\boldsymbol{\Sigma} = \mathbf{L}\mathbf{L}^{\prime}}.
+where \eqn{\boldsymbol{L}} is \code{sigma_l} and
+\eqn{\boldsymbol{\Sigma} = \boldsymbol{L}\boldsymbol{L}^{\prime}}.
 Over a sampling interval \eqn{\Delta t}, the state equation is
 \deqn{
   \boldsymbol{\eta}(t + \Delta t)
   = \boldsymbol{\alpha} + \boldsymbol{\beta}\boldsymbol{\eta}(t)
     + \boldsymbol{\zeta}(t),
   \qquad \boldsymbol{\zeta}(t) \sim
-  \mathcal{N}(\mathbf{0}, \boldsymbol{\Psi}).
+  \mathcal{N}(\boldsymbol{0}, \boldsymbol{\Psi}).
 }
 The exact discrete-time parameters are
 \deqn{
@@ -83,7 +83,7 @@ exponentials, so zero and singular drift matrices are supported.
 All inputs must contain finite values and have compatible dimensions.
 }
 \examples{
-# Example 1: Exact sampling of a bivariate linear SDE
+# Example 1: Exact sampling of a bivariate linear SDE -----------------------
 iota <- c(0.32, 0.23)
 
 phi <- matrix(
@@ -112,7 +112,7 @@ LinSDE2SSM(
   delta_t = delta_t
 )
 
-# Example 2: Zero drift (Brownian motion with a constant drift term)
+# Example 2: Zero drift (Brownian motion with a constant drift term) --------
 LinSDE2SSM(
   iota = 0.2,
   phi = matrix(0),
@@ -130,14 +130,14 @@ Cambridge University Press.
 \seealso{
 \code{\link[=SSM2LinSDE]{SSM2LinSDE()}}, \code{\link[=CTVAR2SSM]{CTVAR2SSM()}}
 
-Other Parameter Transformation Functions:
+Other Transformation Functions:
 \code{\link[=CTVAR2SSM]{CTVAR2SSM()}},
 \code{\link[=SSM2LinSDE]{SSM2LinSDE()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Parameter Transformation Functions}
+\concept{Transformation Functions}
 \keyword{linsde}
 \keyword{simStateSpace}
 \keyword{transformation}

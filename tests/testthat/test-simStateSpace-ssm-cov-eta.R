@@ -6,8 +6,8 @@ lapply(
                  tol) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         beta <- matrix(
           data = c(0.7, 0.5, -0.1, 0.0, 0.6, 0.4, 0, 0, 0.5),
@@ -22,16 +22,16 @@ lapply(
           psi = psi
         )
         testthat::expect_true(
-          isSymmetric(cov_eta)
+          object = isSymmetric(object = cov_eta)
         )
         # cov = beta cov beta' + psi
         testthat::expect_true(
-          all(
-            abs(cov_eta - (beta %*% cov_eta %*% t(beta) + psi)) <= tol
+          object = all(
+            abs(x = cov_eta - (beta %*% cov_eta %*% t(x = beta) + psi)) <= tol
           )
         )
         testthat::expect_true(
-          all(eigen(cov_eta, symmetric = TRUE)$values > 0)
+          object = all(eigen(x = cov_eta, symmetric = TRUE)$values > 0)
         )
       }
     )

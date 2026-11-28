@@ -147,11 +147,69 @@ If the length of any of the parameters
 \code{theta_l},
 \code{gamma}, or
 \code{kappa})
-is less the \code{n},
+is less than \code{n},
 the function will cycle through the available values.
+
+For individual \eqn{i},
+the type 0 model of \code{\link[=SimSSMFixed]{SimSSMFixed()}} becomes
+\deqn{
+    \boldsymbol{y}_{i, t}
+    =
+    \boldsymbol{\nu}_{i}
+    +
+    \boldsymbol{\Lambda}_{i}
+    \boldsymbol{\eta}_{i, t}
+    +
+    \boldsymbol{\varepsilon}_{i, t},
+    \quad
+    \mathrm{with}
+    \quad
+    \boldsymbol{\varepsilon}_{i, t}
+    \sim
+    \mathcal{N}
+    \left(
+    \boldsymbol{0},
+    \boldsymbol{\Theta}_{i}
+    \right)
+  }
+and
+\deqn{
+    \boldsymbol{\eta}_{i, t}
+    =
+    \boldsymbol{\alpha}_{i}
+    +
+    \boldsymbol{\beta}_{i}
+    \boldsymbol{\eta}_{i, t - 1}
+    +
+    \boldsymbol{\zeta}_{i, t},
+    \quad
+    \mathrm{with}
+    \quad
+    \boldsymbol{\zeta}_{i, t}
+    \sim
+    \mathcal{N}
+    \left(
+    \boldsymbol{0},
+    \boldsymbol{\Psi}_{i}
+    \right)
+  }
+with the initial condition
+\eqn{
+    \boldsymbol{\eta}_{i, 0}
+    \sim
+    \mathcal{N}
+    \left(
+    \boldsymbol{\mu}_{0, i},
+    \boldsymbol{\Sigma}_{0, i}
+    \right)
+  }.
+
+The covariate coefficients of types 1 and 2
+(\eqn{\boldsymbol{\Gamma}_{i}} and \eqn{\boldsymbol{\kappa}_{i}})
+vary across individuals in the same way.
 }
 \examples{
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 # In this example, beta varies across individuals.
 set.seed(42)
 ## number of individuals
@@ -212,7 +270,7 @@ kappa <- list(
   diag(x = 0.10, nrow = k, ncol = j)
 )
 
-# Type 0
+# Type 0 --------------------------------------------------------------------
 ssm <- SimSSMIVary(
   n = n,
   time = time,
@@ -229,7 +287,7 @@ ssm <- SimSSMIVary(
 
 plot(ssm)
 
-# Type 1
+# Type 1 --------------------------------------------------------------------
 ssm <- SimSSMIVary(
   n = n,
   time = time,
@@ -248,7 +306,7 @@ ssm <- SimSSMIVary(
 
 plot(ssm)
 
-# Type 2
+# Type 2 --------------------------------------------------------------------
 ssm <- SimSSMIVary(
   n = n,
   time = time,
@@ -278,18 +336,7 @@ and state-space modeling techniques.
 \doi{10.1080/10705511003661553}
 }
 \seealso{
-Other Simulation of State Space Models Data Functions:
-\code{\link[=CompanionMat]{CompanionMat()}},
-\code{\link[=ExpMat]{ExpMat()}},
-\code{\link[=LinSDECovDeltaT]{LinSDECovDeltaT()}},
-\code{\link[=LinSDECovEta]{LinSDECovEta()}},
-\code{\link[=LinSDECovY]{LinSDECovY()}},
-\code{\link[=LinSDEInterceptEta]{LinSDEInterceptEta()}},
-\code{\link[=LinSDEInterceptY]{LinSDEInterceptY()}},
-\code{\link[=LinSDEMeanEta]{LinSDEMeanEta()}},
-\code{\link[=LinSDEMeanY]{LinSDEMeanY()}},
-\code{\link[=LogMat]{LogMat()}},
-\code{\link[=ProjectToHurwitz]{ProjectToHurwitz()}},
+Other State Space Model Functions:
 \code{\link[=ProjectToStability]{ProjectToStability()}},
 \code{\link[=SSMCovEta]{SSMCovEta()}},
 \code{\link[=SSMCovY]{SSMCovY()}},
@@ -307,28 +354,13 @@ Other Simulation of State Space Models Data Functions:
 \code{\link[=SimMVN]{SimMVN()}},
 \code{\link[=SimMuN]{SimMuN()}},
 \code{\link[=SimNuN]{SimNuN()}},
-\code{\link[=SimPhiN]{SimPhiN()}},
-\code{\link[=SimPhiN2]{SimPhiN2()}},
-\code{\link[=SimPhiNCovariate]{SimPhiNCovariate()}},
 \code{\link[=SimSSMFixed]{SimSSMFixed()}},
-\code{\link[=SimSSMLinGrowth]{SimSSMLinGrowth()}},
-\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}},
-\code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}},
-\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}},
-\code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}},
-\code{\link[=SimSSMOUIVary]{SimSSMOUIVary()}},
-\code{\link[=SimSSMVARFixed]{SimSSMVARFixed()}},
-\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}},
-\code{\link[=SpectralRadius]{SpectralRadius()}},
-\code{\link[=TestPhi]{TestPhi()}},
-\code{\link[=TestPhiHurwitz]{TestPhiHurwitz()}},
-\code{\link[=TestStability]{TestStability()}},
-\code{\link[=TestStationarity]{TestStationarity()}}
+\code{\link[=SpectralRadius]{SpectralRadius()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Simulation of State Space Models Data Functions}
+\concept{State Space Model Functions}
 \keyword{sim}
 \keyword{simStateSpace}
 \keyword{ssm}

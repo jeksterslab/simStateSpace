@@ -14,7 +14,7 @@
 #'
 #'   The measurement model is given by
 #'   \deqn{
-#'     \mathbf{y}_{i, t}
+#'     \boldsymbol{y}_{i, t}
 #'     =
 #'     \boldsymbol{\nu}
 #'     +
@@ -29,12 +29,12 @@
 #'     \sim
 #'     \mathcal{N}
 #'     \left(
-#'     \mathbf{0},
+#'     \boldsymbol{0},
 #'     \boldsymbol{\Theta}
 #'     \right)
 #'   }
 #'   where
-#'   \eqn{\mathbf{y}_{i, t}},
+#'   \eqn{\boldsymbol{y}_{i, t}},
 #'   \eqn{\boldsymbol{\eta}_{i, t}},
 #'   and
 #'   \eqn{\boldsymbol{\varepsilon}_{i, t}}
@@ -45,7 +45,7 @@
 #'   and
 #'   \eqn{\boldsymbol{\Theta}}
 #'   are model parameters.
-#'   \eqn{\mathbf{y}_{i, t}}
+#'   \eqn{\boldsymbol{y}_{i, t}}
 #'   represents a vector of observed random variables,
 #'   \eqn{\boldsymbol{\eta}_{i, t}}
 #'   a vector of latent random variables,
@@ -68,20 +68,20 @@
 #'     \boldsymbol{\varepsilon}_{i, t}
 #'     =
 #'     \boldsymbol{\Theta}^{\frac{1}{2}}
-#'     \mathbf{z}_{i, t},
+#'     \boldsymbol{z}_{i, t},
 #'     \quad
 #'     \mathrm{with}
 #'     \quad
-#'     \mathbf{z}_{i, t}
+#'     \boldsymbol{z}_{i, t}
 #'     \sim
 #'     \mathcal{N}
 #'     \left(
-#'     \mathbf{0},
-#'     \mathbf{I}
+#'     \boldsymbol{0},
+#'     \boldsymbol{I}
 #'     \right)
 #'   }
 #'   where
-#'   \eqn{\mathbf{z}_{i, t}} is a vector of
+#'   \eqn{\boldsymbol{z}_{i, t}} is a vector of
 #'   independent standard normal random variables and
 #'   \eqn{
 #'     \left( \boldsymbol{\Theta}^{\frac{1}{2}} \right)
@@ -104,7 +104,7 @@
 #'     +
 #'     \boldsymbol{\Sigma}^{\frac{1}{2}}
 #'     \mathrm{d}
-#'     \mathbf{W}_{i, t}
+#'     \boldsymbol{W}_{i, t}
 #'   }
 #'   where
 #'   \eqn{\boldsymbol{\iota}}
@@ -124,7 +124,7 @@
 #'
 #'   The measurement model is given by
 #'   \deqn{
-#'     \mathbf{y}_{i, t}
+#'     \boldsymbol{y}_{i, t}
 #'     =
 #'     \boldsymbol{\nu}
 #'     +
@@ -139,7 +139,7 @@
 #'     \sim
 #'     \mathcal{N}
 #'     \left(
-#'     \mathbf{0},
+#'     \boldsymbol{0},
 #'     \boldsymbol{\Theta}
 #'     \right) .
 #'   }
@@ -157,14 +157,14 @@
 #'     \mathrm{d}t
 #'     +
 #'     \boldsymbol{\Gamma}
-#'     \mathbf{x}_{i, t}
+#'     \boldsymbol{x}_{i, t}
 #'     +
 #'     \boldsymbol{\Sigma}^{\frac{1}{2}}
 #'     \mathrm{d}
-#'     \mathbf{W}_{i, t}
+#'     \boldsymbol{W}_{i, t}
 #'   }
 #'   where
-#'   \eqn{\mathbf{x}_{i, t}} represents a vector of covariates
+#'   \eqn{\boldsymbol{x}_{i, t}} represents a vector of covariates
 #'   at time \eqn{t} and individual \eqn{i},
 #'   and \eqn{\boldsymbol{\Gamma}} the coefficient matrix
 #'   linking the covariates to the latent variables.
@@ -173,7 +173,7 @@
 #'
 #'   The measurement model is given by
 #'   \deqn{
-#'     \mathbf{y}_{i, t}
+#'     \boldsymbol{y}_{i, t}
 #'     =
 #'     \boldsymbol{\nu}
 #'     +
@@ -181,7 +181,7 @@
 #'     \boldsymbol{\eta}_{i, t}
 #'     +
 #'     \boldsymbol{\kappa}
-#'     \mathbf{x}_{i, t}
+#'     \boldsymbol{x}_{i, t}
 #'     +
 #'     \boldsymbol{\varepsilon}_{i, t},
 #'     \quad
@@ -191,7 +191,7 @@
 #'     \sim
 #'     \mathcal{N}
 #'     \left(
-#'     \mathbf{0},
+#'     \boldsymbol{0},
 #'     \boldsymbol{\Theta}
 #'     \right)
 #'   }
@@ -212,11 +212,11 @@
 #'     \mathrm{d}t
 #'     +
 #'     \boldsymbol{\Gamma}
-#'     \mathbf{x}_{i, t}
+#'     \boldsymbol{x}_{i, t}
 #'     +
 #'     \boldsymbol{\Sigma}^{\frac{1}{2}}
 #'     \mathrm{d}
-#'     \mathbf{W}_{i, t} .
+#'     \boldsymbol{W}_{i, t} .
 #'   }
 #'
 #' ## State Space Parameterization
@@ -241,24 +241,24 @@
 #'       =
 #'       \boldsymbol{\Phi}^{-1}
 #'       \left(
-#'         \boldsymbol{\beta} - \mathbf{I}_{p}
+#'         \boldsymbol{\beta} - \boldsymbol{I}_{p}
 #'       \right)
 #'       \boldsymbol{\iota}
 #'   }
 #'
 #'   \deqn{
-#'       \mathrm{vec}
+#'       \operatorname{vec}
 #'       \left(
 #'         \boldsymbol{\Psi}_{\Delta t_{{l_{i}}}}
 #'       \right)
 #'       =
 #'       \left[
 #'         \left(
-#'           \boldsymbol{\Phi} \otimes \mathbf{I}_{p}
+#'           \boldsymbol{\Phi} \otimes \boldsymbol{I}_{p}
 #'         \right)
 #'         +
 #'         \left(
-#'           \mathbf{I}_{p} \otimes \boldsymbol{\Phi}
+#'           \boldsymbol{I}_{p} \otimes \boldsymbol{\Phi}
 #'         \right)
 #'       \right]
 #'       \left[
@@ -266,19 +266,19 @@
 #'         \left(
 #'           \left[
 #'             \left(
-#'               \boldsymbol{\Phi} \otimes \mathbf{I}_{p}
+#'               \boldsymbol{\Phi} \otimes \boldsymbol{I}_{p}
 #'             \right)
 #'             +
 #'             \left(
-#'               \mathbf{I}_{p} \otimes \boldsymbol{\Phi}
+#'               \boldsymbol{I}_{p} \otimes \boldsymbol{\Phi}
 #'             \right)
 #'           \right]
 #'           \Delta t
 #'         \right)
 #'         -
-#'         \mathbf{I}_{p \times p}
+#'         \boldsymbol{I}_{p \times p}
 #'       \right]
-#'       \mathrm{vec}
+#'       \operatorname{vec}
 #'       \left(
 #'         \boldsymbol{\Sigma}
 #'       \right)
@@ -290,7 +290,7 @@
 #'
 #' @inheritParams LinSDE2SSM
 #' @inheritParams SimSSMFixed
-#' @inherit SimSSMFixed references return
+#' @inherit SimSSMFixed return
 #'
 #' @references
 #'   Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
@@ -313,7 +313,7 @@
 #'   \doi{10.1017/cbo9781107049994}
 #'
 #' @examples
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' set.seed(42)
 #' ## number of individuals
 #' n <- 5
@@ -366,7 +366,7 @@
 #' gamma <- diag(x = 0.10, nrow = p, ncol = j)
 #' kappa <- diag(x = 0.10, nrow = k, ncol = j)
 #'
-#' # Type 0
+#' # Type 0 --------------------------------------------------------------------
 #' ssm <- SimSSMLinSDEFixed(
 #'   n = n,
 #'   time = time,
@@ -384,7 +384,7 @@
 #'
 #' plot(ssm)
 #'
-#' # Type 1
+#' # Type 1 --------------------------------------------------------------------
 #' ssm <- SimSSMLinSDEFixed(
 #'   n = n,
 #'   time = time,
@@ -404,7 +404,7 @@
 #'
 #' plot(ssm)
 #'
-#' # Type 2
+#' # Type 2 --------------------------------------------------------------------
 #' ssm <- SimSSMLinSDEFixed(
 #'   n = n,
 #'   time = time,
@@ -425,7 +425,7 @@
 #'
 #' plot(ssm)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Linear Stochastic Differential Equation Model Functions
 #' @keywords simStateSpace sim linsde
 #' @export
 SimSSMLinSDEFixed <- function(n, time, delta_t = 1.0,

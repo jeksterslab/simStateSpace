@@ -2,6 +2,11 @@
 
 ## Patch
 
+* The package is now under the MIT license (was GPL (>= 3)).
+* Requires R >= 4.3.0: on Windows, R 4.2 cannot link the matrix logarithm used by `LogMat()` and `SSM2LinSDE()`.
+* `as.data.frame()` and `as.matrix()` count the individuals and measurement occasions from each individual's data instead of from every row, so the long and wide formats are faster for large data; the output is the same as before.
+* Documentation: the README and the landing vignette have an Example (`SimSSMVARFixed()`) and an Other Features table; the steady-state moment and intercept functions, `SimMVN()`, the `Test*()` functions, and the `Sim*IVary()` functions have Details with the model equations and a Value section; help pages are grouped by model (`@family`), cite the model sources, and have sectioned examples.
+* The model vignettes (on the package website) compare the estimates of OpenMx, dynr, and other methods on each simulated data set, with path and state space diagrams.
 * Added `ExpMat()` and `LogMat()` for matrix exponentials and real principal matrix logarithms, and `CompanionMat()` for VAR block companion matrices.
 * Added `CTVAR2SSM()` for exact sampling of higher-order derivative states and `SSM2LinSDE()` for continuous-time recovery using the principal matrix logarithm, with checks for uniquely recoverable intercepts and positive-semidefinite diffusion.
 * Updated `LinSDE2SSM()` to integrate intercepts and diffusion with block matrix exponentials, supporting singular drifts and semidefinite noise. Covariance integration uses interval subdivision to avoid overflow for strongly decaying drifts.
