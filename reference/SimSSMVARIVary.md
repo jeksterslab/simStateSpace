@@ -62,7 +62,7 @@ SimSSMVARIVary(
 - type:
 
   Integer. State space model type. See Details in
-  [`SimSSMVARFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARFixed.md)
+  [`SimSSMVARFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMVARFixed.md)
   for more information.
 
 - x:
@@ -107,8 +107,22 @@ following elements:
 
 Parameters can vary across individuals by providing a list of parameter
 values. If the length of any of the parameters (`mu0`, `sigma0_l`,
-`alpha`, `beta`, `psi_l`, `gamma`, or `kappa`) is less the `n`, the
-function will cycle through the available values.
+`alpha`, `beta`, `psi_l`, or `gamma`) is less than `n`, the function
+will cycle through the available values.
+
+For individual \\(i\\), the type 0 model of
+[`SimSSMVARFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMVARFixed.md)
+becomes \\(\boldsymbol{y}\_{i, t} = \boldsymbol{\eta}\_{i, t}\\) and
+\$\$ \boldsymbol{\eta}\_{i, t} = \boldsymbol{\alpha}\_{i} +
+\boldsymbol{\beta}\_{i} \boldsymbol{\eta}\_{i, t - 1} +
+\boldsymbol{\zeta}\_{i, t}, \quad \mathrm{with} \quad
+\boldsymbol{\zeta}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
+\boldsymbol{\Psi}\_{i} \right) \$\$ with the initial condition \\(
+\boldsymbol{\eta}\_{i, 0} \sim \mathcal{N} \left( \boldsymbol{\mu}\_{0,
+i}, \boldsymbol{\Sigma}\_{0, i} \right) \\).
+
+The covariate coefficients of type 1 (\\(\boldsymbol{\Gamma}\_{i}\\))
+vary across individuals in the same way.
 
 ## References
 
@@ -118,54 +132,16 @@ state-space modeling techniques. *Structural Equation Modeling: A
 Multidisciplinary Journal*, 17(2), 303-332.
 [doi:10.1080/10705511003661553](https://doi.org/10.1080/10705511003661553)
 
+Shumway, R. H., & Stoffer, D. S. (2017). *Time series analysis and its
+applications: With R examples* (4th ed.). Springer International
+Publishing.
+[doi:10.1007/978-3-319-52452-8](https://doi.org/10.1007/978-3-319-52452-8)
+
 ## See also
 
-Other Simulation of State Space Models Data Functions:
-[`CompanionMat()`](https://github.com/jeksterslab/simStateSpace/reference/CompanionMat.md),
-[`ExpMat()`](https://github.com/jeksterslab/simStateSpace/reference/ExpMat.md),
-[`LinSDECovDeltaT()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovDeltaT.md),
-[`LinSDECovEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovEta.md),
-[`LinSDECovY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovY.md),
-[`LinSDEInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptEta.md),
-[`LinSDEInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptY.md),
-[`LinSDEMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanEta.md),
-[`LinSDEMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanY.md),
-[`LogMat()`](https://github.com/jeksterslab/simStateSpace/reference/LogMat.md),
-[`ProjectToHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToHurwitz.md),
-[`ProjectToStability()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToStability.md),
-[`SSMCovEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovEta.md),
-[`SSMCovY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovY.md),
-[`SSMInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptEta.md),
-[`SSMInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptY.md),
-[`SSMMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanEta.md),
-[`SSMMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanY.md),
-[`SimAlphaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimAlphaN.md),
-[`SimBetaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN.md),
-[`SimBetaN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN2.md),
-[`SimBetaNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaNCovariate.md),
-[`SimCovDiagN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovDiagN.md),
-[`SimCovN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovN.md),
-[`SimIotaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimIotaN.md),
-[`SimMVN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMVN.md),
-[`SimMuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMuN.md),
-[`SimNuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimNuN.md),
-[`SimPhiN()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN.md),
-[`SimPhiN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN2.md),
-[`SimPhiNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiNCovariate.md),
-[`SimSSMFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMFixed.md),
-[`SimSSMIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMIVary.md),
-[`SimSSMLinGrowth()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowth.md),
-[`SimSSMLinGrowthIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowthIVary.md),
-[`SimSSMLinSDEFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEFixed.md),
-[`SimSSMLinSDEIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEIVary.md),
-[`SimSSMOUFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUFixed.md),
-[`SimSSMOUIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUIVary.md),
-[`SimSSMVARFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARFixed.md),
-[`SpectralRadius()`](https://github.com/jeksterslab/simStateSpace/reference/SpectralRadius.md),
-[`TestPhi()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhi.md),
-[`TestPhiHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhiHurwitz.md),
-[`TestStability()`](https://github.com/jeksterslab/simStateSpace/reference/TestStability.md),
-[`TestStationarity()`](https://github.com/jeksterslab/simStateSpace/reference/TestStationarity.md)
+Other Vector Autoregressive Model Functions:
+[`CompanionMat()`](https://jeksterslab.github.io/simStateSpace/reference/CompanionMat.md),
+[`SimSSMVARFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMVARFixed.md)
 
 ## Author
 
@@ -174,7 +150,7 @@ Ivan Jacob Agaloos Pesigan
 ## Examples
 
 ``` r
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 # In this example, beta varies across individuals.
 set.seed(42)
 ## number of individuals
@@ -220,7 +196,7 @@ gamma <- list(
   diag(x = 0.10, nrow = p, ncol = j)
 )
 
-# Type 0
+# Type 0 --------------------------------------------------------------------
 ssm <- SimSSMVARIVary(
   n = n,
   time = time,
@@ -237,7 +213,7 @@ plot(ssm)
 
 
 
-# Type 1
+# Type 1 --------------------------------------------------------------------
 ssm <- SimSSMVARIVary(
   n = n,
   time = time,

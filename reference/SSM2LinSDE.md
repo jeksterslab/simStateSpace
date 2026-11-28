@@ -12,8 +12,8 @@ SSM2LinSDE(
   beta,
   psi_l,
   delta_t,
-  tol = sqrt(.Machine$double.eps),
-  tol_psi_l = sqrt(.Machine$double.eps)
+  tol = sqrt(x = .Machine$double.eps),
+  tol_psi_l = sqrt(x = .Machine$double.eps)
 )
 ```
 
@@ -69,7 +69,7 @@ parameters:
 ## Details
 
 The state equation and its continuous-time counterpart are described in
-[`LinSDE2SSM()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDE2SSM.md).
+[`LinSDE2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDE2SSM.md).
 The drift matrix is computed using the principal matrix logarithm: \$\$
 \boldsymbol{\Phi} = \frac{1}{\Delta t}\log(\boldsymbol{\beta}). \$\$ The
 intercept and diffusion covariance are recovered by solving \$\$
@@ -97,12 +97,12 @@ Kalman filter. Cambridge University Press.
 
 ## See also
 
-[`LinSDE2SSM()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDE2SSM.md),
-[`CTVAR2SSM()`](https://github.com/jeksterslab/simStateSpace/reference/CTVAR2SSM.md)
+[`LinSDE2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDE2SSM.md),
+[`CTVAR2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CTVAR2SSM.md)
 
-Other Parameter Transformation Functions:
-[`CTVAR2SSM()`](https://github.com/jeksterslab/simStateSpace/reference/CTVAR2SSM.md),
-[`LinSDE2SSM()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDE2SSM.md)
+Other Transformation Functions:
+[`CTVAR2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CTVAR2SSM.md),
+[`LinSDE2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDE2SSM.md)
 
 ## Author
 
@@ -111,7 +111,7 @@ Ivan Jacob Agaloos Pesigan
 ## Examples
 
 ``` r
-# Example 1: Recover the parameters of a bivariate linear SDE
+# Example 1: Recover the parameters of a bivariate linear SDE ---------------
 iota <- c(0.32, 0.23)
 
 phi <- matrix(

@@ -8,9 +8,9 @@
 <!-- katex math --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script><script src="../katex-auto.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Roboto_Mono-0.4.10/font.css" rel="stylesheet">
-<link href="../deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Roboto_Mono-0.5.0/font.css" rel="stylesheet">
+<link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="The Linear Growth Curve Model">
@@ -41,7 +41,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="nav-link" href="https://github.com/jeksterslab/simStateSpace/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/jeksterslab/simStateSpace/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -59,9 +59,9 @@
                         <h4 data-toc-skip class="author">Ivan Jacob
 Agaloos Pesigan</h4>
             
-            <h4 data-toc-skip class="date">2026-11-05</h4>
+            <h4 data-toc-skip class="date">2026-11-27</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/jeksterslab/simStateSpace/blob/main/vignettes/lin-growth.Rmd"><code>vignettes/lin-growth.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/jeksterslab/simStateSpace/blob/main/vignettes/lin-growth.Rmd" class="external-link"><code>vignettes/lin-growth.Rmd</code></a></small>
       <div class="d-none name"><code>lin-growth.Rmd</code></div>
     </div>
 
@@ -198,8 +198,9 @@ with loadings <span class="math inline">0, 1, 2, \ldots, T - 1</span>,
 so the slope is the change per occasion. <span class="math inline">\varepsilon_{t}</span> is the measurement error,
 with variance <span class="math inline">\theta</span>. A loop on a
 variable is its variance and a curved two-headed arrow a covariance.
-<span class="math inline">\sigma^{2}_{\eta_{0}}</span> and <span class="math inline">\sigma^{2}_{\eta_{1}}</span> are the variances of
-the intercept and the slope, and <span class="math inline">\sigma_{\eta_{0}, \eta_{1}}</span> their
+<span class="math inline">\mu_{\eta_{0}}</span> and <span class="math inline">\mu_{\eta_{1}}</span> are the means of the intercept
+and the slope (the arrows from the triangle, the constant 1), <span class="math inline">\sigma^{2}_{\eta_{0}}</span> and <span class="math inline">\sigma^{2}_{\eta_{1}}</span> their variances, and
+<span class="math inline">\sigma_{\eta_{0}, \eta_{1}}</span> their
 covariance.</p>
 <div class="float">
 <img src="fig-vignettes-lin-growth-ssm.png" style="width:100.0%" alt="State space form of the linear growth curve model."><div class="figcaption">State space form of the linear growth curve
@@ -216,8 +217,8 @@ loadings of the path diagram are produced by the transition, and the
 differences between individuals come from the initial condition. At
 <span class="math inline">t = 0</span>, the initial condition <span class="math inline">\boldsymbol{\eta}_{0} \sim \mathcal{N} \left(
 \boldsymbol{\mu}_{0}, \boldsymbol{\Sigma}_{0} \right)</span> holds the
-means, variances, and covariance of the intercept and the slope. Below
-the diagram, <span class="math inline">\boldsymbol{\beta}</span>, <span class="math inline">\boldsymbol{\Lambda}</span>, and <span class="math inline">\boldsymbol{\Theta}</span> are the same matrices in
+means, variances, and covariance of the intercept and the slope. In
+matrix form, <span class="math inline">\boldsymbol{\beta}</span>, <span class="math inline">\boldsymbol{\Lambda}</span>, and <span class="math inline">\boldsymbol{\Theta}</span> hold the same paths in
 compact form. <code><a href="../reference/SimSSMLinGrowth.html">SimSSMLinGrowth()</a></code> fixes <span class="math inline">\boldsymbol{\beta}</span> and <span class="math inline">\boldsymbol{\Lambda}</span> and takes
 <code>mu0</code> and the Cholesky factors of <span class="math inline">\boldsymbol{\Sigma}_{0}</span> and of <span class="math inline">\theta</span> (<code>sigma0_l</code> and
 <code>theta_l</code>).</p>
@@ -230,7 +231,7 @@ compact form. <code><a href="../reference/SimSSMLinGrowth.html">SimSSMLinGrowth(
 <h3 id="notation">Notation<a class="anchor" aria-label="anchor" href="#notation"></a>
 </h3>
 <p>Let <span class="math inline">t = 5</span> be the number of time
-points and <span class="math inline">n = 5000</span> be the number of
+points and <span class="math inline">n = 2000</span> be the number of
 individuals.</p>
 <p>Let the measurement error variance <span class="math inline">\theta</span> be given by</p>
 <p><span class="math display">\theta
@@ -268,7 +269,7 @@ individuals.</p>
 Cholesky factors (the arguments ending in <code>_l</code>).</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span></span>
-<span><span class="co">#&gt; [1] 5000</span></span>
+<span><span class="co">#&gt; [1] 2000</span></span>
 <span><span class="va">time</span></span>
 <span><span class="co">#&gt; [1] 5</span></span>
 <span><span class="va">mu0</span></span>
@@ -303,7 +304,7 @@ follows an exact straight line, with its own intercept and slope.</p>
 per individual and time point, with the columns <code>id</code>,
 <code>time</code>, and <code>y1</code>.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/jeksterslab/simStateSpace">simStateSpace</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/jeksterslab/simStateSpace" class="external-link">simStateSpace</a></span><span class="op">)</span></span>
 <span><span class="va">sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/SimSSMLinGrowth.html">SimSSMLinGrowth</a></span><span class="op">(</span></span>
 <span>  n <span class="op">=</span> <span class="va">n</span>,</span>
 <span>  time <span class="op">=</span> <span class="va">time</span>,</span>
@@ -322,13 +323,13 @@ per individual and time point, with the columns <code>id</code>,
 <span><span class="co">#&gt; 5  1    4 5.993965</span></span>
 <span><span class="co">#&gt; 6  2    0 1.951861</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span>
-<span><span class="co">#&gt;        id            time         y1        </span></span>
-<span><span class="co">#&gt;  Min.   :   1   Min.   :0   Min.   :-8.339  </span></span>
-<span><span class="co">#&gt;  1st Qu.:1251   1st Qu.:1   1st Qu.: 0.388  </span></span>
-<span><span class="co">#&gt;  Median :2500   Median :2   Median : 2.191  </span></span>
-<span><span class="co">#&gt;  Mean   :2500   Mean   :2   Mean   : 2.601  </span></span>
-<span><span class="co">#&gt;  3rd Qu.:3750   3rd Qu.:3   3rd Qu.: 4.469  </span></span>
-<span><span class="co">#&gt;  Max.   :5000   Max.   :4   Max.   :17.236</span></span>
+<span><span class="co">#&gt;        id              time         y1         </span></span>
+<span><span class="co">#&gt;  Min.   :   1.0   Min.   :0   Min.   :-8.1963  </span></span>
+<span><span class="co">#&gt;  1st Qu.: 500.8   1st Qu.:1   1st Qu.: 0.4226  </span></span>
+<span><span class="co">#&gt;  Median :1000.5   Median :2   Median : 2.1950  </span></span>
+<span><span class="co">#&gt;  Mean   :1000.5   Mean   :2   Mean   : 2.5922  </span></span>
+<span><span class="co">#&gt;  3rd Qu.:1500.2   3rd Qu.:3   3rd Qu.: 4.4219  </span></span>
+<span><span class="co">#&gt;  Max.   :2000.0   Max.   :4   Max.   :17.0616</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">sim</span><span class="op">)</span></span></code></pre></div>
 <p><img src="fig-vignettes-lin-growth-error-lin-growth-1.png" alt="" width="3300"></p>
 </div>
@@ -350,7 +351,7 @@ models by maximum likelihood using the Kalman filter.</p>
 <p>A <code>dynr</code> model is built from pieces that match the
 equations above: the data, the initial condition, the measurement model,
 the dynamic model, and the noise. Each parameter gets a name (for
-example, <code>sigma0_01</code> for <span class="math inline">\sigma_{\eta_{0}, \eta_{1}}</span>`), and the same
+example, <code>sigma_eta_1_eta_0</code> for <span class="math inline">\sigma_{\eta_{1}, \eta_{0}}</span>), and the same
 name used in two places means one shared parameter. The starting values
 are set to the population values for convenience; with real data, they
 would be rough guesses. The intercept and slope are indexed 0 and 1 in
@@ -374,16 +375,20 @@ and the observed variables.</p>
 <p>The mean and covariance of the initial state are the means,
 variances, and covariance of the intercept and slope, so these are the
 main parameters of the growth model. The covariance matrix is symmetric,
-so <code>sigma0_01</code> appears both above and below the diagonal.</p>
+so <code>sigma_eta_1_eta_0</code> appears both above and below the
+diagonal.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dynr_initial</span> <span class="op">&lt;-</span> <span class="fu">dynr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dynr/man/prep.initial.html" class="external-link">prep.initial</a></span><span class="op">(</span></span>
 <span>  values.inistate <span class="op">=</span> <span class="va">mu0</span>,</span>
-<span>  params.inistate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mu0_0"</span>, <span class="st">"mu0_1"</span><span class="op">)</span>,</span>
+<span>  params.inistate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="st">"mu_eta_0"</span>,</span>
+<span>    <span class="st">"mu_eta_1"</span></span>
+<span>  <span class="op">)</span>,</span>
 <span>  values.inicov <span class="op">=</span> <span class="va">sigma0</span>,</span>
 <span>  params.inicov <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>      <span class="st">"sigma0_00"</span>, <span class="st">"sigma0_01"</span>,</span>
-<span>      <span class="st">"sigma0_01"</span>, <span class="st">"sigma0_11"</span></span>
+<span>      <span class="st">"sigma_eta_0_eta_0"</span>, <span class="st">"sigma_eta_1_eta_0"</span>,</span>
+<span>      <span class="st">"sigma_eta_1_eta_0"</span>, <span class="st">"sigma_eta_1_eta_1"</span></span>
 <span>    <span class="op">)</span>,</span>
 <span>    nrow <span class="op">=</span> <span class="fl">2</span></span>
 <span>  <span class="op">)</span></span>
@@ -396,9 +401,19 @@ so <code>sigma0_01</code> appears both above and below the diagonal.</p>
 fixed.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dynr_measurement</span> <span class="op">&lt;-</span> <span class="fu">dynr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dynr/man/prep.measurement.html" class="external-link">prep.measurement</a></span><span class="op">(</span></span>
-<span>  values.load <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>,</span>
-<span>  params.load <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="st">"fixed"</span>, nrow <span class="op">=</span> <span class="fl">1</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
-<span>  state.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"eta_0"</span>, <span class="st">"eta_1"</span><span class="op">)</span>,</span>
+<span>  values.load <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span>,</span>
+<span>    nrow <span class="op">=</span> <span class="fl">1</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  params.load <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="st">"fixed"</span>,</span>
+<span>    nrow <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>    ncol <span class="op">=</span> <span class="fl">2</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  state.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="st">"eta_0"</span>,</span>
+<span>    <span class="st">"eta_1"</span></span>
+<span>  <span class="op">)</span>,</span>
 <span>  obs.names <span class="op">=</span> <span class="st">"y1"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -418,6 +433,10 @@ no free parameters.</p>
 <span><span class="co">#&gt; Warning in dynr::prep.formulaDynamics(formula = list(eta_0 ~ eta_0 + eta_1, :</span></span>
 <span><span class="co">#&gt; You provided no start values: length(startval)==0. If you have no free</span></span>
 <span><span class="co">#&gt; parameters, keep calm and carry on.</span></span></code></pre></div>
+<p><code>dynr</code> warns because the dynamic model has no free
+parameters: the transition matrix of the linear growth curve model is
+fixed, and every parameter is in the initial condition and the
+measurement model. The warning can be ignored here.</p>
 </div>
 <div class="section level4">
 <h4 id="prepare-process-noise">Prepare Process Noise<a class="anchor" aria-label="anchor" href="#prepare-process-noise"></a>
@@ -426,8 +445,16 @@ no free parameters.</p>
 variance <span class="math inline">\theta</span> is estimated.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dynr_noise</span> <span class="op">&lt;-</span> <span class="fu">dynr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dynr/man/prep.noise.html" class="external-link">prep.noise</a></span><span class="op">(</span></span>
-<span>  values.latent <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fl">0</span>, nrow <span class="op">=</span> <span class="fl">2</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
-<span>  params.latent <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="st">"fixed"</span>, nrow <span class="op">=</span> <span class="fl">2</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
+<span>  values.latent <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>    nrow <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>    ncol <span class="op">=</span> <span class="fl">2</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  params.latent <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="st">"fixed"</span>,</span>
+<span>    nrow <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>    ncol <span class="op">=</span> <span class="fl">2</span></span>
+<span>  <span class="op">)</span>,</span>
 <span>  values.observed <span class="op">=</span> <span class="va">theta</span>,</span>
 <span>  params.observed <span class="op">=</span> <span class="st">"theta"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -460,23 +487,23 @@ names.</p>
 <span>  verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "Get ready!!!!"</span></span>
-<span><span class="co">#&gt; using C compiler: ‘gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0’</span></span>
+<span><span class="co">#&gt; using C compiler: 'gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0'</span></span>
 <span><span class="co">#&gt; Optimization function called.</span></span>
 <span><span class="co">#&gt; Starting Hessian calculation ...</span></span>
 <span><span class="co">#&gt; Finished Hessian calculation.</span></span>
 <span><span class="co">#&gt; Original exit flag:  3 </span></span>
 <span><span class="co">#&gt; Modified exit flag:  3 </span></span>
 <span><span class="co">#&gt; Optimization terminated successfully: ftol_rel or ftol_abs was reached. </span></span>
-<span><span class="co">#&gt; Original fitted parameters:  -0.5187461 0.6042386 0.9983511 0.6469692 0.3102879 </span></span>
-<span><span class="co">#&gt; -0.9329893 </span></span>
+<span><span class="co">#&gt; Original fitted parameters:  -0.5214641 0.6200474 0.9859686 0.5990437 0.3061706 </span></span>
+<span><span class="co">#&gt; -0.901686 </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Transformed fitted parameters:  0.5952665 0.6042386 0.9983511 1.909744 </span></span>
-<span><span class="co">#&gt; 0.5925704 0.5772435 </span></span>
+<span><span class="co">#&gt; Transformed fitted parameters:  0.5936507 0.6200474 0.9859686 1.820377 </span></span>
+<span><span class="co">#&gt; 0.5573459 0.5765277 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Doing end processing</span></span>
 <span><span class="co">#&gt; Successful trial</span></span>
-<span><span class="co">#&gt; Total Time: 13.28351 </span></span>
-<span><span class="co">#&gt; Backend Time: 12.86154</span></span></code></pre></div>
+<span><span class="co">#&gt; Total Time: 10.97457 </span></span>
+<span><span class="co">#&gt; Backend Time: 10.22844</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
@@ -485,19 +512,26 @@ names.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Coefficients:</span></span>
-<span><span class="co">#&gt;           Estimate Std. Error t value ci.lower ci.upper            Pr(&gt;|t|)    </span></span>
-<span><span class="co">#&gt; theta     0.595266   0.006871   86.64 0.581800 0.608733 &lt;0.0000000000000002 ***</span></span>
-<span><span class="co">#&gt; mu0_0     0.604239   0.021282   28.39 0.562527 0.645950 &lt;0.0000000000000002 ***</span></span>
-<span><span class="co">#&gt; mu0_1     0.998351   0.011284   88.47 0.976234 1.020468 &lt;0.0000000000000002 ***</span></span>
-<span><span class="co">#&gt; sigma0_00 1.909744   0.045423   42.04 1.820717 1.998771 &lt;0.0000000000000002 ***</span></span>
-<span><span class="co">#&gt; sigma0_01 0.592570   0.018306   32.37 0.556691 0.628450 &lt;0.0000000000000002 ***</span></span>
-<span><span class="co">#&gt; sigma0_11 0.577243   0.012754   45.26 0.552247 0.602240 &lt;0.0000000000000002 ***</span></span>
+<span><span class="co">#&gt;                   Estimate Std. Error t value ci.lower ci.upper</span></span>
+<span><span class="co">#&gt; theta              0.59365    0.01084   54.78  0.57241  0.61489</span></span>
+<span><span class="co">#&gt; mu_eta_0           0.62005    0.03299   18.79  0.55538  0.68471</span></span>
+<span><span class="co">#&gt; mu_eta_1           0.98597    0.01783   55.30  0.95102  1.02091</span></span>
+<span><span class="co">#&gt; sigma_eta_0_eta_0  1.82038    0.06912   26.34  1.68491  1.95584</span></span>
+<span><span class="co">#&gt; sigma_eta_1_eta_0  0.55735    0.02815   19.80  0.50216  0.61253</span></span>
+<span><span class="co">#&gt; sigma_eta_1_eta_1  0.57653    0.02014   28.63  0.53706  0.61599</span></span>
+<span><span class="co">#&gt;                              Pr(&gt;|t|)    </span></span>
+<span><span class="co">#&gt; theta             &lt;0.0000000000000002 ***</span></span>
+<span><span class="co">#&gt; mu_eta_0          &lt;0.0000000000000002 ***</span></span>
+<span><span class="co">#&gt; mu_eta_1          &lt;0.0000000000000002 ***</span></span>
+<span><span class="co">#&gt; sigma_eta_0_eta_0 &lt;0.0000000000000002 ***</span></span>
+<span><span class="co">#&gt; sigma_eta_1_eta_0 &lt;0.0000000000000002 ***</span></span>
+<span><span class="co">#&gt; sigma_eta_1_eta_1 &lt;0.0000000000000002 ***</span></span>
 <span><span class="co">#&gt; ---</span></span>
 <span><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; -2 log-likelihood value at convergence = 83718.28</span></span>
-<span><span class="co">#&gt; AIC = 83730.28</span></span>
-<span><span class="co">#&gt; BIC = 83779.04</span></span></code></pre></div>
+<span><span class="co">#&gt; -2 log-likelihood value at convergence = 33425.11</span></span>
+<span><span class="co">#&gt; AIC = 33437.11</span></span>
+<span><span class="co">#&gt; BIC = 33480.37</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -519,186 +553,209 @@ single time series. To start the filter again at the first occasion of
 every individual, each individual gets a group, and all groups use the
 matrices of one parent model, so every individual has the same
 parameters. Second, OpenMx starts the filter one occasion before the
-first row, so the first row has the state mean <span class="math inline">\mathbf{A} \mathbf{x}_{0} + \mathbf{B}
-\mathbf{u}</span> and the state covariance <span class="math inline">\mathbf{A} \mathbf{P}_{0} \mathbf{A}^{\prime} +
-\mathbf{Q}</span>, with the constant input <span class="math inline">\mathbf{u} = 1</span>. Setting <span class="math inline">\mathbf{x}_{0} = \mathbf{A}^{-1} \left(
-\boldsymbol{\mu}_{0} - \mathbf{B} \mathbf{u} \right)</span> and <span class="math inline">\mathbf{P}_{0} = \mathbf{A}^{-1} \left(
-\boldsymbol{\Sigma}_{0} - \mathbf{Q} \right) \left( \mathbf{A}^{-1}
-\right)^{\prime}</span> gives the first occasion the initial condition
-of the model, so the likelihood is the same as in dynr. This needs an
-invertible <span class="math inline">\mathbf{A}</span>, which holds
-here.</p>
-<p>The two helper functions below are the same in every vignette of the
-package. <code>MxMat()</code> makes an OpenMx matrix from values and
-dynr-style labels (<code>"fixed"</code> marks a fixed element), and
-<code>FitMxSSM()</code> builds the groups and fits the model.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">MxMat</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">values</span>, <span class="va">labels</span>, <span class="va">name</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="va">values</span><span class="op">)</span></span>
-<span>  <span class="va">labels</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span>
-<span>    data <span class="op">=</span> <span class="va">labels</span>,</span>
-<span>    nrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">values</span><span class="op">)</span>,</span>
-<span>    ncol <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">values</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span>  <span class="va">free</span> <span class="op">&lt;-</span> <span class="va">labels</span> <span class="op">!=</span> <span class="st">"fixed"</span></span>
-<span>  <span class="va">labels</span><span class="op">[</span><span class="op">!</span><span class="va">free</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
-<span>  <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">mxMatrix</a></span><span class="op">(</span></span>
-<span>    type <span class="op">=</span> <span class="st">"Full"</span>,</span>
-<span>    values <span class="op">=</span> <span class="va">values</span>,</span>
-<span>    free <span class="op">=</span> <span class="va">free</span>,</span>
-<span>    labels <span class="op">=</span> <span class="va">labels</span>,</span>
-<span>    name <span class="op">=</span> <span class="va">name</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="va">FitMxSSM</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">data</span>, <span class="va">observed</span>, <span class="va">matrices</span>, <span class="va">name</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="co"># the groups refer to the matrices of the parent model</span></span>
-<span>  <span class="va">shared</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">name</span>, <span class="st">"."</span>, <span class="va">x</span><span class="op">)</span></span>
-<span>  <span class="op">}</span></span>
-<span>  <span class="va">expectation</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxExpectationStateSpace.html" class="external-link">mxExpectationStateSpace</a></span><span class="op">(</span></span>
-<span>    A <span class="op">=</span> <span class="fu">shared</span><span class="op">(</span><span class="st">"A"</span><span class="op">)</span>,</span>
-<span>    B <span class="op">=</span> <span class="fu">shared</span><span class="op">(</span><span class="st">"B"</span><span class="op">)</span>,</span>
-<span>    C <span class="op">=</span> <span class="fu">shared</span><span class="op">(</span><span class="st">"C"</span><span class="op">)</span>,</span>
-<span>    D <span class="op">=</span> <span class="fu">shared</span><span class="op">(</span><span class="st">"D"</span><span class="op">)</span>,</span>
-<span>    Q <span class="op">=</span> <span class="fu">shared</span><span class="op">(</span><span class="st">"Q"</span><span class="op">)</span>,</span>
-<span>    R <span class="op">=</span> <span class="fu">shared</span><span class="op">(</span><span class="st">"R"</span><span class="op">)</span>,</span>
-<span>    x0 <span class="op">=</span> <span class="fu">shared</span><span class="op">(</span><span class="st">"x0"</span><span class="op">)</span>,</span>
-<span>    P0 <span class="op">=</span> <span class="fu">shared</span><span class="op">(</span><span class="st">"P0"</span><span class="op">)</span>,</span>
-<span>    u <span class="op">=</span> <span class="fu">shared</span><span class="op">(</span><span class="st">"u"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span>  <span class="co"># OpenMx needs the names of the observed variables and of the states on C</span></span>
-<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_along</a></span><span class="op">(</span><span class="va">matrices</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="kw">if</span> <span class="op">(</span><span class="va">matrices</span><span class="op">[[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">name</span> <span class="op">==</span> <span class="st">"C"</span><span class="op">)</span> <span class="op">{</span></span>
-<span>      <span class="fu"><a href="https://rdrr.io/r/base/dimnames.html" class="external-link">dimnames</a></span><span class="op">(</span><span class="va">matrices</span><span class="op">[[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>        <span class="va">observed</span>,</span>
-<span>        <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"eta_"</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">matrices</span><span class="op">[[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">values</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span>      <span class="op">)</span></span>
-<span>    <span class="op">}</span></span>
-<span>  <span class="op">}</span></span>
-<span>  <span class="va">persons</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/split.html" class="external-link">split</a></span><span class="op">(</span></span>
-<span>    x <span class="op">=</span> <span class="va">data</span><span class="op">[</span>, <span class="va">observed</span>, drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span>,</span>
-<span>    f <span class="op">=</span> <span class="va">data</span><span class="op">[</span>, <span class="st">"id"</span><span class="op">]</span></span>
-<span>  <span class="op">)</span></span>
-<span>  <span class="va">groups</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"id_"</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">persons</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="va">submodels</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span></span>
-<span>    X <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_along</a></span><span class="op">(</span><span class="va">persons</span><span class="op">)</span>,</span>
-<span>    FUN <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
-<span>      <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxModel.html" class="external-link">mxModel</a></span><span class="op">(</span></span>
-<span>        name <span class="op">=</span> <span class="va">groups</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>,</span>
-<span>        <span class="va">expectation</span>,</span>
-<span>        <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxFitFunctionML.html" class="external-link">mxFitFunctionML</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>        <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxData.html" class="external-link">mxData</a></span><span class="op">(</span></span>
-<span>          observed <span class="op">=</span> <span class="va">persons</span><span class="op">[[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span>,</span>
-<span>          type <span class="op">=</span> <span class="st">"raw"</span></span>
-<span>        <span class="op">)</span></span>
-<span>      <span class="op">)</span></span>
-<span>    <span class="op">}</span></span>
-<span>  <span class="op">)</span></span>
-<span>  <span class="va">model</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxModel.html" class="external-link">mxModel</a></span><span class="op">(</span></span>
-<span>    name <span class="op">=</span> <span class="va">name</span>,</span>
-<span>    <span class="va">matrices</span>,</span>
-<span>    <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">mxMatrix</a></span><span class="op">(</span></span>
-<span>      type <span class="op">=</span> <span class="st">"Unit"</span>,</span>
-<span>      nrow <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>      ncol <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>      name <span class="op">=</span> <span class="st">"u"</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    <span class="co"># the first occasion gets the initial condition of the model</span></span>
-<span>    <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxAlgebra.html" class="external-link">mxAlgebra</a></span><span class="op">(</span></span>
-<span>      expression <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/solve.html" class="external-link">solve</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="op">(</span><span class="va">mu0</span> <span class="op">-</span> <span class="va">B</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="va">u</span><span class="op">)</span>,</span>
-<span>      name <span class="op">=</span> <span class="st">"x0"</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxAlgebra.html" class="external-link">mxAlgebra</a></span><span class="op">(</span></span>
-<span>      expression <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/solve.html" class="external-link">solve</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="op">(</span><span class="va">sigma0</span> <span class="op">-</span> <span class="va">Q</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/solve.html" class="external-link">solve</a></span><span class="op">(</span><span class="va">A</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>      name <span class="op">=</span> <span class="st">"P0"</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    <span class="va">submodels</span>,</span>
-<span>    <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxFitFunctionMultigroup.html" class="external-link">mxFitFunctionMultigroup</a></span><span class="op">(</span>groups <span class="op">=</span> <span class="va">groups</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span>  <span class="co"># retries from perturbed starting values only if the first run fails</span></span>
-<span>  <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxTryHard.html" class="external-link">mxTryHard</a></span><span class="op">(</span></span>
-<span>    model <span class="op">=</span> <span class="va">model</span>,</span>
-<span>    extraTries <span class="op">=</span> <span class="fl">5</span>,</span>
-<span>    silent <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div>
+first row, so the first row has the state mean <span class="math inline">\boldsymbol{A} \boldsymbol{x}_{0} + \boldsymbol{B}
+\boldsymbol{u}</span> and the state covariance <span class="math inline">\boldsymbol{A} \boldsymbol{P}_{0}
+\boldsymbol{A}^{\prime} + \boldsymbol{Q}</span>, with the constant input
+<span class="math inline">\boldsymbol{u} = 1</span>. Setting <span class="math inline">\boldsymbol{x}_{0} = \boldsymbol{A}^{-1} \left(
+\boldsymbol{\mu}_{0} - \boldsymbol{B} \boldsymbol{u} \right)</span> and
+<span class="math inline">\boldsymbol{P}_{0} = \boldsymbol{A}^{-1}
+\left( \boldsymbol{\Sigma}_{0} - \boldsymbol{Q} \right) \left(
+\boldsymbol{A}^{-1} \right)^{\prime}</span> gives the first occasion the
+initial condition of the model, so the likelihood is the same as in
+dynr. This needs an invertible <span class="math inline">\boldsymbol{A}</span>, which holds here.</p>
+<p>Each matrix is an <code><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">OpenMx::mxMatrix()</a></code> object.
+<code>free</code> marks the free elements, <code>labels</code> holds
+their dynr names (<code>NA</code> for a fixed element), and
+<code>values</code> holds the starting values of the free elements and
+the values of the fixed ones. The rows of <code>C</code> are the
+observed variables and its columns are the states, as OpenMx needs.</p>
 <p>The matrices of the model, with the dynr labels. The transition
 matrix carries the intercept and adds the slope, and there is no process
 noise (<code>Q</code> is zero).</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mx_matrices</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>  <span class="fu">MxMat</span><span class="op">(</span></span>
-<span>    values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
-<span>    labels <span class="op">=</span> <span class="st">"fixed"</span>,</span>
-<span>    name <span class="op">=</span> <span class="st">"A"</span></span>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">observed</span> <span class="op">&lt;-</span> <span class="st">"y1"</span></span>
+<span><span class="va">states</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"eta_1"</span>, <span class="st">"eta_2"</span><span class="op">)</span></span>
+<span><span class="va">mx_a</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">mxMatrix</a></span><span class="op">(</span></span>
+<span>  type <span class="op">=</span> <span class="st">"Full"</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  free <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"A"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">mx_b</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">mxMatrix</a></span><span class="op">(</span></span>
+<span>  type <span class="op">=</span> <span class="st">"Full"</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  free <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  values <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"B"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">mx_c</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">mxMatrix</a></span><span class="op">(</span></span>
+<span>  type <span class="op">=</span> <span class="st">"Full"</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  free <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span>,</span>
+<span>  dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">observed</span>, <span class="va">states</span><span class="op">)</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"C"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">mx_d</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">mxMatrix</a></span><span class="op">(</span></span>
+<span>  type <span class="op">=</span> <span class="st">"Full"</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  free <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  values <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"D"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">mx_q</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">mxMatrix</a></span><span class="op">(</span></span>
+<span>  type <span class="op">=</span> <span class="st">"Full"</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  free <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  values <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"Q"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">mx_r</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">mxMatrix</a></span><span class="op">(</span></span>
+<span>  type <span class="op">=</span> <span class="st">"Full"</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  free <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  values <span class="op">=</span> <span class="va">theta</span>,</span>
+<span>  labels <span class="op">=</span> <span class="st">"theta"</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"R"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">mx_mu0</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">mxMatrix</a></span><span class="op">(</span></span>
+<span>  type <span class="op">=</span> <span class="st">"Full"</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  free <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  values <span class="op">=</span> <span class="va">mu0</span>,</span>
+<span>  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mu0_0"</span>, <span class="st">"mu0_1"</span><span class="op">)</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"mu0"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">mx_sigma0</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">mxMatrix</a></span><span class="op">(</span></span>
+<span>  type <span class="op">=</span> <span class="st">"Full"</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  free <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  values <span class="op">=</span> <span class="va">sigma0</span>,</span>
+<span>  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="st">"sigma_eta_0_eta_0"</span>, <span class="st">"sigma_eta_1_eta_0"</span>,</span>
+<span>    <span class="st">"sigma_eta_1_eta_0"</span>, <span class="st">"sigma_eta_1_eta_1"</span></span>
 <span>  <span class="op">)</span>,</span>
-<span>  <span class="fu">MxMat</span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span>, labels <span class="op">=</span> <span class="st">"fixed"</span>, name <span class="op">=</span> <span class="st">"B"</span><span class="op">)</span>,</span>
-<span>  <span class="fu">MxMat</span><span class="op">(</span></span>
-<span>    values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>,</span>
-<span>    labels <span class="op">=</span> <span class="st">"fixed"</span>,</span>
-<span>    name <span class="op">=</span> <span class="st">"C"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  <span class="fu">MxMat</span><span class="op">(</span>values <span class="op">=</span> <span class="fl">0</span>, labels <span class="op">=</span> <span class="st">"fixed"</span>, name <span class="op">=</span> <span class="st">"D"</span><span class="op">)</span>,</span>
-<span>  <span class="fu">MxMat</span><span class="op">(</span></span>
-<span>    values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fl">0</span>, nrow <span class="op">=</span> <span class="fl">2</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
-<span>    labels <span class="op">=</span> <span class="st">"fixed"</span>,</span>
-<span>    name <span class="op">=</span> <span class="st">"Q"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  <span class="fu">MxMat</span><span class="op">(</span>values <span class="op">=</span> <span class="va">theta</span>, labels <span class="op">=</span> <span class="st">"theta"</span>, name <span class="op">=</span> <span class="st">"R"</span><span class="op">)</span>,</span>
-<span>  <span class="fu">MxMat</span><span class="op">(</span>values <span class="op">=</span> <span class="va">mu0</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mu0_0"</span>, <span class="st">"mu0_1"</span><span class="op">)</span>, name <span class="op">=</span> <span class="st">"mu0"</span><span class="op">)</span>,</span>
-<span>  <span class="fu">MxMat</span><span class="op">(</span></span>
-<span>    values <span class="op">=</span> <span class="va">sigma0</span>,</span>
-<span>    labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span>
-<span>      data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>        <span class="st">"sigma0_00"</span>, <span class="st">"sigma0_01"</span>,</span>
-<span>        <span class="st">"sigma0_01"</span>, <span class="st">"sigma0_11"</span></span>
-<span>      <span class="op">)</span>,</span>
-<span>      nrow <span class="op">=</span> <span class="fl">2</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    name <span class="op">=</span> <span class="st">"sigma0"</span></span>
-<span>  <span class="op">)</span></span>
+<span>  name <span class="op">=</span> <span class="st">"sigma0"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>fit_mx_ssm <span class="ot">&lt;-</span> <span class="fu">FitMxSSM</span>(</span>
-<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  <span class="at">data =</span> data,</span>
-<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>  <span class="at">observed =</span> <span class="st">"y1"</span>,</span>
-<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>  <span class="at">matrices =</span> mx_matrices,</span>
-<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">"lin_growth"</span></span>
-<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>)</span>
-<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>Beginning initial fit attempt</span>
-<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>Fit attempt <span class="dv">0</span>, fit<span class="ot">=</span><span class="fl">83718.2828186554</span>, new current best<span class="sc">!</span> (was <span class="fl">83721.0264783941</span>)</span>
-<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a>                                                                             </span>
-<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb13-12"><a href="#cb13-12" tabindex="-1"></a><span class="co">#&gt;  Solution found!  Final fit=83718.283 (started at 83721.026)  (1 attempt(s): 1 valid, 0 errors)</span></span>
-<span id="cb13-13"><a href="#cb13-13" tabindex="-1"></a><span class="fu">summary</span>(fit_mx_ssm)</span>
-<span id="cb13-14"><a href="#cb13-14" tabindex="-1"></a><span class="co">#&gt; Summary of lin_growth </span></span>
-<span id="cb13-15"><a href="#cb13-15" tabindex="-1"></a><span class="co">#&gt;  </span></span>
-<span id="cb13-16"><a href="#cb13-16" tabindex="-1"></a><span class="co">#&gt; free parameters:</span></span>
-<span id="cb13-17"><a href="#cb13-17" tabindex="-1"></a><span class="co">#&gt;        name matrix row col  Estimate   Std.Error A</span></span>
-<span id="cb13-18"><a href="#cb13-18" tabindex="-1"></a><span class="co">#&gt; 1     theta      R   1   1 0.5953013 0.006874368  </span></span>
-<span id="cb13-19"><a href="#cb13-19" tabindex="-1"></a><span class="co">#&gt; 2     mu0_0    mu0   1   1 0.6043436 0.021289172  </span></span>
-<span id="cb13-20"><a href="#cb13-20" tabindex="-1"></a><span class="co">#&gt; 3     mu0_1    mu0   2   1 0.9984233 0.011286438  </span></span>
-<span id="cb13-21"><a href="#cb13-21" tabindex="-1"></a><span class="co">#&gt; 4 sigma0_00 sigma0   1   1 1.9097376 0.045538447  </span></span>
-<span id="cb13-22"><a href="#cb13-22" tabindex="-1"></a><span class="co">#&gt; 5 sigma0_01 sigma0   2   1 0.5926740 0.018313941  </span></span>
-<span id="cb13-23"><a href="#cb13-23" tabindex="-1"></a><span class="co">#&gt; 6 sigma0_11 sigma0   2   2 0.5773043 0.012755262  </span></span>
-<span id="cb13-24"><a href="#cb13-24" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb13-25"><a href="#cb13-25" tabindex="-1"></a><span class="co">#&gt; Model Statistics: </span></span>
-<span id="cb13-26"><a href="#cb13-26" tabindex="-1"></a><span class="co">#&gt;                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)</span></span>
-<span id="cb13-27"><a href="#cb13-27" tabindex="-1"></a><span class="co">#&gt;        Model:              6                  24994              83718.28</span></span>
-<span id="cb13-28"><a href="#cb13-28" tabindex="-1"></a><span class="co">#&gt;    Saturated:             NA                     NA                    NA</span></span>
-<span id="cb13-29"><a href="#cb13-29" tabindex="-1"></a><span class="co">#&gt; Independence:             NA                     NA                    NA</span></span>
-<span id="cb13-30"><a href="#cb13-30" tabindex="-1"></a><span class="co">#&gt; Number of observations/statistics: 25000/25000</span></span>
-<span id="cb13-31"><a href="#cb13-31" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb13-32"><a href="#cb13-32" tabindex="-1"></a><span class="co">#&gt; Information Criteria: </span></span>
-<span id="cb13-33"><a href="#cb13-33" tabindex="-1"></a><span class="co">#&gt;       |  df Penalty  |  Parameters Penalty  |  Sample-Size Adjusted</span></span>
-<span id="cb13-34"><a href="#cb13-34" tabindex="-1"></a><span class="co">#&gt; AIC:       33730.28               83730.28                 83730.29</span></span>
-<span id="cb13-35"><a href="#cb13-35" tabindex="-1"></a><span class="co">#&gt; BIC:     -169386.73               83779.04                 83759.97</span></span>
-<span id="cb13-36"><a href="#cb13-36" tabindex="-1"></a><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
-<span id="cb13-37"><a href="#cb13-37" tabindex="-1"></a><span class="co">#&gt; timestamp: 2026-11-05 05:40:09 </span></span>
-<span id="cb13-38"><a href="#cb13-38" tabindex="-1"></a><span class="co">#&gt; Wall clock time: 77.01415 secs </span></span>
-<span id="cb13-39"><a href="#cb13-39" tabindex="-1"></a><span class="co">#&gt; optimizer:  SLSQP </span></span>
-<span id="cb13-40"><a href="#cb13-40" tabindex="-1"></a><span class="co">#&gt; OpenMx version number: 2.22.11 </span></span>
-<span id="cb13-41"><a href="#cb13-41" tabindex="-1"></a><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
+<p>Each individual gets a group. Every group has the same expectation,
+whose matrices are those of the parent model (<code>lin_growth.A</code>,
+and so on), and its own data and fit function. The parent model holds
+the matrices, the constant input <code>u</code>, the algebras for <span class="math inline">\boldsymbol{x}_{0}</span> and <span class="math inline">\boldsymbol{P}_{0}</span>, and the groups; its
+multigroup fit function adds the log-likelihoods of the groups.
+<code><a href="https://rdrr.io/pkg/OpenMx/man/mxTryHard.html" class="external-link">OpenMx::mxTryHard()</a></code> retries from perturbed starting values
+only if the first run fails.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>mx_u <span class="ot">&lt;-</span> OpenMx<span class="sc">::</span><span class="fu">mxMatrix</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"Unit"</span>,</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  <span class="at">nrow =</span> <span class="dv">1</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>  <span class="at">ncol =</span> <span class="dv">1</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">"u"</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>)</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co"># the first occasion gets the initial condition of the model</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>mx_x0 <span class="ot">&lt;-</span> OpenMx<span class="sc">::</span><span class="fu">mxAlgebra</span>(</span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>  <span class="at">expression =</span> <span class="fu">solve</span>(A) <span class="sc">%*%</span> (mu0 <span class="sc">-</span> B <span class="sc">%*%</span> u),</span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">"x0"</span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>)</span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>mx_p0 <span class="ot">&lt;-</span> OpenMx<span class="sc">::</span><span class="fu">mxAlgebra</span>(</span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a>  <span class="at">expression =</span> <span class="fu">solve</span>(A) <span class="sc">%*%</span> (sigma0 <span class="sc">-</span> Q) <span class="sc">%*%</span> <span class="fu">t</span>(<span class="fu">solve</span>(A)),</span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">"P0"</span></span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a>)</span>
+<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a><span class="co"># every group uses the matrices of the parent model</span></span>
+<span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a>mx_expectation <span class="ot">&lt;-</span> OpenMx<span class="sc">::</span><span class="fu">mxExpectationStateSpace</span>(</span>
+<span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a>  <span class="at">A =</span> <span class="st">"lin_growth.A"</span>,</span>
+<span id="cb12-19"><a href="#cb12-19" tabindex="-1"></a>  <span class="at">B =</span> <span class="st">"lin_growth.B"</span>,</span>
+<span id="cb12-20"><a href="#cb12-20" tabindex="-1"></a>  <span class="at">C =</span> <span class="st">"lin_growth.C"</span>,</span>
+<span id="cb12-21"><a href="#cb12-21" tabindex="-1"></a>  <span class="at">D =</span> <span class="st">"lin_growth.D"</span>,</span>
+<span id="cb12-22"><a href="#cb12-22" tabindex="-1"></a>  <span class="at">Q =</span> <span class="st">"lin_growth.Q"</span>,</span>
+<span id="cb12-23"><a href="#cb12-23" tabindex="-1"></a>  <span class="at">R =</span> <span class="st">"lin_growth.R"</span>,</span>
+<span id="cb12-24"><a href="#cb12-24" tabindex="-1"></a>  <span class="at">x0 =</span> <span class="st">"lin_growth.x0"</span>,</span>
+<span id="cb12-25"><a href="#cb12-25" tabindex="-1"></a>  <span class="at">P0 =</span> <span class="st">"lin_growth.P0"</span>,</span>
+<span id="cb12-26"><a href="#cb12-26" tabindex="-1"></a>  <span class="at">u =</span> <span class="st">"lin_growth.u"</span></span>
+<span id="cb12-27"><a href="#cb12-27" tabindex="-1"></a>)</span>
+<span id="cb12-28"><a href="#cb12-28" tabindex="-1"></a>persons <span class="ot">&lt;-</span> <span class="fu">split</span>(</span>
+<span id="cb12-29"><a href="#cb12-29" tabindex="-1"></a>  <span class="at">x =</span> data[, observed, <span class="at">drop =</span> <span class="cn">FALSE</span>],</span>
+<span id="cb12-30"><a href="#cb12-30" tabindex="-1"></a>  <span class="at">f =</span> data[, <span class="st">"id"</span>]</span>
+<span id="cb12-31"><a href="#cb12-31" tabindex="-1"></a>)</span>
+<span id="cb12-32"><a href="#cb12-32" tabindex="-1"></a>groups <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"id_"</span>, <span class="fu">names</span>(persons))</span>
+<span id="cb12-33"><a href="#cb12-33" tabindex="-1"></a>mx_groups <span class="ot">&lt;-</span> <span class="fu">lapply</span>(</span>
+<span id="cb12-34"><a href="#cb12-34" tabindex="-1"></a>  <span class="at">X =</span> <span class="fu">seq_along</span>(persons),</span>
+<span id="cb12-35"><a href="#cb12-35" tabindex="-1"></a>  <span class="at">FUN =</span> <span class="cf">function</span>(i) {</span>
+<span id="cb12-36"><a href="#cb12-36" tabindex="-1"></a>    OpenMx<span class="sc">::</span><span class="fu">mxModel</span>(</span>
+<span id="cb12-37"><a href="#cb12-37" tabindex="-1"></a>      <span class="at">name =</span> groups[i],</span>
+<span id="cb12-38"><a href="#cb12-38" tabindex="-1"></a>      mx_expectation,</span>
+<span id="cb12-39"><a href="#cb12-39" tabindex="-1"></a>      OpenMx<span class="sc">::</span><span class="fu">mxFitFunctionML</span>(),</span>
+<span id="cb12-40"><a href="#cb12-40" tabindex="-1"></a>      OpenMx<span class="sc">::</span><span class="fu">mxData</span>(</span>
+<span id="cb12-41"><a href="#cb12-41" tabindex="-1"></a>        <span class="at">observed =</span> persons[[i]],</span>
+<span id="cb12-42"><a href="#cb12-42" tabindex="-1"></a>        <span class="at">type =</span> <span class="st">"raw"</span></span>
+<span id="cb12-43"><a href="#cb12-43" tabindex="-1"></a>      )</span>
+<span id="cb12-44"><a href="#cb12-44" tabindex="-1"></a>    )</span>
+<span id="cb12-45"><a href="#cb12-45" tabindex="-1"></a>  }</span>
+<span id="cb12-46"><a href="#cb12-46" tabindex="-1"></a>)</span>
+<span id="cb12-47"><a href="#cb12-47" tabindex="-1"></a>mx_ssm <span class="ot">&lt;-</span> OpenMx<span class="sc">::</span><span class="fu">mxModel</span>(</span>
+<span id="cb12-48"><a href="#cb12-48" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">"lin_growth"</span>,</span>
+<span id="cb12-49"><a href="#cb12-49" tabindex="-1"></a>  mx_a,</span>
+<span id="cb12-50"><a href="#cb12-50" tabindex="-1"></a>  mx_b,</span>
+<span id="cb12-51"><a href="#cb12-51" tabindex="-1"></a>  mx_c,</span>
+<span id="cb12-52"><a href="#cb12-52" tabindex="-1"></a>  mx_d,</span>
+<span id="cb12-53"><a href="#cb12-53" tabindex="-1"></a>  mx_q,</span>
+<span id="cb12-54"><a href="#cb12-54" tabindex="-1"></a>  mx_r,</span>
+<span id="cb12-55"><a href="#cb12-55" tabindex="-1"></a>  mx_mu0,</span>
+<span id="cb12-56"><a href="#cb12-56" tabindex="-1"></a>  mx_sigma0,</span>
+<span id="cb12-57"><a href="#cb12-57" tabindex="-1"></a>  mx_u,</span>
+<span id="cb12-58"><a href="#cb12-58" tabindex="-1"></a>  mx_x0,</span>
+<span id="cb12-59"><a href="#cb12-59" tabindex="-1"></a>  mx_p0,</span>
+<span id="cb12-60"><a href="#cb12-60" tabindex="-1"></a>  mx_groups,</span>
+<span id="cb12-61"><a href="#cb12-61" tabindex="-1"></a>  OpenMx<span class="sc">::</span><span class="fu">mxFitFunctionMultigroup</span>(<span class="at">groups =</span> groups)</span>
+<span id="cb12-62"><a href="#cb12-62" tabindex="-1"></a>)</span>
+<span id="cb12-63"><a href="#cb12-63" tabindex="-1"></a><span class="co"># retries from perturbed starting values only if the first run fails</span></span>
+<span id="cb12-64"><a href="#cb12-64" tabindex="-1"></a>fit_mx_ssm <span class="ot">&lt;-</span> OpenMx<span class="sc">::</span><span class="fu">mxTryHard</span>(</span>
+<span id="cb12-65"><a href="#cb12-65" tabindex="-1"></a>  <span class="at">model =</span> mx_ssm,</span>
+<span id="cb12-66"><a href="#cb12-66" tabindex="-1"></a>  <span class="at">extraTries =</span> <span class="dv">5</span>,</span>
+<span id="cb12-67"><a href="#cb12-67" tabindex="-1"></a>  <span class="at">silent =</span> <span class="cn">TRUE</span></span>
+<span id="cb12-68"><a href="#cb12-68" tabindex="-1"></a>)</span>
+<span id="cb12-69"><a href="#cb12-69" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-70"><a href="#cb12-70" tabindex="-1"></a>Beginning initial fit attempt</span>
+<span id="cb12-71"><a href="#cb12-71" tabindex="-1"></a>Fit attempt <span class="dv">0</span>, fit<span class="ot">=</span><span class="fl">33425.1055806257</span>, new current best<span class="sc">!</span> (was <span class="fl">33432.008312779</span>)</span>
+<span id="cb12-72"><a href="#cb12-72" tabindex="-1"></a>                                                                            </span>
+<span id="cb12-73"><a href="#cb12-73" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-74"><a href="#cb12-74" tabindex="-1"></a><span class="co">#&gt;  Solution found!  Final fit=33425.106 (started at 33432.008)  (1 attempt(s): 1 valid, 0 errors)</span></span>
+<span id="cb12-75"><a href="#cb12-75" tabindex="-1"></a><span class="fu">summary</span>(fit_mx_ssm)</span>
+<span id="cb12-76"><a href="#cb12-76" tabindex="-1"></a><span class="co">#&gt; Summary of lin_growth </span></span>
+<span id="cb12-77"><a href="#cb12-77" tabindex="-1"></a><span class="co">#&gt;  </span></span>
+<span id="cb12-78"><a href="#cb12-78" tabindex="-1"></a><span class="co">#&gt; free parameters:</span></span>
+<span id="cb12-79"><a href="#cb12-79" tabindex="-1"></a><span class="co">#&gt;                name matrix row col  Estimate  Std.Error A</span></span>
+<span id="cb12-80"><a href="#cb12-80" tabindex="-1"></a><span class="co">#&gt; 1             theta      R   1   1 0.5936771 0.01083943  </span></span>
+<span id="cb12-81"><a href="#cb12-81" tabindex="-1"></a><span class="co">#&gt; 2             mu0_0    mu0   1   1 0.6201697 0.03299043  </span></span>
+<span id="cb12-82"><a href="#cb12-82" tabindex="-1"></a><span class="co">#&gt; 3             mu0_1    mu0   2   1 0.9860179 0.01783248  </span></span>
+<span id="cb12-83"><a href="#cb12-83" tabindex="-1"></a><span class="co">#&gt; 4 sigma_eta_0_eta_0 sigma0   1   1 1.8202777 0.06914596  </span></span>
+<span id="cb12-84"><a href="#cb12-84" tabindex="-1"></a><span class="co">#&gt; 5 sigma_eta_1_eta_0 sigma0   2   1 0.5573863 0.02815680  </span></span>
+<span id="cb12-85"><a href="#cb12-85" tabindex="-1"></a><span class="co">#&gt; 6 sigma_eta_1_eta_1 sigma0   2   2 0.5765853 0.02014077  </span></span>
+<span id="cb12-86"><a href="#cb12-86" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-87"><a href="#cb12-87" tabindex="-1"></a><span class="co">#&gt; Model Statistics: </span></span>
+<span id="cb12-88"><a href="#cb12-88" tabindex="-1"></a><span class="co">#&gt;                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)</span></span>
+<span id="cb12-89"><a href="#cb12-89" tabindex="-1"></a><span class="co">#&gt;        Model:              6                   9994              33425.11</span></span>
+<span id="cb12-90"><a href="#cb12-90" tabindex="-1"></a><span class="co">#&gt;    Saturated:             NA                     NA                    NA</span></span>
+<span id="cb12-91"><a href="#cb12-91" tabindex="-1"></a><span class="co">#&gt; Independence:             NA                     NA                    NA</span></span>
+<span id="cb12-92"><a href="#cb12-92" tabindex="-1"></a><span class="co">#&gt; Number of observations/statistics: 10000/10000</span></span>
+<span id="cb12-93"><a href="#cb12-93" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb12-94"><a href="#cb12-94" tabindex="-1"></a><span class="co">#&gt; Information Criteria: </span></span>
+<span id="cb12-95"><a href="#cb12-95" tabindex="-1"></a><span class="co">#&gt;       |  df Penalty  |  Parameters Penalty  |  Sample-Size Adjusted</span></span>
+<span id="cb12-96"><a href="#cb12-96" tabindex="-1"></a><span class="co">#&gt; AIC:       13437.11               33437.11                 33437.11</span></span>
+<span id="cb12-97"><a href="#cb12-97" tabindex="-1"></a><span class="co">#&gt; BIC:      -58623.04               33480.37                 33461.30</span></span>
+<span id="cb12-98"><a href="#cb12-98" tabindex="-1"></a><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
+<span id="cb12-99"><a href="#cb12-99" tabindex="-1"></a><span class="co">#&gt; timestamp: 2026-11-27 21:35:32 </span></span>
+<span id="cb12-100"><a href="#cb12-100" tabindex="-1"></a><span class="co">#&gt; Wall clock time: 29.95709 secs </span></span>
+<span id="cb12-101"><a href="#cb12-101" tabindex="-1"></a><span class="co">#&gt; optimizer:  SLSQP </span></span>
+<span id="cb12-102"><a href="#cb12-102" tabindex="-1"></a><span class="co">#&gt; OpenMx version number: 2.23.1 </span></span>
+<span id="cb12-103"><a href="#cb12-103" tabindex="-1"></a><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="lavaan-structural-equation-model">lavaan: Structural Equation Model<a class="anchor" aria-label="anchor" href="#lavaan-structural-equation-model"></a>
@@ -713,8 +770,11 @@ factor has loadings 0, 1, 2, 3, and 4.</p>
 </h4>
 <p><code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code> with <code>long = FALSE</code> returns
 the data in wide format.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">data_wide</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">sim</span>, long <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">data_wide</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span></span>
+<span>  <span class="va">sim</span>,</span>
+<span>  long <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">data_wide</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   id        y1_0       y1_1        y1_2        y1_3       y1_4</span></span>
 <span><span class="co">#&gt; 1  1  1.72356430  2.1487019  3.38497364  6.22542609  5.9939649</span></span>
@@ -730,7 +790,7 @@ the data in wide format.</p>
 <p>The parameter labels match the dynr names. Giving the five error
 variances the same label, <code>theta</code>, constrains them to be
 equal, as in the state space model.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="st">"</span></span>
 <span><span class="st">  # factor loadings</span></span>
 <span><span class="st">  eta0 =~ 1 * y1_0 + 1 * y1_1 + 1 * y1_2 + 1 * y1_3 + 1 * y1_4</span></span>
@@ -739,9 +799,9 @@ equal, as in the state space model.</p>
 <span><span class="st">  eta0 ~ mu0_0 * 1</span></span>
 <span><span class="st">  eta1 ~ mu0_1 * 1</span></span>
 <span><span class="st">  # variances and covariances of latent variables</span></span>
-<span><span class="st">  eta0 ~~ sigma0_00 * eta0</span></span>
-<span><span class="st">  eta0 ~~ sigma0_01 * eta1</span></span>
-<span><span class="st">  eta1 ~~ sigma0_11 * eta1</span></span>
+<span><span class="st">  eta0 ~~ sigma_eta_0_eta_0 * eta0</span></span>
+<span><span class="st">  eta0 ~~ sigma_eta_1_eta_0 * eta1</span></span>
+<span><span class="st">  eta1 ~~ sigma_eta_1_eta_1 * eta1</span></span>
 <span><span class="st">  # constrain error variance theta to be equal</span></span>
 <span><span class="st">  y1_0 ~~ theta * y1_0</span></span>
 <span><span class="st">  y1_1 ~~ theta * y1_1</span></span>
@@ -749,31 +809,31 @@ equal, as in the state space model.</p>
 <span><span class="st">  y1_3 ~~ theta * y1_3</span></span>
 <span><span class="st">  y1_4 ~~ theta * y1_4</span></span>
 <span><span class="st">"</span></span></code></pre></div>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_lavaan</span> <span class="op">&lt;-</span> <span class="fu">lavaan</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/lavaan/man/growth.html" class="external-link">growth</a></span><span class="op">(</span></span>
 <span>  model <span class="op">=</span> <span class="va">model</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">data_wide</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu">lavaan</span><span class="fu">::</span><span class="fu">summary</span><span class="op">(</span><span class="va">fit_lavaan</span><span class="op">)</span></span>
-<span><span class="co">#&gt; lavaan 0.7-3 ended normally after 38 iterations</span></span>
+<span><span class="co">#&gt; lavaan 0.7-3 ended normally after 30 iterations</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Estimator                                         ML</span></span>
 <span><span class="co">#&gt;   Optimization method                           NLMINB</span></span>
 <span><span class="co">#&gt;   Number of model parameters                        10</span></span>
 <span><span class="co">#&gt;   Number of equality constraints                     4</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;   Number of observations                          5000</span></span>
+<span><span class="co">#&gt;   Number of observations                          2000</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Test User Model:</span></span>
 <span><span class="co">#&gt;                                                       </span></span>
-<span><span class="co">#&gt;   Test statistic                                 6.709</span></span>
+<span><span class="co">#&gt;   Test statistic                                22.264</span></span>
 <span><span class="co">#&gt;   Degrees of freedom                                14</span></span>
-<span><span class="co">#&gt;   P-value (Chi-square)                           0.945</span></span>
+<span><span class="co">#&gt;   P-value (Chi-square)                           0.073</span></span>
 <span><span class="co">#&gt;                                                       </span></span>
 <span><span class="co">#&gt;   Browne's residual (NT model-based) test             </span></span>
-<span><span class="co">#&gt;   Test statistic                                 6.702</span></span>
+<span><span class="co">#&gt;   Test statistic                                22.030</span></span>
 <span><span class="co">#&gt;   Degrees of freedom                                14</span></span>
-<span><span class="co">#&gt;   P-value (Chi-square)                           0.946</span></span>
+<span><span class="co">#&gt;   P-value (Chi-square)                           0.078</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Parameter Estimates:</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -799,66 +859,145 @@ equal, as in the state space model.</p>
 <span><span class="co">#&gt; Covariances:</span></span>
 <span><span class="co">#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)</span></span>
 <span><span class="co">#&gt;   eta0 ~~                                             </span></span>
-<span><span class="co">#&gt;     eta1    (s0_0)    0.593    0.018   32.358    0.000</span></span>
+<span><span class="co">#&gt;     eta1    (s__1)    0.557    0.028   19.794    0.000</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Intercepts:</span></span>
 <span><span class="co">#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)</span></span>
-<span><span class="co">#&gt;     eta0    (m0_0)    0.604    0.021   28.383    0.000</span></span>
-<span><span class="co">#&gt;     eta1    (m0_1)    0.998    0.011   88.468    0.000</span></span>
+<span><span class="co">#&gt;     eta0    (m0_0)    0.620    0.033   18.800    0.000</span></span>
+<span><span class="co">#&gt;     eta1    (m0_1)    0.986    0.018   55.295    0.000</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variances:</span></span>
 <span><span class="co">#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)</span></span>
-<span><span class="co">#&gt;     eta0    (s0_0)    1.910    0.046   41.949    0.000</span></span>
-<span><span class="co">#&gt;     eta1    (s0_1)    0.577    0.013   45.260    0.000</span></span>
-<span><span class="co">#&gt;    .y1_0    (thet)    0.595    0.007   86.603    0.000</span></span>
-<span><span class="co">#&gt;    .y1_1    (thet)    0.595    0.007   86.603    0.000</span></span>
-<span><span class="co">#&gt;    .y1_2    (thet)    0.595    0.007   86.603    0.000</span></span>
-<span><span class="co">#&gt;    .y1_3    (thet)    0.595    0.007   86.603    0.000</span></span>
-<span><span class="co">#&gt;    .y1_4    (thet)    0.595    0.007   86.603    0.000</span></span></code></pre></div>
+<span><span class="co">#&gt;     eta0    (s__0)    1.820    0.069   26.330    0.000</span></span>
+<span><span class="co">#&gt;     eta1    (s__1)    0.577    0.020   28.629    0.000</span></span>
+<span><span class="co">#&gt;    .y1_0    (thet)    0.594    0.011   54.772    0.000</span></span>
+<span><span class="co">#&gt;    .y1_1    (thet)    0.594    0.011   54.772    0.000</span></span>
+<span><span class="co">#&gt;    .y1_2    (thet)    0.594    0.011   54.772    0.000</span></span>
+<span><span class="co">#&gt;    .y1_3    (thet)    0.594    0.011   54.772    0.000</span></span>
+<span><span class="co">#&gt;    .y1_4    (thet)    0.594    0.011   54.772    0.000</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
 <h3 id="openmx-structural-equation-model">OpenMx: Structural Equation Model<a class="anchor" aria-label="anchor" href="#openmx-structural-equation-model"></a>
 </h3>
-<p>The same SEM in <code>OpenMx</code>, written with
-<code><a href="https://rdrr.io/pkg/OpenMx/man/mxPath.html" class="external-link">OpenMx::mxPath()</a></code> on the wide data. One-headed arrows are
-loadings and regressions, two-headed arrows are variances and
-covariances, and arrows from <code>"one"</code> are means. A path that
-is not written is fixed at zero, so the zero residual variances,
-covariances, and intercepts of the lavaan model need no lines here. The
-labels are the dynr names, and the starting values are the population
-values.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<p>The same SEM in <code>OpenMx</code>, written with the RAM matrices on
+the wide data. <code>A</code> holds the one-headed arrows (loadings and
+regressions), from the variable of the column to the variable of the
+row; <code>S</code> holds the two-headed arrows (variances and
+covariances); <code>M</code> holds the means; and <code>F</code> picks
+the observed variables out of all the variables. Each is an
+<code><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">OpenMx::mxMatrix()</a></code> object. An element with a label is free,
+and an element without one (<code>NA</code>) is fixed at its value, so
+the zero residual variances, covariances, and intercepts of the lavaan
+model are the zeros of the matrices. The labels are the dynr names, and
+the starting values are the population values.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">waves</span> <span class="op">&lt;-</span> <span class="fl">0</span><span class="op">:</span><span class="op">(</span><span class="va">time</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">manifest</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"y1_"</span>, <span class="va">waves</span><span class="op">)</span></span>
+<span><span class="va">latent</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"eta0"</span>, <span class="st">"eta1"</span><span class="op">)</span></span>
+<span><span class="va">variables</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">manifest</span>, <span class="va">latent</span><span class="op">)</span></span>
+<span><span class="va">v</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">variables</span><span class="op">)</span></span>
+<span><span class="va">square</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">variables</span>, <span class="va">variables</span><span class="op">)</span></span>
+<span><span class="co"># A: one-headed arrows, from the column variable to the row variable</span></span>
+<span><span class="va">a_values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fl">0</span>, nrow <span class="op">=</span> <span class="va">v</span>, ncol <span class="op">=</span> <span class="va">v</span>, dimnames <span class="op">=</span> <span class="va">square</span><span class="op">)</span></span>
+<span><span class="va">a_labels</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="cn">NA_character_</span>, nrow <span class="op">=</span> <span class="va">v</span>, ncol <span class="op">=</span> <span class="va">v</span>, dimnames <span class="op">=</span> <span class="va">square</span><span class="op">)</span></span>
+<span><span class="co"># S: two-headed arrows</span></span>
+<span><span class="va">s_values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fl">0</span>, nrow <span class="op">=</span> <span class="va">v</span>, ncol <span class="op">=</span> <span class="va">v</span>, dimnames <span class="op">=</span> <span class="va">square</span><span class="op">)</span></span>
+<span><span class="va">s_labels</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="cn">NA_character_</span>, nrow <span class="op">=</span> <span class="va">v</span>, ncol <span class="op">=</span> <span class="va">v</span>, dimnames <span class="op">=</span> <span class="va">square</span><span class="op">)</span></span>
+<span><span class="co"># M: means</span></span>
+<span><span class="va">m_values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="va">v</span>,</span>
+<span>  dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="cn">NULL</span>, <span class="va">variables</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">m_labels</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="cn">NA_character_</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="va">v</span>,</span>
+<span>  dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="cn">NULL</span>, <span class="va">variables</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co"># F: picks the observed variables</span></span>
+<span><span class="va">f_values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">manifest</span><span class="op">)</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="va">v</span>,</span>
+<span>  dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">manifest</span>, <span class="va">variables</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">f_values</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">manifest</span>, <span class="va">manifest</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">1</span></span>
+<span><span class="co"># factor loadings</span></span>
+<span><span class="va">a_values</span><span class="op">[</span><span class="va">manifest</span>, <span class="st">"eta0"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">1</span></span>
+<span><span class="va">a_values</span><span class="op">[</span><span class="va">manifest</span>, <span class="st">"eta1"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">waves</span></span>
+<span><span class="co"># means of latent variables</span></span>
+<span><span class="va">m_labels</span><span class="op">[</span><span class="fl">1</span>, <span class="va">latent</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mu0_0"</span>, <span class="st">"mu0_1"</span><span class="op">)</span></span>
+<span><span class="va">m_values</span><span class="op">[</span><span class="fl">1</span>, <span class="va">latent</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">mu0</span></span>
+<span><span class="co"># variances and covariances of latent variables</span></span>
+<span><span class="va">s_labels</span><span class="op">[</span><span class="va">latent</span>, <span class="va">latent</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>  <span class="st">"sigma_eta_0_eta_0"</span>, <span class="st">"sigma_eta_1_eta_0"</span>,</span>
+<span>  <span class="st">"sigma_eta_1_eta_0"</span>, <span class="st">"sigma_eta_1_eta_1"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">s_values</span><span class="op">[</span><span class="va">latent</span>, <span class="va">latent</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">sigma0</span></span>
+<span><span class="co"># error variance theta, equal over time</span></span>
+<span><span class="va">s_labels</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">manifest</span>, <span class="va">manifest</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"theta"</span></span>
+<span><span class="va">s_values</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">manifest</span>, <span class="va">manifest</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">theta</span></span>
+<span><span class="va">mx_a</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">mxMatrix</a></span><span class="op">(</span></span>
+<span>  type <span class="op">=</span> <span class="st">"Full"</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="va">v</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="va">v</span>,</span>
+<span>  free <span class="op">=</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">a_labels</span><span class="op">)</span>,</span>
+<span>  values <span class="op">=</span> <span class="va">a_values</span>,</span>
+<span>  labels <span class="op">=</span> <span class="va">a_labels</span>,</span>
+<span>  dimnames <span class="op">=</span> <span class="va">square</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"A"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">mx_s</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">mxMatrix</a></span><span class="op">(</span></span>
+<span>  type <span class="op">=</span> <span class="st">"Symm"</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="va">v</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="va">v</span>,</span>
+<span>  free <span class="op">=</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">s_labels</span><span class="op">)</span>,</span>
+<span>  values <span class="op">=</span> <span class="va">s_values</span>,</span>
+<span>  labels <span class="op">=</span> <span class="va">s_labels</span>,</span>
+<span>  dimnames <span class="op">=</span> <span class="va">square</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"S"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">mx_m</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">mxMatrix</a></span><span class="op">(</span></span>
+<span>  type <span class="op">=</span> <span class="st">"Full"</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="va">v</span>,</span>
+<span>  free <span class="op">=</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">m_labels</span><span class="op">)</span>,</span>
+<span>  values <span class="op">=</span> <span class="va">m_values</span>,</span>
+<span>  labels <span class="op">=</span> <span class="va">m_labels</span>,</span>
+<span>  dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="cn">NULL</span>, <span class="va">variables</span><span class="op">)</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"M"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">mx_f</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxMatrix.html" class="external-link">mxMatrix</a></span><span class="op">(</span></span>
+<span>  type <span class="op">=</span> <span class="st">"Full"</span>,</span>
+<span>  nrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">manifest</span><span class="op">)</span>,</span>
+<span>  ncol <span class="op">=</span> <span class="va">v</span>,</span>
+<span>  free <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  values <span class="op">=</span> <span class="va">f_values</span>,</span>
+<span>  dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">manifest</span>, <span class="va">variables</span><span class="op">)</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"F"</span></span>
+<span><span class="op">)</span></span>
 <span><span class="va">mx_sem</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxModel.html" class="external-link">mxModel</a></span><span class="op">(</span></span>
 <span>  name <span class="op">=</span> <span class="st">"lin_growth_sem"</span>,</span>
-<span>  type <span class="op">=</span> <span class="st">"RAM"</span>,</span>
-<span>  manifestVars <span class="op">=</span> <span class="va">manifest</span>,</span>
-<span>  latentVars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"eta0"</span>, <span class="st">"eta1"</span><span class="op">)</span>,</span>
-<span>  <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxData.html" class="external-link">mxData</a></span><span class="op">(</span>observed <span class="op">=</span> <span class="va">data_wide</span><span class="op">[</span>, <span class="va">manifest</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"raw"</span><span class="op">)</span>,</span>
-<span>  <span class="co"># factor loadings</span></span>
-<span>  <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxPath.html" class="external-link">mxPath</a></span><span class="op">(</span>from <span class="op">=</span> <span class="st">"eta0"</span>, to <span class="op">=</span> <span class="va">manifest</span>, free <span class="op">=</span> <span class="cn">FALSE</span>, values <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>,</span>
-<span>  <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxPath.html" class="external-link">mxPath</a></span><span class="op">(</span>from <span class="op">=</span> <span class="st">"eta1"</span>, to <span class="op">=</span> <span class="va">manifest</span>, free <span class="op">=</span> <span class="cn">FALSE</span>, values <span class="op">=</span> <span class="va">waves</span><span class="op">)</span>,</span>
-<span>  <span class="co"># means of latent variables</span></span>
-<span>  <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxPath.html" class="external-link">mxPath</a></span><span class="op">(</span></span>
-<span>    from <span class="op">=</span> <span class="st">"one"</span>,</span>
-<span>    to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"eta0"</span>, <span class="st">"eta1"</span><span class="op">)</span>,</span>
-<span>    labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mu0_0"</span>, <span class="st">"mu0_1"</span><span class="op">)</span>,</span>
-<span>    values <span class="op">=</span> <span class="va">mu0</span></span>
+<span>  <span class="va">mx_a</span>,</span>
+<span>  <span class="va">mx_s</span>,</span>
+<span>  <span class="va">mx_m</span>,</span>
+<span>  <span class="va">mx_f</span>,</span>
+<span>  <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxExpectationRAM.html" class="external-link">mxExpectationRAM</a></span><span class="op">(</span></span>
+<span>    A <span class="op">=</span> <span class="st">"A"</span>,</span>
+<span>    S <span class="op">=</span> <span class="st">"S"</span>,</span>
+<span>    F <span class="op">=</span> <span class="st">"F"</span>,</span>
+<span>    M <span class="op">=</span> <span class="st">"M"</span></span>
 <span>  <span class="op">)</span>,</span>
-<span>  <span class="co"># variances and covariances of latent variables</span></span>
-<span>  <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxPath.html" class="external-link">mxPath</a></span><span class="op">(</span></span>
-<span>    from <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"eta0"</span>, <span class="st">"eta0"</span>, <span class="st">"eta1"</span><span class="op">)</span>,</span>
-<span>    to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"eta0"</span>, <span class="st">"eta1"</span>, <span class="st">"eta1"</span><span class="op">)</span>,</span>
-<span>    arrows <span class="op">=</span> <span class="fl">2</span>,</span>
-<span>    labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sigma0_00"</span>, <span class="st">"sigma0_01"</span>, <span class="st">"sigma0_11"</span><span class="op">)</span>,</span>
-<span>    values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">sigma0</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">]</span>, <span class="va">sigma0</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">]</span>, <span class="va">sigma0</span><span class="op">[</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">]</span><span class="op">)</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  <span class="co"># error variance theta, equal over time</span></span>
-<span>  <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxPath.html" class="external-link">mxPath</a></span><span class="op">(</span>from <span class="op">=</span> <span class="va">manifest</span>, arrows <span class="op">=</span> <span class="fl">2</span>, labels <span class="op">=</span> <span class="st">"theta"</span>, values <span class="op">=</span> <span class="va">theta</span><span class="op">)</span></span>
+<span>  <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxFitFunctionML.html" class="external-link">mxFitFunctionML</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxData.html" class="external-link">mxData</a></span><span class="op">(</span></span>
+<span>    observed <span class="op">=</span> <span class="va">data_wide</span><span class="op">[</span>, <span class="va">manifest</span><span class="op">]</span>,</span>
+<span>    type <span class="op">=</span> <span class="st">"raw"</span></span>
+<span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_mx_sem</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/mxRun.html" class="external-link">mxRun</a></span><span class="op">(</span></span>
 <span>  model <span class="op">=</span> <span class="va">mx_sem</span>,</span>
 <span>  silent <span class="op">=</span> <span class="cn">TRUE</span></span>
@@ -867,30 +1006,30 @@ values.</p>
 <span><span class="co">#&gt; Summary of lin_growth_sem </span></span>
 <span><span class="co">#&gt;  </span></span>
 <span><span class="co">#&gt; free parameters:</span></span>
-<span><span class="co">#&gt;        name matrix  row  col  Estimate   Std.Error A</span></span>
-<span><span class="co">#&gt; 1     theta      S y1_0 y1_0 0.5953013 0.006873979  </span></span>
-<span><span class="co">#&gt; 2 sigma0_00      S eta0 eta0 1.9097376 0.045526232  </span></span>
-<span><span class="co">#&gt; 3 sigma0_01      S eta0 eta1 0.5926740 0.018315978  </span></span>
-<span><span class="co">#&gt; 4 sigma0_11      S eta1 eta1 0.5773043 0.012755153  </span></span>
-<span><span class="co">#&gt; 5     mu0_0      M    1 eta0 0.6043436 0.021292878  </span></span>
-<span><span class="co">#&gt; 6     mu0_1      M    1 eta1 0.9984233 0.011285675  </span></span>
+<span><span class="co">#&gt;                name matrix  row  col  Estimate  Std.Error A</span></span>
+<span><span class="co">#&gt; 1             theta      S y1_0 y1_0 0.5936771 0.01083906  </span></span>
+<span><span class="co">#&gt; 2 sigma_eta_0_eta_0      S eta0 eta0 1.8202777 0.06913399  </span></span>
+<span><span class="co">#&gt; 3 sigma_eta_1_eta_0      S eta0 eta1 0.5573863 0.02815924  </span></span>
+<span><span class="co">#&gt; 4 sigma_eta_1_eta_1      S eta1 eta1 0.5765853 0.02013960  </span></span>
+<span><span class="co">#&gt; 5             mu0_0      M    1 eta0 0.6201697 0.03298763  </span></span>
+<span><span class="co">#&gt; 6             mu0_1      M    1 eta1 0.9860179 0.01783185  </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Statistics: </span></span>
 <span><span class="co">#&gt;                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)</span></span>
-<span><span class="co">#&gt;        Model:              6                  24994              83718.28</span></span>
-<span><span class="co">#&gt;    Saturated:             20                  24980                    NA</span></span>
-<span><span class="co">#&gt; Independence:             10                  24990                    NA</span></span>
-<span><span class="co">#&gt; Number of observations/statistics: 5000/25000</span></span>
+<span><span class="co">#&gt;        Model:              6                   9994              33425.11</span></span>
+<span><span class="co">#&gt;    Saturated:             20                   9980                    NA</span></span>
+<span><span class="co">#&gt; Independence:             10                   9990                    NA</span></span>
+<span><span class="co">#&gt; Number of observations/statistics: 2000/10000</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Information Criteria: </span></span>
 <span><span class="co">#&gt;       |  df Penalty  |  Parameters Penalty  |  Sample-Size Adjusted</span></span>
-<span><span class="co">#&gt; AIC:       33730.28               83730.28                 83730.30</span></span>
-<span><span class="co">#&gt; BIC:     -129160.44               83769.39                 83750.32</span></span>
+<span><span class="co">#&gt; AIC:       13437.11               33437.11                 33437.15</span></span>
+<span><span class="co">#&gt; BIC:      -42538.31               33470.71                 33451.65</span></span>
 <span><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
-<span><span class="co">#&gt; timestamp: 2026-11-05 05:43:22 </span></span>
-<span><span class="co">#&gt; Wall clock time: 0.01866245 secs </span></span>
+<span><span class="co">#&gt; timestamp: 2026-11-27 21:36:34 </span></span>
+<span><span class="co">#&gt; Wall clock time: 0.02884817 secs </span></span>
 <span><span class="co">#&gt; optimizer:  SLSQP </span></span>
-<span><span class="co">#&gt; OpenMx version number: 2.22.11 </span></span>
+<span><span class="co">#&gt; OpenMx version number: 2.23.1 </span></span>
 <span><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -901,13 +1040,13 @@ model of the long data: the occasions are nested in individuals, the
 fixed intercept and slope are the means <span class="math inline">\mu_{\eta_{0}}</span> and <span class="math inline">\mu_{\eta_{1}}</span> (<code>mu0_0</code> and
 <code>mu0_1</code>), the random intercept and slope have the covariance
 matrix <span class="math inline">\boldsymbol{\Sigma}_{0}</span>
-(<code>sigma0_00</code>, <code>sigma0_01</code>, and
-<code>sigma0_11</code>), and the residual variance is <span class="math inline">\theta</span>. <code><a href="https://rdrr.io/pkg/lme4/man/lmer.html" class="external-link">lme4::lmer()</a></code> fits it
+(<code>sigma_eta_0_eta_0</code>, <code>sigma_eta_1_eta_0</code>, and
+<code>sigma_eta_1_eta_1</code>), and the residual variance is <span class="math inline">\theta</span>. <code><a href="https://rdrr.io/pkg/lme4/man/lmer.html" class="external-link">lme4::lmer()</a></code> fits it
 with a random intercept and a random slope of <code>time</code> for each
 <code>id</code> <span class="citation">(Bates et al., 2015)</span>.
 <code>REML = FALSE</code> gives maximum likelihood estimates, as in the
 other methods.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_lme4</span> <span class="op">&lt;-</span> <span class="fu">lme4</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/lme4/man/lmer.html" class="external-link">lmer</a></span><span class="op">(</span></span>
 <span>  formula <span class="op">=</span> <span class="va">y1</span> <span class="op">~</span> <span class="va">time</span> <span class="op">+</span> <span class="op">(</span><span class="va">time</span> <span class="op">|</span> <span class="va">id</span><span class="op">)</span>,</span>
 <span>  data <span class="op">=</span> <span class="va">data</span>,</span>
@@ -919,27 +1058,27 @@ other methods.</p>
 <span><span class="co">#&gt;    Data: data</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;       AIC       BIC    logLik -2*log(L)  df.resid </span></span>
-<span><span class="co">#&gt;   83730.3   83779.0  -41859.1   83718.3     24994 </span></span>
+<span><span class="co">#&gt;   33437.1   33480.4  -16712.6   33425.1      9994 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Scaled residuals: </span></span>
-<span><span class="co">#&gt;     Min      1Q  Median      3Q     Max </span></span>
-<span><span class="co">#&gt; -3.3016 -0.5536  0.0084  0.5482  3.0849 </span></span>
+<span><span class="co">#&gt;      Min       1Q   Median       3Q      Max </span></span>
+<span><span class="co">#&gt; -2.93296 -0.55042  0.01077  0.54126  3.06952 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Random effects:</span></span>
 <span><span class="co">#&gt;  Groups   Name        Variance Std.Dev. Corr </span></span>
-<span><span class="co">#&gt;  id       (Intercept) 1.9097   1.3819        </span></span>
-<span><span class="co">#&gt;           time        0.5773   0.7598   0.56 </span></span>
-<span><span class="co">#&gt;  Residual             0.5953   0.7716        </span></span>
-<span><span class="co">#&gt; Number of obs: 25000, groups:  id, 5000</span></span>
+<span><span class="co">#&gt;  id       (Intercept) 1.8203   1.3492        </span></span>
+<span><span class="co">#&gt;           time        0.5766   0.7593   0.54 </span></span>
+<span><span class="co">#&gt;  Residual             0.5937   0.7705        </span></span>
+<span><span class="co">#&gt; Number of obs: 10000, groups:  id, 2000</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Fixed effects:</span></span>
 <span><span class="co">#&gt;             Estimate Std. Error t value</span></span>
-<span><span class="co">#&gt; (Intercept)  0.60434    0.02129   28.38</span></span>
-<span><span class="co">#&gt; time         0.99842    0.01129   88.47</span></span>
+<span><span class="co">#&gt; (Intercept)  0.62017    0.03299    18.8</span></span>
+<span><span class="co">#&gt; time         0.98602    0.01783    55.3</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Correlation of Fixed Effects:</span></span>
 <span><span class="co">#&gt;      (Intr)</span></span>
-<span><span class="co">#&gt; time 0.394</span></span></code></pre></div>
+<span><span class="co">#&gt; time 0.373</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -954,7 +1093,7 @@ is the Wald interval, <span class="math inline">\hat{\theta} \pm 1.96
 \times \mathrm{SE}</span>, unless the caption says otherwise, and
 <code>Covers</code> shows whether it contains the population value. The
 parameter names are the dynr names in every table.</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">EstimatesTable</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">population</span>, <span class="va">estimate</span>, <span class="va">se</span>, <span class="va">ll</span> <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">ul</span> <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">z</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">qnorm</a></span><span class="op">(</span>p <span class="op">=</span> <span class="fl">0.975</span><span class="op">)</span></span>
 <span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">ll</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
@@ -975,19 +1114,19 @@ parameter names are the dynr names in every table.</p>
 <span>    check.names <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">population</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  mu0_0 <span class="op">=</span> <span class="va">mu0</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>,</span>
 <span>  mu0_1 <span class="op">=</span> <span class="va">mu0</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>,</span>
-<span>  sigma0_00 <span class="op">=</span> <span class="va">sigma0</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">]</span>,</span>
-<span>  sigma0_01 <span class="op">=</span> <span class="va">sigma0</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">]</span>,</span>
-<span>  sigma0_11 <span class="op">=</span> <span class="va">sigma0</span><span class="op">[</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">]</span>,</span>
+<span>  sigma_eta_0_eta_0 <span class="op">=</span> <span class="va">sigma0</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">]</span>,</span>
+<span>  sigma_eta_1_eta_0 <span class="op">=</span> <span class="va">sigma0</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">]</span>,</span>
+<span>  sigma_eta_1_eta_1 <span class="op">=</span> <span class="va">sigma0</span><span class="op">[</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">]</span>,</span>
 <span>  theta <span class="op">=</span> <span class="va">theta</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="dynr-1">dynr<a class="anchor" aria-label="anchor" href="#dynr-1"></a>
 </h3>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dynr_est</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span>
 <span><span class="va">dynr_se</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/vcov.html" class="external-link">vcov</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
@@ -1002,6 +1141,16 @@ parameter names are the dynr names in every table.</p>
 <table class="table">
 <caption>Population values and dynr estimates (one simulated data
 set)</caption>
+<colgroup>
+<col width="25%">
+<col width="15%">
+<col width="12%">
+<col width="8%">
+<col width="10%">
+<col width="8%">
+<col width="8%">
+<col width="10%">
+</colgroup>
 <thead><tr class="header">
 <th align="left">Parameter</th>
 <th align="right">Population</th>
@@ -1016,61 +1165,61 @@ set)</caption>
 <tr class="odd">
 <td align="left">mu0_0</td>
 <td align="right">0.615</td>
-<td align="right">0.604</td>
-<td align="right">0.021</td>
-<td align="right">-0.011</td>
-<td align="right">0.563</td>
-<td align="right">0.646</td>
-<td align="left">TRUE</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="left">NA</td>
 </tr>
 <tr class="even">
 <td align="left">mu0_1</td>
 <td align="right">1.006</td>
-<td align="right">0.998</td>
-<td align="right">0.011</td>
-<td align="right">-0.008</td>
-<td align="right">0.976</td>
-<td align="right">1.020</td>
-<td align="left">TRUE</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="left">NA</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma0_00</td>
+<td align="left">sigma_eta_0_eta_0</td>
 <td align="right">1.932</td>
-<td align="right">1.910</td>
-<td align="right">0.045</td>
-<td align="right">-0.022</td>
-<td align="right">1.821</td>
-<td align="right">1.999</td>
+<td align="right">1.820</td>
+<td align="right">0.069</td>
+<td align="right">-0.112</td>
+<td align="right">1.685</td>
+<td align="right">1.956</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
-<td align="left">sigma0_01</td>
+<td align="left">sigma_eta_1_eta_0</td>
 <td align="right">0.618</td>
-<td align="right">0.593</td>
-<td align="right">0.018</td>
-<td align="right">-0.025</td>
 <td align="right">0.557</td>
-<td align="right">0.628</td>
-<td align="left">TRUE</td>
+<td align="right">0.028</td>
+<td align="right">-0.061</td>
+<td align="right">0.502</td>
+<td align="right">0.613</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma0_11</td>
+<td align="left">sigma_eta_1_eta_1</td>
 <td align="right">0.587</td>
 <td align="right">0.577</td>
-<td align="right">0.013</td>
+<td align="right">0.020</td>
 <td align="right">-0.010</td>
-<td align="right">0.552</td>
-<td align="right">0.602</td>
+<td align="right">0.537</td>
+<td align="right">0.616</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">theta</td>
 <td align="right">0.600</td>
-<td align="right">0.595</td>
-<td align="right">0.007</td>
-<td align="right">-0.005</td>
-<td align="right">0.582</td>
-<td align="right">0.609</td>
+<td align="right">0.594</td>
+<td align="right">0.011</td>
+<td align="right">-0.006</td>
+<td align="right">0.572</td>
+<td align="right">0.615</td>
 <td align="left">TRUE</td>
 </tr>
 </tbody>
@@ -1079,7 +1228,7 @@ set)</caption>
 <div class="section level3">
 <h3 id="openmx-state-space-model-1">OpenMx: State Space Model<a class="anchor" aria-label="anchor" href="#openmx-state-space-model-1"></a>
 </h3>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mx_ssm_est</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/omxGetParameters.html" class="external-link">omxGetParameters</a></span><span class="op">(</span><span class="va">fit_mx_ssm</span><span class="op">)</span></span>
 <span><span class="va">mx_ssm_se</span> <span class="op">&lt;-</span> <span class="va">fit_mx_ssm</span><span class="op">$</span><span class="va">output</span><span class="op">$</span><span class="va">standardErrors</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
@@ -1097,6 +1246,16 @@ set)</caption>
 <table class="table">
 <caption>Population values and OpenMx state space estimates (one
 simulated data set)</caption>
+<colgroup>
+<col width="25%">
+<col width="15%">
+<col width="12%">
+<col width="8%">
+<col width="10%">
+<col width="8%">
+<col width="8%">
+<col width="10%">
+</colgroup>
 <thead><tr class="header">
 <th align="left">Parameter</th>
 <th align="right">Population</th>
@@ -1111,61 +1270,61 @@ simulated data set)</caption>
 <tr class="odd">
 <td align="left">mu0_0</td>
 <td align="right">0.615</td>
-<td align="right">0.604</td>
-<td align="right">0.021</td>
-<td align="right">-0.011</td>
-<td align="right">0.563</td>
-<td align="right">0.646</td>
+<td align="right">0.620</td>
+<td align="right">0.033</td>
+<td align="right">0.005</td>
+<td align="right">0.556</td>
+<td align="right">0.685</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">mu0_1</td>
 <td align="right">1.006</td>
-<td align="right">0.998</td>
-<td align="right">0.011</td>
-<td align="right">-0.008</td>
-<td align="right">0.976</td>
+<td align="right">0.986</td>
+<td align="right">0.018</td>
+<td align="right">-0.020</td>
+<td align="right">0.951</td>
 <td align="right">1.021</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma0_00</td>
+<td align="left">sigma_eta_0_eta_0</td>
 <td align="right">1.932</td>
-<td align="right">1.910</td>
-<td align="right">0.046</td>
-<td align="right">-0.022</td>
 <td align="right">1.820</td>
-<td align="right">1.999</td>
+<td align="right">0.069</td>
+<td align="right">-0.112</td>
+<td align="right">1.685</td>
+<td align="right">1.956</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
-<td align="left">sigma0_01</td>
+<td align="left">sigma_eta_1_eta_0</td>
 <td align="right">0.618</td>
-<td align="right">0.593</td>
-<td align="right">0.018</td>
-<td align="right">-0.025</td>
 <td align="right">0.557</td>
-<td align="right">0.629</td>
-<td align="left">TRUE</td>
+<td align="right">0.028</td>
+<td align="right">-0.061</td>
+<td align="right">0.502</td>
+<td align="right">0.613</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma0_11</td>
+<td align="left">sigma_eta_1_eta_1</td>
 <td align="right">0.587</td>
 <td align="right">0.577</td>
-<td align="right">0.013</td>
+<td align="right">0.020</td>
 <td align="right">-0.010</td>
-<td align="right">0.552</td>
-<td align="right">0.602</td>
+<td align="right">0.537</td>
+<td align="right">0.616</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">theta</td>
 <td align="right">0.600</td>
-<td align="right">0.595</td>
-<td align="right">0.007</td>
-<td align="right">-0.005</td>
-<td align="right">0.582</td>
-<td align="right">0.609</td>
+<td align="right">0.594</td>
+<td align="right">0.011</td>
+<td align="right">-0.006</td>
+<td align="right">0.572</td>
+<td align="right">0.615</td>
 <td align="left">TRUE</td>
 </tr>
 </tbody>
@@ -1174,7 +1333,7 @@ simulated data set)</caption>
 <div class="section level3">
 <h3 id="lavaan-structural-equation-model-1">lavaan: Structural Equation Model<a class="anchor" aria-label="anchor" href="#lavaan-structural-equation-model-1"></a>
 </h3>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pe</span> <span class="op">&lt;-</span> <span class="fu">lavaan</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/lavaan/man/parameterEstimates.html" class="external-link">parameterEstimates</a></span><span class="op">(</span><span class="va">fit_lavaan</span><span class="op">)</span></span>
 <span><span class="co"># a label shared by several paths is one parameter</span></span>
 <span><span class="va">pe</span> <span class="op">&lt;-</span> <span class="va">pe</span><span class="op">[</span><span class="va">pe</span><span class="op">$</span><span class="va">label</span> <span class="op">!=</span> <span class="st">""</span> <span class="op">&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/duplicated.html" class="external-link">duplicated</a></span><span class="op">(</span><span class="va">pe</span><span class="op">$</span><span class="va">label</span><span class="op">)</span>, <span class="op">]</span></span>
@@ -1192,6 +1351,16 @@ simulated data set)</caption>
 <table class="table">
 <caption>Population values and lavaan estimates (one simulated data
 set)</caption>
+<colgroup>
+<col width="25%">
+<col width="15%">
+<col width="12%">
+<col width="8%">
+<col width="10%">
+<col width="8%">
+<col width="8%">
+<col width="10%">
+</colgroup>
 <thead><tr class="header">
 <th align="left">Parameter</th>
 <th align="right">Population</th>
@@ -1206,61 +1375,61 @@ set)</caption>
 <tr class="odd">
 <td align="left">mu0_0</td>
 <td align="right">0.615</td>
-<td align="right">0.604</td>
-<td align="right">0.021</td>
-<td align="right">-0.011</td>
-<td align="right">0.563</td>
-<td align="right">0.646</td>
+<td align="right">0.620</td>
+<td align="right">0.033</td>
+<td align="right">0.005</td>
+<td align="right">0.556</td>
+<td align="right">0.685</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">mu0_1</td>
 <td align="right">1.006</td>
-<td align="right">0.998</td>
-<td align="right">0.011</td>
-<td align="right">-0.008</td>
-<td align="right">0.976</td>
+<td align="right">0.986</td>
+<td align="right">0.018</td>
+<td align="right">-0.020</td>
+<td align="right">0.951</td>
 <td align="right">1.021</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma0_00</td>
+<td align="left">sigma_eta_0_eta_0</td>
 <td align="right">1.932</td>
-<td align="right">1.910</td>
-<td align="right">0.046</td>
-<td align="right">-0.022</td>
-<td align="right">1.821</td>
-<td align="right">1.999</td>
+<td align="right">1.820</td>
+<td align="right">0.069</td>
+<td align="right">-0.112</td>
+<td align="right">1.685</td>
+<td align="right">1.956</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
-<td align="left">sigma0_01</td>
+<td align="left">sigma_eta_1_eta_0</td>
 <td align="right">0.618</td>
-<td align="right">0.593</td>
-<td align="right">0.018</td>
-<td align="right">-0.025</td>
 <td align="right">0.557</td>
-<td align="right">0.629</td>
-<td align="left">TRUE</td>
+<td align="right">0.028</td>
+<td align="right">-0.061</td>
+<td align="right">0.502</td>
+<td align="right">0.613</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma0_11</td>
+<td align="left">sigma_eta_1_eta_1</td>
 <td align="right">0.587</td>
 <td align="right">0.577</td>
-<td align="right">0.013</td>
+<td align="right">0.020</td>
 <td align="right">-0.010</td>
-<td align="right">0.552</td>
-<td align="right">0.602</td>
+<td align="right">0.537</td>
+<td align="right">0.616</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">theta</td>
 <td align="right">0.600</td>
-<td align="right">0.595</td>
-<td align="right">0.007</td>
-<td align="right">-0.005</td>
-<td align="right">0.582</td>
-<td align="right">0.609</td>
+<td align="right">0.594</td>
+<td align="right">0.011</td>
+<td align="right">-0.006</td>
+<td align="right">0.572</td>
+<td align="right">0.615</td>
 <td align="left">TRUE</td>
 </tr>
 </tbody>
@@ -1269,7 +1438,7 @@ set)</caption>
 <div class="section level3">
 <h3 id="openmx-structural-equation-model-1">OpenMx: Structural Equation Model<a class="anchor" aria-label="anchor" href="#openmx-structural-equation-model-1"></a>
 </h3>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mx_sem_est</span> <span class="op">&lt;-</span> <span class="fu">OpenMx</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/OpenMx/man/omxGetParameters.html" class="external-link">omxGetParameters</a></span><span class="op">(</span><span class="va">fit_mx_sem</span><span class="op">)</span></span>
 <span><span class="va">mx_sem_se</span> <span class="op">&lt;-</span> <span class="va">fit_mx_sem</span><span class="op">$</span><span class="va">output</span><span class="op">$</span><span class="va">standardErrors</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
@@ -1284,6 +1453,16 @@ set)</caption>
 <table class="table">
 <caption>Population values and OpenMx SEM estimates (one simulated data
 set)</caption>
+<colgroup>
+<col width="25%">
+<col width="15%">
+<col width="12%">
+<col width="8%">
+<col width="10%">
+<col width="8%">
+<col width="8%">
+<col width="10%">
+</colgroup>
 <thead><tr class="header">
 <th align="left">Parameter</th>
 <th align="right">Population</th>
@@ -1298,61 +1477,61 @@ set)</caption>
 <tr class="odd">
 <td align="left">mu0_0</td>
 <td align="right">0.615</td>
-<td align="right">0.604</td>
-<td align="right">0.021</td>
-<td align="right">-0.011</td>
-<td align="right">0.563</td>
-<td align="right">0.646</td>
+<td align="right">0.620</td>
+<td align="right">0.033</td>
+<td align="right">0.005</td>
+<td align="right">0.556</td>
+<td align="right">0.685</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">mu0_1</td>
 <td align="right">1.006</td>
-<td align="right">0.998</td>
-<td align="right">0.011</td>
-<td align="right">-0.008</td>
-<td align="right">0.976</td>
+<td align="right">0.986</td>
+<td align="right">0.018</td>
+<td align="right">-0.020</td>
+<td align="right">0.951</td>
 <td align="right">1.021</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma0_00</td>
+<td align="left">sigma_eta_0_eta_0</td>
 <td align="right">1.932</td>
-<td align="right">1.910</td>
-<td align="right">0.046</td>
-<td align="right">-0.022</td>
-<td align="right">1.821</td>
-<td align="right">1.999</td>
+<td align="right">1.820</td>
+<td align="right">0.069</td>
+<td align="right">-0.112</td>
+<td align="right">1.685</td>
+<td align="right">1.956</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
-<td align="left">sigma0_01</td>
+<td align="left">sigma_eta_1_eta_0</td>
 <td align="right">0.618</td>
-<td align="right">0.593</td>
-<td align="right">0.018</td>
-<td align="right">-0.025</td>
 <td align="right">0.557</td>
-<td align="right">0.629</td>
-<td align="left">TRUE</td>
+<td align="right">0.028</td>
+<td align="right">-0.061</td>
+<td align="right">0.502</td>
+<td align="right">0.613</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma0_11</td>
+<td align="left">sigma_eta_1_eta_1</td>
 <td align="right">0.587</td>
 <td align="right">0.577</td>
-<td align="right">0.013</td>
+<td align="right">0.020</td>
 <td align="right">-0.010</td>
-<td align="right">0.552</td>
-<td align="right">0.602</td>
+<td align="right">0.537</td>
+<td align="right">0.616</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">theta</td>
 <td align="right">0.600</td>
-<td align="right">0.595</td>
-<td align="right">0.007</td>
-<td align="right">-0.005</td>
-<td align="right">0.582</td>
-<td align="right">0.609</td>
+<td align="right">0.594</td>
+<td align="right">0.011</td>
+<td align="right">-0.006</td>
+<td align="right">0.572</td>
+<td align="right">0.615</td>
 <td align="left">TRUE</td>
 </tr>
 </tbody>
@@ -1364,15 +1543,15 @@ set)</caption>
 <p>lme4 gives standard errors for the fixed effects only. For the
 variances, the interval is the profile likelihood interval of the
 standard deviation, squared; lme4 has no interval for a covariance.</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">vc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu">lme4</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/nlme/man/VarCorr.html" class="external-link">VarCorr</a></span><span class="op">(</span><span class="va">fit_lme4</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">random</span> <span class="op">&lt;-</span> <span class="va">vc</span><span class="op">[</span><span class="va">vc</span><span class="op">$</span><span class="va">grp</span> <span class="op">==</span> <span class="st">"id"</span>, <span class="op">]</span></span>
 <span><span class="va">lme4_est</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  mu0_0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="fu">lme4</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/nlme/man/fixed.effects.html" class="external-link">fixef</a></span><span class="op">(</span><span class="va">fit_lme4</span><span class="op">)</span><span class="op">[</span><span class="st">"(Intercept)"</span><span class="op">]</span><span class="op">)</span>,</span>
 <span>  mu0_1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="fu">lme4</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/nlme/man/fixed.effects.html" class="external-link">fixef</a></span><span class="op">(</span><span class="va">fit_lme4</span><span class="op">)</span><span class="op">[</span><span class="st">"time"</span><span class="op">]</span><span class="op">)</span>,</span>
-<span>  sigma0_00 <span class="op">=</span> <span class="va">random</span><span class="op">$</span><span class="va">vcov</span><span class="op">[</span><span class="va">random</span><span class="op">$</span><span class="va">var1</span> <span class="op">==</span> <span class="st">"(Intercept)"</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">random</span><span class="op">$</span><span class="va">var2</span><span class="op">)</span><span class="op">]</span>,</span>
-<span>  sigma0_01 <span class="op">=</span> <span class="va">random</span><span class="op">$</span><span class="va">vcov</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">random</span><span class="op">$</span><span class="va">var2</span><span class="op">)</span><span class="op">]</span>,</span>
-<span>  sigma0_11 <span class="op">=</span> <span class="va">random</span><span class="op">$</span><span class="va">vcov</span><span class="op">[</span><span class="va">random</span><span class="op">$</span><span class="va">var1</span> <span class="op">==</span> <span class="st">"time"</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">random</span><span class="op">$</span><span class="va">var2</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>  sigma_eta_0_eta_0 <span class="op">=</span> <span class="va">random</span><span class="op">$</span><span class="va">vcov</span><span class="op">[</span><span class="va">random</span><span class="op">$</span><span class="va">var1</span> <span class="op">==</span> <span class="st">"(Intercept)"</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">random</span><span class="op">$</span><span class="va">var2</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>  sigma_eta_1_eta_0 <span class="op">=</span> <span class="va">random</span><span class="op">$</span><span class="va">vcov</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">random</span><span class="op">$</span><span class="va">var2</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>  sigma_eta_1_eta_1 <span class="op">=</span> <span class="va">random</span><span class="op">$</span><span class="va">vcov</span><span class="op">[</span><span class="va">random</span><span class="op">$</span><span class="va">var1</span> <span class="op">==</span> <span class="st">"time"</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">random</span><span class="op">$</span><span class="va">var2</span><span class="op">)</span><span class="op">]</span>,</span>
 <span>  theta <span class="op">=</span> <span class="va">vc</span><span class="op">$</span><span class="va">vcov</span><span class="op">[</span><span class="va">vc</span><span class="op">$</span><span class="va">grp</span> <span class="op">==</span> <span class="st">"Residual"</span><span class="op">]</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">lme4_se</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
@@ -1390,16 +1569,16 @@ standard deviation, squared; lme4 has no interval for a covariance.</p>
 <span><span class="va">z</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">qnorm</a></span><span class="op">(</span>p <span class="op">=</span> <span class="fl">0.975</span><span class="op">)</span></span>
 <span><span class="va">lme4_ll</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  <span class="va">lme4_est</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span> <span class="op">-</span> <span class="va">z</span> <span class="op">*</span> <span class="va">lme4_se</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>,</span>
-<span>  sigma0_00 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_(Intercept)|id"</span>, <span class="fl">1</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
-<span>  sigma0_01 <span class="op">=</span> <span class="cn">NA</span>,</span>
-<span>  sigma0_11 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_time|id"</span>, <span class="fl">1</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
+<span>  sigma_eta_0_eta_0 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_(Intercept)|id"</span>, <span class="fl">1</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
+<span>  sigma_eta_1_eta_0 <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  sigma_eta_1_eta_1 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_time|id"</span>, <span class="fl">1</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
 <span>  theta <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sigma"</span>, <span class="fl">1</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">lme4_ul</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  <span class="va">lme4_est</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span> <span class="op">+</span> <span class="va">z</span> <span class="op">*</span> <span class="va">lme4_se</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>,</span>
-<span>  sigma0_00 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_(Intercept)|id"</span>, <span class="fl">2</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
-<span>  sigma0_01 <span class="op">=</span> <span class="cn">NA</span>,</span>
-<span>  sigma0_11 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_time|id"</span>, <span class="fl">2</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
+<span>  sigma_eta_0_eta_0 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_(Intercept)|id"</span>, <span class="fl">2</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
+<span>  sigma_eta_1_eta_0 <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  sigma_eta_1_eta_1 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_time|id"</span>, <span class="fl">2</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
 <span>  theta <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sigma"</span>, <span class="fl">2</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
@@ -1419,6 +1598,16 @@ standard deviation, squared; lme4 has no interval for a covariance.</p>
 <table class="table">
 <caption>Population values and lme4 estimates (one simulated data set);
 intervals for the variances: profile likelihood</caption>
+<colgroup>
+<col width="25%">
+<col width="15%">
+<col width="12%">
+<col width="8%">
+<col width="10%">
+<col width="8%">
+<col width="8%">
+<col width="10%">
+</colgroup>
 <thead><tr class="header">
 <th align="left">Parameter</th>
 <th align="right">Population</th>
@@ -1433,61 +1622,61 @@ intervals for the variances: profile likelihood</caption>
 <tr class="odd">
 <td align="left">mu0_0</td>
 <td align="right">0.615</td>
-<td align="right">0.604</td>
-<td align="right">0.021</td>
-<td align="right">-0.011</td>
-<td align="right">0.563</td>
-<td align="right">0.646</td>
+<td align="right">0.620</td>
+<td align="right">0.033</td>
+<td align="right">0.005</td>
+<td align="right">0.556</td>
+<td align="right">0.685</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">mu0_1</td>
 <td align="right">1.006</td>
-<td align="right">0.998</td>
-<td align="right">0.011</td>
-<td align="right">-0.008</td>
-<td align="right">0.976</td>
+<td align="right">0.986</td>
+<td align="right">0.018</td>
+<td align="right">-0.020</td>
+<td align="right">0.951</td>
 <td align="right">1.021</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma0_00</td>
+<td align="left">sigma_eta_0_eta_0</td>
 <td align="right">1.932</td>
-<td align="right">1.910</td>
+<td align="right">1.820</td>
 <td align="right">NA</td>
-<td align="right">-0.022</td>
-<td align="right">1.823</td>
-<td align="right">2.001</td>
+<td align="right">-0.112</td>
+<td align="right">1.690</td>
+<td align="right">1.961</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
-<td align="left">sigma0_01</td>
+<td align="left">sigma_eta_1_eta_0</td>
 <td align="right">0.618</td>
-<td align="right">0.593</td>
+<td align="right">0.557</td>
 <td align="right">NA</td>
-<td align="right">-0.025</td>
+<td align="right">-0.061</td>
 <td align="right">NA</td>
 <td align="right">NA</td>
 <td align="left">NA</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma0_11</td>
+<td align="left">sigma_eta_1_eta_1</td>
 <td align="right">0.587</td>
 <td align="right">0.577</td>
 <td align="right">NA</td>
 <td align="right">-0.010</td>
-<td align="right">0.553</td>
-<td align="right">0.603</td>
+<td align="right">0.539</td>
+<td align="right">0.618</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">theta</td>
 <td align="right">0.600</td>
-<td align="right">0.595</td>
+<td align="right">0.594</td>
 <td align="right">NA</td>
-<td align="right">-0.005</td>
-<td align="right">0.582</td>
-<td align="right">0.609</td>
+<td align="right">-0.006</td>
+<td align="right">0.573</td>
+<td align="right">0.615</td>
 <td align="left">TRUE</td>
 </tr>
 </tbody>
@@ -1498,7 +1687,7 @@ intervals for the variances: profile likelihood</caption>
 </h3>
 <p>The estimates of every method side by side. The methods maximize the
 same likelihood, so their estimates should agree closely.</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>    Parameter <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">population</span><span class="op">)</span>,</span>
@@ -1513,16 +1702,16 @@ same likelihood, so their estimates should agree closely.</p>
 <span>  digits <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>  caption <span class="op">=</span> <span class="st">"Population values and the estimates of every method"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<table style="width:99%;" class="table">
+<table class="table">
 <caption>Population values and the estimates of every method</caption>
 <colgroup>
-<col width="15%">
-<col width="16%">
+<col width="24%">
+<col width="14%">
+<col width="8%">
+<col width="17%">
 <col width="9%">
-<col width="19%">
-<col width="10%">
-<col width="19%">
-<col width="9%">
+<col width="17%">
+<col width="8%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">Parameter</th>
@@ -1537,41 +1726,41 @@ same likelihood, so their estimates should agree closely.</p>
 <tr class="odd">
 <td align="left">mu0_0</td>
 <td align="right">0.615</td>
-<td align="right">0.604</td>
-<td align="right">0.604</td>
-<td align="right">0.604</td>
-<td align="right">0.604</td>
-<td align="right">0.604</td>
+<td align="right">NA</td>
+<td align="right">0.620</td>
+<td align="right">0.620</td>
+<td align="right">0.620</td>
+<td align="right">0.620</td>
 </tr>
 <tr class="even">
 <td align="left">mu0_1</td>
 <td align="right">1.006</td>
-<td align="right">0.998</td>
-<td align="right">0.998</td>
-<td align="right">0.998</td>
-<td align="right">0.998</td>
-<td align="right">0.998</td>
+<td align="right">NA</td>
+<td align="right">0.986</td>
+<td align="right">0.986</td>
+<td align="right">0.986</td>
+<td align="right">0.986</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma0_00</td>
+<td align="left">sigma_eta_0_eta_0</td>
 <td align="right">1.932</td>
-<td align="right">1.910</td>
-<td align="right">1.910</td>
-<td align="right">1.910</td>
-<td align="right">1.910</td>
-<td align="right">1.910</td>
+<td align="right">1.820</td>
+<td align="right">1.820</td>
+<td align="right">1.820</td>
+<td align="right">1.820</td>
+<td align="right">1.820</td>
 </tr>
 <tr class="even">
-<td align="left">sigma0_01</td>
+<td align="left">sigma_eta_1_eta_0</td>
 <td align="right">0.618</td>
-<td align="right">0.593</td>
-<td align="right">0.593</td>
-<td align="right">0.593</td>
-<td align="right">0.593</td>
-<td align="right">0.593</td>
+<td align="right">0.557</td>
+<td align="right">0.557</td>
+<td align="right">0.557</td>
+<td align="right">0.557</td>
+<td align="right">0.557</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma0_11</td>
+<td align="left">sigma_eta_1_eta_1</td>
 <td align="right">0.587</td>
 <td align="right">0.577</td>
 <td align="right">0.577</td>
@@ -1582,11 +1771,11 @@ same likelihood, so their estimates should agree closely.</p>
 <tr class="even">
 <td align="left">theta</td>
 <td align="right">0.600</td>
-<td align="right">0.595</td>
-<td align="right">0.595</td>
-<td align="right">0.595</td>
-<td align="right">0.595</td>
-<td align="right">0.595</td>
+<td align="right">0.594</td>
+<td align="right">0.594</td>
+<td align="right">0.594</td>
+<td align="right">0.594</td>
+<td align="right">0.594</td>
 </tr>
 </tbody>
 </table>
@@ -1624,6 +1813,11 @@ Ou, L., Hunter, M. D., &amp; Chow, S.-M. (2019). What’s for <span class="nocas
 modeling in <span>R</span>. <em>The R Journal</em>, <em>11</em>(1), 91.
 <a href="https://doi.org/10.32614/rj-2019-012" class="external-link">https://doi.org/10.32614/rj-2019-012</a>
 </div>
+<div id="ref-Pesigan-Russell-Chow-2025a" class="csl-entry">
+Pesigan, I. J. A., Russell, M. A., &amp; Chow, S.-M. (2025). Inferences
+and effect sizes for direct, indirect, and total effects in
+continuous-time mediation models. <em>Psychological Methods</em>. <a href="https://doi.org/10.1037/met0000779" class="external-link">https://doi.org/10.1037/met0000779</a>
+</div>
 <div id="ref-RCoreTeam-2026" class="csl-entry">
 R Core Team. (2026). <em><span>R</span>: A language and environment for
 statistical computing</em>. R Foundation for Statistical Computing. <a href="https://www.R-project.org/" class="external-link">https://www.R-project.org/</a>
@@ -1642,7 +1836,7 @@ Statistical Software</em>, <em>48</em>(2). <a href="https://doi.org/10.18637/jss
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Ivan Jacob Agaloos Pesigan.</p>
+  <p>Ivan Jacob Agaloos Pesigan, <a href="https://hhd.psu.edu/hdfs" class="external-link">Department of Human Development and Family Studies</a>, The Pennsylvania State University</p>
 </div>
 
 <div class="pkgdown-footer-right">

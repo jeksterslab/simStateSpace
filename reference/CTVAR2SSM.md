@@ -20,8 +20,8 @@ CTVAR2SSM(iota, phi, sigma_l, delta_t = 1)
 - phi:
 
   List of length \\(p\\). Numeric \\(q \times q\\) matrices containing
-  the CTVAR derivative coefficient matrices \\(\mathbf{S}\_{0}, \ldots,
-  \mathbf{S}\_{p - 1}\\), in increasing derivative order.
+  the CTVAR derivative coefficient matrices \\(\boldsymbol{S}\_{0},
+  \ldots, \boldsymbol{S}\_{p - 1}\\), in increasing derivative order.
 
 - sigma_l:
 
@@ -56,15 +56,16 @@ Returns a list of state space model parameters:
 
 The transformation uses Equations (4)–(7) and Table 1, block A, of Chow
 et al. (2023). For \\(q\\) observed variables and derivative order
-\\(p\\), the state has length \\(pq\\) and is ordered as \\((\mathbf{y},
-\mathbf{y}^{(1)}, \ldots, \mathbf{y}^{(p-1)})\\). The drift coefficients
-are \\(\mathbf{S}\_0, \ldots, \mathbf{S}\_{p-1}\\); the intercept and
-diffusion enter the last block of the state.
+\\(p\\), the state has length \\(pq\\) and is ordered as
+\\((\boldsymbol{y}, \boldsymbol{y}^{(1)}, \ldots,
+\boldsymbol{y}^{(p-1)})\\). The drift coefficients are
+\\(\boldsymbol{S}\_{0}, \ldots, \boldsymbol{S}\_{p - 1}\\); the
+intercept and diffusion enter the last block of the state.
 
 For orders above one, the sampled observed process generally requires a
 state space representation. For order one, this transformation
 corresponds to
-[`LinSDE2SSM()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDE2SSM.md)
+[`LinSDE2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDE2SSM.md)
 with `phi = phi[[1]]` and an identity observation matrix.
 
 ## References
@@ -76,12 +77,12 @@ of structural equation modeling* (2nd ed.). The Guilford Press.
 
 ## See also
 
-[`LinSDE2SSM()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDE2SSM.md),
-[`SSM2LinSDE()`](https://github.com/jeksterslab/simStateSpace/reference/SSM2LinSDE.md)
+[`LinSDE2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDE2SSM.md),
+[`SSM2LinSDE()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2LinSDE.md)
 
-Other Parameter Transformation Functions:
-[`LinSDE2SSM()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDE2SSM.md),
-[`SSM2LinSDE()`](https://github.com/jeksterslab/simStateSpace/reference/SSM2LinSDE.md)
+Other Transformation Functions:
+[`LinSDE2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDE2SSM.md),
+[`SSM2LinSDE()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2LinSDE.md)
 
 ## Author
 
@@ -90,7 +91,7 @@ Ivan Jacob Agaloos Pesigan
 ## Examples
 
 ``` r
-# Example 1: CTVAR(1) to a state space model
+# Example 1: CTVAR(1) to a state space model --------------------------------
 iota <- c(0.32, 0.23)
 phi <- list(
   matrix(
@@ -136,7 +137,7 @@ CTVAR2SSM(
 #> [2,]    0    1
 #> 
 
-# Example 2: CTVAR(2) to a state space model
+# Example 2: CTVAR(2) to a state space model --------------------------------
 iota <- c(0.32, 0.23)
 phi <- list(
   matrix(

@@ -49,7 +49,7 @@ SimSSMLinGrowthIVary(
 - type:
 
   Integer. State space model type. See Details in
-  [`SimSSMLinGrowth()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowth.md)
+  [`SimSSMLinGrowth()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinGrowth.md)
   for more information.
 
 - x:
@@ -99,9 +99,24 @@ following elements:
 ## Details
 
 Parameters can vary across individuals by providing a list of parameter
-values. If the length of any of the parameters (`mu0`, `sigma0`, `mu`,
-`theta_l`, `gamma`, or `kappa`) is less the `n`, the function will cycle
-through the available values.
+values. If the length of any of the parameters (`mu0`, `sigma0_l`,
+`theta_l`, `gamma`, or `kappa`) is less than `n`, the function will
+cycle through the available values.
+
+For individual \\(i\\), the type 0 model of
+[`SimSSMLinGrowth()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinGrowth.md)
+becomes \$\$ Y\_{i, t} = \left( \begin{array}{cc} 1 & 0 \\\\ \end{array}
+\right) \boldsymbol{\eta}\_{i, t} + \varepsilon\_{i, t}, \quad
+\mathrm{with} \quad \varepsilon\_{i, t} \sim \mathcal{N} \left( 0,
+\theta\_{i} \right) \$\$ and \$\$ \boldsymbol{\eta}\_{i, t} = \left(
+\begin{array}{cc} 1 & 1 \\\\ 0 & 1 \\\\ \end{array} \right)
+\boldsymbol{\eta}\_{i, t - 1} \$\$ where \\( \boldsymbol{\eta}\_{i, t} =
+\left( \eta\_{0\_{i, t}}, \eta\_{1\_{i, t}} \right)^{\prime} \\) holds
+the intercept and the slope, with the initial condition \\(
+\boldsymbol{\eta}\_{i, 0} \sim \mathcal{N} \left( \boldsymbol{\mu}\_{0,
+i}, \boldsymbol{\Sigma}\_{0, i} \right) \\). The covariate coefficients
+of types 1 and 2 (\\(\boldsymbol{\Gamma}\_{i}\\) and
+\\(\boldsymbol{\kappa}\_{i}\\)) vary across individuals in the same way.
 
 ## References
 
@@ -113,52 +128,8 @@ Multidisciplinary Journal*, 17(2), 303-332.
 
 ## See also
 
-Other Simulation of State Space Models Data Functions:
-[`CompanionMat()`](https://github.com/jeksterslab/simStateSpace/reference/CompanionMat.md),
-[`ExpMat()`](https://github.com/jeksterslab/simStateSpace/reference/ExpMat.md),
-[`LinSDECovDeltaT()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovDeltaT.md),
-[`LinSDECovEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovEta.md),
-[`LinSDECovY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovY.md),
-[`LinSDEInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptEta.md),
-[`LinSDEInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptY.md),
-[`LinSDEMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanEta.md),
-[`LinSDEMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanY.md),
-[`LogMat()`](https://github.com/jeksterslab/simStateSpace/reference/LogMat.md),
-[`ProjectToHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToHurwitz.md),
-[`ProjectToStability()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToStability.md),
-[`SSMCovEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovEta.md),
-[`SSMCovY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovY.md),
-[`SSMInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptEta.md),
-[`SSMInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptY.md),
-[`SSMMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanEta.md),
-[`SSMMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanY.md),
-[`SimAlphaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimAlphaN.md),
-[`SimBetaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN.md),
-[`SimBetaN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN2.md),
-[`SimBetaNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaNCovariate.md),
-[`SimCovDiagN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovDiagN.md),
-[`SimCovN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovN.md),
-[`SimIotaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimIotaN.md),
-[`SimMVN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMVN.md),
-[`SimMuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMuN.md),
-[`SimNuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimNuN.md),
-[`SimPhiN()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN.md),
-[`SimPhiN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN2.md),
-[`SimPhiNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiNCovariate.md),
-[`SimSSMFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMFixed.md),
-[`SimSSMIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMIVary.md),
-[`SimSSMLinGrowth()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowth.md),
-[`SimSSMLinSDEFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEFixed.md),
-[`SimSSMLinSDEIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEIVary.md),
-[`SimSSMOUFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUFixed.md),
-[`SimSSMOUIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUIVary.md),
-[`SimSSMVARFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARFixed.md),
-[`SimSSMVARIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARIVary.md),
-[`SpectralRadius()`](https://github.com/jeksterslab/simStateSpace/reference/SpectralRadius.md),
-[`TestPhi()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhi.md),
-[`TestPhiHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhiHurwitz.md),
-[`TestStability()`](https://github.com/jeksterslab/simStateSpace/reference/TestStability.md),
-[`TestStationarity()`](https://github.com/jeksterslab/simStateSpace/reference/TestStationarity.md)
+Other Growth Curve Model Functions:
+[`SimSSMLinGrowth()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinGrowth.md)
 
 ## Author
 
@@ -167,10 +138,10 @@ Ivan Jacob Agaloos Pesigan
 ## Examples
 
 ``` r
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 # In this example, the mean vector of the intercept and slope vary.
 # Specifically,
-# there are two sets of values representing two latent classes.
+# There are two sets of values representing two latent classes.
 set.seed(42)
 ## number of individuals
 n <- 10
@@ -214,7 +185,7 @@ kappa <- list(
   diag(x = 0.10, nrow = k, ncol = j)
 )
 
-# Type 0
+# Type 0 --------------------------------------------------------------------
 ssm <- SimSSMLinGrowthIVary(
   n = n,
   time = time,
@@ -227,7 +198,7 @@ ssm <- SimSSMLinGrowthIVary(
 plot(ssm)
 
 
-# Type 1
+# Type 1 --------------------------------------------------------------------
 ssm <- SimSSMLinGrowthIVary(
   n = n,
   time = time,
@@ -242,7 +213,7 @@ ssm <- SimSSMLinGrowthIVary(
 plot(ssm)
 
 
-# Type 2
+# Type 2 --------------------------------------------------------------------
 ssm <- SimSSMLinGrowthIVary(
   n = n,
   time = time,

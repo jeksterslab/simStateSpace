@@ -1,4 +1,4 @@
-pandoc: '3.13'
+pandoc: '3.14'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
@@ -12,7 +12,7 @@ articles:
   ssm: ssm.html
   starts: starts.html
   var: var.html
-last_built: 2026-11-05T08:11Z
+last_built: 2026-11-28T01:30Z
 urls:
-  reference: https://github.com/jeksterslab/simStateSpace/reference
-  article: https://github.com/jeksterslab/simStateSpace/articles
+  reference: https://jeksterslab.github.io/simStateSpace//reference
+  article: https://jeksterslab.github.io/simStateSpace//articles

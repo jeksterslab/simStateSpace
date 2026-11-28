@@ -20,60 +20,40 @@ A block companion matrix.
 
 ## Details
 
-Let `x` be a list of coefficient matrices \\(\\{\Beta_1, \Beta_2,
-\ldots, \Beta_p\\}\\), where each \\(\Beta_j\\) is a \\(q \times q\\)
-matrix. This function returns the \\(pq \times pq\\) block companion
-matrix whose first block row contains the coefficient matrices and whose
-lower block subdiagonal contains identity matrices.
+Let `x` be a list of coefficient matrices \\( \boldsymbol{\beta}\_{1},
+\boldsymbol{\beta}\_{2}, \ldots, \boldsymbol{\beta}\_{p} \\), where each
+\\(\boldsymbol{\beta}\_{j}\\) is a \\(q \times q\\) matrix. This
+function returns the \\(pq \times pq\\) block companion matrix \$\$
+\left( \begin{array}{ccccc} \boldsymbol{\beta}\_{1} &
+\boldsymbol{\beta}\_{2} & \cdots & \boldsymbol{\beta}\_{p - 1} &
+\boldsymbol{\beta}\_{p} \\\\ \boldsymbol{I} & \boldsymbol{0} & \cdots &
+\boldsymbol{0} & \boldsymbol{0} \\\\ \boldsymbol{0} & \boldsymbol{I} &
+\cdots & \boldsymbol{0} & \boldsymbol{0} \\\\ \vdots & \vdots & \ddots &
+\vdots & \vdots \\\\ \boldsymbol{0} & \boldsymbol{0} & \cdots &
+\boldsymbol{I} & \boldsymbol{0} \\\\ \end{array} \right) \$\$ whose
+first block row holds the coefficient matrices and whose block
+subdiagonal holds \\(q \times q\\) identity matrices, so that a
+VAR(\\(p\\)) model can be written as a VAR(1) model of the stacked state
+vector.
+
+## References
+
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling and
+state-space modeling techniques. *Structural Equation Modeling: A
+Multidisciplinary Journal*, 17(2), 303-332.
+[doi:10.1080/10705511003661553](https://doi.org/10.1080/10705511003661553)
+
+Shumway, R. H., & Stoffer, D. S. (2017). *Time series analysis and its
+applications: With R examples* (4th ed.). Springer International
+Publishing.
+[doi:10.1007/978-3-319-52452-8](https://doi.org/10.1007/978-3-319-52452-8)
 
 ## See also
 
-Other Simulation of State Space Models Data Functions:
-[`ExpMat()`](https://github.com/jeksterslab/simStateSpace/reference/ExpMat.md),
-[`LinSDECovDeltaT()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovDeltaT.md),
-[`LinSDECovEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovEta.md),
-[`LinSDECovY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovY.md),
-[`LinSDEInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptEta.md),
-[`LinSDEInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptY.md),
-[`LinSDEMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanEta.md),
-[`LinSDEMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanY.md),
-[`LogMat()`](https://github.com/jeksterslab/simStateSpace/reference/LogMat.md),
-[`ProjectToHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToHurwitz.md),
-[`ProjectToStability()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToStability.md),
-[`SSMCovEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovEta.md),
-[`SSMCovY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovY.md),
-[`SSMInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptEta.md),
-[`SSMInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptY.md),
-[`SSMMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanEta.md),
-[`SSMMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanY.md),
-[`SimAlphaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimAlphaN.md),
-[`SimBetaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN.md),
-[`SimBetaN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN2.md),
-[`SimBetaNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaNCovariate.md),
-[`SimCovDiagN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovDiagN.md),
-[`SimCovN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovN.md),
-[`SimIotaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimIotaN.md),
-[`SimMVN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMVN.md),
-[`SimMuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMuN.md),
-[`SimNuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimNuN.md),
-[`SimPhiN()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN.md),
-[`SimPhiN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN2.md),
-[`SimPhiNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiNCovariate.md),
-[`SimSSMFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMFixed.md),
-[`SimSSMIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMIVary.md),
-[`SimSSMLinGrowth()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowth.md),
-[`SimSSMLinGrowthIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowthIVary.md),
-[`SimSSMLinSDEFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEFixed.md),
-[`SimSSMLinSDEIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEIVary.md),
-[`SimSSMOUFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUFixed.md),
-[`SimSSMOUIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUIVary.md),
-[`SimSSMVARFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARFixed.md),
-[`SimSSMVARIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARIVary.md),
-[`SpectralRadius()`](https://github.com/jeksterslab/simStateSpace/reference/SpectralRadius.md),
-[`TestPhi()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhi.md),
-[`TestPhiHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhiHurwitz.md),
-[`TestStability()`](https://github.com/jeksterslab/simStateSpace/reference/TestStability.md),
-[`TestStationarity()`](https://github.com/jeksterslab/simStateSpace/reference/TestStationarity.md)
+Other Vector Autoregressive Model Functions:
+[`SimSSMVARFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMVARFixed.md),
+[`SimSSMVARIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMVARIVary.md)
 
 ## Author
 

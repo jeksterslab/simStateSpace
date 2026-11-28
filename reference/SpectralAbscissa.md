@@ -20,6 +20,23 @@ SpectralAbscissa(x)
 
 Numeric value \\(\alpha(x) = \max \Re(\lambda_i(x))\\).
 
+## References
+
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling and
+state-space modeling techniques. *Structural Equation Modeling: A
+Multidisciplinary Journal*, 17(2), 303-332.
+[doi:10.1080/10705511003661553](https://doi.org/10.1080/10705511003661553)
+
+Chow, S.-M., Losardo, D., Park, J., & Molenaar, P. C. M. (2023).
+Continuous-time dynamic models: Connections to structural equation
+models and other discrete-time models. In R. H. Hoyle (Ed.), Handbook of
+structural equation modeling (2nd ed.). The Guilford Press.
+
+Harvey, A. C. (1990). Forecasting, structural time series models and the
+Kalman filter. Cambridge University Press.
+[doi:10.1017/cbo9781107049994](https://doi.org/10.1017/cbo9781107049994)
+
 ## Author
 
 Ivan Jacob Agaloos Pesigan
@@ -27,7 +44,7 @@ Ivan Jacob Agaloos Pesigan
 ## Examples
 
 ``` r
-# Hurwitz-stable (spectral abscissa < 0):
+# Hurwitz-stable (spectral abscissa < 0) -----------------------------------
 x <- matrix(
   data = c(
     -0.5, -0.2,
@@ -38,7 +55,7 @@ x <- matrix(
 SpectralAbscissa(x = x) # < 0
 #> [1] -0.4
 
-# Unstable (spectral abscissa > 0):
+# Unstable (spectral abscissa > 0) -----------------------------------------
 x <- matrix(
   data = c(
      0.10, 0.50,

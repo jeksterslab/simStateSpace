@@ -134,15 +134,15 @@ following elements:
 
 ### Type 0
 
-The measurement model is given by \$\$ \mathbf{y}\_{i, t} =
+The measurement model is given by \$\$ \boldsymbol{y}\_{i, t} =
 \boldsymbol{\nu} + \boldsymbol{\Lambda} \boldsymbol{\eta}\_{i, t} +
 \boldsymbol{\varepsilon}\_{i, t}, \quad \mathrm{with} \quad
-\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \mathbf{0},
-\boldsymbol{\Theta} \right) \$\$ where \\(\mathbf{y}\_{i, t}\\),
+\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
+\boldsymbol{\Theta} \right) \$\$ where \\(\boldsymbol{y}\_{i, t}\\),
 \\(\boldsymbol{\eta}\_{i, t}\\), and \\(\boldsymbol{\varepsilon}\_{i,
 t}\\) are random variables and \\(\boldsymbol{\nu}\\),
 \\(\boldsymbol{\Lambda}\\), and \\(\boldsymbol{\Theta}\\) are model
-parameters. \\(\mathbf{y}\_{i, t}\\) represents a vector of observed
+parameters. \\(\boldsymbol{y}\_{i, t}\\) represents a vector of observed
 random variables, \\(\boldsymbol{\eta}\_{i, t}\\) a vector of latent
 random variables, and \\(\boldsymbol{\varepsilon}\_{i, t}\\) a vector of
 random measurement errors, at time \\(t\\) and individual \\(i\\).
@@ -153,17 +153,17 @@ random measurement errors, at time \\(t\\) and individual \\(i\\).
 
 An alternative representation of the measurement error is given by \$\$
 \boldsymbol{\varepsilon}\_{i, t} = \boldsymbol{\Theta}^{\frac{1}{2}}
-\mathbf{z}\_{i, t}, \quad \mathrm{with} \quad \mathbf{z}\_{i, t} \sim
-\mathcal{N} \left( \mathbf{0}, \mathbf{I} \right) \$\$ where
-\\(\mathbf{z}\_{i, t}\\) is a vector of independent standard normal
-random variables and \\( \left( \boldsymbol{\Theta}^{\frac{1}{2}}
+\boldsymbol{z}\_{i, t}, \quad \mathrm{with} \quad \boldsymbol{z}\_{i, t}
+\sim \mathcal{N} \left( \boldsymbol{0}, \boldsymbol{I} \right) \$\$
+where \\(\boldsymbol{z}\_{i, t}\\) is a vector of independent standard
+normal random variables and \\( \left( \boldsymbol{\Theta}^{\frac{1}{2}}
 \right) \left( \boldsymbol{\Theta}^{\frac{1}{2}} \right)^{\prime} =
 \boldsymbol{\Theta} . \\)
 
 The dynamic structure is given by \$\$ \boldsymbol{\eta}\_{i, t} =
 \boldsymbol{\alpha} + \boldsymbol{\beta} \boldsymbol{\eta}\_{i, t - 1} +
 \boldsymbol{\zeta}\_{i, t}, \quad \mathrm{with} \quad
-\boldsymbol{\zeta}\_{i, t} \sim \mathcal{N} \left( \mathbf{0},
+\boldsymbol{\zeta}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
 \boldsymbol{\Psi} \right) \$\$ where \\(\boldsymbol{\eta}\_{i, t}\\),
 \\(\boldsymbol{\eta}\_{i, t - 1}\\), and \\(\boldsymbol{\zeta}\_{i,
 t}\\) are random variables, and \\(\boldsymbol{\alpha}\\),
@@ -181,44 +181,45 @@ autoregression and cross regression coefficients, and
 
 An alternative representation of the dynamic noise is given by \$\$
 \boldsymbol{\zeta}\_{i, t} = \boldsymbol{\Psi}^{\frac{1}{2}}
-\mathbf{z}\_{i, t}, \quad \mathrm{with} \quad \mathbf{z}\_{i, t} \sim
-\mathcal{N} \left( \mathbf{0}, \mathbf{I} \right) \$\$ where \\( \left(
-\boldsymbol{\Psi}^{\frac{1}{2}} \right) \left(
+\boldsymbol{z}\_{i, t}, \quad \mathrm{with} \quad \boldsymbol{z}\_{i, t}
+\sim \mathcal{N} \left( \boldsymbol{0}, \boldsymbol{I} \right) \$\$
+where \\( \left( \boldsymbol{\Psi}^{\frac{1}{2}} \right) \left(
 \boldsymbol{\Psi}^{\frac{1}{2}} \right)^{\prime} = \boldsymbol{\Psi} .
 \\)
 
 ### Type 1
 
-The measurement model is given by \$\$ \mathbf{y}\_{i, t} =
+The measurement model is given by \$\$ \boldsymbol{y}\_{i, t} =
 \boldsymbol{\nu} + \boldsymbol{\Lambda} \boldsymbol{\eta}\_{i, t} +
 \boldsymbol{\varepsilon}\_{i, t}, \quad \mathrm{with} \quad
-\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \mathbf{0},
+\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
 \boldsymbol{\Theta} \right) . \$\$
 
 The dynamic structure is given by \$\$ \boldsymbol{\eta}\_{i, t} =
 \boldsymbol{\alpha} + \boldsymbol{\beta} \boldsymbol{\eta}\_{i, t - 1} +
-\boldsymbol{\Gamma} \mathbf{x}\_{i, t} + \boldsymbol{\zeta}\_{i, t},
+\boldsymbol{\Gamma} \boldsymbol{x}\_{i, t} + \boldsymbol{\zeta}\_{i, t},
 \quad \mathrm{with} \quad \boldsymbol{\zeta}\_{i, t} \sim \mathcal{N}
-\left( \mathbf{0}, \boldsymbol{\Psi} \right) \$\$ where
-\\(\mathbf{x}\_{i, t}\\) represents a vector of covariates at time
+\left( \boldsymbol{0}, \boldsymbol{\Psi} \right) \$\$ where
+\\(\boldsymbol{x}\_{i, t}\\) represents a vector of covariates at time
 \\(t\\) and individual \\(i\\), and \\(\boldsymbol{\Gamma}\\) the
 coefficient matrix linking the covariates to the latent variables.
 
 ### Type 2
 
-The measurement model is given by \$\$ \mathbf{y}\_{i, t} =
+The measurement model is given by \$\$ \boldsymbol{y}\_{i, t} =
 \boldsymbol{\nu} + \boldsymbol{\Lambda} \boldsymbol{\eta}\_{i, t} +
-\boldsymbol{\kappa} \mathbf{x}\_{i, t} + \boldsymbol{\varepsilon}\_{i,
-t}, \quad \mathrm{with} \quad \boldsymbol{\varepsilon}\_{i, t} \sim
-\mathcal{N} \left( \mathbf{0}, \boldsymbol{\Theta} \right) \$\$ where
-\\(\boldsymbol{\kappa}\\) represents the coefficient matrix linking the
-covariates to the observed variables.
+\boldsymbol{\kappa} \boldsymbol{x}\_{i, t} +
+\boldsymbol{\varepsilon}\_{i, t}, \quad \mathrm{with} \quad
+\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
+\boldsymbol{\Theta} \right) \$\$ where \\(\boldsymbol{\kappa}\\)
+represents the coefficient matrix linking the covariates to the observed
+variables.
 
 The dynamic structure is given by \$\$ \boldsymbol{\eta}\_{i, t} =
 \boldsymbol{\alpha} + \boldsymbol{\beta} \boldsymbol{\eta}\_{i, t - 1} +
-\boldsymbol{\Gamma} \mathbf{x}\_{i, t} + \boldsymbol{\zeta}\_{i, t},
+\boldsymbol{\Gamma} \boldsymbol{x}\_{i, t} + \boldsymbol{\zeta}\_{i, t},
 \quad \mathrm{with} \quad \boldsymbol{\zeta}\_{i, t} \sim \mathcal{N}
-\left( \mathbf{0}, \boldsymbol{\Psi} \right) . \$\$
+\left( \boldsymbol{0}, \boldsymbol{\Psi} \right) . \$\$
 
 ## References
 
@@ -230,52 +231,26 @@ Multidisciplinary Journal*, 17(2), 303-332.
 
 ## See also
 
-Other Simulation of State Space Models Data Functions:
-[`CompanionMat()`](https://github.com/jeksterslab/simStateSpace/reference/CompanionMat.md),
-[`ExpMat()`](https://github.com/jeksterslab/simStateSpace/reference/ExpMat.md),
-[`LinSDECovDeltaT()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovDeltaT.md),
-[`LinSDECovEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovEta.md),
-[`LinSDECovY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovY.md),
-[`LinSDEInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptEta.md),
-[`LinSDEInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptY.md),
-[`LinSDEMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanEta.md),
-[`LinSDEMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanY.md),
-[`LogMat()`](https://github.com/jeksterslab/simStateSpace/reference/LogMat.md),
-[`ProjectToHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToHurwitz.md),
-[`ProjectToStability()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToStability.md),
-[`SSMCovEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovEta.md),
-[`SSMCovY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovY.md),
-[`SSMInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptEta.md),
-[`SSMInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptY.md),
-[`SSMMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanEta.md),
-[`SSMMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanY.md),
-[`SimAlphaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimAlphaN.md),
-[`SimBetaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN.md),
-[`SimBetaN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN2.md),
-[`SimBetaNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaNCovariate.md),
-[`SimCovDiagN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovDiagN.md),
-[`SimCovN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovN.md),
-[`SimIotaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimIotaN.md),
-[`SimMVN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMVN.md),
-[`SimMuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMuN.md),
-[`SimNuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimNuN.md),
-[`SimPhiN()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN.md),
-[`SimPhiN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN2.md),
-[`SimPhiNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiNCovariate.md),
-[`SimSSMIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMIVary.md),
-[`SimSSMLinGrowth()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowth.md),
-[`SimSSMLinGrowthIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowthIVary.md),
-[`SimSSMLinSDEFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEFixed.md),
-[`SimSSMLinSDEIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEIVary.md),
-[`SimSSMOUFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUFixed.md),
-[`SimSSMOUIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUIVary.md),
-[`SimSSMVARFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARFixed.md),
-[`SimSSMVARIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARIVary.md),
-[`SpectralRadius()`](https://github.com/jeksterslab/simStateSpace/reference/SpectralRadius.md),
-[`TestPhi()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhi.md),
-[`TestPhiHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhiHurwitz.md),
-[`TestStability()`](https://github.com/jeksterslab/simStateSpace/reference/TestStability.md),
-[`TestStationarity()`](https://github.com/jeksterslab/simStateSpace/reference/TestStationarity.md)
+Other State Space Model Functions:
+[`ProjectToStability()`](https://jeksterslab.github.io/simStateSpace/reference/ProjectToStability.md),
+[`SSMCovEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovEta.md),
+[`SSMCovY()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovY.md),
+[`SSMInterceptEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMInterceptEta.md),
+[`SSMInterceptY()`](https://jeksterslab.github.io/simStateSpace/reference/SSMInterceptY.md),
+[`SSMMeanEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMMeanEta.md),
+[`SSMMeanY()`](https://jeksterslab.github.io/simStateSpace/reference/SSMMeanY.md),
+[`SimAlphaN()`](https://jeksterslab.github.io/simStateSpace/reference/SimAlphaN.md),
+[`SimBetaN()`](https://jeksterslab.github.io/simStateSpace/reference/SimBetaN.md),
+[`SimBetaN2()`](https://jeksterslab.github.io/simStateSpace/reference/SimBetaN2.md),
+[`SimBetaNCovariate()`](https://jeksterslab.github.io/simStateSpace/reference/SimBetaNCovariate.md),
+[`SimCovDiagN()`](https://jeksterslab.github.io/simStateSpace/reference/SimCovDiagN.md),
+[`SimCovN()`](https://jeksterslab.github.io/simStateSpace/reference/SimCovN.md),
+[`SimIotaN()`](https://jeksterslab.github.io/simStateSpace/reference/SimIotaN.md),
+[`SimMVN()`](https://jeksterslab.github.io/simStateSpace/reference/SimMVN.md),
+[`SimMuN()`](https://jeksterslab.github.io/simStateSpace/reference/SimMuN.md),
+[`SimNuN()`](https://jeksterslab.github.io/simStateSpace/reference/SimNuN.md),
+[`SimSSMIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMIVary.md),
+[`SpectralRadius()`](https://jeksterslab.github.io/simStateSpace/reference/SpectralRadius.md)
 
 ## Author
 
@@ -284,7 +259,7 @@ Ivan Jacob Agaloos Pesigan
 ## Examples
 
 ``` r
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 set.seed(42)
 ## number of individuals
 n <- 5
@@ -320,7 +295,7 @@ x <- lapply(
 gamma <- diag(x = 0.10, nrow = p, ncol = j)
 kappa <- diag(x = 0.10, nrow = k, ncol = j)
 
-# Type 0
+# Type 0 --------------------------------------------------------------------
 ssm <- SimSSMFixed(
   n = n,
   time = time,
@@ -340,7 +315,7 @@ plot(ssm)
 
 
 
-# Type 1
+# Type 1 --------------------------------------------------------------------
 ssm <- SimSSMFixed(
   n = n,
   time = time,
@@ -362,7 +337,7 @@ plot(ssm)
 
 
 
-# Type 2
+# Type 2 --------------------------------------------------------------------
 ssm <- SimSSMFixed(
   n = n,
   time = time,

@@ -137,27 +137,29 @@ The dynamic structure is given by \$\$ \left( \begin{array}{c}
 \eta\_{0\_{i, t}} \\\\ \eta\_{1\_{i, t}} \\\\ \end{array} \right) =
 \left( \begin{array}{cc} 1 & 1 \\\\ 0 & 1 \\\\ \end{array} \right)
 \left( \begin{array}{c} \eta\_{0\_{i, t - 1}} \\\\ \eta\_{1\_{i, t - 1}}
-\\\\ \end{array} \right) + \boldsymbol{\Gamma} \mathbf{x}\_{i, t} \$\$
-where \\(\mathbf{x}\_{i, t}\\) represents a vector of covariates at time
-\\(t\\) and individual \\(i\\), and \\(\boldsymbol{\Gamma}\\) the
-coefficient matrix linking the covariates to the latent variables.
+\\\\ \end{array} \right) + \boldsymbol{\Gamma} \boldsymbol{x}\_{i, t}
+\$\$ where \\(\boldsymbol{x}\_{i, t}\\) represents a vector of
+covariates at time \\(t\\) and individual \\(i\\), and
+\\(\boldsymbol{\Gamma}\\) the coefficient matrix linking the covariates
+to the latent variables.
 
 ### Type 2
 
 The measurement model is given by \$\$ Y\_{i, t} = \left(
 \begin{array}{cc} 1 & 0 \\\\ \end{array} \right) \left( \begin{array}{c}
 \eta\_{0\_{i, t}} \\\\ \eta\_{1\_{i, t}} \\\\ \end{array} \right) +
-\boldsymbol{\kappa} \mathbf{x}\_{i, t} + \boldsymbol{\varepsilon}\_{i,
-t}, \quad \mathrm{with} \quad \boldsymbol{\varepsilon}\_{i, t} \sim
-\mathcal{N} \left( 0, \theta \right) \$\$ where
-\\(\boldsymbol{\kappa}\\) represents the coefficient matrix linking the
-covariates to the observed variables.
+\boldsymbol{\kappa} \boldsymbol{x}\_{i, t} +
+\boldsymbol{\varepsilon}\_{i, t}, \quad \mathrm{with} \quad
+\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( 0, \theta
+\right) \$\$ where \\(\boldsymbol{\kappa}\\) represents the coefficient
+matrix linking the covariates to the observed variables.
 
 The dynamic structure is given by \$\$ \left( \begin{array}{c}
 \eta\_{0\_{i, t}} \\\\ \eta\_{1\_{i, t}} \\\\ \end{array} \right) =
 \left( \begin{array}{cc} 1 & 1 \\\\ 0 & 1 \\\\ \end{array} \right)
 \left( \begin{array}{c} \eta\_{0\_{i, t - 1}} \\\\ \eta\_{1\_{i, t - 1}}
-\\\\ \end{array} \right) + \boldsymbol{\Gamma} \mathbf{x}\_{i, t} . \$\$
+\\\\ \end{array} \right) + \boldsymbol{\Gamma} \boldsymbol{x}\_{i, t} .
+\$\$
 
 ## References
 
@@ -169,52 +171,8 @@ Multidisciplinary Journal*, 17(2), 303-332.
 
 ## See also
 
-Other Simulation of State Space Models Data Functions:
-[`CompanionMat()`](https://github.com/jeksterslab/simStateSpace/reference/CompanionMat.md),
-[`ExpMat()`](https://github.com/jeksterslab/simStateSpace/reference/ExpMat.md),
-[`LinSDECovDeltaT()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovDeltaT.md),
-[`LinSDECovEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovEta.md),
-[`LinSDECovY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovY.md),
-[`LinSDEInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptEta.md),
-[`LinSDEInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptY.md),
-[`LinSDEMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanEta.md),
-[`LinSDEMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanY.md),
-[`LogMat()`](https://github.com/jeksterslab/simStateSpace/reference/LogMat.md),
-[`ProjectToHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToHurwitz.md),
-[`ProjectToStability()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToStability.md),
-[`SSMCovEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovEta.md),
-[`SSMCovY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovY.md),
-[`SSMInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptEta.md),
-[`SSMInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptY.md),
-[`SSMMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanEta.md),
-[`SSMMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanY.md),
-[`SimAlphaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimAlphaN.md),
-[`SimBetaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN.md),
-[`SimBetaN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN2.md),
-[`SimBetaNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaNCovariate.md),
-[`SimCovDiagN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovDiagN.md),
-[`SimCovN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovN.md),
-[`SimIotaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimIotaN.md),
-[`SimMVN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMVN.md),
-[`SimMuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMuN.md),
-[`SimNuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimNuN.md),
-[`SimPhiN()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN.md),
-[`SimPhiN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN2.md),
-[`SimPhiNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiNCovariate.md),
-[`SimSSMFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMFixed.md),
-[`SimSSMIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMIVary.md),
-[`SimSSMLinGrowthIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowthIVary.md),
-[`SimSSMLinSDEFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEFixed.md),
-[`SimSSMLinSDEIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEIVary.md),
-[`SimSSMOUFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUFixed.md),
-[`SimSSMOUIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUIVary.md),
-[`SimSSMVARFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARFixed.md),
-[`SimSSMVARIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARIVary.md),
-[`SpectralRadius()`](https://github.com/jeksterslab/simStateSpace/reference/SpectralRadius.md),
-[`TestPhi()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhi.md),
-[`TestPhiHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhiHurwitz.md),
-[`TestStability()`](https://github.com/jeksterslab/simStateSpace/reference/TestStability.md),
-[`TestStationarity()`](https://github.com/jeksterslab/simStateSpace/reference/TestStationarity.md)
+Other Growth Curve Model Functions:
+[`SimSSMLinGrowthIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinGrowthIVary.md)
 
 ## Author
 
@@ -223,7 +181,7 @@ Ivan Jacob Agaloos Pesigan
 ## Examples
 
 ``` r
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 set.seed(42)
 ## number of individuals
 n <- 5
@@ -260,7 +218,7 @@ x <- lapply(
 gamma <- diag(x = 0.10, nrow = p, ncol = j)
 kappa <- diag(x = 0.10, nrow = k, ncol = j)
 
-# Type 0
+# Type 0 --------------------------------------------------------------------
 ssm <- SimSSMLinGrowth(
   n = n,
   time = time,
@@ -273,7 +231,7 @@ ssm <- SimSSMLinGrowth(
 plot(ssm)
 
 
-# Type 1
+# Type 1 --------------------------------------------------------------------
 ssm <- SimSSMLinGrowth(
   n = n,
   time = time,
@@ -288,7 +246,7 @@ ssm <- SimSSMLinGrowth(
 plot(ssm)
 
 
-# Type 2
+# Type 2 --------------------------------------------------------------------
 ssm <- SimSSMLinGrowth(
   n = n,
   time = time,

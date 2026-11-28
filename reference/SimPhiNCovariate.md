@@ -4,7 +4,7 @@ This function simulates random drift matrices from the multivariate
 normal distribution, allowing the mean drift matrix to vary as a linear
 function of a covariate The function ensures that the generated drift
 matrices are stable using
-[`TestPhi()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhi.md).
+[`TestPhi()`](https://jeksterslab.github.io/simStateSpace/reference/TestPhi.md).
 
 ## Usage
 
@@ -37,13 +37,13 @@ SimPhiNCovariate(
 - vcov_phi_vec_l:
 
   Numeric matrix. Cholesky factorization (`t(chol(vcov_phi_vec))`) of
-  the sampling variance-covariance matrix of \\(\mathrm{vec} \left(
-  \boldsymbol{\Phi} \right)\\).
+  the sampling variance-covariance matrix of \\(\operatorname{vec}
+  \left( \boldsymbol{\Phi} \right)\\).
 
 - phi1:
 
-  Numeric matrix. Matrix of covariate effects mapping \\(\mathbf{x}\\)
-  to \\(\mathrm{vec}(\boldsymbol{\Phi})\\).
+  Numeric matrix. Matrix of covariate effects mapping
+  \\(\boldsymbol{x}\\) to \\(\operatorname{vec}(\boldsymbol{\Phi})\\).
 
 - x:
 
@@ -84,54 +84,40 @@ SimPhiNCovariate(
 
 Returns a list of random drift matrices.
 
+## References
+
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling and
+state-space modeling techniques. *Structural Equation Modeling: A
+Multidisciplinary Journal*, 17(2), 303-332.
+[doi:10.1080/10705511003661553](https://doi.org/10.1080/10705511003661553)
+
+Chow, S.-M., Losardo, D., Park, J., & Molenaar, P. C. M. (2023).
+Continuous-time dynamic models: Connections to structural equation
+models and other discrete-time models. In R. H. Hoyle (Ed.), Handbook of
+structural equation modeling (2nd ed.). The Guilford Press.
+
+Harvey, A. C. (1990). Forecasting, structural time series models and the
+Kalman filter. Cambridge University Press.
+[doi:10.1017/cbo9781107049994](https://doi.org/10.1017/cbo9781107049994)
+
 ## See also
 
-Other Simulation of State Space Models Data Functions:
-[`CompanionMat()`](https://github.com/jeksterslab/simStateSpace/reference/CompanionMat.md),
-[`ExpMat()`](https://github.com/jeksterslab/simStateSpace/reference/ExpMat.md),
-[`LinSDECovDeltaT()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovDeltaT.md),
-[`LinSDECovEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovEta.md),
-[`LinSDECovY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovY.md),
-[`LinSDEInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptEta.md),
-[`LinSDEInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptY.md),
-[`LinSDEMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanEta.md),
-[`LinSDEMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanY.md),
-[`LogMat()`](https://github.com/jeksterslab/simStateSpace/reference/LogMat.md),
-[`ProjectToHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToHurwitz.md),
-[`ProjectToStability()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToStability.md),
-[`SSMCovEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovEta.md),
-[`SSMCovY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovY.md),
-[`SSMInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptEta.md),
-[`SSMInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptY.md),
-[`SSMMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanEta.md),
-[`SSMMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanY.md),
-[`SimAlphaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimAlphaN.md),
-[`SimBetaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN.md),
-[`SimBetaN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN2.md),
-[`SimBetaNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaNCovariate.md),
-[`SimCovDiagN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovDiagN.md),
-[`SimCovN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovN.md),
-[`SimIotaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimIotaN.md),
-[`SimMVN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMVN.md),
-[`SimMuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMuN.md),
-[`SimNuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimNuN.md),
-[`SimPhiN()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN.md),
-[`SimPhiN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN2.md),
-[`SimSSMFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMFixed.md),
-[`SimSSMIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMIVary.md),
-[`SimSSMLinGrowth()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowth.md),
-[`SimSSMLinGrowthIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowthIVary.md),
-[`SimSSMLinSDEFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEFixed.md),
-[`SimSSMLinSDEIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEIVary.md),
-[`SimSSMOUFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUFixed.md),
-[`SimSSMOUIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUIVary.md),
-[`SimSSMVARFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARFixed.md),
-[`SimSSMVARIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARIVary.md),
-[`SpectralRadius()`](https://github.com/jeksterslab/simStateSpace/reference/SpectralRadius.md),
-[`TestPhi()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhi.md),
-[`TestPhiHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhiHurwitz.md),
-[`TestStability()`](https://github.com/jeksterslab/simStateSpace/reference/TestStability.md),
-[`TestStationarity()`](https://github.com/jeksterslab/simStateSpace/reference/TestStationarity.md)
+Other Linear Stochastic Differential Equation Model Functions:
+[`ExpMat()`](https://jeksterslab.github.io/simStateSpace/reference/ExpMat.md),
+[`LinSDECovDeltaT()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDECovDeltaT.md),
+[`LinSDECovEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDECovEta.md),
+[`LinSDECovY()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDECovY.md),
+[`LinSDEInterceptEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEInterceptEta.md),
+[`LinSDEInterceptY()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEInterceptY.md),
+[`LinSDEMeanEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEMeanEta.md),
+[`LinSDEMeanY()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEMeanY.md),
+[`LogMat()`](https://jeksterslab.github.io/simStateSpace/reference/LogMat.md),
+[`ProjectToHurwitz()`](https://jeksterslab.github.io/simStateSpace/reference/ProjectToHurwitz.md),
+[`SimPhiN()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiN.md),
+[`SimPhiN2()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiN2.md),
+[`SimSSMLinSDEFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEFixed.md),
+[`SimSSMLinSDEIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEIVary.md)
 
 ## Author
 
@@ -150,7 +136,7 @@ phi0 <- matrix(
   nrow = 3
 )
 vcov_phi_vec_l <- t(chol(0.001 * diag(9)))
-# One scalar covariate per replication
+# One scalar covariate per replication -------------------------------------
 phi1 <- matrix(data = 0, nrow = 9, ncol = 1)
 phi1[1, 1] <- 0.10  # x shifts phi[1,1]
 x <- list(c(0), c(1), c(-1), c(0.5), c(2))

@@ -1,10 +1,6 @@
 # Test Hurwitz Stability of a Drift Matrix
 
-Returns `TRUE` iff the drift matrix \\(\boldsymbol{\Phi}\\) is
-Hurwitz-stable, i.e., all eigenvalues have real parts strictly less than
-`-eps`. Setting `eps = 0` enforces the usual strict condition \\(\max
-\Re\\{\lambda_i(\boldsymbol{\Phi})\\} \< 0\\). A small positive `eps`
-(e.g., `1e-12`) can be used to guard against floating-point round-off.
+Tests whether a drift matrix is Hurwitz stable.
 
 ## Usage
 
@@ -20,57 +16,45 @@ TestPhiHurwitz(phi, eps = 0)
 
 - eps:
 
-  Nonnegative numeric tolerance (default `0.0`). The test checks
-  \\(\Re(\lambda_i) \< -\text{eps}\\) for all eigenvalues.
+  Nonnegative numeric tolerance (default `0.0`). The test checks that
+  all eigenvalues have real parts below `-eps`.
+
+## Value
+
+Returns a logical scalar.
+
+## Details
+
+The function returns `TRUE` when \$\$ \max\_{j} \mathrm{Re} \left(
+\lambda\_{j} \right) \< - \epsilon \$\$ where \\(\lambda\_{j}\\) are the
+eigenvalues of the drift matrix \\(\boldsymbol{\Phi}\\) and
+\\(\epsilon\\) is `eps`. Setting `eps = 0` gives the usual strict
+condition. A small positive `eps` (for example, `1e-12`) guards against
+floating-point round-off.
+
+## References
+
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling and
+state-space modeling techniques. *Structural Equation Modeling: A
+Multidisciplinary Journal*, 17(2), 303-332.
+[doi:10.1080/10705511003661553](https://doi.org/10.1080/10705511003661553)
+
+Chow, S.-M., Losardo, D., Park, J., & Molenaar, P. C. M. (2023).
+Continuous-time dynamic models: Connections to structural equation
+models and other discrete-time models. In R. H. Hoyle (Ed.), Handbook of
+structural equation modeling (2nd ed.). The Guilford Press.
+
+Harvey, A. C. (1990). Forecasting, structural time series models and the
+Kalman filter. Cambridge University Press.
+[doi:10.1017/cbo9781107049994](https://doi.org/10.1017/cbo9781107049994)
 
 ## See also
 
-Other Simulation of State Space Models Data Functions:
-[`CompanionMat()`](https://github.com/jeksterslab/simStateSpace/reference/CompanionMat.md),
-[`ExpMat()`](https://github.com/jeksterslab/simStateSpace/reference/ExpMat.md),
-[`LinSDECovDeltaT()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovDeltaT.md),
-[`LinSDECovEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovEta.md),
-[`LinSDECovY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovY.md),
-[`LinSDEInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptEta.md),
-[`LinSDEInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptY.md),
-[`LinSDEMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanEta.md),
-[`LinSDEMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanY.md),
-[`LogMat()`](https://github.com/jeksterslab/simStateSpace/reference/LogMat.md),
-[`ProjectToHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToHurwitz.md),
-[`ProjectToStability()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToStability.md),
-[`SSMCovEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovEta.md),
-[`SSMCovY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovY.md),
-[`SSMInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptEta.md),
-[`SSMInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptY.md),
-[`SSMMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanEta.md),
-[`SSMMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanY.md),
-[`SimAlphaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimAlphaN.md),
-[`SimBetaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN.md),
-[`SimBetaN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN2.md),
-[`SimBetaNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaNCovariate.md),
-[`SimCovDiagN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovDiagN.md),
-[`SimCovN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovN.md),
-[`SimIotaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimIotaN.md),
-[`SimMVN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMVN.md),
-[`SimMuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMuN.md),
-[`SimNuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimNuN.md),
-[`SimPhiN()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN.md),
-[`SimPhiN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN2.md),
-[`SimPhiNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiNCovariate.md),
-[`SimSSMFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMFixed.md),
-[`SimSSMIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMIVary.md),
-[`SimSSMLinGrowth()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowth.md),
-[`SimSSMLinGrowthIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowthIVary.md),
-[`SimSSMLinSDEFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEFixed.md),
-[`SimSSMLinSDEIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEIVary.md),
-[`SimSSMOUFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUFixed.md),
-[`SimSSMOUIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUIVary.md),
-[`SimSSMVARFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARFixed.md),
-[`SimSSMVARIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARIVary.md),
-[`SpectralRadius()`](https://github.com/jeksterslab/simStateSpace/reference/SpectralRadius.md),
-[`TestPhi()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhi.md),
-[`TestStability()`](https://github.com/jeksterslab/simStateSpace/reference/TestStability.md),
-[`TestStationarity()`](https://github.com/jeksterslab/simStateSpace/reference/TestStationarity.md)
+Other Test Functions:
+[`TestPhi()`](https://jeksterslab.github.io/simStateSpace/reference/TestPhi.md),
+[`TestStability()`](https://jeksterslab.github.io/simStateSpace/reference/TestStability.md),
+[`TestStationarity()`](https://jeksterslab.github.io/simStateSpace/reference/TestStationarity.md)
 
 ## Author
 
@@ -79,7 +63,7 @@ Ivan Jacob Agaloos Pesigan
 ## Examples
 
 ``` r
-# Unstable example (spectral abscissa >= 0):
+# Unstable example (spectral abscissa >= 0) --------------------------------
 phi <- matrix(
   data = c(
     0.10, -0.40,
@@ -90,7 +74,7 @@ phi <- matrix(
 TestPhiHurwitz(phi = phi) # FALSE
 #> [1] FALSE
 
-# Stable example (all real parts < 0):
+# Stable example (all real parts < 0) --------------------------------------
 phi <- matrix(
   data = c(
     -0.50, -0.20,

@@ -37,6 +37,14 @@ as.matrix(x, eta = FALSE, long = TRUE, burnin = 0, reset_time = TRUE, ...)
 
   Additional arguments.
 
+## References
+
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling and
+state-space modeling techniques. *Structural Equation Modeling: A
+Multidisciplinary Journal*, 17(2), 303-332.
+[doi:10.1080/10705511003661553](https://doi.org/10.1080/10705511003661553)
+
 ## Author
 
 Ivan Jacob Agaloos Pesigan
@@ -44,7 +52,7 @@ Ivan Jacob Agaloos Pesigan
 ## Examples
 
 ``` r
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 set.seed(42)
 ## number of individuals
 n <- 5
@@ -80,7 +88,7 @@ x <- lapply(
 gamma <- diag(x = 0.10, nrow = p, ncol = j)
 kappa <- diag(x = 0.10, nrow = k, ncol = j)
 
-# Type 0
+# Type 0 --------------------------------------------------------------------
 ssm <- SimSSMFixed(
   n = n,
   time = time,
@@ -255,7 +263,7 @@ head(as.matrix(ssm, long = FALSE))
 #> [4,]  1.2614324  0.2585708  2.4524881 -0.50741093  1.3275485  0.6990856
 #> [5,] -0.5997751  1.9156734 -1.0268122 -2.21734387  0.6382063 -1.3630000
 
-# Type 1
+# Type 1 --------------------------------------------------------------------
 ssm <- SimSSMFixed(
   n = n,
   time = time,
@@ -534,7 +542,7 @@ head(as.matrix(ssm, long = FALSE))
 #> [4,] -0.25560766  0.93103290
 #> [5,]  0.12125885 -0.01122169
 
-# Type 2
+# Type 2 --------------------------------------------------------------------
 ssm <- SimSSMFixed(
   n = n,
   time = time,

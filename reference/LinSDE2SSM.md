@@ -54,17 +54,17 @@ Returns a list of state space parameters:
 The linear stochastic differential equation is \$\$
 \mathrm{d}\boldsymbol{\eta}(t) = (\boldsymbol{\iota} +
 \boldsymbol{\Phi}\boldsymbol{\eta}(t)) \mathrm{d}t +
-\mathbf{L}\\,\mathrm{d}\mathbf{W}(t), \$\$ where \\(\mathbf{L}\\) is
-`sigma_l` and \\(\boldsymbol{\Sigma} = \mathbf{L}\mathbf{L}^{\prime}\\).
-Over a sampling interval \\(\Delta t\\), the state equation is \$\$
-\boldsymbol{\eta}(t + \Delta t) = \boldsymbol{\alpha} +
-\boldsymbol{\beta}\boldsymbol{\eta}(t) + \boldsymbol{\zeta}(t), \qquad
-\boldsymbol{\zeta}(t) \sim \mathcal{N}(\mathbf{0}, \boldsymbol{\Psi}).
-\$\$ The exact discrete-time parameters are \$\$ \boldsymbol{\beta} =
-\exp(\Delta t\boldsymbol{\Phi}), \qquad \boldsymbol{\alpha} =
-\left\[\int_0^{\Delta t}
-\exp(s\boldsymbol{\Phi})\\,\mathrm{d}s\right\]\boldsymbol{\iota}, \$\$
-and \$\$ \boldsymbol{\Psi} = \int_0^{\Delta t}
+\boldsymbol{L}\\,\mathrm{d}\boldsymbol{W}(t), \$\$ where
+\\(\boldsymbol{L}\\) is `sigma_l` and \\(\boldsymbol{\Sigma} =
+\boldsymbol{L}\boldsymbol{L}^{\prime}\\). Over a sampling interval
+\\(\Delta t\\), the state equation is \$\$ \boldsymbol{\eta}(t + \Delta
+t) = \boldsymbol{\alpha} + \boldsymbol{\beta}\boldsymbol{\eta}(t) +
+\boldsymbol{\zeta}(t), \qquad \boldsymbol{\zeta}(t) \sim
+\mathcal{N}(\boldsymbol{0}, \boldsymbol{\Psi}). \$\$ The exact
+discrete-time parameters are \$\$ \boldsymbol{\beta} = \exp(\Delta
+t\boldsymbol{\Phi}), \qquad \boldsymbol{\alpha} = \left\[\int_0^{\Delta
+t} \exp(s\boldsymbol{\Phi})\\,\mathrm{d}s\right\]\boldsymbol{\iota},
+\$\$ and \$\$ \boldsymbol{\Psi} = \int_0^{\Delta t}
 \exp(s\boldsymbol{\Phi})\boldsymbol{\Sigma}
 \exp(s\boldsymbol{\Phi}^{\prime})\\,\mathrm{d}s. \$\$ The implementation
 evaluates these integrals using block matrix exponentials, so zero and
@@ -79,12 +79,12 @@ Kalman filter. Cambridge University Press.
 
 ## See also
 
-[`SSM2LinSDE()`](https://github.com/jeksterslab/simStateSpace/reference/SSM2LinSDE.md),
-[`CTVAR2SSM()`](https://github.com/jeksterslab/simStateSpace/reference/CTVAR2SSM.md)
+[`SSM2LinSDE()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2LinSDE.md),
+[`CTVAR2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CTVAR2SSM.md)
 
-Other Parameter Transformation Functions:
-[`CTVAR2SSM()`](https://github.com/jeksterslab/simStateSpace/reference/CTVAR2SSM.md),
-[`SSM2LinSDE()`](https://github.com/jeksterslab/simStateSpace/reference/SSM2LinSDE.md)
+Other Transformation Functions:
+[`CTVAR2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CTVAR2SSM.md),
+[`SSM2LinSDE()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2LinSDE.md)
 
 ## Author
 
@@ -93,7 +93,7 @@ Ivan Jacob Agaloos Pesigan
 ## Examples
 
 ``` r
-# Example 1: Exact sampling of a bivariate linear SDE
+# Example 1: Exact sampling of a bivariate linear SDE -----------------------
 iota <- c(0.32, 0.23)
 
 phi <- matrix(
@@ -137,7 +137,7 @@ LinSDE2SSM(
 #> [2,] 0.1176299 1.719563
 #> 
 
-# Example 2: Zero drift (Brownian motion with a constant drift term)
+# Example 2: Zero drift (Brownian motion with a constant drift term) --------
 LinSDE2SSM(
   iota = 0.2,
   phi = matrix(0),

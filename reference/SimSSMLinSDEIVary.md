@@ -90,7 +90,7 @@ SimSSMLinSDEIVary(
 - type:
 
   Integer. State space model type. See Details in
-  [`SimSSMLinSDEFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEFixed.md)
+  [`SimSSMLinSDEFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEFixed.md)
   for more information.
 
 - x:
@@ -142,8 +142,26 @@ following elements:
 Parameters can vary across individuals by providing a list of parameter
 values. If the length of any of the parameters (`mu0`, `sigma0_l`,
 `iota`, `phi`, `sigma_l`, `nu`, `lambda`, `theta_l`, `gamma`, or
-`kappa`) is less the `n`, the function will cycle through the available
+`kappa`) is less than `n`, the function will cycle through the available
 values.
+
+For individual \\(i\\), the type 0 model of
+[`SimSSMLinSDEFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEFixed.md)
+becomes \$\$ \boldsymbol{y}\_{i, t} = \boldsymbol{\nu}\_{i} +
+\boldsymbol{\Lambda}\_{i} \boldsymbol{\eta}\_{i, t} +
+\boldsymbol{\varepsilon}\_{i, t}, \quad \mathrm{with} \quad
+\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
+\boldsymbol{\Theta}\_{i} \right) \$\$ and \$\$ \mathrm{d}
+\boldsymbol{\eta}\_{i, t} = \left( \boldsymbol{\iota}\_{i} +
+\boldsymbol{\Phi}\_{i} \boldsymbol{\eta}\_{i, t} \right) \mathrm{d}t +
+\boldsymbol{\Sigma}\_{i}^{\frac{1}{2}} \mathrm{d} \boldsymbol{W}\_{i, t}
+\$\$ with the initial condition \\( \boldsymbol{\eta}\_{i, 0} \sim
+\mathcal{N} \left( \boldsymbol{\mu}\_{0, i}, \boldsymbol{\Sigma}\_{0, i}
+\right) \\).
+
+The covariate coefficients of types 1 and 2
+(\\(\boldsymbol{\Gamma}\_{i}\\) and \\(\boldsymbol{\kappa}\_{i}\\)) vary
+across individuals in the same way.
 
 ## References
 
@@ -164,52 +182,21 @@ Kalman filter. Cambridge University Press.
 
 ## See also
 
-Other Simulation of State Space Models Data Functions:
-[`CompanionMat()`](https://github.com/jeksterslab/simStateSpace/reference/CompanionMat.md),
-[`ExpMat()`](https://github.com/jeksterslab/simStateSpace/reference/ExpMat.md),
-[`LinSDECovDeltaT()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovDeltaT.md),
-[`LinSDECovEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovEta.md),
-[`LinSDECovY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovY.md),
-[`LinSDEInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptEta.md),
-[`LinSDEInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptY.md),
-[`LinSDEMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanEta.md),
-[`LinSDEMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanY.md),
-[`LogMat()`](https://github.com/jeksterslab/simStateSpace/reference/LogMat.md),
-[`ProjectToHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToHurwitz.md),
-[`ProjectToStability()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToStability.md),
-[`SSMCovEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovEta.md),
-[`SSMCovY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovY.md),
-[`SSMInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptEta.md),
-[`SSMInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptY.md),
-[`SSMMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanEta.md),
-[`SSMMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanY.md),
-[`SimAlphaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimAlphaN.md),
-[`SimBetaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN.md),
-[`SimBetaN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN2.md),
-[`SimBetaNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaNCovariate.md),
-[`SimCovDiagN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovDiagN.md),
-[`SimCovN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovN.md),
-[`SimIotaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimIotaN.md),
-[`SimMVN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMVN.md),
-[`SimMuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMuN.md),
-[`SimNuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimNuN.md),
-[`SimPhiN()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN.md),
-[`SimPhiN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN2.md),
-[`SimPhiNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiNCovariate.md),
-[`SimSSMFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMFixed.md),
-[`SimSSMIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMIVary.md),
-[`SimSSMLinGrowth()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowth.md),
-[`SimSSMLinGrowthIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowthIVary.md),
-[`SimSSMLinSDEFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEFixed.md),
-[`SimSSMOUFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUFixed.md),
-[`SimSSMOUIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUIVary.md),
-[`SimSSMVARFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARFixed.md),
-[`SimSSMVARIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARIVary.md),
-[`SpectralRadius()`](https://github.com/jeksterslab/simStateSpace/reference/SpectralRadius.md),
-[`TestPhi()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhi.md),
-[`TestPhiHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhiHurwitz.md),
-[`TestStability()`](https://github.com/jeksterslab/simStateSpace/reference/TestStability.md),
-[`TestStationarity()`](https://github.com/jeksterslab/simStateSpace/reference/TestStationarity.md)
+Other Linear Stochastic Differential Equation Model Functions:
+[`ExpMat()`](https://jeksterslab.github.io/simStateSpace/reference/ExpMat.md),
+[`LinSDECovDeltaT()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDECovDeltaT.md),
+[`LinSDECovEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDECovEta.md),
+[`LinSDECovY()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDECovY.md),
+[`LinSDEInterceptEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEInterceptEta.md),
+[`LinSDEInterceptY()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEInterceptY.md),
+[`LinSDEMeanEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEMeanEta.md),
+[`LinSDEMeanY()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEMeanY.md),
+[`LogMat()`](https://jeksterslab.github.io/simStateSpace/reference/LogMat.md),
+[`ProjectToHurwitz()`](https://jeksterslab.github.io/simStateSpace/reference/ProjectToHurwitz.md),
+[`SimPhiN()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiN.md),
+[`SimPhiN2()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiN2.md),
+[`SimPhiNCovariate()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiNCovariate.md),
+[`SimSSMLinSDEFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEFixed.md)
 
 ## Author
 
@@ -218,7 +205,7 @@ Ivan Jacob Agaloos Pesigan
 ## Examples
 
 ``` r
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 # In this example, phi varies across individuals.
 set.seed(42)
 ## number of individuals
@@ -288,7 +275,7 @@ kappa <- list(
   diag(x = 0.10, nrow = k, ncol = j)
 )
 
-# Type 0
+# Type 0 --------------------------------------------------------------------
 ssm <- SimSSMLinSDEIVary(
   n = n,
   time = time,
@@ -308,7 +295,7 @@ plot(ssm)
 
 
 
-# Type 1
+# Type 1 --------------------------------------------------------------------
 ssm <- SimSSMLinSDEIVary(
   n = n,
   time = time,
@@ -330,7 +317,7 @@ plot(ssm)
 
 
 
-# Type 2
+# Type 2 --------------------------------------------------------------------
 ssm <- SimSSMLinSDEIVary(
   n = n,
   time = time,

@@ -1,14 +1,8 @@
 # Intercept from Steady-State Mean Vector for the Observed Variables in the Linear Stochastic Differential Equation Model
 
-The intercept vector for the observed variables in the linear stochastic
-differential equation model \\(\boldsymbol{\nu}\\) is given by \$\$
-\boldsymbol{\nu} = \mathrm{Mean} \left( \mathbf{y} \right) -
-\boldsymbol{\Lambda} \mathrm{Mean} \left( \boldsymbol{\eta} \right) \$\$
-where \\(\boldsymbol{\Lambda}\\) is the matrix of factor loadings,
-\\(\mathrm{Mean} \left( \mathbf{y} \right)\\) is the steady-state mean
-vector for the observed variables, and \\(\mathrm{Mean} \left(
-\boldsymbol{\eta} \right)\\) is the steady-state mean vector for the
-latent variables.
+Computes the intercept vector of the measurement model in the linear
+stochastic differential equation model from the steady-state mean
+vectors of the observed and latent variables.
 
 ## Usage
 
@@ -21,7 +15,7 @@ LinSDEInterceptY(mean_y, mean_eta, lambda)
 - mean_y:
 
   Numeric vector. Steady-state mean vector of the observed variables
-  \\(\mathrm{Mean} \left( \mathbf{y} \right)\\).
+  \\(\mathrm{Mean} \left( \boldsymbol{y} \right)\\).
 
 - mean_eta:
 
@@ -33,54 +27,56 @@ LinSDEInterceptY(mean_y, mean_eta, lambda)
   Numeric matrix. Factor loading matrix linking the latent variables to
   the observed variables (\\(\boldsymbol{\Lambda}\\)).
 
+## Value
+
+Returns a numeric vector.
+
+## Details
+
+The intercept vector for the observed variables in the linear stochastic
+differential equation model \\(\boldsymbol{\nu}\\) is given by \$\$
+\boldsymbol{\nu} = \mathrm{Mean} \left( \boldsymbol{y} \right) -
+\boldsymbol{\Lambda} \mathrm{Mean} \left( \boldsymbol{\eta} \right) \$\$
+where \\(\boldsymbol{\Lambda}\\) is the matrix of factor loadings,
+\\(\mathrm{Mean} \left( \boldsymbol{y} \right)\\) is the steady-state
+mean vector for the observed variables, and \\(\mathrm{Mean} \left(
+\boldsymbol{\eta} \right)\\) is the steady-state mean vector for the
+latent variables.
+
+## References
+
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling and
+state-space modeling techniques. *Structural Equation Modeling: A
+Multidisciplinary Journal*, 17(2), 303-332.
+[doi:10.1080/10705511003661553](https://doi.org/10.1080/10705511003661553)
+
+Chow, S.-M., Losardo, D., Park, J., & Molenaar, P. C. M. (2023).
+Continuous-time dynamic models: Connections to structural equation
+models and other discrete-time models. In R. H. Hoyle (Ed.), Handbook of
+structural equation modeling (2nd ed.). The Guilford Press.
+
+Harvey, A. C. (1990). Forecasting, structural time series models and the
+Kalman filter. Cambridge University Press.
+[doi:10.1017/cbo9781107049994](https://doi.org/10.1017/cbo9781107049994)
+
 ## See also
 
-Other Simulation of State Space Models Data Functions:
-[`CompanionMat()`](https://github.com/jeksterslab/simStateSpace/reference/CompanionMat.md),
-[`ExpMat()`](https://github.com/jeksterslab/simStateSpace/reference/ExpMat.md),
-[`LinSDECovDeltaT()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovDeltaT.md),
-[`LinSDECovEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovEta.md),
-[`LinSDECovY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovY.md),
-[`LinSDEInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptEta.md),
-[`LinSDEMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanEta.md),
-[`LinSDEMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanY.md),
-[`LogMat()`](https://github.com/jeksterslab/simStateSpace/reference/LogMat.md),
-[`ProjectToHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToHurwitz.md),
-[`ProjectToStability()`](https://github.com/jeksterslab/simStateSpace/reference/ProjectToStability.md),
-[`SSMCovEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovEta.md),
-[`SSMCovY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovY.md),
-[`SSMInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptEta.md),
-[`SSMInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptY.md),
-[`SSMMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanEta.md),
-[`SSMMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanY.md),
-[`SimAlphaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimAlphaN.md),
-[`SimBetaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN.md),
-[`SimBetaN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN2.md),
-[`SimBetaNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaNCovariate.md),
-[`SimCovDiagN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovDiagN.md),
-[`SimCovN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovN.md),
-[`SimIotaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimIotaN.md),
-[`SimMVN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMVN.md),
-[`SimMuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMuN.md),
-[`SimNuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimNuN.md),
-[`SimPhiN()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN.md),
-[`SimPhiN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN2.md),
-[`SimPhiNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiNCovariate.md),
-[`SimSSMFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMFixed.md),
-[`SimSSMIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMIVary.md),
-[`SimSSMLinGrowth()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowth.md),
-[`SimSSMLinGrowthIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowthIVary.md),
-[`SimSSMLinSDEFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEFixed.md),
-[`SimSSMLinSDEIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEIVary.md),
-[`SimSSMOUFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUFixed.md),
-[`SimSSMOUIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUIVary.md),
-[`SimSSMVARFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARFixed.md),
-[`SimSSMVARIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMVARIVary.md),
-[`SpectralRadius()`](https://github.com/jeksterslab/simStateSpace/reference/SpectralRadius.md),
-[`TestPhi()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhi.md),
-[`TestPhiHurwitz()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhiHurwitz.md),
-[`TestStability()`](https://github.com/jeksterslab/simStateSpace/reference/TestStability.md),
-[`TestStationarity()`](https://github.com/jeksterslab/simStateSpace/reference/TestStationarity.md)
+Other Linear Stochastic Differential Equation Model Functions:
+[`ExpMat()`](https://jeksterslab.github.io/simStateSpace/reference/ExpMat.md),
+[`LinSDECovDeltaT()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDECovDeltaT.md),
+[`LinSDECovEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDECovEta.md),
+[`LinSDECovY()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDECovY.md),
+[`LinSDEInterceptEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEInterceptEta.md),
+[`LinSDEMeanEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEMeanEta.md),
+[`LinSDEMeanY()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEMeanY.md),
+[`LogMat()`](https://jeksterslab.github.io/simStateSpace/reference/LogMat.md),
+[`ProjectToHurwitz()`](https://jeksterslab.github.io/simStateSpace/reference/ProjectToHurwitz.md),
+[`SimPhiN()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiN.md),
+[`SimPhiN2()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiN2.md),
+[`SimPhiNCovariate()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiNCovariate.md),
+[`SimSSMLinSDEFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEFixed.md),
+[`SimSSMLinSDEIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEIVary.md)
 
 ## Author
 

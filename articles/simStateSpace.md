@@ -8,6 +8,7 @@ Status](https://jeksterslab.r-universe.dev/badges/simStateSpace)](https://jekste
 [![Make
 Project](https://github.com/jeksterslab/simStateSpace/actions/workflows/make.yml/badge.svg)](https://github.com/jeksterslab/simStateSpace/actions/workflows/make.yml)
 [![R-CMD-check-standard](https://github.com/jeksterslab/simStateSpace/actions/workflows/check-standard.yml/badge.svg)](https://github.com/jeksterslab/simStateSpace/actions/workflows/check-standard.yml)
+[![R-CMD-check-oldrel](https://github.com/jeksterslab/simStateSpace/actions/workflows/check-oldrel.yml/badge.svg)](https://github.com/jeksterslab/simStateSpace/actions/workflows/check-oldrel.yml)
 [![R Package Test
 Coverage](https://github.com/jeksterslab/simStateSpace/actions/workflows/test-coverage.yml/badge.svg)](https://github.com/jeksterslab/simStateSpace/actions/workflows/test-coverage.yml)
 [![Lint R
@@ -44,10 +45,103 @@ You can install the development version of `simStateSpace` from
 `if`` ``(``!`[`require`](https://rdrr.io/r/base/library.html)`(`[`"pak"`](https://pak.r-lib.org/)`)``)`` `[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`\
 `pak``::`[`pkg_install`](https://pak.r-lib.org/reference/pkg_install.html)`(``"jeksterslab/simStateSpace"``)`
 
-## More Information
+## Example
 
-See [GitHub Pages](https://jeksterslab.github.io/simStateSpace) for
-package documentation.
+In this example, data are simulated from a first-order vector
+autoregressive model with two variables for five individuals measured at
+fifty time points, using the
+[`SimSSMVARFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMVARFixed.md)
+function. The first variable predicts the second at the next time point,
+but not the other way around.
+
+\
+[`library`](https://rdrr.io/r/base/library.html)`(``package ``=`` ``"simStateSpace"``)`
+
+### Set the model parameters.
+
+\
+`alpha`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``0``, ``0``)`\
+`beta`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`\
+`  data ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`\
+`    ``0.5``, ``0.2``,`\
+`    ``0.0``, ``0.4`\
+`  ``)``,`\
+`  nrow ``=`` ``2`\
+`)`\
+`psi`` ``<-`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``x ``=`` ``0.1``, nrow ``=`` ``2``)`
+
+The initial condition is set to the steady-state mean vector and
+covariance matrix of the process.
+
+\
+`mu0`` ``<-`` `[`SSMMeanEta`](https://jeksterslab.github.io/simStateSpace/reference/SSMMeanEta.md)`(``beta ``=`` ``beta``, alpha ``=`` ``alpha``)`\
+`sigma0`` ``<-`` `[`SSMCovEta`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovEta.md)`(``beta ``=`` ``beta``, psi ``=`` ``psi``)`
+
+### Simulate the data.
+
+\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``42``)`\
+`sim`` ``<-`` `[`SimSSMVARFixed`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMVARFixed.md)`(`\
+`  n ``=`` ``5``,`\
+`  time ``=`` ``50``,`\
+`  mu0 ``=`` ``mu0``,`\
+`  sigma0_l ``=`` `[`t`](https://rdrr.io/r/base/t.html)`(`[`chol`](https://rdrr.io/r/base/chol.html)`(``sigma0``)``)``,`\
+`  alpha ``=`` ``alpha``,`\
+`  beta ``=`` ``beta``,`\
+`  psi_l ``=`` `[`t`](https://rdrr.io/r/base/t.html)`(`[`chol`](https://rdrr.io/r/base/chol.html)`(``psi``)``)`\
+`)`
+
+### Convert the data to a data frame (long format).
+
+\
+`data`` ``<-`` `[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html)`(``x ``=`` ``sim``)`\
+[`head`](https://rdrr.io/r/utils/head.html)`(``data``)`\
+`#>   id time         y1          y2`\
+`#> 1  1    0 -0.1940770  0.26782025`\
+`#> 2  1    1  0.6041807  0.16278091`\
+`#> 3  1    2  0.4301179 -0.01174823`\
+`#> 4  1    3  0.5275478  0.48950009`\
+`#> 5  1    4  0.1561974  0.85910238`\
+`#> 6  1    5  0.1056374  0.35938559`
+
+### Plot the data.
+
+\
+[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``x ``=`` ``sim``)`
+
+![](reference/figures/vignettes-unnamed-chunk-7-1.png)![](reference/figures/vignettes-unnamed-chunk-7-2.png)
+
+## Other Features
+
+The package provides the following functions, grouped as in the
+[reference
+index](https://jeksterslab.github.io/simStateSpace/reference/index.html).
+
+| Function | Purpose |
+|----|----|
+| [`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md), [`SimSSMIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMIVary.md) | State space model, with fixed or individual-varying parameters |
+| [`SimSSMLinGrowth()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinGrowth.md), [`SimSSMLinGrowthIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinGrowthIVary.md) | Linear growth curve model |
+| [`SimSSMVARFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMVARFixed.md), [`SimSSMVARIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMVARIVary.md) | Vector autoregressive model |
+| [`SimSSMLinSDEFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEFixed.md), [`SimSSMLinSDEIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEIVary.md) | Linear stochastic differential equation model |
+| [`SimSSMOUFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMOUFixed.md), [`SimSSMOUIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMOUIVary.md) | Ornstein-Uhlenbeck model |
+| [`SimBetaN()`](https://jeksterslab.github.io/simStateSpace/reference/SimBetaN.md), [`SimPhiN()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiN.md), [`SimAlphaN()`](https://jeksterslab.github.io/simStateSpace/reference/SimAlphaN.md), [`SimIotaN()`](https://jeksterslab.github.io/simStateSpace/reference/SimIotaN.md), [`SimCovN()`](https://jeksterslab.github.io/simStateSpace/reference/SimCovN.md), [`SimMVN()`](https://jeksterslab.github.io/simStateSpace/reference/SimMVN.md), … | Random parameters that vary across individuals |
+| [`SSMMeanEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMMeanEta.md), [`SSMCovEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovEta.md), [`LinSDEMeanEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEMeanEta.md), [`LinSDECovEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDECovEta.md), … | Steady-state means, covariances, and intercepts |
+| [`LinSDE2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDE2SSM.md), [`SSM2LinSDE()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2LinSDE.md), [`CTVAR2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CTVAR2SSM.md), [`ExpMat()`](https://jeksterslab.github.io/simStateSpace/reference/ExpMat.md), [`LogMat()`](https://jeksterslab.github.io/simStateSpace/reference/LogMat.md) | Transformations between continuous-time and discrete-time parameters |
+| [`TestStability()`](https://jeksterslab.github.io/simStateSpace/reference/TestStability.md), [`TestStationarity()`](https://jeksterslab.github.io/simStateSpace/reference/TestStationarity.md), [`TestPhi()`](https://jeksterslab.github.io/simStateSpace/reference/TestPhi.md), [`ProjectToStability()`](https://jeksterslab.github.io/simStateSpace/reference/ProjectToStability.md), [`ProjectToHurwitz()`](https://jeksterslab.github.io/simStateSpace/reference/ProjectToHurwitz.md) | Stability and stationarity tests and projections |
+
+The [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html),
+[`as.matrix()`](https://rdrr.io/r/base/matrix.html),
+[`plot()`](https://rdrr.io/r/graphics/plot.default.html), and
+[`print()`](https://rdrr.io/r/base/print.html) methods are available for
+the simulated data.
+
+## Documentation
+
+See [GitHub
+Pages](https://jeksterslab.github.io/simStateSpace/index.html) for
+package documentation, including examples for each model and for panel
+models (random intercept cross-lagged panel model, STARTS model, latent
+change score model, and latent curve model with structured residuals).
 
 ## Citation
 

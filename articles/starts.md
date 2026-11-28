@@ -16,14 +16,16 @@ over.
 The STARTS model is usually fitted as a structural equation model (SEM).
 It can also be written as a state space model: the stable trait is a
 latent state that never changes, the autoregressive trait is a latent
-state with first-order dynamics, and the state part is the measurement
-error.
+state with first-order dynamics, and the state component (the S of
+STARTS), the occasion-specific part, is the measurement error. In this
+vignette, “state component” always means this occasion-specific part,
+not the state vector \boldsymbol{\eta}\_{t} of the state space model.
 
 This tutorial does three things:
 
 1.  It writes the STARTS model as a state space model.
 2.  It simulates data from the model with
-    [`SimSSMFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMFixed.md).
+    [`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md).
 3.  It fits the model to the simulated data as a state space model with
     `dynr` and `OpenMx` and as a structural equation model (SEM) with
     `lavaan` and `OpenMx`, and compares every set of estimates with the
@@ -39,12 +41,13 @@ The measurement model is given by Y\_{i, t} = \left( \begin{array}{cc} 1
 \quad \mathrm{with} \quad \varepsilon\_{i, t} \sim \mathcal{N} \left( 0,
 \theta \right) where Y\_{i, t} is the observed variable at time t and
 individual i, \eta\_{1\_{i, t}} is the stable trait, \eta\_{2\_{i, t}}
-is the autoregressive trait, and \varepsilon\_{i, t} is the state.
-\theta is the variance of the state.
+is the autoregressive trait, and \varepsilon\_{i, t} is the state
+component. \theta is the variance of the state component.
 
 In words, the observed score is the sum of the three parts. The state
-\varepsilon\_{i, t} is new on every occasion and does not carry over, so
-it plays the role of measurement error in a state space model.
+component \varepsilon\_{i, t} is new on every occasion and does not
+carry over, so it plays the role of measurement error in a state space
+model.
 
 The dynamic structure is given by \left( \begin{array}{c} \eta\_{1\_{i,
 t}} \\\\ \eta\_{2\_{i, t}} \\\\ \end{array} \right) = \left(
@@ -76,14 +79,15 @@ variance at the first occasion. The two traits are uncorrelated.
 Path diagram of the STARTS model.
 
 The STARTS model as a path diagram, for the first three occasions (t =
-0, 1, 2). The stable trait \eta\_{1}, with variance \sigma\_{11}, loads
-on every occasion with a loading of 1. The autoregressive trait
+0, 1, 2). The stable trait \eta\_{1}, with mean \mu\_{\eta\_{1}} (the
+arrow from the triangle, the constant 1) and variance \sigma\_{11},
+loads on every occasion with a loading of 1. The autoregressive trait
 \eta\_{2}, with variance \sigma\_{22} at t = 0, carries over from one
 occasion to the next with the autoregressive effect \beta\_{22} and gets
 a new part \zeta\_{2}, with variance \psi\_{22}, on each occasion. The
-state \varepsilon, with variance \theta, is new on every occasion. A
-loop on a variable is its variance and a curved two-headed arrow a
-covariance.
+state component \varepsilon\_{t}, with variance \theta, is new on every
+occasion. A loop on a variable is its variance and a curved two-headed
+arrow a covariance.
 
 ![State space form of the STARTS model.](fig-vignettes-starts-ssm.png)
 
@@ -97,14 +101,15 @@ all t; the autoregressive trait \eta\_{2, t} receives the process noise
 measurement error of the state space model. Each Y\_{t} is the sum of
 the three, all with a loading of 1. At t = 0, the initial condition
 \boldsymbol{\eta}\_{0} \sim \mathcal{N} \left( \boldsymbol{\mu}\_{0},
-\boldsymbol{\Sigma}\_{0} \right) gives the variances \sigma\_{11} and
-\sigma\_{22} at t = 0; the two traits do not covary. Below the diagram,
+\boldsymbol{\Sigma}\_{0} \right) gives the mean of the stable trait (the
+arrow from the triangle) and the variances \sigma\_{11} and \sigma\_{22}
+at t = 0; the two traits do not covary. In matrix form,
 \boldsymbol{\beta} carries the state from one occasion to the next,
 \boldsymbol{\Lambda} maps the state to the observed variable,
 \boldsymbol{\Psi} is the covariance matrix of the process noise
 \boldsymbol{\zeta}\_{t}, and \boldsymbol{\Theta} is the variance of the
-state.
-[`SimSSMFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMFixed.md)
+state component.
+[`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md)
 takes `beta`, `lambda`, `mu0`, and the Cholesky factors of
 \boldsymbol{\Psi}, \boldsymbol{\Theta}, and \boldsymbol{\Sigma}\_{0}
 (`psi_l`, `theta_l`, and `sigma0_l`).
@@ -120,7 +125,8 @@ vignettes.
 
 Let the stable trait have mean \mu\_{1} = 3 and variance \sigma\_{11} =
 0.5. Let the autoregressive effect be \beta\_{22} = 0.6, the process
-noise variance \psi\_{22} = 0.32, and the state variance \theta = 0.3.
+noise variance \psi\_{22} = 0.32, and the state component variance
+\theta = 0.3.
 
 The autoregressive trait starts from its stationary distribution, so its
 variance at the first occasion is the variance it keeps at every later
@@ -129,8 +135,8 @@ occasion,
 \sigma\_{22} = \frac{\psi\_{22}}{1 - \beta\_{22}^{2}} = 0.5 .
 
 With these values, the stable trait, the autoregressive trait, and the
-state contribute 0.5, 0.5, and 0.3 to the variance of the observed score
-on every occasion.
+state component contribute 0.5, 0.5, and 0.3 to the variance of the
+observed score on every occasion.
 
 ### R Function Arguments
 
@@ -182,22 +188,23 @@ its Cholesky factor is written directly.
 
 ### Visualizing the Dynamics Without Process Noise and Measurement Error (n = 5 with Different Initial Condition)
 
-Without process noise and the state, each individual’s autoregressive
-trait decays toward zero, so each trajectory settles at the individual’s
-stable trait.
+Without process noise and the state component, each individual’s
+autoregressive trait decays toward zero, so each trajectory settles at
+the individual’s stable trait.
 
 ![](fig-vignettes-starts-no-error-starts-1.png)
 
 ### Using the `SimSSMFixed` Function from the `simStateSpace` Package to Simulate Data
 
-Now we add the process noise and the state and simulate the full data
-set. [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html)
-returns the data in long format, one row per individual and time point,
-with the columns `id`, `time`, and `y1`.
+Now we add the process noise and the state component and simulate the
+full data set.
+[`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) returns
+the data in long format, one row per individual and time point, with the
+columns `id`, `time`, and `y1`.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`simStateSpace`](https://github.com/jeksterslab/simStateSpace)`)`\
-`sim`` ``<-`` `[`SimSSMFixed`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMFixed.md)`(`\
+`sim`` ``<-`` `[`SimSSMFixed`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md)`(`\
 `  n ``=`` ``n``,`\
 `  time ``=`` ``time``,`\
 `  mu0 ``=`` ``mu0``,`\
@@ -313,8 +320,8 @@ the autoregressive effect \beta\_{22}.
 
 #### Prepare Process Noise
 
-Only the autoregressive trait has process noise. The state variance
-\theta is estimated.
+Only the autoregressive trait has process noise. The state component
+variance \theta is estimated.
 
 \
 `dynr_noise`` ``<-`` ``dynr``::`[`prep.noise`](https://rdrr.io/pkg/dynr/man/prep.noise.html)`(`\
@@ -358,7 +365,7 @@ The plot below shows the model equations with the parameter names.
 `  verbose ``=`` ``FALSE`\
 `)`\
 `#> [1] "Get ready!!!!"`\
-`#> using C compiler: ‘gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0’`\
+`#> using C compiler: 'gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0'`\
 `#> Optimization function called.`\
 `#> Starting Hessian calculation ...`\
 `#> Finished Hessian calculation.`\
@@ -373,8 +380,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 25.94517 `\
-`#> Backend Time: 25.38211`
+`#> Total Time: 55.74009 `\
+`#> Backend Time: 55.00403`
 
 #### Summary
 
@@ -424,145 +431,178 @@ time series. To start the filter again at the first occasion of every
 individual, each individual gets a group, and all groups use the
 matrices of one parent model, so every individual has the same
 parameters. Second, OpenMx starts the filter one occasion before the
-first row, so the first row has the state mean \mathbf{A}
-\mathbf{x}\_{0} + \mathbf{B} \mathbf{u} and the state covariance
-\mathbf{A} \mathbf{P}\_{0} \mathbf{A}^{\prime} + \mathbf{Q}, with the
-constant input \mathbf{u} = 1. Setting \mathbf{x}\_{0} = \mathbf{A}^{-1}
-\left( \boldsymbol{\mu}\_{0} - \mathbf{B} \mathbf{u} \right) and
-\mathbf{P}\_{0} = \mathbf{A}^{-1} \left( \boldsymbol{\Sigma}\_{0} -
-\mathbf{Q} \right) \left( \mathbf{A}^{-1} \right)^{\prime} gives the
-first occasion the initial condition of the model, so the likelihood is
-the same as in dynr. This needs an invertible \mathbf{A}, which holds
+first row, so the first row has the state mean \boldsymbol{A}
+\boldsymbol{x}\_{0} + \boldsymbol{B} \boldsymbol{u} and the state
+covariance \boldsymbol{A} \boldsymbol{P}\_{0} \boldsymbol{A}^{\prime} +
+\boldsymbol{Q}, with the constant input \boldsymbol{u} = 1. Setting
+\boldsymbol{x}\_{0} = \boldsymbol{A}^{-1} \left( \boldsymbol{\mu}\_{0} -
+\boldsymbol{B} \boldsymbol{u} \right) and \boldsymbol{P}\_{0} =
+\boldsymbol{A}^{-1} \left( \boldsymbol{\Sigma}\_{0} - \boldsymbol{Q}
+\right) \left( \boldsymbol{A}^{-1} \right)^{\prime} gives the first
+occasion the initial condition of the model, so the likelihood is the
+same as in dynr. This needs an invertible \boldsymbol{A}, which holds
 here.
 
-The two helper functions below are the same in every vignette of the
-package. `MxMat()` makes an OpenMx matrix from values and dynr-style
-labels (`"fixed"` marks a fixed element), and `FitMxSSM()` builds the
-groups and fits the model.
-
-\
-`MxMat`` ``<-`` ``function``(``values``, ``labels``, ``name``)`` ``{`\
-`  ``values`` ``<-`` `[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``values``)`\
-`  ``labels`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`\
-`    data ``=`` ``labels``,`\
-`    nrow ``=`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``values``)``,`\
-`    ncol ``=`` `[`ncol`](https://rdrr.io/r/base/nrow.html)`(``values``)`\
-`  ``)`\
-`  ``free`` ``<-`` ``labels`` ``!=`` ``"fixed"`\
-`  ``labels``[``!``free``]`` ``<-`` ``NA`\
-`  ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
-`    type ``=`` ``"Full"``,`\
-`    values ``=`` ``values``,`\
-`    free ``=`` ``free``,`\
-`    labels ``=`` ``labels``,`\
-`    name ``=`` ``name`\
-`  ``)`\
-`}`\
-`FitMxSSM`` ``<-`` ``function``(``data``, ``observed``, ``matrices``, ``name``)`` ``{`\
-`  ``# the groups refer to the matrices of the parent model`\
-`  ``shared`` ``<-`` ``function``(``x``)`` ``{`\
-`    `[`paste0`](https://rdrr.io/r/base/paste.html)`(``name``, ``"."``, ``x``)`\
-`  ``}`\
-`  ``expectation`` ``<-`` ``OpenMx``::`[`mxExpectationStateSpace`](https://rdrr.io/pkg/OpenMx/man/mxExpectationStateSpace.html)`(`\
-`    A ``=`` ``shared``(``"A"``)``,`\
-`    B ``=`` ``shared``(``"B"``)``,`\
-`    C ``=`` ``shared``(``"C"``)``,`\
-`    D ``=`` ``shared``(``"D"``)``,`\
-`    Q ``=`` ``shared``(``"Q"``)``,`\
-`    R ``=`` ``shared``(``"R"``)``,`\
-`    x0 ``=`` ``shared``(``"x0"``)``,`\
-`    P0 ``=`` ``shared``(``"P0"``)``,`\
-`    u ``=`` ``shared``(``"u"``)`\
-`  ``)`\
-`  ``# OpenMx needs the names of the observed variables and of the states on C`\
-`  ``for`` ``(``i`` ``in`` `[`seq_along`](https://rdrr.io/r/base/seq.html)`(``matrices``)``)`` ``{`\
-`    ``if`` ``(``matrices``[[``i``]``]``$``name`` ``==`` ``"C"``)`` ``{`\
-`      `[`dimnames`](https://rdrr.io/r/base/dimnames.html)`(``matrices``[[``i``]``]``)`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
-`        ``observed``,`\
-`        `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"eta_"``, `[`seq_len`](https://rdrr.io/r/base/seq.html)`(`[`ncol`](https://rdrr.io/r/base/nrow.html)`(``matrices``[[``i``]``]``$``values``)``)``)`\
-`      ``)`\
-`    ``}`\
-`  ``}`\
-`  ``persons`` ``<-`` `[`split`](https://rdrr.io/r/base/split.html)`(`\
-`    x ``=`` ``data``[``, ``observed``, drop ``=`` ``FALSE``]``,`\
-`    f ``=`` ``data``[``, ``"id"``]`\
-`  ``)`\
-`  ``groups`` ``<-`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"id_"``, `[`names`](https://rdrr.io/r/base/names.html)`(``persons``)``)`\
-`  ``submodels`` ``<-`` `[`lapply`](https://rdrr.io/r/base/lapply.html)`(`\
-`    X ``=`` `[`seq_along`](https://rdrr.io/r/base/seq.html)`(``persons``)``,`\
-`    FUN ``=`` ``function``(``i``)`` ``{`\
-`      ``OpenMx``::`[`mxModel`](https://rdrr.io/pkg/OpenMx/man/mxModel.html)`(`\
-`        name ``=`` ``groups``[``i``]``,`\
-`        ``expectation``,`\
-`        ``OpenMx``::`[`mxFitFunctionML`](https://rdrr.io/pkg/OpenMx/man/mxFitFunctionML.html)`(``)``,`\
-`        ``OpenMx``::`[`mxData`](https://rdrr.io/pkg/OpenMx/man/mxData.html)`(`\
-`          observed ``=`` ``persons``[[``i``]``]``,`\
-`          type ``=`` ``"raw"`\
-`        ``)`\
-`      ``)`\
-`    ``}`\
-`  ``)`\
-`  ``model`` ``<-`` ``OpenMx``::`[`mxModel`](https://rdrr.io/pkg/OpenMx/man/mxModel.html)`(`\
-`    name ``=`` ``name``,`\
-`    ``matrices``,`\
-`    ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
-`      type ``=`` ``"Unit"``,`\
-`      nrow ``=`` ``1``,`\
-`      ncol ``=`` ``1``,`\
-`      name ``=`` ``"u"`\
-`    ``)``,`\
-`    ``# the first occasion gets the initial condition of the model`\
-`    ``OpenMx``::`[`mxAlgebra`](https://rdrr.io/pkg/OpenMx/man/mxAlgebra.html)`(`\
-`      expression ``=`` `[`solve`](https://rdrr.io/r/base/solve.html)`(``A``)`` `[`%*%`](https://rdrr.io/r/base/matmult.html)` ``(``mu0`` ``-`` ``B`` `[`%*%`](https://rdrr.io/r/base/matmult.html)` ``u``)``,`\
-`      name ``=`` ``"x0"`\
-`    ``)``,`\
-`    ``OpenMx``::`[`mxAlgebra`](https://rdrr.io/pkg/OpenMx/man/mxAlgebra.html)`(`\
-`      expression ``=`` `[`solve`](https://rdrr.io/r/base/solve.html)`(``A``)`` `[`%*%`](https://rdrr.io/r/base/matmult.html)` ``(``sigma0`` ``-`` ``Q``)`` `[`%*%`](https://rdrr.io/r/base/matmult.html)` `[`t`](https://rdrr.io/r/base/t.html)`(`[`solve`](https://rdrr.io/r/base/solve.html)`(``A``)``)``,`\
-`      name ``=`` ``"P0"`\
-`    ``)``,`\
-`    ``submodels``,`\
-`    ``OpenMx``::`[`mxFitFunctionMultigroup`](https://rdrr.io/pkg/OpenMx/man/mxFitFunctionMultigroup.html)`(``groups ``=`` ``groups``)`\
-`  ``)`\
-`  ``# retries from perturbed starting values only if the first run fails`\
-`  ``OpenMx``::`[`mxTryHard`](https://rdrr.io/pkg/OpenMx/man/mxTryHard.html)`(`\
-`    model ``=`` ``model``,`\
-`    extraTries ``=`` ``5``,`\
-`    silent ``=`` ``TRUE`\
-`  ``)`\
-`}`
+Each matrix is an
+[`OpenMx::mxMatrix()`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)
+object. `free` marks the free elements, `labels` holds their dynr names
+(`NA` for a fixed element), and `values` holds the starting values of
+the free elements and the values of the fixed ones. The rows of `C` are
+the observed variables and its columns are the states, as OpenMx needs.
 
 The matrices of the model, with the dynr labels.
 
 \
-`mx_matrices`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
-`  ``MxMat``(`\
-`    values ``=`` ``beta``,`\
-`    labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"fixed"``, ``"fixed"``, ``"fixed"``, ``"beta_2_2"``)``,`\
-`    name ``=`` ``"A"`\
-`  ``)``,`\
-`  ``MxMat``(``values ``=`` ``alpha``, labels ``=`` ``"fixed"``, name ``=`` ``"B"``)``,`\
-`  ``MxMat``(``values ``=`` ``lambda``, labels ``=`` ``"fixed"``, name ``=`` ``"C"``)``,`\
-`  ``MxMat``(``values ``=`` ``nu``, labels ``=`` ``"fixed"``, name ``=`` ``"D"``)``,`\
-`  ``MxMat``(`\
-`    values ``=`` ``psi``,`\
-`    labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"fixed"``, ``"fixed"``, ``"fixed"``, ``"psi_2_2"``)``,`\
-`    name ``=`` ``"Q"`\
-`  ``)``,`\
-`  ``MxMat``(``values ``=`` ``theta``, labels ``=`` ``"theta"``, name ``=`` ``"R"``)``,`\
-`  ``MxMat``(``values ``=`` ``mu0``, labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"mu0_1_1"``, ``"fixed"``)``, name ``=`` ``"mu0"``)``,`\
-`  ``MxMat``(`\
-`    values ``=`` ``sigma0``,`\
-`    labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"sigma0_1_1"``, ``"fixed"``, ``"fixed"``, ``"sigma0_2_2"``)``,`\
-`    name ``=`` ``"sigma0"`\
-`  ``)`\
+`observed`` ``<-`` ``"y1"`\
+`states`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"eta_1"``, ``"eta_2"``)`\
+`mx_a`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``2``,`\
+`  ncol ``=`` ``2``,`\
+`  free ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``FALSE``, ``FALSE``, ``FALSE``, ``TRUE``)``,`\
+`  values ``=`` ``beta``,`\
+`  labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``NA``, ``NA``, ``NA``, ``"beta_2_2"``)``,`\
+`  name ``=`` ``"A"`\
+`)`\
+`mx_b`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``2``,`\
+`  ncol ``=`` ``1``,`\
+`  free ``=`` ``FALSE``,`\
+`  values ``=`` ``alpha``,`\
+`  name ``=`` ``"B"`\
+`)`\
+`mx_c`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``1``,`\
+`  ncol ``=`` ``2``,`\
+`  free ``=`` ``FALSE``,`\
+`  values ``=`` ``lambda``,`\
+`  dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``observed``, ``states``)``,`\
+`  name ``=`` ``"C"`\
+`)`\
+`mx_d`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``1``,`\
+`  ncol ``=`` ``1``,`\
+`  free ``=`` ``FALSE``,`\
+`  values ``=`` ``nu``,`\
+`  name ``=`` ``"D"`\
+`)`\
+`mx_q`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``2``,`\
+`  ncol ``=`` ``2``,`\
+`  free ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``FALSE``, ``FALSE``, ``FALSE``, ``TRUE``)``,`\
+`  values ``=`` ``psi``,`\
+`  labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``NA``, ``NA``, ``NA``, ``"psi_2_2"``)``,`\
+`  name ``=`` ``"Q"`\
+`)`\
+`mx_r`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``1``,`\
+`  ncol ``=`` ``1``,`\
+`  free ``=`` ``TRUE``,`\
+`  values ``=`` ``theta``,`\
+`  labels ``=`` ``"theta"``,`\
+`  name ``=`` ``"R"`\
+`)`\
+`mx_mu0`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``2``,`\
+`  ncol ``=`` ``1``,`\
+`  free ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``TRUE``, ``FALSE``)``,`\
+`  values ``=`` ``mu0``,`\
+`  labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"mu0_1_1"``, ``NA``)``,`\
+`  name ``=`` ``"mu0"`\
+`)`\
+`mx_sigma0`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``2``,`\
+`  ncol ``=`` ``2``,`\
+`  free ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``TRUE``, ``FALSE``, ``FALSE``, ``TRUE``)``,`\
+`  values ``=`` ``sigma0``,`\
+`  labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"sigma0_1_1"``, ``NA``, ``NA``, ``"sigma0_2_2"``)``,`\
+`  name ``=`` ``"sigma0"`\
 `)`
 
+Each individual gets a group. Every group has the same expectation,
+whose matrices are those of the parent model (`starts.A`, and so on),
+and its own data and fit function. The parent model holds the matrices,
+the constant input `u`, the algebras for \boldsymbol{x}\_{0} and
+\boldsymbol{P}\_{0}, and the groups; its multigroup fit function adds
+the log-likelihoods of the groups.
+[`OpenMx::mxTryHard()`](https://rdrr.io/pkg/OpenMx/man/mxTryHard.html)
+retries from perturbed starting values only if the first run fails.
+
 ``` r
-fit_mx_ssm <- FitMxSSM(
-  data = data,
-  observed = "y1",
-  matrices = mx_matrices,
-  name = "starts"
+mx_u <- OpenMx::mxMatrix(
+  type = "Unit",
+  nrow = 1,
+  ncol = 1,
+  name = "u"
+)
+# the first occasion gets the initial condition of the model
+mx_x0 <- OpenMx::mxAlgebra(
+  expression = solve(A) %*% (mu0 - B %*% u),
+  name = "x0"
+)
+mx_p0 <- OpenMx::mxAlgebra(
+  expression = solve(A) %*% (sigma0 - Q) %*% t(solve(A)),
+  name = "P0"
+)
+# every group uses the matrices of the parent model
+mx_expectation <- OpenMx::mxExpectationStateSpace(
+  A = "starts.A",
+  B = "starts.B",
+  C = "starts.C",
+  D = "starts.D",
+  Q = "starts.Q",
+  R = "starts.R",
+  x0 = "starts.x0",
+  P0 = "starts.P0",
+  u = "starts.u"
+)
+persons <- split(
+  x = data[, observed, drop = FALSE],
+  f = data[, "id"]
+)
+groups <- paste0("id_", names(persons))
+mx_groups <- lapply(
+  X = seq_along(persons),
+  FUN = function(i) {
+    OpenMx::mxModel(
+      name = groups[i],
+      mx_expectation,
+      OpenMx::mxFitFunctionML(),
+      OpenMx::mxData(
+        observed = persons[[i]],
+        type = "raw"
+      )
+    )
+  }
+)
+mx_ssm <- OpenMx::mxModel(
+  name = "starts",
+  mx_a,
+  mx_b,
+  mx_c,
+  mx_d,
+  mx_q,
+  mx_r,
+  mx_mu0,
+  mx_sigma0,
+  mx_u,
+  mx_x0,
+  mx_p0,
+  mx_groups,
+  OpenMx::mxFitFunctionMultigroup(groups = groups)
+)
+# retries from perturbed starting values only if the first run fails
+fit_mx_ssm <- OpenMx::mxTryHard(
+  model = mx_ssm,
+  extraTries = 5,
+  silent = TRUE
 )
 #> 
 Beginning initial fit attempt
@@ -594,10 +634,10 @@ summary(fit_mx_ssm)
 #> AIC:       30184.19               130184.2                 130184.2
 #> BIC:     -410751.81               130237.1                 130218.0
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-11-05 07:19:46 
-#> Wall clock time: 91.82578 secs 
+#> timestamp: 2026-11-28 00:28:49 
+#> Wall clock time: 155.5032 secs 
 #> optimizer:  SLSQP 
-#> OpenMx version number: 2.22.11 
+#> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
 ```
 
@@ -637,8 +677,9 @@ on each occasion with a loading of 1 on that occasion.
 The model has the same structure for every occasion, so we write it with
 [`paste0()`](https://rdrr.io/r/base/paste.html). The parameter labels
 match the dynr names. Giving the autoregressive effect, the process
-noise variance, and the state variance the same label on every occasion
-constrains them to be equal over time, as in the state space model.
+noise variance, and the state component variance the same label on every
+occasion constrains them to be equal over time, as in the state space
+model.
 
 \
 `waves`` ``<-`` ``0``:``(``time`` ``-`` ``1``)`\
@@ -866,68 +907,128 @@ one written.
 
 ### OpenMx: Structural Equation Model
 
-The same SEM in `OpenMx`, written with
-[`OpenMx::mxPath()`](https://rdrr.io/pkg/OpenMx/man/mxPath.html) on the
-wide data. One-headed arrows are loadings and regressions, two-headed
-arrows are variances and covariances, and arrows from `"one"` are means.
-A path that is not written is fixed at zero, so the zero residual
-variances, covariances, and intercepts of the lavaan model need no lines
-here. The labels are the dynr names, and the starting values are the
+The same SEM in `OpenMx`, written with the RAM matrices on the wide
+data. `A` holds the one-headed arrows (loadings and regressions), from
+the variable of the column to the variable of the row; `S` holds the
+two-headed arrows (variances and covariances); `M` holds the means; and
+`F` picks the observed variables out of all the variables. Each is an
+[`OpenMx::mxMatrix()`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)
+object. An element with a label is free, and an element without one
+(`NA`) is fixed at its value, so the zero residual variances,
+covariances, and intercepts of the lavaan model are the zeros of the
+matrices. The labels are the dynr names, and the starting values are the
 population values.
 
 \
 `waves`` ``<-`` ``0``:``(``time`` ``-`` ``1``)`\
 `manifest`` ``<-`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"y1_"``, ``waves``)`\
 `ar`` ``<-`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"ar_"``, ``waves``)`\
+`latent`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"eta_1"``, ``ar``)`\
+`variables`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``manifest``, ``latent``)`\
+`v`` ``<-`` `[`length`](https://rdrr.io/r/base/length.html)`(``variables``)`\
+`square`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``variables``, ``variables``)`\
+`# A: one-headed arrows, from the column variable to the row variable`\
+`a_values`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``0``, nrow ``=`` ``v``, ncol ``=`` ``v``, dimnames ``=`` ``square``)`\
+`a_labels`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``NA_character_``, nrow ``=`` ``v``, ncol ``=`` ``v``, dimnames ``=`` ``square``)`\
+`# S: two-headed arrows`\
+`s_values`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``0``, nrow ``=`` ``v``, ncol ``=`` ``v``, dimnames ``=`` ``square``)`\
+`s_labels`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``NA_character_``, nrow ``=`` ``v``, ncol ``=`` ``v``, dimnames ``=`` ``square``)`\
+`# M: means`\
+`m_values`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`\
+`  data ``=`` ``0``,`\
+`  nrow ``=`` ``1``,`\
+`  ncol ``=`` ``v``,`\
+`  dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, ``variables``)`\
+`)`\
+`m_labels`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`\
+`  data ``=`` ``NA_character_``,`\
+`  nrow ``=`` ``1``,`\
+`  ncol ``=`` ``v``,`\
+`  dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, ``variables``)`\
+`)`\
+`# F: picks the observed variables`\
+`f_values`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`\
+`  data ``=`` ``0``,`\
+`  nrow ``=`` `[`length`](https://rdrr.io/r/base/length.html)`(``manifest``)``,`\
+`  ncol ``=`` ``v``,`\
+`  dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``manifest``, ``variables``)`\
+`)`\
+`f_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``manifest``, ``manifest``)``]`` ``<-`` ``1`\
+`# stable trait: loadings fixed at 1`\
+`a_values``[``manifest``, ``"eta_1"``]`` ``<-`` ``1`\
+`# autoregressive trait on each occasion`\
+`a_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``manifest``, ``ar``)``]`` ``<-`` ``1`\
+`# autoregressive effect`\
+`a_labels``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``ar``[``-``1``]``, ``ar``[``-``time``]``)``]`` ``<-`` ``"beta_2_2"`\
+`a_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``ar``[``-``1``]``, ``ar``[``-``time``]``)``]`` ``<-`` ``beta``[``2``, ``2``]`\
+`# autoregressive trait at the first occasion, process noise later`\
+`s_labels``[``"ar_0"``, ``"ar_0"``]`` ``<-`` ``"sigma0_2_2"`\
+`s_values``[``"ar_0"``, ``"ar_0"``]`` ``<-`` ``sigma0``[``2``, ``2``]`\
+`s_labels``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``ar``[``-``1``]``, ``ar``[``-``1``]``)``]`` ``<-`` ``"psi_2_2"`\
+`s_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``ar``[``-``1``]``, ``ar``[``-``1``]``)``]`` ``<-`` ``psi``[``2``, ``2``]`\
+`# stable trait: mean and variance`\
+`m_labels``[``1``, ``"eta_1"``]`` ``<-`` ``"mu0_1_1"`\
+`m_values``[``1``, ``"eta_1"``]`` ``<-`` ``mu0``[``1``]`\
+`s_labels``[``"eta_1"``, ``"eta_1"``]`` ``<-`` ``"sigma0_1_1"`\
+`s_values``[``"eta_1"``, ``"eta_1"``]`` ``<-`` ``sigma0``[``1``, ``1``]`\
+`# state variance, equal over time`\
+`s_labels``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``manifest``, ``manifest``)``]`` ``<-`` ``"theta"`\
+`s_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``manifest``, ``manifest``)``]`` ``<-`` ``theta``[``1``, ``1``]`\
+`mx_a`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``v``,`\
+`  ncol ``=`` ``v``,`\
+`  free ``=`` ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``a_labels``)``,`\
+`  values ``=`` ``a_values``,`\
+`  labels ``=`` ``a_labels``,`\
+`  dimnames ``=`` ``square``,`\
+`  name ``=`` ``"A"`\
+`)`\
+`mx_s`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Symm"``,`\
+`  nrow ``=`` ``v``,`\
+`  ncol ``=`` ``v``,`\
+`  free ``=`` ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``s_labels``)``,`\
+`  values ``=`` ``s_values``,`\
+`  labels ``=`` ``s_labels``,`\
+`  dimnames ``=`` ``square``,`\
+`  name ``=`` ``"S"`\
+`)`\
+`mx_m`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``1``,`\
+`  ncol ``=`` ``v``,`\
+`  free ``=`` ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``m_labels``)``,`\
+`  values ``=`` ``m_values``,`\
+`  labels ``=`` ``m_labels``,`\
+`  dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, ``variables``)``,`\
+`  name ``=`` ``"M"`\
+`)`\
+`mx_f`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` `[`length`](https://rdrr.io/r/base/length.html)`(``manifest``)``,`\
+`  ncol ``=`` ``v``,`\
+`  free ``=`` ``FALSE``,`\
+`  values ``=`` ``f_values``,`\
+`  dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``manifest``, ``variables``)``,`\
+`  name ``=`` ``"F"`\
+`)`\
 `mx_sem`` ``<-`` ``OpenMx``::`[`mxModel`](https://rdrr.io/pkg/OpenMx/man/mxModel.html)`(`\
 `  name ``=`` ``"starts_sem"``,`\
-`  type ``=`` ``"RAM"``,`\
-`  manifestVars ``=`` ``manifest``,`\
-`  latentVars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"eta_1"``, ``ar``)``,`\
-`  ``OpenMx``::`[`mxData`](https://rdrr.io/pkg/OpenMx/man/mxData.html)`(``observed ``=`` ``data_wide``[``, ``manifest``]``, type ``=`` ``"raw"``)``,`\
-`  ``# stable trait: loadings fixed at 1`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(``from ``=`` ``"eta_1"``, to ``=`` ``manifest``, free ``=`` ``FALSE``, values ``=`` ``1``)``,`\
-`  ``# autoregressive trait on each occasion`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(``from ``=`` ``ar``, to ``=`` ``manifest``, free ``=`` ``FALSE``, values ``=`` ``1``)``,`\
-`  ``# autoregressive effect`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` ``ar``[``-``time``]``,`\
-`    to ``=`` ``ar``[``-``1``]``,`\
-`    labels ``=`` ``"beta_2_2"``,`\
-`    values ``=`` ``beta``[``2``, ``2``]`\
+`  ``mx_a``,`\
+`  ``mx_s``,`\
+`  ``mx_m``,`\
+`  ``mx_f``,`\
+`  ``OpenMx``::`[`mxExpectationRAM`](https://rdrr.io/pkg/OpenMx/man/mxExpectationRAM.html)`(`\
+`    A ``=`` ``"A"``,`\
+`    S ``=`` ``"S"``,`\
+`    F ``=`` ``"F"``,`\
+`    M ``=`` ``"M"`\
 `  ``)``,`\
-`  ``# autoregressive trait at the first occasion, process noise later`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` ``"ar_0"``,`\
-`    arrows ``=`` ``2``,`\
-`    labels ``=`` ``"sigma0_2_2"``,`\
-`    values ``=`` ``sigma0``[``2``, ``2``]`\
-`  ``)``,`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` ``ar``[``-``1``]``,`\
-`    arrows ``=`` ``2``,`\
-`    labels ``=`` ``"psi_2_2"``,`\
-`    values ``=`` ``psi``[``2``, ``2``]`\
-`  ``)``,`\
-`  ``# stable trait: mean and variance`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` ``"one"``,`\
-`    to ``=`` ``"eta_1"``,`\
-`    labels ``=`` ``"mu0_1_1"``,`\
-`    values ``=`` ``mu0``[``1``]`\
-`  ``)``,`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` ``"eta_1"``,`\
-`    arrows ``=`` ``2``,`\
-`    labels ``=`` ``"sigma0_1_1"``,`\
-`    values ``=`` ``sigma0``[``1``, ``1``]`\
-`  ``)``,`\
-`  ``# state variance, equal over time`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` ``manifest``,`\
-`    arrows ``=`` ``2``,`\
-`    labels ``=`` ``"theta"``,`\
-`    values ``=`` ``theta``[``1``, ``1``]`\
+`  ``OpenMx``::`[`mxFitFunctionML`](https://rdrr.io/pkg/OpenMx/man/mxFitFunctionML.html)`(``)``,`\
+`  ``OpenMx``::`[`mxData`](https://rdrr.io/pkg/OpenMx/man/mxData.html)`(`\
+`    observed ``=`` ``data_wide``[``, ``manifest``]``,`\
+`    type ``=`` ``"raw"`\
 `  ``)`\
 `)`
 
@@ -960,10 +1061,10 @@ population values.
 `#> AIC:       30184.19               130184.2                 130184.2`\
 `#> BIC:     -295636.37               130223.3                 130204.2`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-11-05 07:23:00 `\
-`#> Wall clock time: 0.03482652 secs `\
+`#> timestamp: 2026-11-28 00:34:13 `\
+`#> Wall clock time: 0.0702045 secs `\
 `#> optimizer:  SLSQP `\
-`#> OpenMx version number: 2.22.11 `\
+`#> OpenMx version number: 2.23.1 `\
 `#> Need help?  See help(mxSummary)`
 
 ## Population Values and Estimates
@@ -1183,6 +1284,11 @@ modeling. *Psychometrika*, *81*(2), 535–549.
 Ou, L., Hunter, M. D., & Chow, S.-M. (2019). What’s for dynr: A package
 for linear and nonlinear dynamic modeling in R. *The R Journal*,
 *11*(1), 91. <https://doi.org/10.32614/rj-2019-012>
+
+Pesigan, I. J. A., Russell, M. A., & Chow, S.-M. (2025). Inferences and
+effect sizes for direct, indirect, and total effects in continuous-time
+mediation models. *Psychological Methods*.
+<https://doi.org/10.1037/met0000779>
 
 R Core Team. (2026). *R: A language and environment for statistical
 computing*. R Foundation for Statistical Computing.

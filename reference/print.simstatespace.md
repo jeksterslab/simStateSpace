@@ -23,6 +23,14 @@ print(x, ...)
 
 Prints simulated data in long format.
 
+## References
+
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling and
+state-space modeling techniques. *Structural Equation Modeling: A
+Multidisciplinary Journal*, 17(2), 303-332.
+[doi:10.1080/10705511003661553](https://doi.org/10.1080/10705511003661553)
+
 ## Author
 
 Ivan Jacob Agaloos Pesigan
@@ -30,7 +38,7 @@ Ivan Jacob Agaloos Pesigan
 ## Examples
 
 ``` r
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 set.seed(42)
 ## number of individuals
 n <- 5
@@ -66,7 +74,7 @@ x <- lapply(
 gamma <- diag(x = 0.10, nrow = p, ncol = j)
 kappa <- diag(x = 0.10, nrow = k, ncol = j)
 
-# Type 0
+# Type 0 --------------------------------------------------------------------
 ssm <- SimSSMFixed(
   n = n,
   time = time,
@@ -90,7 +98,7 @@ print(ssm)
 #> to convert it to a data frame or a matrix.
 #> 
 
-# Type 1
+# Type 1 --------------------------------------------------------------------
 ssm <- SimSSMFixed(
   n = n,
   time = time,
@@ -116,7 +124,7 @@ print(ssm)
 #> to convert it to a data frame or a matrix.
 #> 
 
-# Type 2
+# Type 2 --------------------------------------------------------------------
 ssm <- SimSSMFixed(
   n = n,
   time = time,

@@ -4,62 +4,85 @@
 
 ### Patch
 
-- Added
-  [`ExpMat()`](https://github.com/jeksterslab/simStateSpace/reference/ExpMat.md)
+- The package is now under the MIT license (was GPL (\>= 3)).
+- Requires R \>= 4.3.0: on Windows, R 4.2 cannot link the matrix
+  logarithm used by
+  [`LogMat()`](https://jeksterslab.github.io/simStateSpace/reference/LogMat.md)
   and
-  [`LogMat()`](https://github.com/jeksterslab/simStateSpace/reference/LogMat.md)
+  [`SSM2LinSDE()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2LinSDE.md).
+- [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) and
+  [`as.matrix()`](https://rdrr.io/r/base/matrix.html) count the
+  individuals and measurement occasions from each individual’s data
+  instead of from every row, so the long and wide formats are faster for
+  large data; the output is the same as before.
+- Documentation: the README and the landing vignette have an Example
+  ([`SimSSMVARFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMVARFixed.md))
+  and an Other Features table; the steady-state moment and intercept
+  functions,
+  [`SimMVN()`](https://jeksterslab.github.io/simStateSpace/reference/SimMVN.md),
+  the `Test*()` functions, and the `Sim*IVary()` functions have Details
+  with the model equations and a Value section; help pages are grouped
+  by model (`@family`), cite the model sources, and have sectioned
+  examples.
+- The model vignettes (on the package website) compare the estimates of
+  OpenMx, dynr, and other methods on each simulated data set, with path
+  and state space diagrams.
+- Added
+  [`ExpMat()`](https://jeksterslab.github.io/simStateSpace/reference/ExpMat.md)
+  and
+  [`LogMat()`](https://jeksterslab.github.io/simStateSpace/reference/LogMat.md)
   for matrix exponentials and real principal matrix logarithms, and
-  [`CompanionMat()`](https://github.com/jeksterslab/simStateSpace/reference/CompanionMat.md)
+  [`CompanionMat()`](https://jeksterslab.github.io/simStateSpace/reference/CompanionMat.md)
   for VAR block companion matrices.
 - Added
-  [`CTVAR2SSM()`](https://github.com/jeksterslab/simStateSpace/reference/CTVAR2SSM.md)
+  [`CTVAR2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CTVAR2SSM.md)
   for exact sampling of higher-order derivative states and
-  [`SSM2LinSDE()`](https://github.com/jeksterslab/simStateSpace/reference/SSM2LinSDE.md)
+  [`SSM2LinSDE()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2LinSDE.md)
   for continuous-time recovery using the principal matrix logarithm,
   with checks for uniquely recoverable intercepts and
   positive-semidefinite diffusion.
 - Updated
-  [`LinSDE2SSM()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDE2SSM.md)
+  [`LinSDE2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDE2SSM.md)
   to integrate intercepts and diffusion with block matrix exponentials,
   supporting singular drifts and semidefinite noise. Covariance
   integration uses interval subdivision to avoid overflow for strongly
   decaying drifts.
 - Added
-  [`LinSDECovDeltaT()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovDeltaT.md)
+  [`LinSDECovDeltaT()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDECovDeltaT.md)
   for the process noise covariance accumulated over a sampling interval
   in the linear SDE model.
-- [`LinSDE2SSM()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDE2SSM.md):
+- [`LinSDE2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDE2SSM.md):
   `delta_t` now defaults to 1.
-- [`SSM2LinSDE()`](https://github.com/jeksterslab/simStateSpace/reference/SSM2LinSDE.md)
+- [`SSM2LinSDE()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2LinSDE.md)
   rejects a singular `beta` (non-finite matrix logarithm) and has a
   separate tolerance, `tol_psi_l`, for checking that `psi_l` is lower
   triangular; `tol` now applies only to the imaginary part of the matrix
   logarithm.
 - Semidefinite noise covariances are factored with an
   eigendecomposition, so
-  [`LinSDE2SSM()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDE2SSM.md)
+  [`LinSDE2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDE2SSM.md)
   and
-  [`SSM2LinSDE()`](https://github.com/jeksterslab/simStateSpace/reference/SSM2LinSDE.md)
+  [`SSM2LinSDE()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2LinSDE.md)
   no longer reject rank-deficient covariances because of rounding error.
 - Added input validation to the linear SDE mean, covariance, and
   intercept functions and expanded transformation tests with analytic
   reference cases.
 - Fixed
-  [`SSMInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptY.md)
+  [`SSMInterceptY()`](https://jeksterslab.github.io/simStateSpace/reference/SSMInterceptY.md)
   and
-  [`LinSDEInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptY.md),
+  [`LinSDEInterceptY()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEInterceptY.md),
   which returned `mean_y + lambda %*% mean_eta` instead of
   `mean_y - lambda %*% mean_eta` (since 1.2.15).
 - Replaced the Monte Carlo and smoke tests with exact references: the
   simulators are checked against a plain R state space recursion, and
   the moment functions against their defining equations.
 - Fixed
-  [`SimSSMLinSDEIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEIVary.md)
+  [`SimSSMLinSDEIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEIVary.md)
   and
-  [`SimSSMOUIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUIVary.md)
+  [`SimSSMOUIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMOUIVary.md)
   failing for singular drifts, semidefinite diffusion, and undamped
   oscillators: they now discretize with
-  [`LinSDE2SSM()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDE2SSM.md),
+  [`LinSDE2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDE2SSM.md),
   once per distinct parameter set.
 - All `Sim*` functions now share one simulation kernel and one set of
   input checks, with informative errors for invalid dimensions,
@@ -69,9 +92,9 @@
   `long = FALSE` (wide format) is faster for balanced data; the columns
   are the same as before.
 - Help pages of
-  [`SimSSMFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMFixed.md),
-  [`SimSSMIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMIVary.md),
-  [`SimSSMLinGrowth()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinGrowth.md),
+  [`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md),
+  [`SimSSMIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMIVary.md),
+  [`SimSSMLinGrowth()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinGrowth.md),
   and the functions that inherit their arguments write the mean vector
   and covariance matrix of the initial condition as mu_0 and Sigma_0
   (was mu\_{eta \| 0} and Sigma\_{eta \| 0}), as the vignettes do.
@@ -83,19 +106,19 @@ CRAN release: 2026-03-25
 ### Patch
 
 - Added the
-  [`SimMVN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMVN.md)
+  [`SimMVN()`](https://jeksterslab.github.io/simStateSpace/reference/SimMVN.md)
   function.
 - Consolidated the
-  [`SimAlphaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimAlphaN.md),
-  [`SimIotaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimIotaN.md),
-  [`SimNuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimNuN.md),
+  [`SimAlphaN()`](https://jeksterslab.github.io/simStateSpace/reference/SimAlphaN.md),
+  [`SimIotaN()`](https://jeksterslab.github.io/simStateSpace/reference/SimIotaN.md),
+  [`SimNuN()`](https://jeksterslab.github.io/simStateSpace/reference/SimNuN.md),
   and
-  [`SimMuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimMuN.md)
+  [`SimMuN()`](https://jeksterslab.github.io/simStateSpace/reference/SimMuN.md)
   functions.
 - Added the
-  [`LinSDEInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptEta.md)
+  [`LinSDEInterceptEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEInterceptEta.md)
   and
-  [`LinSDEInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEInterceptY.md)
+  [`LinSDEInterceptY()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEInterceptY.md)
   functions.
 
 ## simStateSpace 1.2.15
@@ -105,9 +128,9 @@ CRAN release: 2026-02-06
 ### Patch
 
 - Added the
-  [`SSMInterceptEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptEta.md)
+  [`SSMInterceptEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMInterceptEta.md)
   and
-  [`SSMInterceptY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMInterceptY.md)
+  [`SSMInterceptY()`](https://jeksterslab.github.io/simStateSpace/reference/SSMInterceptY.md)
   functions.
 
 ## simStateSpace 1.2.14
@@ -123,9 +146,9 @@ CRAN release: 2026-01-10
 ### Patch
 
 - Added the
-  [`SimBetaNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaNCovariate.md)
+  [`SimBetaNCovariate()`](https://jeksterslab.github.io/simStateSpace/reference/SimBetaNCovariate.md)
   and
-  [`SimPhiNCovariate()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiNCovariate.md)
+  [`SimPhiNCovariate()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiNCovariate.md)
   functions.
 
 ## simStateSpace 1.2.12
@@ -146,40 +169,40 @@ CRAN release: 2025-09-26
 ### Patch
 
 - Added the
-  [`SimAlphaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimAlphaN.md),
-  [`SimIotaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimIotaN.md),
+  [`SimAlphaN()`](https://jeksterslab.github.io/simStateSpace/reference/SimAlphaN.md),
+  [`SimIotaN()`](https://jeksterslab.github.io/simStateSpace/reference/SimIotaN.md),
   and
-  [`SimNuN()`](https://github.com/jeksterslab/simStateSpace/reference/SimNuN.md)
+  [`SimNuN()`](https://jeksterslab.github.io/simStateSpace/reference/SimNuN.md)
   functions.
 - Added the
-  [`LinSDECovEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovEta.md),
-  [`LinSDECovY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDECovY.md),
-  [`LinSDEMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanEta.md)
+  [`LinSDECovEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDECovEta.md),
+  [`LinSDECovY()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDECovY.md),
+  [`LinSDEMeanEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEMeanEta.md)
   and
-  [`LinSDEMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/LinSDEMeanY.md)
+  [`LinSDEMeanY()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEMeanY.md)
   functions. Removed the `LinSDECov()` and `LinSDEMean()` functions.
 - Added the
-  [`SSMCovEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovEta.md),
-  [`SSMCovY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovY.md),
-  [`SSMMeanEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanEta.md)
+  [`SSMCovEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovEta.md),
+  [`SSMCovY()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovY.md),
+  [`SSMMeanEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMMeanEta.md)
   and
-  [`SSMMeanY()`](https://github.com/jeksterslab/simStateSpace/reference/SSMMeanY.md)
+  [`SSMMeanY()`](https://jeksterslab.github.io/simStateSpace/reference/SSMMeanY.md)
   functions.
 - Added the
-  [`SimCovN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovN.md)
+  [`SimCovN()`](https://jeksterslab.github.io/simStateSpace/reference/SimCovN.md)
   and
-  [`SimCovDiagN()`](https://github.com/jeksterslab/simStateSpace/reference/SimCovDiagN.md)
+  [`SimCovDiagN()`](https://jeksterslab.github.io/simStateSpace/reference/SimCovDiagN.md)
   functions.
 - Added the
-  [`SimBetaN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN2.md)
+  [`SimBetaN2()`](https://jeksterslab.github.io/simStateSpace/reference/SimBetaN2.md)
   and
-  [`SimPhiN2()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN2.md)
+  [`SimPhiN2()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiN2.md)
   functions.
 - Transition matrices from
-  [`SimBetaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN.md)
+  [`SimBetaN()`](https://jeksterslab.github.io/simStateSpace/reference/SimBetaN.md)
   can now be generated with optional bounds.
 - Drift matrices from
-  [`SimPhiN()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN.md)
+  [`SimPhiN()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiN.md)
   can now be generated with optional bounds.
 
 ## simStateSpace 1.2.10
@@ -233,26 +256,26 @@ CRAN release: 2024-06-21
 ### Patch
 
 - Added the
-  [`TestStationarity()`](https://github.com/jeksterslab/simStateSpace/reference/TestStationarity.md),
-  [`TestStability()`](https://github.com/jeksterslab/simStateSpace/reference/TestStability.md),
+  [`TestStationarity()`](https://jeksterslab.github.io/simStateSpace/reference/TestStationarity.md),
+  [`TestStability()`](https://jeksterslab.github.io/simStateSpace/reference/TestStability.md),
   and
-  [`TestPhi()`](https://github.com/jeksterslab/simStateSpace/reference/TestPhi.md)
+  [`TestPhi()`](https://jeksterslab.github.io/simStateSpace/reference/TestPhi.md)
   functions.
 - Added the
-  [`SimBetaN()`](https://github.com/jeksterslab/simStateSpace/reference/SimBetaN.md)
+  [`SimBetaN()`](https://jeksterslab.github.io/simStateSpace/reference/SimBetaN.md)
   and
-  [`SimPhiN()`](https://github.com/jeksterslab/simStateSpace/reference/SimPhiN.md)
+  [`SimPhiN()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiN.md)
   functions.
 - The
-  [`SimSSMLinSDEIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEIVary.md)
+  [`SimSSMLinSDEIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEIVary.md)
   and
-  [`SimSSMOUIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUIVary.md)
+  [`SimSSMOUIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMOUIVary.md)
   functions can now accept a matrix of zeros for the argument `sigma_l`.
 - The
-  [`SimSSMLinSDEIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMLinSDEIVary.md)
+  [`SimSSMLinSDEIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEIVary.md)
   function can now accept a vector of zeros for the argument `iota`.
 - The
-  [`SimSSMOUIVary()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUIVary.md)
+  [`SimSSMOUIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMOUIVary.md)
   function can now accept a vector of zeros for the argument `mu`.
 
 ## simStateSpace 1.2.1

@@ -23,7 +23,7 @@ This tutorial does three things:
 
 1.  It writes the LCM-SR as a state space model.
 2.  It simulates data from the model with
-    [`SimSSMFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMFixed.md).
+    [`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md).
 3.  It fits the model to the simulated data as a state space model with
     `dynr` and `OpenMx` and as a structural equation model (SEM) with
     `lavaan` and `OpenMx`, and compares every set of estimates with the
@@ -64,7 +64,7 @@ t}} \\\\ \eta\_{2\_{i, t}} \\\\ \eta\_{3\_{i, t}} \\\\ \eta\_{4\_{i, t}}
 0 \\\\ 0 \\\\ 0 \\\\ 0 \\\\ \zeta\_{5\_{i, t}} \\\\ \zeta\_{6\_{i, t}}
 \\\\ \end{array} \right), \quad \mathrm{with} \quad \left(
 \begin{array}{c} \zeta\_{5\_{i, t}} \\\\ \zeta\_{6\_{i, t}} \\\\
-\end{array} \right) \sim \mathcal{N} \left( \mathbf{0}, \left(
+\end{array} \right) \sim \mathcal{N} \left( \boldsymbol{0}, \left(
 \begin{array}{cc} \psi\_{55} & \psi\_{56} \\\\ \psi\_{65} & \psi\_{66}
 \\\\ \end{array} \right) \right) .
 
@@ -104,9 +104,8 @@ the new parts of the residuals on each occasion, with variances
 \sigma\_{66}, and \sigma\_{56} are the variances and covariance of the
 structured residuals at t = 0. A loop on a variable is its variance and
 a curved two-headed arrow a covariance. The intercepts and slopes have
-variances \sigma\_{11} to \sigma\_{44} and all covary; to keep the
-diagram readable, only the covariances \sigma\_{12}, \sigma\_{13}, and
-\sigma\_{24} are drawn.
+means (the arrows from the triangles (the constant 1)), variances
+\sigma\_{11} to \sigma\_{44}, and all six covariances.
 
 ![State space form of the LCM-SR.](fig-vignettes-lcm-sr-ssm.png)
 
@@ -122,16 +121,17 @@ variable Y\_{j, t} is its level plus its structured residual, both with
 a loading of 1. Only the structured residuals \eta\_{5, t} and \eta\_{6,
 t} receive process noise, from t = 1 on. At t = 0, the initial condition
 \boldsymbol{\eta}\_{0} \sim \mathcal{N} \left( \boldsymbol{\mu}\_{0},
-\boldsymbol{\Sigma}\_{0} \right) gives the variances and covariances at
-t = 0: the intercepts and slopes all covary, and the structured
-residuals covary with each other but not with the growth part. Below the
-diagram, all the latent variables at one occasion form the state vector
+\boldsymbol{\Sigma}\_{0} \right) gives the means (the arrows from the
+triangles (the constant 1)) and the variances and covariances at t = 0:
+the intercepts and slopes all covary, and the structured residuals
+covary with each other but not with the growth part. In matrix form, all
+the latent variables at one occasion form the state vector
 \boldsymbol{\eta}\_{t}, and all the observed variables form
-\mathbf{y}\_{t}: \boldsymbol{\beta} carries the state from one occasion
-to the next, \boldsymbol{\Lambda} maps the state to the observed
-variables, and \boldsymbol{\Psi} is the covariance matrix of the process
-noise \boldsymbol{\zeta}\_{t}.
-[`SimSSMFixed()`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMFixed.md)
+\boldsymbol{y}\_{t}: \boldsymbol{\beta} carries the state from one
+occasion to the next, \boldsymbol{\Lambda} maps the state to the
+observed variables, and \boldsymbol{\Psi} is the covariance matrix of
+the process noise \boldsymbol{\zeta}\_{t}.
+[`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md)
 takes `beta`, `lambda`, `mu0`, and the Cholesky factors of
 \boldsymbol{\Psi} and \boldsymbol{\Sigma}\_{0} (`psi_l` and `sigma0_l`);
 `theta_l` is a matrix of zeros.
@@ -140,7 +140,7 @@ takes `beta`, `lambda`, `mu0`, and the Cholesky factors of
 
 ### Notation
 
-Let t = 5 be the number of time points and n = 5000 be the number of
+Let t = 5 be the number of time points and n = 2000 be the number of
 individuals.
 
 Let the means and the covariance matrix of the intercepts and slopes, in
@@ -164,7 +164,7 @@ their process noise covariance matrix be
 The residuals start from their stationary distribution: their covariance
 matrix at the first occasion is the one they keep at every later
 occasion, computed with
-[`SSMCovEta()`](https://github.com/jeksterslab/simStateSpace/reference/SSMCovEta.md),
+[`SSMCovEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovEta.md),
 
 \left( \begin{array}{cc} \sigma\_{55} & \sigma\_{56} \\\\ \sigma\_{65} &
 \sigma\_{66} \\\\ \end{array} \right) = \left( \begin{array}{cc} 0.498 &
@@ -180,7 +180,7 @@ factors are built block by block.
 
 \
 `n`\
-`#> [1] 5000`\
+`#> [1] 2000`\
 `time`\
 `#> [1] 5`\
 `mu0`\
@@ -258,7 +258,7 @@ columns `id`, `time`, `y1`, and `y2`.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`simStateSpace`](https://github.com/jeksterslab/simStateSpace)`)`\
-`sim`` ``<-`` `[`SimSSMFixed`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMFixed.md)`(`\
+`sim`` ``<-`` `[`SimSSMFixed`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md)`(`\
 `  n ``=`` ``n``,`\
 `  time ``=`` ``time``,`\
 `  mu0 ``=`` ``mu0``,`\
@@ -281,13 +281,13 @@ columns `id`, `time`, `y1`, and `y2`.
 `#> 5  1    4  3.48742737  1.2647509`\
 `#> 6  2    0 -0.01604581 -0.1810905`\
 [`summary`](https://rdrr.io/r/base/summary.html)`(``data``)`\
-`#>        id            time         y1               y2         `\
-`#>  Min.   :   1   Min.   :0   Min.   :-2.960   Min.   :-6.1187  `\
-`#>  1st Qu.:1251   1st Qu.:1   1st Qu.: 1.810   1st Qu.: 0.5105  `\
-`#>  Median :2500   Median :2   Median : 2.878   Median : 1.4937  `\
-`#>  Mean   :2500   Mean   :2   Mean   : 2.987   Mean   : 1.5868  `\
-`#>  3rd Qu.:3750   3rd Qu.:3   3rd Qu.: 4.079   3rd Qu.: 2.5951  `\
-`#>  Max.   :5000   Max.   :4   Max.   :11.177   Max.   : 9.0230`\
+`#>        id              time         y1               y2         `\
+`#>  Min.   :   1.0   Min.   :0   Min.   :-2.502   Min.   :-6.1187  `\
+`#>  1st Qu.: 500.8   1st Qu.:1   1st Qu.: 1.789   1st Qu.: 0.5414  `\
+`#>  Median :1000.5   Median :2   Median : 2.872   Median : 1.5288  `\
+`#>  Mean   :1000.5   Mean   :2   Mean   : 2.982   Mean   : 1.6215  `\
+`#>  3rd Qu.:1500.2   3rd Qu.:3   3rd Qu.: 4.067   3rd Qu.: 2.6443  `\
+`#>  Max.   :2000.0   Max.   :4   Max.   :10.731   Max.   : 8.2983`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``sim``)`
 
 ![](fig-vignettes-lcm-sr-error-lcm-sr-1.png)![](fig-vignettes-lcm-sr-error-lcm-sr-2.png)
@@ -451,27 +451,31 @@ The plot below shows the model equations with the parameter names.
 `  verbose ``=`` ``FALSE`\
 `)`\
 `#> [1] "Get ready!!!!"`\
-`#> using C compiler: ‘gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0’`\
+`#> using C compiler: 'gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0'`\
 `#> Optimization function called.`\
 `#> Starting Hessian calculation ...`\
 `#> Finished Hessian calculation.`\
 `#> Original exit flag:  3 `\
 `#> Modified exit flag:  3 `\
 `#> Optimization terminated successfully: ftol_rel or ftol_abs was reached. `\
-`#> Original fitted parameters:  0.384417 0.09479975 0.153095 0.327768 -0.9403327 `\
-`#> 0.2488269 -0.9749139 1.990267 0.9891803 0.4991346 0.2990298 0.0142687 0.3642215 `\
-`#> 0.08682443 0.05249978 -0.1859039 0.01475746 0.09116218 -2.372037 0.2606286 `\
-`#> -2.485062 -0.6950005 0.3588237 -0.8986049 `\
+`#> Original fitted parameters:  0.3943586 0.119878 0.1778949 0.3468414 -0.9367528 `\
+`#> 0.2788936 -0.9918762 1.978414 1.004678 0.5021562 0.3088447 -0.03825326 `\
+`#> 0.3583058 0.09603764 0.05578062 -0.2102943 0.005435812 0.09874559 -2.436684 `\
+`#> 0.1994802 -2.493279 -0.6619368 0.4114045 -0.8866377 `\
 `#> `\
-`#> Transformed fitted parameters:  0.384417 0.09479975 0.153095 0.327768 0.3904979 `\
-`#> 0.09716638 0.4014024 1.990267 0.9891803 0.4991346 0.2990298 1.014371 0.3694558 `\
-`#> 0.08807218 0.05325425 0.9649171 0.04433169 0.09509317 0.1011182 0.03005504 `\
-`#> 0.0993539 0.4990742 0.1790796 0.4713953 `\
+`#> Transformed fitted parameters:  0.3943586 0.119878 0.1778949 0.3468414 `\
+`#> 0.3918984 0.1092979 0.4013627 1.978414 1.004678 0.5021562 0.3088447 0.9624692 `\
+`#> 0.3448583 0.09243326 0.05368712 0.9339104 0.03752426 0.09925447 0.09635137 `\
+`#> 0.02303556 0.09701457 0.5158512 0.2122235 0.4993485 `\
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 3.40476 `\
-`#> Backend Time: 3.398337`
+`#> Total Time: 2.623386 `\
+`#> Backend Time: 2.612687`
+
+\
+`# keep the dynr model for the refit in All Methods`\
+`dynr_model`` ``<-`` ``model`
 
 #### Summary
 
@@ -482,30 +486,30 @@ confidence interval, and p value.
 [`summary`](https://rdrr.io/r/base/summary.html)`(``results``)`\
 `#> Coefficients:`\
 `#>            Estimate Std. Error t value ci.lower ci.upper             Pr(>|t|)`\
-`#> beta_5_5   0.384417   0.020962  18.339 0.343333 0.425501 < 0.0000000000000002`\
-`#> beta_5_6   0.094800   0.015378   6.165 0.064660 0.124939        0.00000000036`\
-`#> beta_6_5   0.153095   0.016160   9.474 0.121423 0.184767 < 0.0000000000000002`\
-`#> beta_6_6   0.327768   0.019410  16.886 0.289725 0.365811 < 0.0000000000000002`\
-`#> psi_5_5    0.390498   0.008167  47.815 0.374491 0.406505 < 0.0000000000000002`\
-`#> psi_6_5    0.097166   0.005984  16.238 0.085438 0.108895 < 0.0000000000000002`\
-`#> psi_6_6    0.401402   0.007883  50.921 0.385952 0.416853 < 0.0000000000000002`\
-`#> mu0_1_1    1.990267   0.016933 117.541 1.957080 2.023454 < 0.0000000000000002`\
-`#> mu0_2_1    0.989180   0.016484  60.009 0.956873 1.021488 < 0.0000000000000002`\
-`#> mu0_3_1    0.499135   0.005613  88.917 0.488132 0.510137 < 0.0000000000000002`\
-`#> mu0_4_1    0.299030   0.005557  53.816 0.288139 0.309921 < 0.0000000000000002`\
-`#> sigma0_1_1 1.014371   0.042257  24.005 0.931549 1.097193 < 0.0000000000000002`\
-`#> sigma0_2_1 0.369456   0.032319  11.432 0.306112 0.432800 < 0.0000000000000002`\
-`#> sigma0_3_1 0.088072   0.009661   9.116 0.069137 0.107008 < 0.0000000000000002`\
-`#> sigma0_4_1 0.053254   0.008552   6.227 0.036492 0.070017        0.00000000024`\
-`#> sigma0_2_2 0.964917   0.038300  25.194 0.889850 1.039984 < 0.0000000000000002`\
-`#> sigma0_3_2 0.044332   0.008521   5.203 0.027631 0.061032        0.00000009893`\
-`#> sigma0_4_2 0.095093   0.009053  10.504 0.077349 0.112837 < 0.0000000000000002`\
-`#> sigma0_3_3 0.101118   0.004092  24.712 0.093098 0.109138 < 0.0000000000000002`\
-`#> sigma0_4_3 0.030055   0.003052   9.849 0.024074 0.036036 < 0.0000000000000002`\
-`#> sigma0_4_4 0.099354   0.003920  25.348 0.091672 0.107036 < 0.0000000000000002`\
-`#> sigma0_5_5 0.499074   0.034694  14.385 0.431074 0.567074 < 0.0000000000000002`\
-`#> sigma0_6_5 0.179080   0.027121   6.603 0.125923 0.232236        0.00000000002`\
-`#> sigma0_6_6 0.471395   0.031358  15.033 0.409934 0.532856 < 0.0000000000000002`\
+`#> beta_5_5   0.394359   0.033786  11.672 0.328138 0.460579 < 0.0000000000000002`\
+`#> beta_5_6   0.119878   0.024863   4.822 0.071148 0.168608             0.000001`\
+`#> beta_6_5   0.177895   0.026145   6.804 0.126651 0.229139 < 0.0000000000000002`\
+`#> beta_6_6   0.346841   0.031103  11.151 0.285880 0.407803 < 0.0000000000000002`\
+`#> psi_5_5    0.391898   0.013193  29.705 0.366041 0.417756 < 0.0000000000000002`\
+`#> psi_6_5    0.109298   0.009805  11.147 0.090081 0.128515 < 0.0000000000000002`\
+`#> psi_6_6    0.401363   0.012669  31.681 0.376533 0.426193 < 0.0000000000000002`\
+`#> mu0_1_1    1.978414   0.026483  74.706 1.926509 2.030319 < 0.0000000000000002`\
+`#> mu0_2_1    1.004678   0.026065  38.545 0.953591 1.055764 < 0.0000000000000002`\
+`#> mu0_3_1    0.502156   0.008779  57.199 0.484950 0.519363 < 0.0000000000000002`\
+`#> mu0_4_1    0.308845   0.008782  35.167 0.291632 0.326058 < 0.0000000000000002`\
+`#> sigma0_1_1 0.962469   0.073781  13.045 0.817861 1.107077 < 0.0000000000000002`\
+`#> sigma0_2_1 0.344858   0.059739   5.773 0.227771 0.461945 < 0.0000000000000002`\
+`#> sigma0_3_1 0.092433   0.016196   5.707 0.060689 0.124177 < 0.0000000000000002`\
+`#> sigma0_4_1 0.053687   0.014530   3.695 0.025208 0.082166             0.000111`\
+`#> sigma0_2_2 0.933910   0.068825  13.569 0.799016 1.068805 < 0.0000000000000002`\
+`#> sigma0_3_2 0.037524   0.014555   2.578 0.008996 0.066052             0.004976`\
+`#> sigma0_4_2 0.099254   0.015395   6.447 0.069081 0.129428 < 0.0000000000000002`\
+`#> sigma0_3_3 0.096351   0.006659  14.468 0.083299 0.109404 < 0.0000000000000002`\
+`#> sigma0_4_3 0.023036   0.005129   4.492 0.012984 0.033088             0.000004`\
+`#> sigma0_4_4 0.097015   0.006458  15.023 0.084357 0.109672 < 0.0000000000000002`\
+`#> sigma0_5_5 0.515851   0.063490   8.125 0.391413 0.640290 < 0.0000000000000002`\
+`#> sigma0_6_5 0.212224   0.052799   4.019 0.108740 0.315707             0.000029`\
+`#> sigma0_6_6 0.499349   0.059001   8.463 0.383709 0.614988 < 0.0000000000000002`\
 `#>               `\
 `#> beta_5_5   ***`\
 `#> beta_5_6   ***`\
@@ -523,7 +527,7 @@ confidence interval, and p value.
 `#> sigma0_3_1 ***`\
 `#> sigma0_4_1 ***`\
 `#> sigma0_2_2 ***`\
-`#> sigma0_3_2 ***`\
+`#> sigma0_3_2 ** `\
 `#> sigma0_4_2 ***`\
 `#> sigma0_3_3 ***`\
 `#> sigma0_4_3 ***`\
@@ -534,9 +538,9 @@ confidence interval, and p value.
 `#> ---`\
 `#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1`\
 `#> `\
-`#> -2 log-likelihood value at convergence = 127121.91`\
-`#> AIC = 127169.91`\
-`#> BIC = 127364.95`
+`#> -2 log-likelihood value at convergence = 50549.09`\
+`#> AIC = 50597.09`\
+`#> BIC = 50770.14`
 
 ### OpenMx: State Space Model
 
@@ -557,196 +561,239 @@ time series. To start the filter again at the first occasion of every
 individual, each individual gets a group, and all groups use the
 matrices of one parent model, so every individual has the same
 parameters. Second, OpenMx starts the filter one occasion before the
-first row, so the first row has the state mean \mathbf{A}
-\mathbf{x}\_{0} + \mathbf{B} \mathbf{u} and the state covariance
-\mathbf{A} \mathbf{P}\_{0} \mathbf{A}^{\prime} + \mathbf{Q}, with the
-constant input \mathbf{u} = 1. Setting \mathbf{x}\_{0} = \mathbf{A}^{-1}
-\left( \boldsymbol{\mu}\_{0} - \mathbf{B} \mathbf{u} \right) and
-\mathbf{P}\_{0} = \mathbf{A}^{-1} \left( \boldsymbol{\Sigma}\_{0} -
-\mathbf{Q} \right) \left( \mathbf{A}^{-1} \right)^{\prime} gives the
-first occasion the initial condition of the model, so the likelihood is
-the same as in dynr. This needs an invertible \mathbf{A}, which holds
+first row, so the first row has the state mean \boldsymbol{A}
+\boldsymbol{x}\_{0} + \boldsymbol{B} \boldsymbol{u} and the state
+covariance \boldsymbol{A} \boldsymbol{P}\_{0} \boldsymbol{A}^{\prime} +
+\boldsymbol{Q}, with the constant input \boldsymbol{u} = 1. Setting
+\boldsymbol{x}\_{0} = \boldsymbol{A}^{-1} \left( \boldsymbol{\mu}\_{0} -
+\boldsymbol{B} \boldsymbol{u} \right) and \boldsymbol{P}\_{0} =
+\boldsymbol{A}^{-1} \left( \boldsymbol{\Sigma}\_{0} - \boldsymbol{Q}
+\right) \left( \boldsymbol{A}^{-1} \right)^{\prime} gives the first
+occasion the initial condition of the model, so the likelihood is the
+same as in dynr. This needs an invertible \boldsymbol{A}, which holds
 here.
 
-The two helper functions below are the same in every vignette of the
-package. `MxMat()` makes an OpenMx matrix from values and dynr-style
-labels (`"fixed"` marks a fixed element), and `FitMxSSM()` builds the
-groups and fits the model.
-
-\
-`MxMat`` ``<-`` ``function``(``values``, ``labels``, ``name``)`` ``{`\
-`  ``values`` ``<-`` `[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``values``)`\
-`  ``labels`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`\
-`    data ``=`` ``labels``,`\
-`    nrow ``=`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``values``)``,`\
-`    ncol ``=`` `[`ncol`](https://rdrr.io/r/base/nrow.html)`(``values``)`\
-`  ``)`\
-`  ``free`` ``<-`` ``labels`` ``!=`` ``"fixed"`\
-`  ``labels``[``!``free``]`` ``<-`` ``NA`\
-`  ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
-`    type ``=`` ``"Full"``,`\
-`    values ``=`` ``values``,`\
-`    free ``=`` ``free``,`\
-`    labels ``=`` ``labels``,`\
-`    name ``=`` ``name`\
-`  ``)`\
-`}`\
-`FitMxSSM`` ``<-`` ``function``(``data``, ``observed``, ``matrices``, ``name``)`` ``{`\
-`  ``# the groups refer to the matrices of the parent model`\
-`  ``shared`` ``<-`` ``function``(``x``)`` ``{`\
-`    `[`paste0`](https://rdrr.io/r/base/paste.html)`(``name``, ``"."``, ``x``)`\
-`  ``}`\
-`  ``expectation`` ``<-`` ``OpenMx``::`[`mxExpectationStateSpace`](https://rdrr.io/pkg/OpenMx/man/mxExpectationStateSpace.html)`(`\
-`    A ``=`` ``shared``(``"A"``)``,`\
-`    B ``=`` ``shared``(``"B"``)``,`\
-`    C ``=`` ``shared``(``"C"``)``,`\
-`    D ``=`` ``shared``(``"D"``)``,`\
-`    Q ``=`` ``shared``(``"Q"``)``,`\
-`    R ``=`` ``shared``(``"R"``)``,`\
-`    x0 ``=`` ``shared``(``"x0"``)``,`\
-`    P0 ``=`` ``shared``(``"P0"``)``,`\
-`    u ``=`` ``shared``(``"u"``)`\
-`  ``)`\
-`  ``# OpenMx needs the names of the observed variables and of the states on C`\
-`  ``for`` ``(``i`` ``in`` `[`seq_along`](https://rdrr.io/r/base/seq.html)`(``matrices``)``)`` ``{`\
-`    ``if`` ``(``matrices``[[``i``]``]``$``name`` ``==`` ``"C"``)`` ``{`\
-`      `[`dimnames`](https://rdrr.io/r/base/dimnames.html)`(``matrices``[[``i``]``]``)`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
-`        ``observed``,`\
-`        `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"eta_"``, `[`seq_len`](https://rdrr.io/r/base/seq.html)`(`[`ncol`](https://rdrr.io/r/base/nrow.html)`(``matrices``[[``i``]``]``$``values``)``)``)`\
-`      ``)`\
-`    ``}`\
-`  ``}`\
-`  ``persons`` ``<-`` `[`split`](https://rdrr.io/r/base/split.html)`(`\
-`    x ``=`` ``data``[``, ``observed``, drop ``=`` ``FALSE``]``,`\
-`    f ``=`` ``data``[``, ``"id"``]`\
-`  ``)`\
-`  ``groups`` ``<-`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"id_"``, `[`names`](https://rdrr.io/r/base/names.html)`(``persons``)``)`\
-`  ``submodels`` ``<-`` `[`lapply`](https://rdrr.io/r/base/lapply.html)`(`\
-`    X ``=`` `[`seq_along`](https://rdrr.io/r/base/seq.html)`(``persons``)``,`\
-`    FUN ``=`` ``function``(``i``)`` ``{`\
-`      ``OpenMx``::`[`mxModel`](https://rdrr.io/pkg/OpenMx/man/mxModel.html)`(`\
-`        name ``=`` ``groups``[``i``]``,`\
-`        ``expectation``,`\
-`        ``OpenMx``::`[`mxFitFunctionML`](https://rdrr.io/pkg/OpenMx/man/mxFitFunctionML.html)`(``)``,`\
-`        ``OpenMx``::`[`mxData`](https://rdrr.io/pkg/OpenMx/man/mxData.html)`(`\
-`          observed ``=`` ``persons``[[``i``]``]``,`\
-`          type ``=`` ``"raw"`\
-`        ``)`\
-`      ``)`\
-`    ``}`\
-`  ``)`\
-`  ``model`` ``<-`` ``OpenMx``::`[`mxModel`](https://rdrr.io/pkg/OpenMx/man/mxModel.html)`(`\
-`    name ``=`` ``name``,`\
-`    ``matrices``,`\
-`    ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
-`      type ``=`` ``"Unit"``,`\
-`      nrow ``=`` ``1``,`\
-`      ncol ``=`` ``1``,`\
-`      name ``=`` ``"u"`\
-`    ``)``,`\
-`    ``# the first occasion gets the initial condition of the model`\
-`    ``OpenMx``::`[`mxAlgebra`](https://rdrr.io/pkg/OpenMx/man/mxAlgebra.html)`(`\
-`      expression ``=`` `[`solve`](https://rdrr.io/r/base/solve.html)`(``A``)`` `[`%*%`](https://rdrr.io/r/base/matmult.html)` ``(``mu0`` ``-`` ``B`` `[`%*%`](https://rdrr.io/r/base/matmult.html)` ``u``)``,`\
-`      name ``=`` ``"x0"`\
-`    ``)``,`\
-`    ``OpenMx``::`[`mxAlgebra`](https://rdrr.io/pkg/OpenMx/man/mxAlgebra.html)`(`\
-`      expression ``=`` `[`solve`](https://rdrr.io/r/base/solve.html)`(``A``)`` `[`%*%`](https://rdrr.io/r/base/matmult.html)` ``(``sigma0`` ``-`` ``Q``)`` `[`%*%`](https://rdrr.io/r/base/matmult.html)` `[`t`](https://rdrr.io/r/base/t.html)`(`[`solve`](https://rdrr.io/r/base/solve.html)`(``A``)``)``,`\
-`      name ``=`` ``"P0"`\
-`    ``)``,`\
-`    ``submodels``,`\
-`    ``OpenMx``::`[`mxFitFunctionMultigroup`](https://rdrr.io/pkg/OpenMx/man/mxFitFunctionMultigroup.html)`(``groups ``=`` ``groups``)`\
-`  ``)`\
-`  ``# retries from perturbed starting values only if the first run fails`\
-`  ``OpenMx``::`[`mxTryHard`](https://rdrr.io/pkg/OpenMx/man/mxTryHard.html)`(`\
-`    model ``=`` ``model``,`\
-`    extraTries ``=`` ``5``,`\
-`    silent ``=`` ``TRUE`\
-`  ``)`\
-`}`
+Each matrix is an
+[`OpenMx::mxMatrix()`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)
+object. `free` marks the free elements, `labels` holds their dynr names
+(`NA` for a fixed element), and `values` holds the starting values of
+the free elements and the values of the fixed ones. The rows of `C` are
+the observed variables and its columns are the states, as OpenMx needs.
 
 The matrices of the model, with the dynr labels (`params_sigma0` and
 `params_psi` are the label matrices made for dynr). There is no
 measurement error (`R` is zero).
 
 \
-`labels_beta`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``"fixed"``, nrow ``=`` ``p``, ncol ``=`` ``p``)`\
+`observed`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"y1"``, ``"y2"``)`\
+`states`` ``<-`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"eta_"``, ``1``:``6``)`\
+`labels_beta`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``NA_character_``, nrow ``=`` ``6``, ncol ``=`` ``6``)`\
 `labels_beta``[``5``:``6``, ``5``:``6``]`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"beta_5_5"``, ``"beta_6_5"``, ``"beta_5_6"``, ``"beta_6_6"``)`\
-`mx_matrices`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
-`  ``MxMat``(``values ``=`` ``beta``, labels ``=`` ``labels_beta``, name ``=`` ``"A"``)``,`\
-`  ``MxMat``(``values ``=`` ``alpha``, labels ``=`` ``"fixed"``, name ``=`` ``"B"``)``,`\
-`  ``MxMat``(``values ``=`` ``lambda``, labels ``=`` ``"fixed"``, name ``=`` ``"C"``)``,`\
-`  ``MxMat``(``values ``=`` ``nu``, labels ``=`` ``"fixed"``, name ``=`` ``"D"``)``,`\
-`  ``MxMat``(``values ``=`` ``psi``, labels ``=`` ``params_psi``, name ``=`` ``"Q"``)``,`\
-`  ``MxMat``(``values ``=`` ``theta``, labels ``=`` ``"fixed"``, name ``=`` ``"R"``)``,`\
-`  ``MxMat``(`\
-`    values ``=`` ``mu0``,`\
-`    labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`\
-`      ``"mu0_1_1"``, ``"mu0_2_1"``, ``"mu0_3_1"``, ``"mu0_4_1"``, ``"fixed"``, ``"fixed"`\
-`    ``)``,`\
-`    name ``=`` ``"mu0"`\
-`  ``)``,`\
-`  ``MxMat``(``values ``=`` ``sigma0``, labels ``=`` ``params_sigma0``, name ``=`` ``"sigma0"``)`\
+`# the dynr label matrices, with NA for a fixed element`\
+`labels_psi`` ``<-`` ``params_psi`\
+`labels_psi``[``labels_psi`` ``==`` ``"fixed"``]`` ``<-`` ``NA`\
+`labels_sigma0`` ``<-`` ``params_sigma0`\
+`labels_sigma0``[``labels_sigma0`` ``==`` ``"fixed"``]`` ``<-`` ``NA`\
+`mx_a`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``6``,`\
+`  ncol ``=`` ``6``,`\
+`  free ``=`` ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``labels_beta``)``,`\
+`  values ``=`` ``beta``,`\
+`  labels ``=`` ``labels_beta``,`\
+`  name ``=`` ``"A"`\
+`)`\
+`mx_b`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``6``,`\
+`  ncol ``=`` ``1``,`\
+`  free ``=`` ``FALSE``,`\
+`  values ``=`` ``alpha``,`\
+`  name ``=`` ``"B"`\
+`)`\
+`mx_c`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``2``,`\
+`  ncol ``=`` ``6``,`\
+`  free ``=`` ``FALSE``,`\
+`  values ``=`` ``lambda``,`\
+`  dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``observed``, ``states``)``,`\
+`  name ``=`` ``"C"`\
+`)`\
+`mx_d`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``2``,`\
+`  ncol ``=`` ``1``,`\
+`  free ``=`` ``FALSE``,`\
+`  values ``=`` ``nu``,`\
+`  name ``=`` ``"D"`\
+`)`\
+`mx_q`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``6``,`\
+`  ncol ``=`` ``6``,`\
+`  free ``=`` ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``labels_psi``)``,`\
+`  values ``=`` ``psi``,`\
+`  labels ``=`` ``labels_psi``,`\
+`  name ``=`` ``"Q"`\
+`)`\
+`mx_r`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``2``,`\
+`  ncol ``=`` ``2``,`\
+`  free ``=`` ``FALSE``,`\
+`  values ``=`` ``theta``,`\
+`  name ``=`` ``"R"`\
+`)`\
+`mx_mu0`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``6``,`\
+`  ncol ``=`` ``1``,`\
+`  free ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``TRUE``, ``TRUE``, ``TRUE``, ``TRUE``, ``FALSE``, ``FALSE``)``,`\
+`  values ``=`` ``mu0``,`\
+`  labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"mu0_1_1"``, ``"mu0_2_1"``, ``"mu0_3_1"``, ``"mu0_4_1"``, ``NA``, ``NA``)``,`\
+`  name ``=`` ``"mu0"`\
+`)`\
+`mx_sigma0`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``6``,`\
+`  ncol ``=`` ``6``,`\
+`  free ``=`` ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``labels_sigma0``)``,`\
+`  values ``=`` ``sigma0``,`\
+`  labels ``=`` ``labels_sigma0``,`\
+`  name ``=`` ``"sigma0"`\
 `)`
 
+Each individual gets a group. Every group has the same expectation,
+whose matrices are those of the parent model (`lcm_sr.A`, and so on),
+and its own data and fit function. The parent model holds the matrices,
+the constant input `u`, the algebras for \boldsymbol{x}\_{0} and
+\boldsymbol{P}\_{0}, and the groups; its multigroup fit function adds
+the log-likelihoods of the groups.
+[`OpenMx::mxTryHard()`](https://rdrr.io/pkg/OpenMx/man/mxTryHard.html)
+retries from perturbed starting values only if the first run fails.
+
 ``` r
-fit_mx_ssm <- FitMxSSM(
-  data = data,
-  observed = c("y1", "y2"),
-  matrices = mx_matrices,
-  name = "lcm_sr"
+mx_u <- OpenMx::mxMatrix(
+  type = "Unit",
+  nrow = 1,
+  ncol = 1,
+  name = "u"
+)
+# the first occasion gets the initial condition of the model
+mx_x0 <- OpenMx::mxAlgebra(
+  expression = solve(A) %*% (mu0 - B %*% u),
+  name = "x0"
+)
+mx_p0 <- OpenMx::mxAlgebra(
+  expression = solve(A) %*% (sigma0 - Q) %*% t(solve(A)),
+  name = "P0"
+)
+# every group uses the matrices of the parent model
+mx_expectation <- OpenMx::mxExpectationStateSpace(
+  A = "lcm_sr.A",
+  B = "lcm_sr.B",
+  C = "lcm_sr.C",
+  D = "lcm_sr.D",
+  Q = "lcm_sr.Q",
+  R = "lcm_sr.R",
+  x0 = "lcm_sr.x0",
+  P0 = "lcm_sr.P0",
+  u = "lcm_sr.u"
+)
+persons <- split(
+  x = data[, observed, drop = FALSE],
+  f = data[, "id"]
+)
+groups <- paste0("id_", names(persons))
+mx_groups <- lapply(
+  X = seq_along(persons),
+  FUN = function(i) {
+    OpenMx::mxModel(
+      name = groups[i],
+      mx_expectation,
+      OpenMx::mxFitFunctionML(),
+      OpenMx::mxData(
+        observed = persons[[i]],
+        type = "raw"
+      )
+    )
+  }
+)
+mx_ssm <- OpenMx::mxModel(
+  name = "lcm_sr",
+  mx_a,
+  mx_b,
+  mx_c,
+  mx_d,
+  mx_q,
+  mx_r,
+  mx_mu0,
+  mx_sigma0,
+  mx_u,
+  mx_x0,
+  mx_p0,
+  mx_groups,
+  OpenMx::mxFitFunctionMultigroup(groups = groups)
+)
+# retries from perturbed starting values only if the first run fails
+fit_mx_ssm <- OpenMx::mxTryHard(
+  model = mx_ssm,
+  extraTries = 5,
+  silent = TRUE
 )
 #> 
 Beginning initial fit attempt
-Fit attempt 0, fit=127121.905417101, new current best! (was 127140.637002899)
-                                                                             
+Fit attempt 0, fit=50549.0854204232, new current best! (was 50569.842271643)
+                                                                            
 #> 
-#>  Solution found!  Final fit=127121.91 (started at 127140.64)  (1 attempt(s): 1 valid, 0 errors)
+#>  Solution found!  Final fit=50549.085 (started at 50569.842)  (1 attempt(s): 1 valid, 0 errors)
 summary(fit_mx_ssm)
 #> Summary of lcm_sr 
 #>  
 #> free parameters:
 #>          name matrix row col   Estimate   Std.Error A
-#> 1    beta_5_5      A   5   5 0.38508305 0.020988727  
-#> 2    beta_6_5      A   6   5 0.15377680 0.016178499  
-#> 3    beta_5_6      A   5   6 0.09546418 0.015384829  
-#> 4    beta_6_6      A   6   6 0.32839423 0.019480947  
-#> 5     psi_5_5      Q   5   5 0.39078647 0.008178950  
-#> 6     psi_6_5      Q   6   5 0.09745437 0.005993483  
-#> 7     psi_6_6      Q   6   6 0.40168283 0.007907617  
-#> 8     mu0_1_1    mu0   1   1 1.99034260 0.016932161  
-#> 9     mu0_2_1    mu0   2   1 0.98925223 0.016470357  
-#> 10    mu0_3_1    mu0   3   1 0.49921095 0.005613790  
-#> 11    mu0_4_1    mu0   4   1 0.29910688 0.005556419  
-#> 12 sigma0_1_1 sigma0   1   1 1.01280945 0.042267658  
-#> 13 sigma0_2_1 sigma0   2   1 0.36793304 0.032545818  
-#> 14 sigma0_3_1 sigma0   3   1 0.08844527 0.009697372  
-#> 15 sigma0_4_1 sigma0   4   1 0.05362276 0.008583419  
-#> 16 sigma0_2_2 sigma0   2   2 0.96339690 0.038860029  
-#> 17 sigma0_3_2 sigma0   3   2 0.04472970 0.008541466  
-#> 18 sigma0_4_2 sigma0   4   2 0.09548767 0.009089283  
-#> 19 sigma0_3_3 sigma0   3   3 0.10100716 0.004107999  
-#> 20 sigma0_4_3 sigma0   4   3 0.02994125 0.003069591  
-#> 21 sigma0_4_4 sigma0   4   4 0.09924228 0.003933967  
-#> 22 sigma0_5_5 sigma0   5   5 0.50055428 0.034960357  
-#> 23 sigma0_6_5 sigma0   6   5 0.18056852 0.027323310  
-#> 24 sigma0_6_6 sigma0   6   6 0.47288815 0.031625373  
+#> 1    beta_5_5      A   5   5 0.39508504 0.033480573  
+#> 2    beta_6_5      A   6   5 0.17864951 0.025853456  
+#> 3    beta_5_6      A   5   6 0.12062687 0.024601138  
+#> 4    beta_6_6      A   6   6 0.34760323 0.030988646  
+#> 5     psi_5_5      Q   5   5 0.39222844 0.013105811  
+#> 6     psi_6_5      Q   6   5 0.10962396 0.009719300  
+#> 7     psi_6_6      Q   6   6 0.40171153 0.012637047  
+#> 8     mu0_1_1    mu0   1   1 1.97848560 0.026478383  
+#> 9     mu0_2_1    mu0   2   1 1.00473342 0.026056241  
+#> 10    mu0_3_1    mu0   3   1 0.50222924 0.008778321  
+#> 11    mu0_4_1    mu0   4   1 0.30891725 0.008782198  
+#> 12 sigma0_1_1 sigma0   1   1 0.96045385 0.072189725  
+#> 13 sigma0_2_1 sigma0   2   1 0.34275497 0.058225391  
+#> 14 sigma0_3_1 sigma0   3   1 0.09287861 0.015989217  
+#> 15 sigma0_4_1 sigma0   4   1 0.05413668 0.014336821  
+#> 16 sigma0_2_2 sigma0   2   2 0.93176709 0.067716888  
+#> 17 sigma0_3_2 sigma0   3   2 0.03800757 0.014342757  
+#> 18 sigma0_4_2 sigma0   4   2 0.09974332 0.015263852  
+#> 19 sigma0_3_3 sigma0   3   3 0.09621620 0.006593192  
+#> 20 sigma0_4_3 sigma0   4   3 0.02290618 0.005039751  
+#> 21 sigma0_4_4 sigma0   4   4 0.09687428 0.006411690  
+#> 22 sigma0_5_5 sigma0   5   5 0.51779017 0.062294364  
+#> 23 sigma0_6_5 sigma0   6   5 0.21425909 0.051562588  
+#> 24 sigma0_6_6 sigma0   6   6 0.50146152 0.058220091  
 #> 
 #> Model Statistics: 
 #>                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)
-#>        Model:             24                  49976              127121.9
+#>        Model:             24                  19976              50549.09
 #>    Saturated:             NA                     NA                    NA
 #> Independence:             NA                     NA                    NA
-#> Number of observations/statistics: 25000/50000
+#> Number of observations/statistics: 10000/20000
 #> 
 #> Information Criteria: 
 #>       |  df Penalty  |  Parameters Penalty  |  Sample-Size Adjusted
-#> AIC:       27169.91               127169.9                 127170.0
-#> BIC:     -378966.61               127364.9                 127288.7
+#> AIC:       10597.09               50597.09                 50597.21
+#> BIC:     -133436.67               50770.13                 50693.87
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-11-05 05:22:19 
-#> Wall clock time: 212.6431 secs 
+#> timestamp: 2026-11-27 21:25:25 
+#> Wall clock time: 126.2139 secs 
 #> optimizer:  SLSQP 
-#> OpenMx version number: 2.22.11 
+#> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
 ```
 
@@ -941,25 +988,25 @@ one written.
 `  data ``=`` ``data_wide`\
 `)`\
 `lavaan``::``summary``(``fit_lavaan``)`\
-`#> lavaan 0.7-3 ended normally after 64 iterations`\
+`#> lavaan 0.7-3 ended normally after 62 iterations`\
 `#> `\
 `#>   Estimator                                         ML`\
 `#>   Optimization method                           NLMINB`\
 `#>   Number of model parameters                        45`\
 `#>   Number of equality constraints                    21`\
 `#> `\
-`#>   Number of observations                          5000`\
+`#>   Number of observations                          2000`\
 `#> `\
 `#> Model Test User Model:`\
 `#>                                                       `\
-`#>   Test statistic                                41.457`\
+`#>   Test statistic                                42.221`\
 `#>   Degrees of freedom                                41`\
-`#>   P-value (Chi-square)                           0.451`\
+`#>   P-value (Chi-square)                           0.418`\
 `#>                                                       `\
 `#>   Browne's residual (NT model-based) test             `\
-`#>   Test statistic                                41.357`\
+`#>   Test statistic                                41.886`\
 `#>   Degrees of freedom                                41`\
-`#>   P-value (Chi-square)                           0.455`\
+`#>   P-value (Chi-square)                           0.432`\
 `#> `\
 `#> Parameter Estimates:`\
 `#> `\
@@ -1017,51 +1064,51 @@ one written.
 `#> Regressions:`\
 `#>                    Estimate  Std.Err  z-value  P(>|z|)`\
 `#>   r1_1 ~                                              `\
-`#>     r1_0   (b_5_5)    0.385    0.021   18.365    0.000`\
-`#>     r2_0   (b_5_6)    0.095    0.015    6.194    0.000`\
+`#>     r1_0   (b_5_5)    0.395    0.034   11.724    0.000`\
+`#>     r2_0   (b_5_6)    0.121    0.025    4.807    0.000`\
 `#>   r1_2 ~                                              `\
-`#>     r1_1   (b_5_5)    0.385    0.021   18.365    0.000`\
-`#>     r2_1   (b_5_6)    0.095    0.015    6.194    0.000`\
+`#>     r1_1   (b_5_5)    0.395    0.034   11.724    0.000`\
+`#>     r2_1   (b_5_6)    0.121    0.025    4.807    0.000`\
 `#>   r1_3 ~                                              `\
-`#>     r1_2   (b_5_5)    0.385    0.021   18.365    0.000`\
-`#>     r2_2   (b_5_6)    0.095    0.015    6.194    0.000`\
+`#>     r1_2   (b_5_5)    0.395    0.034   11.724    0.000`\
+`#>     r2_2   (b_5_6)    0.121    0.025    4.807    0.000`\
 `#>   r1_4 ~                                              `\
-`#>     r1_3   (b_5_5)    0.385    0.021   18.365    0.000`\
-`#>     r2_3   (b_5_6)    0.095    0.015    6.194    0.000`\
+`#>     r1_3   (b_5_5)    0.395    0.034   11.724    0.000`\
+`#>     r2_3   (b_5_6)    0.121    0.025    4.807    0.000`\
 `#>   r2_1 ~                                              `\
-`#>     r1_0   (b_6_5)    0.154    0.016    9.504    0.000`\
-`#>     r2_0   (b_6_6)    0.328    0.019   16.861    0.000`\
+`#>     r1_0   (b_6_5)    0.179    0.026    6.826    0.000`\
+`#>     r2_0   (b_6_6)    0.348    0.032   10.962    0.000`\
 `#>   r2_2 ~                                              `\
-`#>     r1_1   (b_6_5)    0.154    0.016    9.504    0.000`\
-`#>     r2_1   (b_6_6)    0.328    0.019   16.861    0.000`\
+`#>     r1_1   (b_6_5)    0.179    0.026    6.826    0.000`\
+`#>     r2_1   (b_6_6)    0.348    0.032   10.962    0.000`\
 `#>   r2_3 ~                                              `\
-`#>     r1_2   (b_6_5)    0.154    0.016    9.504    0.000`\
-`#>     r2_2   (b_6_6)    0.328    0.019   16.861    0.000`\
+`#>     r1_2   (b_6_5)    0.179    0.026    6.826    0.000`\
+`#>     r2_2   (b_6_6)    0.348    0.032   10.962    0.000`\
 `#>   r2_4 ~                                              `\
-`#>     r1_3   (b_6_5)    0.154    0.016    9.504    0.000`\
-`#>     r2_3   (b_6_6)    0.328    0.019   16.861    0.000`\
+`#>     r1_3   (b_6_5)    0.179    0.026    6.826    0.000`\
+`#>     r2_3   (b_6_6)    0.348    0.032   10.962    0.000`\
 `#> `\
 `#> Covariances:`\
 `#>                    Estimate  Std.Err  z-value  P(>|z|)`\
 `#>   r1_0 ~~                                             `\
-`#>     r2_0    (s0_6)    0.181    0.028    6.425    0.000`\
+`#>     r2_0    (s0_6)    0.214    0.053    4.036    0.000`\
 `#>  .r1_1 ~~                                             `\
-`#>    .r2_1    (p_6_)    0.097    0.006   16.205    0.000`\
+`#>    .r2_1    (p_6_)    0.110    0.010   11.043    0.000`\
 `#>  .r1_2 ~~                                             `\
-`#>    .r2_2    (p_6_)    0.097    0.006   16.205    0.000`\
+`#>    .r2_2    (p_6_)    0.110    0.010   11.043    0.000`\
 `#>  .r1_3 ~~                                             `\
-`#>    .r2_3    (p_6_)    0.097    0.006   16.205    0.000`\
+`#>    .r2_3    (p_6_)    0.110    0.010   11.043    0.000`\
 `#>  .r1_4 ~~                                             `\
-`#>    .r2_4    (p_6_)    0.097    0.006   16.205    0.000`\
+`#>    .r2_4    (p_6_)    0.110    0.010   11.043    0.000`\
 `#>   i1 ~~                                               `\
-`#>     i2      (s0_2)    0.368    0.033   11.062    0.000`\
-`#>     s1    (s0_3_1)    0.088    0.010    8.936    0.000`\
-`#>     s2    (s0_4_1)    0.054    0.009    6.168    0.000`\
+`#>     i2      (s0_2)    0.343    0.060    5.737    0.000`\
+`#>     s1    (s0_3_1)    0.093    0.016    5.708    0.000`\
+`#>     s2    (s0_4_1)    0.054    0.015    3.719    0.000`\
 `#>   i2 ~~                                               `\
-`#>     s1    (s0_3_2)    0.045    0.009    5.149    0.000`\
-`#>     s2    (s0_4_2)    0.095    0.009   10.371    0.000`\
+`#>     s1    (s0_3_2)    0.038    0.015    2.601    0.009`\
+`#>     s2    (s0_4_2)    0.100    0.016    6.379    0.000`\
 `#>   s1 ~~                                               `\
-`#>     s2    (s0_4_3)    0.030    0.003    9.628    0.000`\
+`#>     s2    (s0_4_3)    0.023    0.005    4.442    0.000`\
 `#>   i1 ~~                                               `\
 `#>     r1_0              0.000                           `\
 `#>     r2_0              0.000                           `\
@@ -1077,10 +1124,10 @@ one written.
 `#> `\
 `#> Intercepts:`\
 `#>                    Estimate  Std.Err  z-value  P(>|z|)`\
-`#>     i1      (m0_1)    1.990    0.017  117.548    0.000`\
-`#>     i2      (m0_2)    0.989    0.016   60.023    0.000`\
-`#>     s1      (m0_3)    0.499    0.006   88.932    0.000`\
-`#>     s2      (m0_4)    0.299    0.006   53.834    0.000`\
+`#>     i1      (m0_1)    1.978    0.026   74.733    0.000`\
+`#>     i2      (m0_2)    1.005    0.026   38.552    0.000`\
+`#>     s1      (m0_3)    0.502    0.009   57.234    0.000`\
+`#>     s2      (m0_4)    0.309    0.009   35.183    0.000`\
 `#>    .y1_0              0.000                           `\
 `#>    .y1_1              0.000                           `\
 `#>    .y1_2              0.000                           `\
@@ -1094,20 +1141,20 @@ one written.
 `#> `\
 `#> Variances:`\
 `#>                    Estimate  Std.Err  z-value  P(>|z|)`\
-`#>     r1_0    (s0_5)    0.501    0.036   13.876    0.000`\
-`#>     r2_0    (s0_6)    0.473    0.032   14.687    0.000`\
-`#>    .r1_1    (p_5_)    0.391    0.008   47.825    0.000`\
-`#>    .r1_2    (p_5_)    0.391    0.008   47.825    0.000`\
-`#>    .r1_3    (p_5_)    0.391    0.008   47.825    0.000`\
-`#>    .r1_4    (p_5_)    0.391    0.008   47.825    0.000`\
-`#>    .r2_1    (p_6_)    0.402    0.008   50.775    0.000`\
-`#>    .r2_2    (p_6_)    0.402    0.008   50.775    0.000`\
-`#>    .r2_3    (p_6_)    0.402    0.008   50.775    0.000`\
-`#>    .r2_4    (p_6_)    0.402    0.008   50.775    0.000`\
-`#>     i1      (s0_1)    1.013    0.043   23.405    0.000`\
-`#>     i2      (s0_2)    0.963    0.039   24.440    0.000`\
-`#>     s1      (s0_3)    0.101    0.004   24.312    0.000`\
-`#>     s2      (s0_4)    0.099    0.004   25.054    0.000`\
+`#>     r1_0    (s0_5)    0.518    0.064    8.088    0.000`\
+`#>     r2_0    (s0_6)    0.501    0.060    8.359    0.000`\
+`#>    .r1_1    (p_5_)    0.392    0.013   29.656    0.000`\
+`#>    .r1_2    (p_5_)    0.392    0.013   29.656    0.000`\
+`#>    .r1_3    (p_5_)    0.392    0.013   29.656    0.000`\
+`#>    .r1_4    (p_5_)    0.392    0.013   29.656    0.000`\
+`#>    .r2_1    (p_6_)    0.402    0.013   31.189    0.000`\
+`#>    .r2_2    (p_6_)    0.402    0.013   31.189    0.000`\
+`#>    .r2_3    (p_6_)    0.402    0.013   31.189    0.000`\
+`#>    .r2_4    (p_6_)    0.402    0.013   31.189    0.000`\
+`#>     i1      (s0_1)    0.960    0.074   13.043    0.000`\
+`#>     i2      (s0_2)    0.932    0.070   13.374    0.000`\
+`#>     s1      (s0_3)    0.096    0.007   14.377    0.000`\
+`#>     s2      (s0_4)    0.097    0.007   14.791    0.000`\
 `#>    .y1_0              0.000                           `\
 `#>    .y1_1              0.000                           `\
 `#>    .y1_2              0.000                           `\
@@ -1121,19 +1168,19 @@ one written.
 
 ### OpenMx: Structural Equation Model
 
-The same SEM in `OpenMx`, written with
-[`OpenMx::mxPath()`](https://rdrr.io/pkg/OpenMx/man/mxPath.html) on the
-wide data. One-headed arrows are loadings and regressions, two-headed
-arrows are variances and covariances, and arrows from `"one"` are means.
-A path that is not written is fixed at zero, so the zero residual
-variances, covariances, and intercepts of the lavaan model need no lines
-here. The labels are the dynr names, and the starting values are the
-population values.
-
-`connect = "unique.pairs"` adds every variance and covariance among the
-growth factors; their labels and values are the lower triangle of the
-first four rows and columns of the label matrix and of
-\boldsymbol{\Sigma}\_{0}, in the same order.
+The same SEM in `OpenMx`, written with the RAM matrices on the wide
+data. `A` holds the one-headed arrows (loadings and regressions), from
+the variable of the column to the variable of the row; `S` holds the
+two-headed arrows (variances and covariances); `M` holds the means; and
+`F` picks the observed variables out of all the variables. Each is an
+[`OpenMx::mxMatrix()`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)
+object. An element with a label is free, and an element without one
+(`NA`) is fixed at its value, so the zero residual variances,
+covariances, and intercepts of the lavaan model are the zeros of the
+matrices. The labels are the dynr names, and the starting values are the
+population values. The variances and covariances of the growth factors
+are one block of `S`: the first four rows and columns of the label
+matrix and of \boldsymbol{\Sigma}\_{0}.
 
 \
 `waves`` ``<-`` ``0``:``(``time`` ``-`` ``1``)`\
@@ -1142,71 +1189,129 @@ first four rows and columns of the label matrix and of
 `r1`` ``<-`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"r1_"``, ``waves``)`\
 `r2`` ``<-`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"r2_"``, ``waves``)`\
 `growth`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"i1"``, ``"i2"``, ``"s1"``, ``"s2"``)`\
-`labels_growth`` ``<-`` ``params_sigma0``[``1``:``4``, ``1``:``4``]`\
-`sigma_growth`` ``<-`` ``sigma0``[``1``:``4``, ``1``:``4``]`\
+`manifest`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``y1``, ``y2``)`\
+`latent`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``growth``, ``r1``, ``r2``)`\
+`variables`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``manifest``, ``latent``)`\
+`v`` ``<-`` `[`length`](https://rdrr.io/r/base/length.html)`(``variables``)`\
+`square`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``variables``, ``variables``)`\
+`# A: one-headed arrows, from the column variable to the row variable`\
+`a_values`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``0``, nrow ``=`` ``v``, ncol ``=`` ``v``, dimnames ``=`` ``square``)`\
+`a_labels`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``NA_character_``, nrow ``=`` ``v``, ncol ``=`` ``v``, dimnames ``=`` ``square``)`\
+`# S: two-headed arrows`\
+`s_values`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``0``, nrow ``=`` ``v``, ncol ``=`` ``v``, dimnames ``=`` ``square``)`\
+`s_labels`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` ``NA_character_``, nrow ``=`` ``v``, ncol ``=`` ``v``, dimnames ``=`` ``square``)`\
+`# M: means`\
+`m_values`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`\
+`  data ``=`` ``0``,`\
+`  nrow ``=`` ``1``,`\
+`  ncol ``=`` ``v``,`\
+`  dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, ``variables``)`\
+`)`\
+`m_labels`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`\
+`  data ``=`` ``NA_character_``,`\
+`  nrow ``=`` ``1``,`\
+`  ncol ``=`` ``v``,`\
+`  dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, ``variables``)`\
+`)`\
+`# F: picks the observed variables`\
+`f_values`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`\
+`  data ``=`` ``0``,`\
+`  nrow ``=`` `[`length`](https://rdrr.io/r/base/length.html)`(``manifest``)``,`\
+`  ncol ``=`` ``v``,`\
+`  dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``manifest``, ``variables``)`\
+`)`\
+`f_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``manifest``, ``manifest``)``]`` ``<-`` ``1`\
+`# growth factors`\
+`a_values``[``y1``, ``"i1"``]`` ``<-`` ``1`\
+`a_values``[``y2``, ``"i2"``]`` ``<-`` ``1`\
+`a_values``[``y1``, ``"s1"``]`` ``<-`` ``waves`\
+`a_values``[``y2``, ``"s2"``]`` ``<-`` ``waves`\
+`# structured residuals`\
+`a_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``y1``, ``r1``)``]`` ``<-`` ``1`\
+`a_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``y2``, ``r2``)``]`` ``<-`` ``1`\
+`# autoregressive and cross-lagged effects of the residuals`\
+`a_labels``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r1``[``-``1``]``, ``r1``[``-``time``]``)``]`` ``<-`` ``"beta_5_5"`\
+`a_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r1``[``-``1``]``, ``r1``[``-``time``]``)``]`` ``<-`` ``beta``[``5``, ``5``]`\
+`a_labels``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r1``[``-``1``]``, ``r2``[``-``time``]``)``]`` ``<-`` ``"beta_5_6"`\
+`a_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r1``[``-``1``]``, ``r2``[``-``time``]``)``]`` ``<-`` ``beta``[``5``, ``6``]`\
+`a_labels``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r2``[``-``1``]``, ``r1``[``-``time``]``)``]`` ``<-`` ``"beta_6_5"`\
+`a_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r2``[``-``1``]``, ``r1``[``-``time``]``)``]`` ``<-`` ``beta``[``6``, ``5``]`\
+`a_labels``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r2``[``-``1``]``, ``r2``[``-``time``]``)``]`` ``<-`` ``"beta_6_6"`\
+`a_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r2``[``-``1``]``, ``r2``[``-``time``]``)``]`` ``<-`` ``beta``[``6``, ``6``]`\
+`# residuals at the first occasion`\
+`first`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"r1_0"``, ``"r2_0"``)`\
+`s_labels``[``first``, ``first``]`` ``<-`` ``params_sigma0``[``5``:``6``, ``5``:``6``]`\
+`s_values``[``first``, ``first``]`` ``<-`` ``sigma0``[``5``:``6``, ``5``:``6``]`\
+`# process noise at later occasions`\
+`s_labels``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r1``[``-``1``]``, ``r1``[``-``1``]``)``]`` ``<-`` ``"psi_5_5"`\
+`s_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r1``[``-``1``]``, ``r1``[``-``1``]``)``]`` ``<-`` ``psi``[``5``, ``5``]`\
+`s_labels``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r2``[``-``1``]``, ``r2``[``-``1``]``)``]`` ``<-`` ``"psi_6_6"`\
+`s_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r2``[``-``1``]``, ``r2``[``-``1``]``)``]`` ``<-`` ``psi``[``6``, ``6``]`\
+`s_labels``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r2``[``-``1``]``, ``r1``[``-``1``]``)``]`` ``<-`` ``"psi_6_5"`\
+`s_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r2``[``-``1``]``, ``r1``[``-``1``]``)``]`` ``<-`` ``psi``[``6``, ``5``]`\
+`s_labels``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r1``[``-``1``]``, ``r2``[``-``1``]``)``]`` ``<-`` ``"psi_6_5"`\
+`s_values``[`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``r1``[``-``1``]``, ``r2``[``-``1``]``)``]`` ``<-`` ``psi``[``6``, ``5``]`\
+`# growth factors: means`\
+`m_labels``[``1``, ``growth``]`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"mu0_1_1"``, ``"mu0_2_1"``, ``"mu0_3_1"``, ``"mu0_4_1"``)`\
+`m_values``[``1``, ``growth``]`` ``<-`` ``mu0``[``1``:``4``]`\
+`# growth factors: variances and covariances`\
+`s_labels``[``growth``, ``growth``]`` ``<-`` ``params_sigma0``[``1``:``4``, ``1``:``4``]`\
+`s_values``[``growth``, ``growth``]`` ``<-`` ``sigma0``[``1``:``4``, ``1``:``4``]`\
+`mx_a`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``v``,`\
+`  ncol ``=`` ``v``,`\
+`  free ``=`` ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``a_labels``)``,`\
+`  values ``=`` ``a_values``,`\
+`  labels ``=`` ``a_labels``,`\
+`  dimnames ``=`` ``square``,`\
+`  name ``=`` ``"A"`\
+`)`\
+`mx_s`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Symm"``,`\
+`  nrow ``=`` ``v``,`\
+`  ncol ``=`` ``v``,`\
+`  free ``=`` ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``s_labels``)``,`\
+`  values ``=`` ``s_values``,`\
+`  labels ``=`` ``s_labels``,`\
+`  dimnames ``=`` ``square``,`\
+`  name ``=`` ``"S"`\
+`)`\
+`mx_m`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` ``1``,`\
+`  ncol ``=`` ``v``,`\
+`  free ``=`` ``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``m_labels``)``,`\
+`  values ``=`` ``m_values``,`\
+`  labels ``=`` ``m_labels``,`\
+`  dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, ``variables``)``,`\
+`  name ``=`` ``"M"`\
+`)`\
+`mx_f`` ``<-`` ``OpenMx``::`[`mxMatrix`](https://rdrr.io/pkg/OpenMx/man/mxMatrix.html)`(`\
+`  type ``=`` ``"Full"``,`\
+`  nrow ``=`` `[`length`](https://rdrr.io/r/base/length.html)`(``manifest``)``,`\
+`  ncol ``=`` ``v``,`\
+`  free ``=`` ``FALSE``,`\
+`  values ``=`` ``f_values``,`\
+`  dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``manifest``, ``variables``)``,`\
+`  name ``=`` ``"F"`\
+`)`\
 `mx_sem`` ``<-`` ``OpenMx``::`[`mxModel`](https://rdrr.io/pkg/OpenMx/man/mxModel.html)`(`\
 `  name ``=`` ``"lcm_sr_sem"``,`\
-`  type ``=`` ``"RAM"``,`\
-`  manifestVars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``y1``, ``y2``)``,`\
-`  latentVars ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``growth``, ``r1``, ``r2``)``,`\
-`  ``OpenMx``::`[`mxData`](https://rdrr.io/pkg/OpenMx/man/mxData.html)`(``observed ``=`` ``data_wide``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``y1``, ``y2``)``]``, type ``=`` ``"raw"``)``,`\
-`  ``# growth factors`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(``from ``=`` ``"i1"``, to ``=`` ``y1``, free ``=`` ``FALSE``, values ``=`` ``1``)``,`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(``from ``=`` ``"i2"``, to ``=`` ``y2``, free ``=`` ``FALSE``, values ``=`` ``1``)``,`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(``from ``=`` ``"s1"``, to ``=`` ``y1``, free ``=`` ``FALSE``, values ``=`` ``waves``)``,`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(``from ``=`` ``"s2"``, to ``=`` ``y2``, free ``=`` ``FALSE``, values ``=`` ``waves``)``,`\
-`  ``# structured residuals`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(``from ``=`` ``r1``, to ``=`` ``y1``, free ``=`` ``FALSE``, values ``=`` ``1``)``,`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(``from ``=`` ``r2``, to ``=`` ``y2``, free ``=`` ``FALSE``, values ``=`` ``1``)``,`\
-`  ``# autoregressive and cross-lagged effects of the residuals`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` ``r1``[``-``time``]``, to ``=`` ``r1``[``-``1``]``, labels ``=`` ``"beta_5_5"``, values ``=`` ``beta``[``5``, ``5``]`\
+`  ``mx_a``,`\
+`  ``mx_s``,`\
+`  ``mx_m``,`\
+`  ``mx_f``,`\
+`  ``OpenMx``::`[`mxExpectationRAM`](https://rdrr.io/pkg/OpenMx/man/mxExpectationRAM.html)`(`\
+`    A ``=`` ``"A"``,`\
+`    S ``=`` ``"S"``,`\
+`    F ``=`` ``"F"``,`\
+`    M ``=`` ``"M"`\
 `  ``)``,`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` ``r2``[``-``time``]``, to ``=`` ``r1``[``-``1``]``, labels ``=`` ``"beta_5_6"``, values ``=`` ``beta``[``5``, ``6``]`\
-`  ``)``,`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` ``r1``[``-``time``]``, to ``=`` ``r2``[``-``1``]``, labels ``=`` ``"beta_6_5"``, values ``=`` ``beta``[``6``, ``5``]`\
-`  ``)``,`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` ``r2``[``-``time``]``, to ``=`` ``r2``[``-``1``]``, labels ``=`` ``"beta_6_6"``, values ``=`` ``beta``[``6``, ``6``]`\
-`  ``)``,`\
-`  ``# residuals at the first occasion`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"r1_0"``, ``"r2_0"``, ``"r1_0"``)``,`\
-`    to ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"r1_0"``, ``"r2_0"``, ``"r2_0"``)``,`\
-`    arrows ``=`` ``2``,`\
-`    labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"sigma0_5_5"``, ``"sigma0_6_6"``, ``"sigma0_6_5"``)``,`\
-`    values ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``sigma0``[``5``, ``5``]``, ``sigma0``[``6``, ``6``]``, ``sigma0``[``6``, ``5``]``)`\
-`  ``)``,`\
-`  ``# process noise at later occasions`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` ``r1``[``-``1``]``, arrows ``=`` ``2``, labels ``=`` ``"psi_5_5"``, values ``=`` ``psi``[``5``, ``5``]`\
-`  ``)``,`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` ``r2``[``-``1``]``, arrows ``=`` ``2``, labels ``=`` ``"psi_6_6"``, values ``=`` ``psi``[``6``, ``6``]`\
-`  ``)``,`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` ``r1``[``-``1``]``,`\
-`    to ``=`` ``r2``[``-``1``]``,`\
-`    arrows ``=`` ``2``,`\
-`    labels ``=`` ``"psi_6_5"``,`\
-`    values ``=`` ``psi``[``6``, ``5``]`\
-`  ``)``,`\
-`  ``# growth factors: means`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` ``"one"``,`\
-`    to ``=`` ``growth``,`\
-`    labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"mu0_1_1"``, ``"mu0_2_1"``, ``"mu0_3_1"``, ``"mu0_4_1"``)``,`\
-`    values ``=`` ``mu0``[``1``:``4``]`\
-`  ``)``,`\
-`  ``# growth factors: variances and covariances`\
-`  ``OpenMx``::`[`mxPath`](https://rdrr.io/pkg/OpenMx/man/mxPath.html)`(`\
-`    from ``=`` ``growth``,`\
-`    arrows ``=`` ``2``,`\
-`    connect ``=`` ``"unique.pairs"``,`\
-`    labels ``=`` ``labels_growth``[`[`lower.tri`](https://rdrr.io/r/base/lower.tri.html)`(``labels_growth``, diag ``=`` ``TRUE``)``]``,`\
-`    values ``=`` ``sigma_growth``[`[`lower.tri`](https://rdrr.io/r/base/lower.tri.html)`(``sigma_growth``, diag ``=`` ``TRUE``)``]`\
+`  ``OpenMx``::`[`mxFitFunctionML`](https://rdrr.io/pkg/OpenMx/man/mxFitFunctionML.html)`(``)``,`\
+`  ``OpenMx``::`[`mxData`](https://rdrr.io/pkg/OpenMx/man/mxData.html)`(`\
+`    observed ``=`` ``data_wide``[``, ``manifest``]``,`\
+`    type ``=`` ``"raw"`\
 `  ``)`\
 `)`
 
@@ -1220,47 +1325,47 @@ first four rows and columns of the label matrix and of
 `#>  `\
 `#> free parameters:`\
 `#>          name matrix  row  col   Estimate   Std.Error A`\
-`#> 1    beta_5_5      A r1_1 r1_0 0.38508306 0.021133060  `\
-`#> 2    beta_6_5      A r2_1 r1_0 0.15377680 0.016244283  `\
-`#> 3    beta_5_6      A r1_1 r2_0 0.09546419 0.015449083  `\
-`#> 4    beta_6_6      A r2_1 r2_0 0.32839424 0.019514514  `\
-`#> 5  sigma0_1_1      S   i1   i1 1.01280944 0.042845107  `\
-`#> 6  sigma0_2_1      S   i1   i2 0.36793303 0.032900921  `\
-`#> 7  sigma0_2_2      S   i2   i2 0.96339688 0.039066881  `\
-`#> 8  sigma0_3_1      S   i1   s1 0.08844527 0.009764722  `\
-`#> 9  sigma0_3_2      S   i2   s1 0.04472970 0.008587179  `\
-`#> 10 sigma0_3_3      S   s1   s1 0.10100716 0.004127982  `\
-`#> 11 sigma0_4_1      S   i1   s2 0.05362276 0.008621507  `\
-`#> 12 sigma0_4_2      S   i2   s2 0.09548767 0.009115657  `\
-`#> 13 sigma0_4_3      S   s1   s2 0.02994125 0.003083819  `\
-`#> 14 sigma0_4_4      S   s2   s2 0.09924227 0.003941789  `\
-`#> 15 sigma0_5_5      S r1_0 r1_0 0.50055429 0.035366474  `\
-`#> 16    psi_5_5      S r1_1 r1_1 0.39078647 0.008225116  `\
-`#> 17 sigma0_6_5      S r1_0 r2_0 0.18056854 0.027624589  `\
-`#> 18 sigma0_6_6      S r2_0 r2_0 0.47288817 0.031818939  `\
-`#> 19    psi_6_5      S r1_1 r2_1 0.09745437 0.006019823  `\
-`#> 20    psi_6_6      S r2_1 r2_1 0.40168284 0.007920034  `\
-`#> 21    mu0_1_1      M    1   i1 1.99034260 0.016932863  `\
-`#> 22    mu0_2_1      M    1   i2 0.98925223 0.016481779  `\
-`#> 23    mu0_3_1      M    1   s1 0.49921095 0.005613897  `\
-`#> 24    mu0_4_1      M    1   s2 0.29910688 0.005556583  `\
+`#> 1    beta_5_5      A r1_1 r1_0 0.39508504 0.033575501  `\
+`#> 2    beta_6_5      A r2_1 r1_0 0.17864952 0.025935407  `\
+`#> 3    beta_5_6      A r1_1 r2_0 0.12062687 0.024677842  `\
+`#> 4    beta_6_6      A r2_1 r2_0 0.34760323 0.031056538  `\
+`#> 5  sigma0_1_1      S   i1   i1 0.96045384 0.072797717  `\
+`#> 6  sigma0_2_1      S   i1   i2 0.34275496 0.058886200  `\
+`#> 7  sigma0_2_2      S   i2   i2 0.93176710 0.068351539  `\
+`#> 8  sigma0_3_1      S   i1   s1 0.09287861 0.016061051  `\
+`#> 9  sigma0_3_2      S   i2   s1 0.03800757 0.014408746  `\
+`#> 10 sigma0_3_3      S   s1   s1 0.09621620 0.006613810  `\
+`#> 11 sigma0_4_1      S   i1   s2 0.05413668 0.014397899  `\
+`#> 12 sigma0_4_2      S   i2   s2 0.09974332 0.015325153  `\
+`#> 13 sigma0_4_3      S   s1   s2 0.02290618 0.005061692  `\
+`#> 14 sigma0_4_4      S   s2   s2 0.09687428 0.006429170  `\
+`#> 15 sigma0_5_5      S r1_0 r1_0 0.51779017 0.062766851  `\
+`#> 16    psi_5_5      S r1_1 r1_1 0.39222845 0.013141242  `\
+`#> 17 sigma0_6_5      S r1_0 r2_0 0.21425909 0.052051202  `\
+`#> 18 sigma0_6_6      S r2_0 r2_0 0.50146151 0.058661286  `\
+`#> 19    psi_6_5      S r1_1 r2_1 0.10962396 0.009749442  `\
+`#> 20    psi_6_6      S r2_1 r2_1 0.40171153 0.012658541  `\
+`#> 21    mu0_1_1      M    1   i1 1.97848560 0.026480329  `\
+`#> 22    mu0_2_1      M    1   i2 1.00473342 0.026066782  `\
+`#> 23    mu0_3_1      M    1   s1 0.50222924 0.008778677  `\
+`#> 24    mu0_4_1      M    1   s2 0.30891725 0.008782570  `\
 `#> `\
 `#> Model Statistics: `\
 `#>                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)`\
-`#>        Model:             24                  49976              127121.9`\
-`#>    Saturated:             65                  49935                    NA`\
-`#> Independence:             20                  49980                    NA`\
-`#> Number of observations/statistics: 5000/50000`\
+`#>        Model:             24                  19976              50549.09`\
+`#>    Saturated:             65                  19935                    NA`\
+`#> Independence:             20                  19980                    NA`\
+`#> Number of observations/statistics: 2000/20000`\
 `#> `\
 `#> Information Criteria: `\
 `#>       |  df Penalty  |  Parameters Penalty  |  Sample-Size Adjusted`\
-`#> AIC:       27169.91               127169.9                 127170.1`\
-`#> BIC:     -298533.34               127326.3                 127250.1`\
+`#> AIC:       10597.09               50597.09                 50597.69`\
+`#> BIC:     -101286.54               50731.51                 50655.26`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-11-05 05:26:02 `\
-`#> Wall clock time: 0.07439446 secs `\
+`#> timestamp: 2026-11-27 21:26:44 `\
+`#> Wall clock time: 0.136797 secs `\
 `#> optimizer:  SLSQP `\
-`#> OpenMx version number: 2.22.11 `\
+`#> OpenMx version number: 2.23.1 `\
 `#> Need help?  See help(mxSummary)`
 
 ## Population Values and Estimates
@@ -1341,30 +1446,30 @@ population value. The parameter names are the dynr names in every table.
 
 | Parameter  | Population | Estimate |    SE |   Bias |  2.5% | 97.5% | Covers |
 |:-----------|-----------:|---------:|------:|-------:|------:|------:|:-------|
-| mu0_1_1    |      2.000 |    1.990 | 0.017 | -0.010 | 1.957 | 2.023 | TRUE   |
-| mu0_2_1    |      1.000 |    0.989 | 0.016 | -0.011 | 0.957 | 1.021 | TRUE   |
-| mu0_3_1    |      0.500 |    0.499 | 0.006 | -0.001 | 0.488 | 0.510 | TRUE   |
-| mu0_4_1    |      0.300 |    0.299 | 0.006 | -0.001 | 0.288 | 0.310 | TRUE   |
-| sigma0_1_1 |      1.000 |    1.014 | 0.042 |  0.014 | 0.932 | 1.097 | TRUE   |
-| sigma0_2_1 |      0.400 |    0.369 | 0.032 | -0.031 | 0.306 | 0.433 | TRUE   |
-| sigma0_3_1 |      0.100 |    0.088 | 0.010 | -0.012 | 0.069 | 0.107 | TRUE   |
-| sigma0_4_1 |      0.050 |    0.053 | 0.009 |  0.003 | 0.036 | 0.070 | TRUE   |
-| sigma0_2_2 |      1.000 |    0.965 | 0.038 | -0.035 | 0.890 | 1.040 | TRUE   |
-| sigma0_3_2 |      0.050 |    0.044 | 0.009 | -0.006 | 0.028 | 0.061 | TRUE   |
-| sigma0_4_2 |      0.100 |    0.095 | 0.009 | -0.005 | 0.077 | 0.113 | TRUE   |
-| sigma0_3_3 |      0.100 |    0.101 | 0.004 |  0.001 | 0.093 | 0.109 | TRUE   |
-| sigma0_4_3 |      0.030 |    0.030 | 0.003 |  0.000 | 0.024 | 0.036 | TRUE   |
-| sigma0_4_4 |      0.100 |    0.099 | 0.004 | -0.001 | 0.092 | 0.107 | TRUE   |
-| sigma0_5_5 |      0.498 |    0.499 | 0.035 |  0.001 | 0.431 | 0.567 | TRUE   |
-| sigma0_6_5 |      0.166 |    0.179 | 0.027 |  0.013 | 0.126 | 0.232 | TRUE   |
-| sigma0_6_6 |      0.468 |    0.471 | 0.031 |  0.003 | 0.410 | 0.533 | TRUE   |
-| beta_5_5   |      0.400 |    0.384 | 0.021 | -0.016 | 0.343 | 0.426 | TRUE   |
-| beta_5_6   |      0.100 |    0.095 | 0.015 | -0.005 | 0.065 | 0.125 | TRUE   |
-| beta_6_5   |      0.150 |    0.153 | 0.016 |  0.003 | 0.121 | 0.185 | TRUE   |
-| beta_6_6   |      0.300 |    0.328 | 0.019 |  0.028 | 0.290 | 0.366 | TRUE   |
-| psi_5_5    |      0.400 |    0.390 | 0.008 | -0.010 | 0.374 | 0.407 | TRUE   |
-| psi_6_5    |      0.100 |    0.097 | 0.006 | -0.003 | 0.085 | 0.109 | TRUE   |
-| psi_6_6    |      0.400 |    0.401 | 0.008 |  0.001 | 0.386 | 0.417 | TRUE   |
+| mu0_1_1    |      2.000 |    1.978 | 0.026 | -0.022 | 1.927 | 2.030 | TRUE   |
+| mu0_2_1    |      1.000 |    1.005 | 0.026 |  0.005 | 0.954 | 1.056 | TRUE   |
+| mu0_3_1    |      0.500 |    0.502 | 0.009 |  0.002 | 0.485 | 0.519 | TRUE   |
+| mu0_4_1    |      0.300 |    0.309 | 0.009 |  0.009 | 0.292 | 0.326 | TRUE   |
+| sigma0_1_1 |      1.000 |    0.962 | 0.074 | -0.038 | 0.818 | 1.107 | TRUE   |
+| sigma0_2_1 |      0.400 |    0.345 | 0.060 | -0.055 | 0.228 | 0.462 | TRUE   |
+| sigma0_3_1 |      0.100 |    0.092 | 0.016 | -0.008 | 0.061 | 0.124 | TRUE   |
+| sigma0_4_1 |      0.050 |    0.054 | 0.015 |  0.004 | 0.025 | 0.082 | TRUE   |
+| sigma0_2_2 |      1.000 |    0.934 | 0.069 | -0.066 | 0.799 | 1.069 | TRUE   |
+| sigma0_3_2 |      0.050 |    0.038 | 0.015 | -0.012 | 0.009 | 0.066 | TRUE   |
+| sigma0_4_2 |      0.100 |    0.099 | 0.015 | -0.001 | 0.069 | 0.129 | TRUE   |
+| sigma0_3_3 |      0.100 |    0.096 | 0.007 | -0.004 | 0.083 | 0.109 | TRUE   |
+| sigma0_4_3 |      0.030 |    0.023 | 0.005 | -0.007 | 0.013 | 0.033 | TRUE   |
+| sigma0_4_4 |      0.100 |    0.097 | 0.006 | -0.003 | 0.084 | 0.110 | TRUE   |
+| sigma0_5_5 |      0.498 |    0.516 | 0.063 |  0.018 | 0.391 | 0.640 | TRUE   |
+| sigma0_6_5 |      0.166 |    0.212 | 0.053 |  0.046 | 0.109 | 0.316 | TRUE   |
+| sigma0_6_6 |      0.468 |    0.499 | 0.059 |  0.031 | 0.384 | 0.615 | TRUE   |
+| beta_5_5   |      0.400 |    0.394 | 0.034 | -0.006 | 0.328 | 0.461 | TRUE   |
+| beta_5_6   |      0.100 |    0.120 | 0.025 |  0.020 | 0.071 | 0.169 | TRUE   |
+| beta_6_5   |      0.150 |    0.178 | 0.026 |  0.028 | 0.127 | 0.229 | TRUE   |
+| beta_6_6   |      0.300 |    0.347 | 0.031 |  0.047 | 0.286 | 0.408 | TRUE   |
+| psi_5_5    |      0.400 |    0.392 | 0.013 | -0.008 | 0.366 | 0.418 | TRUE   |
+| psi_6_5    |      0.100 |    0.109 | 0.010 |  0.009 | 0.090 | 0.129 | TRUE   |
+| psi_6_6    |      0.400 |    0.401 | 0.013 |  0.001 | 0.377 | 0.426 | TRUE   |
 
 Population values and dynr estimates (one simulated data set) {.table}
 
@@ -1388,30 +1493,30 @@ Population values and dynr estimates (one simulated data set) {.table}
 
 | Parameter  | Population | Estimate |    SE |   Bias |  2.5% | 97.5% | Covers |
 |:-----------|-----------:|---------:|------:|-------:|------:|------:|:-------|
-| mu0_1_1    |      2.000 |    1.990 | 0.017 | -0.010 | 1.957 | 2.024 | TRUE   |
-| mu0_2_1    |      1.000 |    0.989 | 0.016 | -0.011 | 0.957 | 1.022 | TRUE   |
-| mu0_3_1    |      0.500 |    0.499 | 0.006 | -0.001 | 0.488 | 0.510 | TRUE   |
-| mu0_4_1    |      0.300 |    0.299 | 0.006 | -0.001 | 0.288 | 0.310 | TRUE   |
-| sigma0_1_1 |      1.000 |    1.013 | 0.042 |  0.013 | 0.930 | 1.096 | TRUE   |
-| sigma0_2_1 |      0.400 |    0.368 | 0.033 | -0.032 | 0.304 | 0.432 | TRUE   |
-| sigma0_3_1 |      0.100 |    0.088 | 0.010 | -0.012 | 0.069 | 0.107 | TRUE   |
-| sigma0_4_1 |      0.050 |    0.054 | 0.009 |  0.004 | 0.037 | 0.070 | TRUE   |
-| sigma0_2_2 |      1.000 |    0.963 | 0.039 | -0.037 | 0.887 | 1.040 | TRUE   |
-| sigma0_3_2 |      0.050 |    0.045 | 0.009 | -0.005 | 0.028 | 0.061 | TRUE   |
-| sigma0_4_2 |      0.100 |    0.095 | 0.009 | -0.005 | 0.078 | 0.113 | TRUE   |
-| sigma0_3_3 |      0.100 |    0.101 | 0.004 |  0.001 | 0.093 | 0.109 | TRUE   |
-| sigma0_4_3 |      0.030 |    0.030 | 0.003 |  0.000 | 0.024 | 0.036 | TRUE   |
-| sigma0_4_4 |      0.100 |    0.099 | 0.004 | -0.001 | 0.092 | 0.107 | TRUE   |
-| sigma0_5_5 |      0.498 |    0.501 | 0.035 |  0.003 | 0.432 | 0.569 | TRUE   |
-| sigma0_6_5 |      0.166 |    0.181 | 0.027 |  0.014 | 0.127 | 0.234 | TRUE   |
-| sigma0_6_6 |      0.468 |    0.473 | 0.032 |  0.005 | 0.411 | 0.535 | TRUE   |
-| beta_5_5   |      0.400 |    0.385 | 0.021 | -0.015 | 0.344 | 0.426 | TRUE   |
-| beta_5_6   |      0.100 |    0.095 | 0.015 | -0.005 | 0.065 | 0.126 | TRUE   |
-| beta_6_5   |      0.150 |    0.154 | 0.016 |  0.004 | 0.122 | 0.185 | TRUE   |
-| beta_6_6   |      0.300 |    0.328 | 0.019 |  0.028 | 0.290 | 0.367 | TRUE   |
-| psi_5_5    |      0.400 |    0.391 | 0.008 | -0.009 | 0.375 | 0.407 | TRUE   |
-| psi_6_5    |      0.100 |    0.097 | 0.006 | -0.003 | 0.086 | 0.109 | TRUE   |
-| psi_6_6    |      0.400 |    0.402 | 0.008 |  0.002 | 0.386 | 0.417 | TRUE   |
+| mu0_1_1    |      2.000 |    1.978 | 0.026 | -0.022 | 1.927 | 2.030 | TRUE   |
+| mu0_2_1    |      1.000 |    1.005 | 0.026 |  0.005 | 0.954 | 1.056 | TRUE   |
+| mu0_3_1    |      0.500 |    0.502 | 0.009 |  0.002 | 0.485 | 0.519 | TRUE   |
+| mu0_4_1    |      0.300 |    0.309 | 0.009 |  0.009 | 0.292 | 0.326 | TRUE   |
+| sigma0_1_1 |      1.000 |    0.960 | 0.072 | -0.040 | 0.819 | 1.102 | TRUE   |
+| sigma0_2_1 |      0.400 |    0.343 | 0.058 | -0.057 | 0.229 | 0.457 | TRUE   |
+| sigma0_3_1 |      0.100 |    0.093 | 0.016 | -0.007 | 0.062 | 0.124 | TRUE   |
+| sigma0_4_1 |      0.050 |    0.054 | 0.014 |  0.004 | 0.026 | 0.082 | TRUE   |
+| sigma0_2_2 |      1.000 |    0.932 | 0.068 | -0.068 | 0.799 | 1.064 | TRUE   |
+| sigma0_3_2 |      0.050 |    0.038 | 0.014 | -0.012 | 0.010 | 0.066 | TRUE   |
+| sigma0_4_2 |      0.100 |    0.100 | 0.015 |  0.000 | 0.070 | 0.130 | TRUE   |
+| sigma0_3_3 |      0.100 |    0.096 | 0.007 | -0.004 | 0.083 | 0.109 | TRUE   |
+| sigma0_4_3 |      0.030 |    0.023 | 0.005 | -0.007 | 0.013 | 0.033 | TRUE   |
+| sigma0_4_4 |      0.100 |    0.097 | 0.006 | -0.003 | 0.084 | 0.109 | TRUE   |
+| sigma0_5_5 |      0.498 |    0.518 | 0.062 |  0.020 | 0.396 | 0.640 | TRUE   |
+| sigma0_6_5 |      0.166 |    0.214 | 0.052 |  0.048 | 0.113 | 0.315 | TRUE   |
+| sigma0_6_6 |      0.468 |    0.501 | 0.058 |  0.033 | 0.387 | 0.616 | TRUE   |
+| beta_5_5   |      0.400 |    0.395 | 0.033 | -0.005 | 0.329 | 0.461 | TRUE   |
+| beta_5_6   |      0.100 |    0.121 | 0.025 |  0.021 | 0.072 | 0.169 | TRUE   |
+| beta_6_5   |      0.150 |    0.179 | 0.026 |  0.029 | 0.128 | 0.229 | TRUE   |
+| beta_6_6   |      0.300 |    0.348 | 0.031 |  0.048 | 0.287 | 0.408 | TRUE   |
+| psi_5_5    |      0.400 |    0.392 | 0.013 | -0.008 | 0.367 | 0.418 | TRUE   |
+| psi_6_5    |      0.100 |    0.110 | 0.010 |  0.010 | 0.091 | 0.129 | TRUE   |
+| psi_6_6    |      0.400 |    0.402 | 0.013 |  0.002 | 0.377 | 0.426 | TRUE   |
 
 Population values and OpenMx state space estimates (one simulated data
 set) {.table}
@@ -1436,30 +1541,30 @@ set) {.table}
 
 | Parameter  | Population | Estimate |    SE |   Bias |  2.5% | 97.5% | Covers |
 |:-----------|-----------:|---------:|------:|-------:|------:|------:|:-------|
-| mu0_1_1    |      2.000 |    1.990 | 0.017 | -0.010 | 1.957 | 2.024 | TRUE   |
-| mu0_2_1    |      1.000 |    0.989 | 0.016 | -0.011 | 0.957 | 1.022 | TRUE   |
-| mu0_3_1    |      0.500 |    0.499 | 0.006 | -0.001 | 0.488 | 0.510 | TRUE   |
-| mu0_4_1    |      0.300 |    0.299 | 0.006 | -0.001 | 0.288 | 0.310 | TRUE   |
-| sigma0_1_1 |      1.000 |    1.013 | 0.043 |  0.013 | 0.928 | 1.098 | TRUE   |
-| sigma0_2_1 |      0.400 |    0.368 | 0.033 | -0.032 | 0.303 | 0.433 | TRUE   |
-| sigma0_3_1 |      0.100 |    0.088 | 0.010 | -0.012 | 0.069 | 0.108 | TRUE   |
-| sigma0_4_1 |      0.050 |    0.054 | 0.009 |  0.004 | 0.037 | 0.071 | TRUE   |
-| sigma0_2_2 |      1.000 |    0.963 | 0.039 | -0.037 | 0.886 | 1.041 | TRUE   |
-| sigma0_3_2 |      0.050 |    0.045 | 0.009 | -0.005 | 0.028 | 0.062 | TRUE   |
-| sigma0_4_2 |      0.100 |    0.095 | 0.009 | -0.005 | 0.077 | 0.114 | TRUE   |
-| sigma0_3_3 |      0.100 |    0.101 | 0.004 |  0.001 | 0.093 | 0.109 | TRUE   |
-| sigma0_4_3 |      0.030 |    0.030 | 0.003 |  0.000 | 0.024 | 0.036 | TRUE   |
-| sigma0_4_4 |      0.100 |    0.099 | 0.004 | -0.001 | 0.091 | 0.107 | TRUE   |
-| sigma0_5_5 |      0.498 |    0.501 | 0.036 |  0.003 | 0.430 | 0.571 | TRUE   |
-| sigma0_6_5 |      0.166 |    0.181 | 0.028 |  0.014 | 0.125 | 0.236 | TRUE   |
-| sigma0_6_6 |      0.468 |    0.473 | 0.032 |  0.005 | 0.410 | 0.536 | TRUE   |
-| beta_5_5   |      0.400 |    0.385 | 0.021 | -0.015 | 0.344 | 0.426 | TRUE   |
-| beta_5_6   |      0.100 |    0.095 | 0.015 | -0.005 | 0.065 | 0.126 | TRUE   |
-| beta_6_5   |      0.150 |    0.154 | 0.016 |  0.004 | 0.122 | 0.185 | TRUE   |
-| beta_6_6   |      0.300 |    0.328 | 0.019 |  0.028 | 0.290 | 0.367 | TRUE   |
-| psi_5_5    |      0.400 |    0.391 | 0.008 | -0.009 | 0.375 | 0.407 | TRUE   |
-| psi_6_5    |      0.100 |    0.097 | 0.006 | -0.003 | 0.086 | 0.109 | TRUE   |
-| psi_6_6    |      0.400 |    0.402 | 0.008 |  0.002 | 0.386 | 0.417 | TRUE   |
+| mu0_1_1    |      2.000 |    1.978 | 0.026 | -0.022 | 1.927 | 2.030 | TRUE   |
+| mu0_2_1    |      1.000 |    1.005 | 0.026 |  0.005 | 0.954 | 1.056 | TRUE   |
+| mu0_3_1    |      0.500 |    0.502 | 0.009 |  0.002 | 0.485 | 0.519 | TRUE   |
+| mu0_4_1    |      0.300 |    0.309 | 0.009 |  0.009 | 0.292 | 0.326 | TRUE   |
+| sigma0_1_1 |      1.000 |    0.960 | 0.074 | -0.040 | 0.816 | 1.105 | TRUE   |
+| sigma0_2_1 |      0.400 |    0.343 | 0.060 | -0.057 | 0.226 | 0.460 | TRUE   |
+| sigma0_3_1 |      0.100 |    0.093 | 0.016 | -0.007 | 0.061 | 0.125 | TRUE   |
+| sigma0_4_1 |      0.050 |    0.054 | 0.015 |  0.004 | 0.026 | 0.083 | TRUE   |
+| sigma0_2_2 |      1.000 |    0.932 | 0.070 | -0.068 | 0.795 | 1.068 | TRUE   |
+| sigma0_3_2 |      0.050 |    0.038 | 0.015 | -0.012 | 0.009 | 0.067 | TRUE   |
+| sigma0_4_2 |      0.100 |    0.100 | 0.016 |  0.000 | 0.069 | 0.130 | TRUE   |
+| sigma0_3_3 |      0.100 |    0.096 | 0.007 | -0.004 | 0.083 | 0.109 | TRUE   |
+| sigma0_4_3 |      0.030 |    0.023 | 0.005 | -0.007 | 0.013 | 0.033 | TRUE   |
+| sigma0_4_4 |      0.100 |    0.097 | 0.007 | -0.003 | 0.084 | 0.110 | TRUE   |
+| sigma0_5_5 |      0.498 |    0.518 | 0.064 |  0.020 | 0.392 | 0.643 | TRUE   |
+| sigma0_6_5 |      0.166 |    0.214 | 0.053 |  0.048 | 0.110 | 0.318 | TRUE   |
+| sigma0_6_6 |      0.468 |    0.501 | 0.060 |  0.033 | 0.384 | 0.619 | TRUE   |
+| beta_5_5   |      0.400 |    0.395 | 0.034 | -0.005 | 0.329 | 0.461 | TRUE   |
+| beta_5_6   |      0.100 |    0.121 | 0.025 |  0.021 | 0.071 | 0.170 | TRUE   |
+| beta_6_5   |      0.150 |    0.179 | 0.026 |  0.029 | 0.127 | 0.230 | TRUE   |
+| beta_6_6   |      0.300 |    0.348 | 0.032 |  0.048 | 0.285 | 0.410 | TRUE   |
+| psi_5_5    |      0.400 |    0.392 | 0.013 | -0.008 | 0.366 | 0.418 | TRUE   |
+| psi_6_5    |      0.100 |    0.110 | 0.010 |  0.010 | 0.090 | 0.129 | TRUE   |
+| psi_6_6    |      0.400 |    0.402 | 0.013 |  0.002 | 0.376 | 0.427 | TRUE   |
 
 Population values and lavaan estimates (one simulated data set) {.table}
 
@@ -1480,30 +1585,30 @@ Population values and lavaan estimates (one simulated data set) {.table}
 
 | Parameter  | Population | Estimate |    SE |   Bias |  2.5% | 97.5% | Covers |
 |:-----------|-----------:|---------:|------:|-------:|------:|------:|:-------|
-| mu0_1_1    |      2.000 |    1.990 | 0.017 | -0.010 | 1.957 | 2.024 | TRUE   |
-| mu0_2_1    |      1.000 |    0.989 | 0.016 | -0.011 | 0.957 | 1.022 | TRUE   |
-| mu0_3_1    |      0.500 |    0.499 | 0.006 | -0.001 | 0.488 | 0.510 | TRUE   |
-| mu0_4_1    |      0.300 |    0.299 | 0.006 | -0.001 | 0.288 | 0.310 | TRUE   |
-| sigma0_1_1 |      1.000 |    1.013 | 0.043 |  0.013 | 0.929 | 1.097 | TRUE   |
-| sigma0_2_1 |      0.400 |    0.368 | 0.033 | -0.032 | 0.303 | 0.432 | TRUE   |
-| sigma0_3_1 |      0.100 |    0.088 | 0.010 | -0.012 | 0.069 | 0.108 | TRUE   |
-| sigma0_4_1 |      0.050 |    0.054 | 0.009 |  0.004 | 0.037 | 0.071 | TRUE   |
-| sigma0_2_2 |      1.000 |    0.963 | 0.039 | -0.037 | 0.887 | 1.040 | TRUE   |
-| sigma0_3_2 |      0.050 |    0.045 | 0.009 | -0.005 | 0.028 | 0.062 | TRUE   |
-| sigma0_4_2 |      0.100 |    0.095 | 0.009 | -0.005 | 0.078 | 0.113 | TRUE   |
-| sigma0_3_3 |      0.100 |    0.101 | 0.004 |  0.001 | 0.093 | 0.109 | TRUE   |
-| sigma0_4_3 |      0.030 |    0.030 | 0.003 |  0.000 | 0.024 | 0.036 | TRUE   |
-| sigma0_4_4 |      0.100 |    0.099 | 0.004 | -0.001 | 0.092 | 0.107 | TRUE   |
-| sigma0_5_5 |      0.498 |    0.501 | 0.035 |  0.003 | 0.431 | 0.570 | TRUE   |
-| sigma0_6_5 |      0.166 |    0.181 | 0.028 |  0.014 | 0.126 | 0.235 | TRUE   |
-| sigma0_6_6 |      0.468 |    0.473 | 0.032 |  0.005 | 0.411 | 0.535 | TRUE   |
-| beta_5_5   |      0.400 |    0.385 | 0.021 | -0.015 | 0.344 | 0.427 | TRUE   |
-| beta_5_6   |      0.100 |    0.095 | 0.015 | -0.005 | 0.065 | 0.126 | TRUE   |
-| beta_6_5   |      0.150 |    0.154 | 0.016 |  0.004 | 0.122 | 0.186 | TRUE   |
-| beta_6_6   |      0.300 |    0.328 | 0.020 |  0.028 | 0.290 | 0.367 | TRUE   |
-| psi_5_5    |      0.400 |    0.391 | 0.008 | -0.009 | 0.375 | 0.407 | TRUE   |
-| psi_6_5    |      0.100 |    0.097 | 0.006 | -0.003 | 0.086 | 0.109 | TRUE   |
-| psi_6_6    |      0.400 |    0.402 | 0.008 |  0.002 | 0.386 | 0.417 | TRUE   |
+| mu0_1_1    |      2.000 |    1.978 | 0.026 | -0.022 | 1.927 | 2.030 | TRUE   |
+| mu0_2_1    |      1.000 |    1.005 | 0.026 |  0.005 | 0.954 | 1.056 | TRUE   |
+| mu0_3_1    |      0.500 |    0.502 | 0.009 |  0.002 | 0.485 | 0.519 | TRUE   |
+| mu0_4_1    |      0.300 |    0.309 | 0.009 |  0.009 | 0.292 | 0.326 | TRUE   |
+| sigma0_1_1 |      1.000 |    0.960 | 0.073 | -0.040 | 0.818 | 1.103 | TRUE   |
+| sigma0_2_1 |      0.400 |    0.343 | 0.059 | -0.057 | 0.227 | 0.458 | TRUE   |
+| sigma0_3_1 |      0.100 |    0.093 | 0.016 | -0.007 | 0.061 | 0.124 | TRUE   |
+| sigma0_4_1 |      0.050 |    0.054 | 0.014 |  0.004 | 0.026 | 0.082 | TRUE   |
+| sigma0_2_2 |      1.000 |    0.932 | 0.068 | -0.068 | 0.798 | 1.066 | TRUE   |
+| sigma0_3_2 |      0.050 |    0.038 | 0.014 | -0.012 | 0.010 | 0.066 | TRUE   |
+| sigma0_4_2 |      0.100 |    0.100 | 0.015 |  0.000 | 0.070 | 0.130 | TRUE   |
+| sigma0_3_3 |      0.100 |    0.096 | 0.007 | -0.004 | 0.083 | 0.109 | TRUE   |
+| sigma0_4_3 |      0.030 |    0.023 | 0.005 | -0.007 | 0.013 | 0.033 | TRUE   |
+| sigma0_4_4 |      0.100 |    0.097 | 0.006 | -0.003 | 0.084 | 0.109 | TRUE   |
+| sigma0_5_5 |      0.498 |    0.518 | 0.063 |  0.020 | 0.395 | 0.641 | TRUE   |
+| sigma0_6_5 |      0.166 |    0.214 | 0.052 |  0.048 | 0.112 | 0.316 | TRUE   |
+| sigma0_6_6 |      0.468 |    0.501 | 0.059 |  0.033 | 0.386 | 0.616 | TRUE   |
+| beta_5_5   |      0.400 |    0.395 | 0.034 | -0.005 | 0.329 | 0.461 | TRUE   |
+| beta_5_6   |      0.100 |    0.121 | 0.025 |  0.021 | 0.072 | 0.169 | TRUE   |
+| beta_6_5   |      0.150 |    0.179 | 0.026 |  0.029 | 0.128 | 0.229 | TRUE   |
+| beta_6_6   |      0.300 |    0.348 | 0.031 |  0.048 | 0.287 | 0.408 | TRUE   |
+| psi_5_5    |      0.400 |    0.392 | 0.013 | -0.008 | 0.366 | 0.418 | TRUE   |
+| psi_6_5    |      0.100 |    0.110 | 0.010 |  0.010 | 0.091 | 0.129 | TRUE   |
+| psi_6_6    |      0.400 |    0.402 | 0.013 |  0.002 | 0.377 | 0.427 | TRUE   |
 
 Population values and OpenMx SEM estimates (one simulated data set)
 {.table}
@@ -1511,7 +1616,45 @@ Population values and OpenMx SEM estimates (one simulated data set)
 ### All Methods
 
 The estimates of every method side by side. The methods maximize the
-same likelihood, so their estimates should agree closely.
+same likelihood, so their estimates should agree closely. From the
+starting values above, the `dynr` optimizer stops slightly before the
+optimum: its estimates of the initial covariance matrix
+\boldsymbol{\Sigma}\_{0} differ from those of the other methods in the
+third decimal, and its -2 log-likelihood is about 0.002 higher. Started
+from the `OpenMx` estimates, `dynr` stays at the optimum and agrees with
+the other methods. The table uses this refit, so its `dynr` column is
+not an independent fit.
+
+\
+`dynr_model``$``xstart`` ``<-`` ``mx_ssm_est``[``dynr_model``$``param.names``]`\
+`dynr_refit`` ``<-`` ``dynr``::`[`dynr.cook`](https://rdrr.io/pkg/dynr/man/dynr.cook.html)`(`\
+`  ``dynr_model``,`\
+`  debug_flag ``=`` ``TRUE``,`\
+`  verbose ``=`` ``FALSE`\
+`)`\
+`#> [1] "Get ready!!!!"`\
+`#> using C compiler: 'gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0'`\
+`#> Optimization function called.`\
+`#> Starting Hessian calculation ...`\
+`#> Finished Hessian calculation.`\
+`#> Original exit flag:  3 `\
+`#> Modified exit flag:  3 `\
+`#> Optimization terminated successfully: ftol_rel or ftol_abs was reached. `\
+`#> Original fitted parameters:  0.3950842 0.1206255 0.178648 0.3476021 -0.935912 `\
+`#> 0.2794886 -0.9913582 1.978485 1.004733 0.5022291 0.3089171 -0.04034904 `\
+`#> 0.3568678 0.09670227 0.05636503 -0.2114015 0.006005733 0.09935516 -2.439489 `\
+`#> 0.1970974 -2.495629 -0.6581856 0.4137945 -0.8847872 `\
+`#> `\
+`#> Transformed fitted parameters:  0.3950842 0.1206255 0.178648 0.3476021 0.392228 `\
+`#> 0.1096233 0.4017108 1.978485 1.004733 0.5022291 0.3089171 0.9604541 0.3427551 `\
+`#> 0.0928781 0.05413602 0.9317672 0.03800653 0.09974234 0.0962161 0.02290603 `\
+`#> 0.09687408 0.5177899 0.2142586 0.5014611 `\
+`#> `\
+`#> Doing end processing`\
+`#> Successful trial`\
+`#> Total Time: 1.598762 `\
+`#> Backend Time: 1.584905`\
+`dynr_est`` ``<-`` `[`coef`](https://rdrr.io/r/stats/coef.html)`(``dynr_refit``)`
 
 \
 `knitr``::`[`kable`](https://rdrr.io/pkg/knitr/man/kable.html)`(`\
@@ -1530,30 +1673,30 @@ same likelihood, so their estimates should agree closely.
 
 | Parameter  | Population |  dynr | OpenMx (SSM) | lavaan | OpenMx (SEM) |
 |:-----------|-----------:|------:|-------------:|-------:|-------------:|
-| mu0_1_1    |      2.000 | 1.990 |        1.990 |  1.990 |        1.990 |
-| mu0_2_1    |      1.000 | 0.989 |        0.989 |  0.989 |        0.989 |
-| mu0_3_1    |      0.500 | 0.499 |        0.499 |  0.499 |        0.499 |
-| mu0_4_1    |      0.300 | 0.299 |        0.299 |  0.299 |        0.299 |
-| sigma0_1_1 |      1.000 | 1.014 |        1.013 |  1.013 |        1.013 |
-| sigma0_2_1 |      0.400 | 0.369 |        0.368 |  0.368 |        0.368 |
-| sigma0_3_1 |      0.100 | 0.088 |        0.088 |  0.088 |        0.088 |
-| sigma0_4_1 |      0.050 | 0.053 |        0.054 |  0.054 |        0.054 |
-| sigma0_2_2 |      1.000 | 0.965 |        0.963 |  0.963 |        0.963 |
-| sigma0_3_2 |      0.050 | 0.044 |        0.045 |  0.045 |        0.045 |
-| sigma0_4_2 |      0.100 | 0.095 |        0.095 |  0.095 |        0.095 |
-| sigma0_3_3 |      0.100 | 0.101 |        0.101 |  0.101 |        0.101 |
-| sigma0_4_3 |      0.030 | 0.030 |        0.030 |  0.030 |        0.030 |
-| sigma0_4_4 |      0.100 | 0.099 |        0.099 |  0.099 |        0.099 |
-| sigma0_5_5 |      0.498 | 0.499 |        0.501 |  0.501 |        0.501 |
-| sigma0_6_5 |      0.166 | 0.179 |        0.181 |  0.181 |        0.181 |
-| sigma0_6_6 |      0.468 | 0.471 |        0.473 |  0.473 |        0.473 |
-| beta_5_5   |      0.400 | 0.384 |        0.385 |  0.385 |        0.385 |
-| beta_5_6   |      0.100 | 0.095 |        0.095 |  0.095 |        0.095 |
-| beta_6_5   |      0.150 | 0.153 |        0.154 |  0.154 |        0.154 |
-| beta_6_6   |      0.300 | 0.328 |        0.328 |  0.328 |        0.328 |
-| psi_5_5    |      0.400 | 0.390 |        0.391 |  0.391 |        0.391 |
-| psi_6_5    |      0.100 | 0.097 |        0.097 |  0.097 |        0.097 |
-| psi_6_6    |      0.400 | 0.401 |        0.402 |  0.402 |        0.402 |
+| mu0_1_1    |      2.000 | 1.978 |        1.978 |  1.978 |        1.978 |
+| mu0_2_1    |      1.000 | 1.005 |        1.005 |  1.005 |        1.005 |
+| mu0_3_1    |      0.500 | 0.502 |        0.502 |  0.502 |        0.502 |
+| mu0_4_1    |      0.300 | 0.309 |        0.309 |  0.309 |        0.309 |
+| sigma0_1_1 |      1.000 | 0.960 |        0.960 |  0.960 |        0.960 |
+| sigma0_2_1 |      0.400 | 0.343 |        0.343 |  0.343 |        0.343 |
+| sigma0_3_1 |      0.100 | 0.093 |        0.093 |  0.093 |        0.093 |
+| sigma0_4_1 |      0.050 | 0.054 |        0.054 |  0.054 |        0.054 |
+| sigma0_2_2 |      1.000 | 0.932 |        0.932 |  0.932 |        0.932 |
+| sigma0_3_2 |      0.050 | 0.038 |        0.038 |  0.038 |        0.038 |
+| sigma0_4_2 |      0.100 | 0.100 |        0.100 |  0.100 |        0.100 |
+| sigma0_3_3 |      0.100 | 0.096 |        0.096 |  0.096 |        0.096 |
+| sigma0_4_3 |      0.030 | 0.023 |        0.023 |  0.023 |        0.023 |
+| sigma0_4_4 |      0.100 | 0.097 |        0.097 |  0.097 |        0.097 |
+| sigma0_5_5 |      0.498 | 0.518 |        0.518 |  0.518 |        0.518 |
+| sigma0_6_5 |      0.166 | 0.214 |        0.214 |  0.214 |        0.214 |
+| sigma0_6_6 |      0.468 | 0.501 |        0.501 |  0.501 |        0.501 |
+| beta_5_5   |      0.400 | 0.395 |        0.395 |  0.395 |        0.395 |
+| beta_5_6   |      0.100 | 0.121 |        0.121 |  0.121 |        0.121 |
+| beta_6_5   |      0.150 | 0.179 |        0.179 |  0.179 |        0.179 |
+| beta_6_6   |      0.300 | 0.348 |        0.348 |  0.348 |        0.348 |
+| psi_5_5    |      0.400 | 0.392 |        0.392 |  0.392 |        0.392 |
+| psi_6_5    |      0.100 | 0.110 |        0.110 |  0.110 |        0.110 |
+| psi_6_6    |      0.400 | 0.402 |        0.402 |  0.402 |        0.402 |
 
 Population values and the estimates of every method {.table}
 
@@ -1585,6 +1728,11 @@ modeling. *Psychometrika*, *81*(2), 535–549.
 Ou, L., Hunter, M. D., & Chow, S.-M. (2019). What’s for dynr: A package
 for linear and nonlinear dynamic modeling in R. *The R Journal*,
 *11*(1), 91. <https://doi.org/10.32614/rj-2019-012>
+
+Pesigan, I. J. A., Russell, M. A., & Chow, S.-M. (2025). Inferences and
+effect sizes for direct, indirect, and total effects in continuous-time
+mediation models. *Psychological Methods*.
+<https://doi.org/10.1037/met0000779>
 
 R Core Team. (2026). *R: A language and environment for statistical
 computing*. R Foundation for Statistical Computing.
