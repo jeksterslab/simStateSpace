@@ -46,7 +46,7 @@ Reset the time index after burnin.}
 Plot Method for an Object of Class \code{simstatespace}
 }
 \examples{
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 set.seed(42)
 ## number of individuals
 n <- 5
@@ -82,7 +82,7 @@ x <- lapply(
 gamma <- diag(x = 0.10, nrow = p, ncol = j)
 kappa <- diag(x = 0.10, nrow = k, ncol = j)
 
-# Type 0
+# Type 0 --------------------------------------------------------------------
 ssm <- SimSSMFixed(
   n = n,
   time = time,
@@ -100,7 +100,7 @@ ssm <- SimSSMFixed(
 plot(ssm)
 plot(ssm, id = 1:3, time = 0:9)
 
-# Type 1
+# Type 1 --------------------------------------------------------------------
 ssm <- SimSSMFixed(
   n = n,
   time = time,
@@ -120,7 +120,7 @@ ssm <- SimSSMFixed(
 plot(ssm)
 plot(ssm, id = 1:3, time = 0:9)
 
-# Type 2
+# Type 2 --------------------------------------------------------------------
 ssm <- SimSSMFixed(
   n = n,
   time = time,
@@ -141,6 +141,14 @@ ssm <- SimSSMFixed(
 plot(ssm)
 plot(ssm, id = 1:3, time = 0:9)
 
+}
+\references{
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling
+and state-space modeling techniques.
+\emph{Structural Equation Modeling: A Multidisciplinary Journal},
+17(2), 303-332.
+\doi{10.1080/10705511003661553}
 }
 \author{
 Ivan Jacob Agaloos Pesigan

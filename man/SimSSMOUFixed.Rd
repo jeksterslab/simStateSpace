@@ -131,7 +131,7 @@ across individuals and over time.
 
 The measurement model is given by
 \deqn{
-    \mathbf{y}_{i, t}
+    \boldsymbol{y}_{i, t}
     =
     \boldsymbol{\nu}
     +
@@ -146,12 +146,12 @@ The measurement model is given by
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
+    \boldsymbol{0},
     \boldsymbol{\Theta}
     \right)
   }
 where
-\eqn{\mathbf{y}_{i, t}},
+\eqn{\boldsymbol{y}_{i, t}},
 \eqn{\boldsymbol{\eta}_{i, t}},
 and
 \eqn{\boldsymbol{\varepsilon}_{i, t}}
@@ -162,7 +162,7 @@ and
 and
 \eqn{\boldsymbol{\Theta}}
 are model parameters.
-\eqn{\mathbf{y}_{i, t}}
+\eqn{\boldsymbol{y}_{i, t}}
 represents a vector of observed random variables,
 \eqn{\boldsymbol{\eta}_{i, t}}
 a vector of latent random variables,
@@ -185,20 +185,20 @@ is given by
     \boldsymbol{\varepsilon}_{i, t}
     =
     \boldsymbol{\Theta}^{\frac{1}{2}}
-    \mathbf{z}_{i, t},
+    \boldsymbol{z}_{i, t},
     \quad
     \mathrm{with}
     \quad
-    \mathbf{z}_{i, t}
+    \boldsymbol{z}_{i, t}
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
-    \mathbf{I}
+    \boldsymbol{0},
+    \boldsymbol{I}
     \right)
   }
 where
-\eqn{\mathbf{z}_{i, t}} is a vector of
+\eqn{\boldsymbol{z}_{i, t}} is a vector of
 independent standard normal random variables and
 \eqn{
     \left( \boldsymbol{\Theta}^{\frac{1}{2}} \right)
@@ -221,7 +221,7 @@ The dynamic structure is given by
     +
     \boldsymbol{\Sigma}^{\frac{1}{2}}
     \mathrm{d}
-    \mathbf{W}_{i, t}
+    \boldsymbol{W}_{i, t}
   }
 where
 \eqn{\boldsymbol{\mu}}
@@ -241,7 +241,7 @@ which represents random fluctuations.
 
 The measurement model is given by
 \deqn{
-    \mathbf{y}_{i, t}
+    \boldsymbol{y}_{i, t}
     =
     \boldsymbol{\nu}
     +
@@ -256,7 +256,7 @@ The measurement model is given by
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
+    \boldsymbol{0},
     \boldsymbol{\Theta}
     \right) .
   }
@@ -274,14 +274,14 @@ The dynamic structure is given by
     \mathrm{d}t
     +
     \boldsymbol{\Gamma}
-    \mathbf{x}_{i, t}
+    \boldsymbol{x}_{i, t}
     +
     \boldsymbol{\Sigma}^{\frac{1}{2}}
     \mathrm{d}
-    \mathbf{W}_{i, t}
+    \boldsymbol{W}_{i, t}
   }
 where
-\eqn{\mathbf{x}_{i, t}} represents a vector of covariates
+\eqn{\boldsymbol{x}_{i, t}} represents a vector of covariates
 at time \eqn{t} and individual \eqn{i},
 and \eqn{\boldsymbol{\Gamma}} the coefficient matrix
 linking the covariates to the latent variables.
@@ -291,7 +291,7 @@ linking the covariates to the latent variables.
 
 The measurement model is given by
 \deqn{
-    \mathbf{y}_{i, t}
+    \boldsymbol{y}_{i, t}
     =
     \boldsymbol{\nu}
     +
@@ -299,7 +299,7 @@ The measurement model is given by
     \boldsymbol{\eta}_{i, t}
     +
     \boldsymbol{\kappa}
-    \mathbf{x}_{i, t}
+    \boldsymbol{x}_{i, t}
     +
     \boldsymbol{\varepsilon}_{i, t},
     \quad
@@ -309,7 +309,7 @@ The measurement model is given by
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
+    \boldsymbol{0},
     \boldsymbol{\Theta}
     \right)
   }
@@ -330,11 +330,11 @@ The dynamic structure is given by
     \mathrm{d}t
     +
     \boldsymbol{\Gamma}
-    \mathbf{x}_{i, t}
+    \boldsymbol{x}_{i, t}
     +
     \boldsymbol{\Sigma}^{\frac{1}{2}}
     \mathrm{d}
-    \mathbf{W}_{i, t} .
+    \boldsymbol{W}_{i, t} .
   }
 }
 
@@ -357,7 +357,7 @@ in the form of
     +
     \boldsymbol{\Sigma}^{\frac{1}{2}}
     \mathrm{d}
-    \mathbf{W}_{i, t}
+    \boldsymbol{W}_{i, t}
   }
 where
 \eqn{\boldsymbol{\mu} = - \boldsymbol{\Phi}^{-1} \boldsymbol{\iota}}
@@ -366,7 +366,7 @@ and, equivalently
 }
 }
 \examples{
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 set.seed(42)
 ## number of individuals
 n <- 5
@@ -419,7 +419,7 @@ x <- lapply(
 gamma <- diag(x = 0.10, nrow = p, ncol = j)
 kappa <- diag(x = 0.10, nrow = k, ncol = j)
 
-# Type 0
+# Type 0 --------------------------------------------------------------------
 ssm <- SimSSMOUFixed(
   n = n,
   time = time,
@@ -437,7 +437,7 @@ ssm <- SimSSMOUFixed(
 
 plot(ssm)
 
-# Type 1
+# Type 1 --------------------------------------------------------------------
 ssm <- SimSSMOUFixed(
   n = n,
   time = time,
@@ -457,7 +457,7 @@ ssm <- SimSSMOUFixed(
 
 plot(ssm)
 
-# Type 2
+# Type 2 --------------------------------------------------------------------
 ssm <- SimSSMOUFixed(
   n = n,
   time = time,
@@ -502,68 +502,24 @@ Cambridge University Press.
 Oravecz, Z., Tuerlinckx, F., & Vandekerckhove, J. (2011).
 A hierarchical latent stochastic differential equation model
 for affective dynamics.
-Psychological Methods,
-16 (4), 468-490.
+\emph{Psychological Methods},
+16(4), 468-490.
 \doi{10.1037/a0024375}
 
 Uhlenbeck, G. E., & Ornstein, L. S. (1930).
-On the theory of the brownian motion.
-Physical Review,
-36 (5), 823-841.
+On the theory of the Brownian motion.
+\emph{Physical Review},
+36(5), 823-841.
 \doi{10.1103/physrev.36.823}
 }
 \seealso{
-Other Simulation of State Space Models Data Functions:
-\code{\link[=CompanionMat]{CompanionMat()}},
-\code{\link[=ExpMat]{ExpMat()}},
-\code{\link[=LinSDECovDeltaT]{LinSDECovDeltaT()}},
-\code{\link[=LinSDECovEta]{LinSDECovEta()}},
-\code{\link[=LinSDECovY]{LinSDECovY()}},
-\code{\link[=LinSDEInterceptEta]{LinSDEInterceptEta()}},
-\code{\link[=LinSDEInterceptY]{LinSDEInterceptY()}},
-\code{\link[=LinSDEMeanEta]{LinSDEMeanEta()}},
-\code{\link[=LinSDEMeanY]{LinSDEMeanY()}},
-\code{\link[=LogMat]{LogMat()}},
-\code{\link[=ProjectToHurwitz]{ProjectToHurwitz()}},
-\code{\link[=ProjectToStability]{ProjectToStability()}},
-\code{\link[=SSMCovEta]{SSMCovEta()}},
-\code{\link[=SSMCovY]{SSMCovY()}},
-\code{\link[=SSMInterceptEta]{SSMInterceptEta()}},
-\code{\link[=SSMInterceptY]{SSMInterceptY()}},
-\code{\link[=SSMMeanEta]{SSMMeanEta()}},
-\code{\link[=SSMMeanY]{SSMMeanY()}},
-\code{\link[=SimAlphaN]{SimAlphaN()}},
-\code{\link[=SimBetaN]{SimBetaN()}},
-\code{\link[=SimBetaN2]{SimBetaN2()}},
-\code{\link[=SimBetaNCovariate]{SimBetaNCovariate()}},
-\code{\link[=SimCovDiagN]{SimCovDiagN()}},
-\code{\link[=SimCovN]{SimCovN()}},
-\code{\link[=SimIotaN]{SimIotaN()}},
-\code{\link[=SimMVN]{SimMVN()}},
-\code{\link[=SimMuN]{SimMuN()}},
-\code{\link[=SimNuN]{SimNuN()}},
-\code{\link[=SimPhiN]{SimPhiN()}},
-\code{\link[=SimPhiN2]{SimPhiN2()}},
-\code{\link[=SimPhiNCovariate]{SimPhiNCovariate()}},
-\code{\link[=SimSSMFixed]{SimSSMFixed()}},
-\code{\link[=SimSSMIVary]{SimSSMIVary()}},
-\code{\link[=SimSSMLinGrowth]{SimSSMLinGrowth()}},
-\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}},
-\code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}},
-\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}},
-\code{\link[=SimSSMOUIVary]{SimSSMOUIVary()}},
-\code{\link[=SimSSMVARFixed]{SimSSMVARFixed()}},
-\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}},
-\code{\link[=SpectralRadius]{SpectralRadius()}},
-\code{\link[=TestPhi]{TestPhi()}},
-\code{\link[=TestPhiHurwitz]{TestPhiHurwitz()}},
-\code{\link[=TestStability]{TestStability()}},
-\code{\link[=TestStationarity]{TestStationarity()}}
+Other Ornstein-Uhlenbeck Model Functions:
+\code{\link[=SimSSMOUIVary]{SimSSMOUIVary()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Simulation of State Space Models Data Functions}
+\concept{Ornstein-Uhlenbeck Model Functions}
 \keyword{ou}
 \keyword{sim}
 \keyword{simStateSpace}

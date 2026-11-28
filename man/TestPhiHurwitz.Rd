@@ -11,19 +11,28 @@ TestPhiHurwitz(phi, eps = 0)
 The drift matrix (\eqn{\boldsymbol{\Phi}}).}
 
 \item{eps}{Nonnegative numeric tolerance (default \code{0.0}).
-The test checks \eqn{\Re(\lambda_i) < -\text{eps}} for all eigenvalues.}
+The test checks that all eigenvalues have real parts below \code{-eps}.}
+}
+\value{
+Returns a logical scalar.
 }
 \description{
-Returns \code{TRUE} iff the drift matrix \eqn{\boldsymbol{\Phi}}
-is Hurwitz-stable,
-i.e., all eigenvalues have real parts strictly less than \code{-eps}.
-Setting \code{eps = 0} enforces the usual strict condition
-\eqn{\max \Re\{\lambda_i(\boldsymbol{\Phi})\} < 0}.
-A small positive \code{eps} (e.g., \code{1e-12}) can be used
-to guard against floating-point round-off.
+Tests whether a drift matrix is Hurwitz stable.
+}
+\details{
+The function returns \code{TRUE} when
+\deqn{
+    \max_{j} \mathrm{Re} \left( \lambda_{j} \right) < - \epsilon
+  }
+where \eqn{\lambda_{j}} are the eigenvalues
+of the drift matrix \eqn{\boldsymbol{\Phi}}
+and \eqn{\epsilon} is \code{eps}.
+Setting \code{eps = 0} gives the usual strict condition.
+A small positive \code{eps} (for example, \code{1e-12})
+guards against floating-point round-off.
 }
 \examples{
-# Unstable example (spectral abscissa >= 0):
+# Unstable example (spectral abscissa >= 0) --------------------------------
 phi <- matrix(
   data = c(
     0.10, -0.40,
@@ -33,7 +42,7 @@ phi <- matrix(
 )
 TestPhiHurwitz(phi = phi) # FALSE
 
-# Stable example (all real parts < 0):
+# Stable example (all real parts < 0) --------------------------------------
 phi <- matrix(
   data = c(
     -0.50, -0.20,
@@ -45,50 +54,28 @@ TestPhiHurwitz(phi = phi) # TRUE
 TestPhiHurwitz(phi = phi, eps = 1e-12) # also TRUE with tolerance
 
 }
+\references{
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling
+and state-space modeling techniques.
+\emph{Structural Equation Modeling: A Multidisciplinary Journal},
+17(2), 303-332.
+\doi{10.1080/10705511003661553}
+
+Chow, S.-M., Losardo, D., Park, J., & Molenaar, P. C. M. (2023).
+Continuous-time dynamic models:
+Connections to structural equation models and other discrete-time models.
+In R. H. Hoyle (Ed.),
+Handbook of structural equation modeling (2nd ed.).
+The Guilford Press.
+
+Harvey, A. C. (1990).
+Forecasting, structural time series models and the Kalman filter.
+Cambridge University Press.
+\doi{10.1017/cbo9781107049994}
+}
 \seealso{
-Other Simulation of State Space Models Data Functions:
-\code{\link[=CompanionMat]{CompanionMat()}},
-\code{\link[=ExpMat]{ExpMat()}},
-\code{\link[=LinSDECovDeltaT]{LinSDECovDeltaT()}},
-\code{\link[=LinSDECovEta]{LinSDECovEta()}},
-\code{\link[=LinSDECovY]{LinSDECovY()}},
-\code{\link[=LinSDEInterceptEta]{LinSDEInterceptEta()}},
-\code{\link[=LinSDEInterceptY]{LinSDEInterceptY()}},
-\code{\link[=LinSDEMeanEta]{LinSDEMeanEta()}},
-\code{\link[=LinSDEMeanY]{LinSDEMeanY()}},
-\code{\link[=LogMat]{LogMat()}},
-\code{\link[=ProjectToHurwitz]{ProjectToHurwitz()}},
-\code{\link[=ProjectToStability]{ProjectToStability()}},
-\code{\link[=SSMCovEta]{SSMCovEta()}},
-\code{\link[=SSMCovY]{SSMCovY()}},
-\code{\link[=SSMInterceptEta]{SSMInterceptEta()}},
-\code{\link[=SSMInterceptY]{SSMInterceptY()}},
-\code{\link[=SSMMeanEta]{SSMMeanEta()}},
-\code{\link[=SSMMeanY]{SSMMeanY()}},
-\code{\link[=SimAlphaN]{SimAlphaN()}},
-\code{\link[=SimBetaN]{SimBetaN()}},
-\code{\link[=SimBetaN2]{SimBetaN2()}},
-\code{\link[=SimBetaNCovariate]{SimBetaNCovariate()}},
-\code{\link[=SimCovDiagN]{SimCovDiagN()}},
-\code{\link[=SimCovN]{SimCovN()}},
-\code{\link[=SimIotaN]{SimIotaN()}},
-\code{\link[=SimMVN]{SimMVN()}},
-\code{\link[=SimMuN]{SimMuN()}},
-\code{\link[=SimNuN]{SimNuN()}},
-\code{\link[=SimPhiN]{SimPhiN()}},
-\code{\link[=SimPhiN2]{SimPhiN2()}},
-\code{\link[=SimPhiNCovariate]{SimPhiNCovariate()}},
-\code{\link[=SimSSMFixed]{SimSSMFixed()}},
-\code{\link[=SimSSMIVary]{SimSSMIVary()}},
-\code{\link[=SimSSMLinGrowth]{SimSSMLinGrowth()}},
-\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}},
-\code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}},
-\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}},
-\code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}},
-\code{\link[=SimSSMOUIVary]{SimSSMOUIVary()}},
-\code{\link[=SimSSMVARFixed]{SimSSMVARFixed()}},
-\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}},
-\code{\link[=SpectralRadius]{SpectralRadius()}},
+Other Test Functions:
 \code{\link[=TestPhi]{TestPhi()}},
 \code{\link[=TestStability]{TestStability()}},
 \code{\link[=TestStationarity]{TestStationarity()}}
@@ -96,7 +83,7 @@ Other Simulation of State Space Models Data Functions:
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Simulation of State Space Models Data Functions}
+\concept{Test Functions}
 \keyword{linsde}
 \keyword{simStateSpace}
 \keyword{test}

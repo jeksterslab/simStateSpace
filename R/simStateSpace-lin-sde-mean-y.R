@@ -2,13 +2,18 @@
 #' Observed Variables in the
 #' Linear Stochastic Differential Equation Model
 #'
+#' Computes the steady-state mean vector for the observed
+#' variables in the linear stochastic differential equation
+#' model.
+#'
+#' @details
 #' The steady-state mean vector
 #' for the observed variables
 #' in the linear stochastic differential equation model
-#' \eqn{\mathrm{Mean} \left( \mathbf{y} \right)}
+#' \eqn{\mathrm{Mean} \left( \boldsymbol{y} \right)}
 #' is given by
 #' \deqn{
-#'   \mathrm{Mean} \left( \mathbf{y} \right)
+#'   \mathrm{Mean} \left( \boldsymbol{y} \right)
 #'   =
 #'   \boldsymbol{\nu}
 #'   +
@@ -27,6 +32,10 @@
 #' for the latent variables.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMLinSDEFixed references
+#'
+#' @return Returns a numeric vector.
 #'
 #' @param mean_eta Numeric vector.
 #'   Steady-state mean vector
@@ -56,35 +65,37 @@
 #'   mean_eta = mean_eta
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Linear Stochastic Differential Equation Model Functions
 #' @keywords simStateSpace linsde
 #' @export
 LinSDEMeanY <- function(nu,
                         lambda,
                         mean_eta) {
-  if (is.matrix(nu)) {
-    dim(nu) <- NULL
+  if (is.matrix(x = nu)) {
+    dim(x = nu) <- NULL
   }
-  if (is.matrix(mean_eta)) {
-    dim(mean_eta) <- NULL
+  if (is.matrix(x = mean_eta)) {
+    dim(x = mean_eta) <- NULL
   }
   stopifnot(
-    "`nu` must be a vector." = is.null(dim(nu)),
-    "`nu` must be numeric." = is.numeric(nu),
-    "`nu` must contain only finite values." = all(is.finite(nu)),
-    "`lambda` must be a matrix." = is.matrix(lambda),
-    "`lambda` must be numeric." = is.numeric(lambda),
-    "`lambda` must contain only finite values." = all(is.finite(lambda)),
-    "`mean_eta` must be a vector." = is.null(dim(mean_eta)),
-    "`mean_eta` must be numeric." = is.numeric(mean_eta),
-    "`mean_eta` must contain only finite values." = all(is.finite(mean_eta)),
+    "`nu` must be a vector." = is.null(x = dim(x = nu)),
+    "`nu` must be numeric." = is.numeric(x = nu),
+    "`nu` must contain only finite values." = all(is.finite(x = nu)),
+    "`lambda` must be a matrix." = is.matrix(x = lambda),
+    "`lambda` must be numeric." = is.numeric(x = lambda),
+    "`lambda` must contain only finite values." = all(is.finite(x = lambda)),
+    "`mean_eta` must be a vector." = is.null(x = dim(x = mean_eta)),
+    "`mean_eta` must be numeric." = is.numeric(x = mean_eta),
+    "`mean_eta` must contain only finite values." = all(
+      is.finite(x = mean_eta)
+    ),
     "`nrow(lambda)` and `length(nu)` must match." = identical(
-      x = nrow(lambda),
-      y = length(nu)
+      x = nrow(x = lambda),
+      y = length(x = nu)
     ),
     "`ncol(lambda)` and `length(mean_eta)` must match." = identical(
-      x = ncol(lambda),
-      y = length(mean_eta)
+      x = ncol(x = lambda),
+      y = length(x = mean_eta)
     )
   )
   .LinSDEMeanY(

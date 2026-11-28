@@ -235,10 +235,10 @@ The dynamic structure is given by
     \right)
     +
     \boldsymbol{\Gamma}
-    \mathbf{x}_{i, t}
+    \boldsymbol{x}_{i, t}
   }
 where
-\eqn{\mathbf{x}_{i, t}} represents a vector of covariates
+\eqn{\boldsymbol{x}_{i, t}} represents a vector of covariates
 at time \eqn{t} and individual \eqn{i},
 and \eqn{\boldsymbol{\Gamma}} the coefficient matrix
 linking the covariates to the latent variables.
@@ -263,7 +263,7 @@ The measurement model is given by
     \right)
     +
     \boldsymbol{\kappa}
-    \mathbf{x}_{i, t}
+    \boldsymbol{x}_{i, t}
     +
     \boldsymbol{\varepsilon}_{i, t},
     \quad
@@ -304,12 +304,12 @@ The dynamic structure is given by
     \right)
     +
     \boldsymbol{\Gamma}
-    \mathbf{x}_{i, t} .
+    \boldsymbol{x}_{i, t} .
   }
 }
 }
 \examples{
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 set.seed(42)
 ## number of individuals
 n <- 5
@@ -346,7 +346,7 @@ x <- lapply(
 gamma <- diag(x = 0.10, nrow = p, ncol = j)
 kappa <- diag(x = 0.10, nrow = k, ncol = j)
 
-# Type 0
+# Type 0 --------------------------------------------------------------------
 ssm <- SimSSMLinGrowth(
   n = n,
   time = time,
@@ -358,7 +358,7 @@ ssm <- SimSSMLinGrowth(
 
 plot(ssm)
 
-# Type 1
+# Type 1 --------------------------------------------------------------------
 ssm <- SimSSMLinGrowth(
   n = n,
   time = time,
@@ -372,7 +372,7 @@ ssm <- SimSSMLinGrowth(
 
 plot(ssm)
 
-# Type 2
+# Type 2 --------------------------------------------------------------------
 ssm <- SimSSMLinGrowth(
   n = n,
   time = time,
@@ -397,57 +397,13 @@ and state-space modeling techniques.
 \doi{10.1080/10705511003661553}
 }
 \seealso{
-Other Simulation of State Space Models Data Functions:
-\code{\link[=CompanionMat]{CompanionMat()}},
-\code{\link[=ExpMat]{ExpMat()}},
-\code{\link[=LinSDECovDeltaT]{LinSDECovDeltaT()}},
-\code{\link[=LinSDECovEta]{LinSDECovEta()}},
-\code{\link[=LinSDECovY]{LinSDECovY()}},
-\code{\link[=LinSDEInterceptEta]{LinSDEInterceptEta()}},
-\code{\link[=LinSDEInterceptY]{LinSDEInterceptY()}},
-\code{\link[=LinSDEMeanEta]{LinSDEMeanEta()}},
-\code{\link[=LinSDEMeanY]{LinSDEMeanY()}},
-\code{\link[=LogMat]{LogMat()}},
-\code{\link[=ProjectToHurwitz]{ProjectToHurwitz()}},
-\code{\link[=ProjectToStability]{ProjectToStability()}},
-\code{\link[=SSMCovEta]{SSMCovEta()}},
-\code{\link[=SSMCovY]{SSMCovY()}},
-\code{\link[=SSMInterceptEta]{SSMInterceptEta()}},
-\code{\link[=SSMInterceptY]{SSMInterceptY()}},
-\code{\link[=SSMMeanEta]{SSMMeanEta()}},
-\code{\link[=SSMMeanY]{SSMMeanY()}},
-\code{\link[=SimAlphaN]{SimAlphaN()}},
-\code{\link[=SimBetaN]{SimBetaN()}},
-\code{\link[=SimBetaN2]{SimBetaN2()}},
-\code{\link[=SimBetaNCovariate]{SimBetaNCovariate()}},
-\code{\link[=SimCovDiagN]{SimCovDiagN()}},
-\code{\link[=SimCovN]{SimCovN()}},
-\code{\link[=SimIotaN]{SimIotaN()}},
-\code{\link[=SimMVN]{SimMVN()}},
-\code{\link[=SimMuN]{SimMuN()}},
-\code{\link[=SimNuN]{SimNuN()}},
-\code{\link[=SimPhiN]{SimPhiN()}},
-\code{\link[=SimPhiN2]{SimPhiN2()}},
-\code{\link[=SimPhiNCovariate]{SimPhiNCovariate()}},
-\code{\link[=SimSSMFixed]{SimSSMFixed()}},
-\code{\link[=SimSSMIVary]{SimSSMIVary()}},
-\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}},
-\code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}},
-\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}},
-\code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}},
-\code{\link[=SimSSMOUIVary]{SimSSMOUIVary()}},
-\code{\link[=SimSSMVARFixed]{SimSSMVARFixed()}},
-\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}},
-\code{\link[=SpectralRadius]{SpectralRadius()}},
-\code{\link[=TestPhi]{TestPhi()}},
-\code{\link[=TestPhiHurwitz]{TestPhiHurwitz()}},
-\code{\link[=TestStability]{TestStability()}},
-\code{\link[=TestStationarity]{TestStationarity()}}
+Other Growth Curve Model Functions:
+\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Simulation of State Space Models Data Functions}
+\concept{Growth Curve Model Functions}
 \keyword{growth}
 \keyword{sim}
 \keyword{simStateSpace}

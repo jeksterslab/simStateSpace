@@ -2,6 +2,11 @@
 #' Latent Variables in the
 #' Linear Stochastic Differential Equation Model
 #'
+#' Computes the steady-state mean vector for the latent
+#' variables in the linear stochastic differential equation
+#' model.
+#'
+#' @details
 #' The steady-state mean vector
 #' for the latent variables
 #' in the linear stochastic differential equation model
@@ -21,6 +26,10 @@
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @inherit SimSSMLinSDEFixed references
+#'
+#' @return Returns a numeric vector.
+#'
 #' @inheritParams LinSDE2SSM
 #'
 #' @examples
@@ -38,25 +47,25 @@
 #'   iota = iota
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Linear Stochastic Differential Equation Model Functions
 #' @keywords simStateSpace linsde
 #' @export
 LinSDEMeanEta <- function(phi,
                           iota) {
-  if (is.matrix(iota)) {
-    dim(iota) <- NULL
+  if (is.matrix(x = iota)) {
+    dim(x = iota) <- NULL
   }
   stopifnot(
-    "`phi` must be a matrix." = is.matrix(phi),
-    "`phi` must be numeric." = is.numeric(phi),
-    "`phi` must contain only finite values." = all(is.finite(phi)),
-    "`phi` must be a square matrix." = nrow(phi) == ncol(phi),
-    "`iota` must be a vector." = is.null(dim(iota)),
-    "`iota` must be numeric." = is.numeric(iota),
-    "`iota` must contain only finite values." = all(is.finite(iota)),
+    "`phi` must be a matrix." = is.matrix(x = phi),
+    "`phi` must be numeric." = is.numeric(x = phi),
+    "`phi` must contain only finite values." = all(is.finite(x = phi)),
+    "`phi` must be a square matrix." = nrow(x = phi) == ncol(x = phi),
+    "`iota` must be a vector." = is.null(x = dim(x = iota)),
+    "`iota` must be numeric." = is.numeric(x = iota),
+    "`iota` must contain only finite values." = all(is.finite(x = iota)),
     "`nrow(phi)` and `length(iota)` must match." = identical(
-      x = nrow(phi),
-      y = length(iota)
+      x = nrow(x = phi),
+      y = length(x = iota)
     )
   )
   .LinSDEMeanEta(

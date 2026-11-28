@@ -55,7 +55,7 @@ of Van Loan (1978),
 composed over subintervals
 so that strongly decaying drifts do not overflow.
 The drift may be singular
-(for example, \eqn{\boldsymbol{\Phi} = \mathbf{0}}
+(for example, \eqn{\boldsymbol{\Phi} = \boldsymbol{0}}
 gives \eqn{\Delta t \boldsymbol{\Sigma}}).
 The map is linear in \eqn{\boldsymbol{\Sigma}},
 so \code{sigma} may be any symmetric matrix,
@@ -95,8 +95,7 @@ Computing integrals involving the matrix exponential.
 \doi{10.1109/TAC.1978.1101743}
 }
 \seealso{
-Other Simulation of State Space Models Data Functions:
-\code{\link[=CompanionMat]{CompanionMat()}},
+Other Linear Stochastic Differential Equation Model Functions:
 \code{\link[=ExpMat]{ExpMat()}},
 \code{\link[=LinSDECovEta]{LinSDECovEta()}},
 \code{\link[=LinSDECovY]{LinSDECovY()}},
@@ -106,45 +105,15 @@ Other Simulation of State Space Models Data Functions:
 \code{\link[=LinSDEMeanY]{LinSDEMeanY()}},
 \code{\link[=LogMat]{LogMat()}},
 \code{\link[=ProjectToHurwitz]{ProjectToHurwitz()}},
-\code{\link[=ProjectToStability]{ProjectToStability()}},
-\code{\link[=SSMCovEta]{SSMCovEta()}},
-\code{\link[=SSMCovY]{SSMCovY()}},
-\code{\link[=SSMInterceptEta]{SSMInterceptEta()}},
-\code{\link[=SSMInterceptY]{SSMInterceptY()}},
-\code{\link[=SSMMeanEta]{SSMMeanEta()}},
-\code{\link[=SSMMeanY]{SSMMeanY()}},
-\code{\link[=SimAlphaN]{SimAlphaN()}},
-\code{\link[=SimBetaN]{SimBetaN()}},
-\code{\link[=SimBetaN2]{SimBetaN2()}},
-\code{\link[=SimBetaNCovariate]{SimBetaNCovariate()}},
-\code{\link[=SimCovDiagN]{SimCovDiagN()}},
-\code{\link[=SimCovN]{SimCovN()}},
-\code{\link[=SimIotaN]{SimIotaN()}},
-\code{\link[=SimMVN]{SimMVN()}},
-\code{\link[=SimMuN]{SimMuN()}},
-\code{\link[=SimNuN]{SimNuN()}},
 \code{\link[=SimPhiN]{SimPhiN()}},
 \code{\link[=SimPhiN2]{SimPhiN2()}},
 \code{\link[=SimPhiNCovariate]{SimPhiNCovariate()}},
-\code{\link[=SimSSMFixed]{SimSSMFixed()}},
-\code{\link[=SimSSMIVary]{SimSSMIVary()}},
-\code{\link[=SimSSMLinGrowth]{SimSSMLinGrowth()}},
-\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}},
 \code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}},
-\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}},
-\code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}},
-\code{\link[=SimSSMOUIVary]{SimSSMOUIVary()}},
-\code{\link[=SimSSMVARFixed]{SimSSMVARFixed()}},
-\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}},
-\code{\link[=SpectralRadius]{SpectralRadius()}},
-\code{\link[=TestPhi]{TestPhi()}},
-\code{\link[=TestPhiHurwitz]{TestPhiHurwitz()}},
-\code{\link[=TestStability]{TestStability()}},
-\code{\link[=TestStationarity]{TestStationarity()}}
+\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Simulation of State Space Models Data Functions}
+\concept{Linear Stochastic Differential Equation Model Functions}
 \keyword{linsde}
 \keyword{simStateSpace}

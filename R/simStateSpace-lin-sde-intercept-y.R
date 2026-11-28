@@ -3,6 +3,12 @@
 #' Observed Variables in the
 #' Linear Stochastic Differential Equation Model
 #'
+#' Computes the intercept vector of the measurement model in
+#' the linear stochastic differential equation model from the
+#' steady-state mean vectors of the observed and latent
+#' variables.
+#'
+#' @details
 #' The intercept vector
 #' for the observed variables
 #' in the linear stochastic differential equation model
@@ -11,7 +17,7 @@
 #' \deqn{
 #'   \boldsymbol{\nu}
 #'   =
-#'   \mathrm{Mean} \left( \mathbf{y} \right)
+#'   \mathrm{Mean} \left( \boldsymbol{y} \right)
 #'   -
 #'   \boldsymbol{\Lambda}
 #'   \mathrm{Mean} \left( \boldsymbol{\eta} \right)
@@ -19,7 +25,7 @@
 #' where
 #' \eqn{\boldsymbol{\Lambda}}
 #' is the matrix of factor loadings,
-#' \eqn{\mathrm{Mean} \left( \mathbf{y} \right)}
+#' \eqn{\mathrm{Mean} \left( \boldsymbol{y} \right)}
 #' is the steady-state mean vector
 #' for the observed variables,
 #' and
@@ -28,6 +34,10 @@
 #' for the latent variables.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMLinSDEFixed references
+#'
+#' @return Returns a numeric vector.
 #'
 #' @inheritParams SSMInterceptY
 #'
@@ -58,35 +68,37 @@
 #'   lambda = lambda
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Linear Stochastic Differential Equation Model Functions
 #' @keywords simStateSpace linsde
 #' @export
 LinSDEInterceptY <- function(mean_y,
                              mean_eta,
                              lambda) {
-  if (is.matrix(mean_y)) {
-    dim(mean_y) <- NULL
+  if (is.matrix(x = mean_y)) {
+    dim(x = mean_y) <- NULL
   }
-  if (is.matrix(mean_eta)) {
-    dim(mean_eta) <- NULL
+  if (is.matrix(x = mean_eta)) {
+    dim(x = mean_eta) <- NULL
   }
   stopifnot(
-    "`mean_y` must be a vector." = is.null(dim(mean_y)),
-    "`mean_y` must be numeric." = is.numeric(mean_y),
-    "`mean_y` must contain only finite values." = all(is.finite(mean_y)),
-    "`mean_eta` must be a vector." = is.null(dim(mean_eta)),
-    "`mean_eta` must be numeric." = is.numeric(mean_eta),
-    "`mean_eta` must contain only finite values." = all(is.finite(mean_eta)),
-    "`lambda` must be a matrix." = is.matrix(lambda),
-    "`lambda` must be numeric." = is.numeric(lambda),
-    "`lambda` must contain only finite values." = all(is.finite(lambda)),
+    "`mean_y` must be a vector." = is.null(x = dim(x = mean_y)),
+    "`mean_y` must be numeric." = is.numeric(x = mean_y),
+    "`mean_y` must contain only finite values." = all(is.finite(x = mean_y)),
+    "`mean_eta` must be a vector." = is.null(x = dim(x = mean_eta)),
+    "`mean_eta` must be numeric." = is.numeric(x = mean_eta),
+    "`mean_eta` must contain only finite values." = all(
+      is.finite(x = mean_eta)
+    ),
+    "`lambda` must be a matrix." = is.matrix(x = lambda),
+    "`lambda` must be numeric." = is.numeric(x = lambda),
+    "`lambda` must contain only finite values." = all(is.finite(x = lambda)),
     "`nrow(lambda)` and `length(mean_y)` must match." = identical(
-      x = nrow(lambda),
-      y = length(mean_y)
+      x = nrow(x = lambda),
+      y = length(x = mean_y)
     ),
     "`ncol(lambda)` and `length(mean_eta)` must match." = identical(
-      x = ncol(lambda),
-      y = length(mean_eta)
+      x = ncol(x = lambda),
+      y = length(x = mean_eta)
     )
   )
   .SSMInterceptY(

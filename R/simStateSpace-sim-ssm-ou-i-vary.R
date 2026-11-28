@@ -22,8 +22,60 @@
 #'   `theta_l`,
 #'   `gamma`, or
 #'   `kappa`)
-#'   is less the `n`,
+#'   is less than `n`,
 #'   the function will cycle through the available values.
+#'
+#'   For individual \eqn{i},
+#'   the type 0 model of [SimSSMOUFixed()] becomes
+#'   \deqn{
+#'     \boldsymbol{y}_{i, t}
+#'     =
+#'     \boldsymbol{\nu}_{i}
+#'     +
+#'     \boldsymbol{\Lambda}_{i}
+#'     \boldsymbol{\eta}_{i, t}
+#'     +
+#'     \boldsymbol{\varepsilon}_{i, t},
+#'     \quad
+#'     \mathrm{with}
+#'     \quad
+#'     \boldsymbol{\varepsilon}_{i, t}
+#'     \sim
+#'     \mathcal{N}
+#'     \left(
+#'     \boldsymbol{0},
+#'     \boldsymbol{\Theta}_{i}
+#'     \right)
+#'   }
+#'   and
+#'   \deqn{
+#'     \mathrm{d} \boldsymbol{\eta}_{i, t}
+#'     =
+#'     \boldsymbol{\Phi}_{i}
+#'     \left(
+#'     \boldsymbol{\eta}_{i, t}
+#'     -
+#'     \boldsymbol{\mu}_{i}
+#'     \right)
+#'     \mathrm{d}t
+#'     +
+#'     \boldsymbol{\Sigma}_{i}^{\frac{1}{2}}
+#'     \mathrm{d} \boldsymbol{W}_{i, t}
+#'   }
+#'   with the initial condition
+#'   \eqn{
+#'     \boldsymbol{\eta}_{i, 0}
+#'     \sim
+#'     \mathcal{N}
+#'     \left(
+#'     \boldsymbol{\mu}_{0, i},
+#'     \boldsymbol{\Sigma}_{0, i}
+#'     \right)
+#'   }.
+#'
+#'   The covariate coefficients of types 1 and 2
+#'   (\eqn{\boldsymbol{\Gamma}_{i}} and \eqn{\boldsymbol{\kappa}_{i}})
+#'   vary across individuals in the same way.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
@@ -55,7 +107,7 @@
 #' @inheritParams SimSSMLinSDEIVary
 #'
 #' @examples
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' # In this example, phi varies across individuals.
 #' set.seed(42)
 #' ## number of individuals
@@ -125,7 +177,7 @@
 #'   diag(x = 0.10, nrow = k, ncol = j)
 #' )
 #'
-#' # Type 0
+#' # Type 0 --------------------------------------------------------------------
 #' ssm <- SimSSMOUIVary(
 #'   n = n,
 #'   time = time,
@@ -143,7 +195,7 @@
 #'
 #' plot(ssm)
 #'
-#' # Type 1
+#' # Type 1 --------------------------------------------------------------------
 #' ssm <- SimSSMOUIVary(
 #'   n = n,
 #'   time = time,
@@ -163,7 +215,7 @@
 #'
 #' plot(ssm)
 #'
-#' # Type 2
+#' # Type 2 --------------------------------------------------------------------
 #' ssm <- SimSSMOUIVary(
 #'   n = n,
 #'   time = time,
@@ -184,7 +236,7 @@
 #'
 #' plot(ssm)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Ornstein-Uhlenbeck Model Functions
 #' @keywords simStateSpace sim ou
 #' @export
 SimSSMOUIVary <- function(n, time, delta_t = 1.0,
@@ -251,9 +303,9 @@ SimSSMOUIVary <- function(n, time, delta_t = 1.0,
     data = data,
     fun = fun
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "simstatespace",
-    class(out)
+    class(x = out)
   )
   out
 }

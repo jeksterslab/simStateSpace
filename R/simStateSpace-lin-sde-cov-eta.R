@@ -2,21 +2,26 @@
 #' Latent Variables in the
 #' Linear Stochastic Differential Equation Model
 #'
+#' Computes the steady-state covariance matrix for the latent
+#' variables in the linear stochastic differential equation
+#' model.
+#'
+#' @details
 #' The steady-state covariance matrix
 #' for the latent variables
 #' in the linear stochastic differential equation model
-#' \eqn{\mathrm{Cov} \left( \boldsymbol{\eta} \right)}
+#' \eqn{\operatorname{Cov} \left( \boldsymbol{\eta} \right)}
 #' is the solution
 #' to the Sylvester equation,
 #' i.e.
 #' \deqn{
-#'   \mathbf{A} \mathbf{X} +
-#'   \mathbf{X} \mathbf{B} +
-#'   \mathbf{C} = \mathbf{0} ,
-#' } where \eqn{\mathbf{X}} is unknown,
-#' \eqn{\mathbf{A} = \boldsymbol{\Phi}},
-#' \eqn{\mathbf{B} = \boldsymbol{\Phi}^{\prime}}, and
-#' \eqn{\mathbf{C} = \boldsymbol{\Sigma}}
+#'   \boldsymbol{A} \boldsymbol{X} +
+#'   \boldsymbol{X} \boldsymbol{B} +
+#'   \boldsymbol{C} = \boldsymbol{0} ,
+#' } where \eqn{\boldsymbol{X}} is unknown,
+#' \eqn{\boldsymbol{A} = \boldsymbol{\Phi}},
+#' \eqn{\boldsymbol{B} = \boldsymbol{\Phi}^{\prime}}, and
+#' \eqn{\boldsymbol{C} = \boldsymbol{\Sigma}}
 #' where
 #' \eqn{\boldsymbol{\Phi}}
 #' is the drift matrix
@@ -26,6 +31,10 @@
 #' of volatility or randomness in the process.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inherit SimSSMLinSDEFixed references
+#'
+#' @return Returns a numeric matrix.
 #'
 #' @param sigma Numeric matrix.
 #'   The covariance matrix of volatility
@@ -55,33 +64,33 @@
 #'   sigma = sigma
 #' )
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Linear Stochastic Differential Equation Model Functions
 #' @keywords simStateSpace linsde
 #' @export
 LinSDECovEta <- function(phi,
                          sigma) {
   stopifnot(
-    "`phi` must be a matrix." = is.matrix(phi),
-    "`phi` must be numeric." = is.numeric(phi),
-    "`phi` must contain only finite values." = all(is.finite(phi)),
-    "`phi` must be a square matrix." = nrow(phi) == ncol(phi),
-    "`sigma` must be a matrix." = is.matrix(sigma),
-    "`sigma` must be numeric." = is.numeric(sigma),
-    "`sigma` must contain only finite values." = all(is.finite(sigma)),
+    "`phi` must be a matrix." = is.matrix(x = phi),
+    "`phi` must be numeric." = is.numeric(x = phi),
+    "`phi` must contain only finite values." = all(is.finite(x = phi)),
+    "`phi` must be a square matrix." = nrow(x = phi) == ncol(x = phi),
+    "`sigma` must be a matrix." = is.matrix(x = sigma),
+    "`sigma` must be numeric." = is.numeric(x = sigma),
+    "`sigma` must contain only finite values." = all(is.finite(x = sigma)),
     "`phi` and `sigma` must have the same dimensions." = identical(
-      x = dim(phi),
-      y = dim(sigma)
+      x = dim(x = phi),
+      y = dim(x = sigma)
     ),
     "`sigma` must be symmetric." = isTRUE(
-      all.equal(
+      x = all.equal(
         target = sigma,
-        current = t(sigma),
-        tolerance = sqrt(.Machine$double.eps)
+        current = t(x = sigma),
+        tolerance = sqrt(x = .Machine$double.eps)
       )
     )
   )
   .LinSDECovEta(
     phi = phi,
-    sigma = (sigma + t(sigma)) / 2
+    sigma = (sigma + t(x = sigma)) / 2
   )
 }

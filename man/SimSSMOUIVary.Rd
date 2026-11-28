@@ -154,11 +154,63 @@ If the length of any of the parameters
 \code{theta_l},
 \code{gamma}, or
 \code{kappa})
-is less the \code{n},
+is less than \code{n},
 the function will cycle through the available values.
+
+For individual \eqn{i},
+the type 0 model of \code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}} becomes
+\deqn{
+    \boldsymbol{y}_{i, t}
+    =
+    \boldsymbol{\nu}_{i}
+    +
+    \boldsymbol{\Lambda}_{i}
+    \boldsymbol{\eta}_{i, t}
+    +
+    \boldsymbol{\varepsilon}_{i, t},
+    \quad
+    \mathrm{with}
+    \quad
+    \boldsymbol{\varepsilon}_{i, t}
+    \sim
+    \mathcal{N}
+    \left(
+    \boldsymbol{0},
+    \boldsymbol{\Theta}_{i}
+    \right)
+  }
+and
+\deqn{
+    \mathrm{d} \boldsymbol{\eta}_{i, t}
+    =
+    \boldsymbol{\Phi}_{i}
+    \left(
+    \boldsymbol{\eta}_{i, t}
+    -
+    \boldsymbol{\mu}_{i}
+    \right)
+    \mathrm{d}t
+    +
+    \boldsymbol{\Sigma}_{i}^{\frac{1}{2}}
+    \mathrm{d} \boldsymbol{W}_{i, t}
+  }
+with the initial condition
+\eqn{
+    \boldsymbol{\eta}_{i, 0}
+    \sim
+    \mathcal{N}
+    \left(
+    \boldsymbol{\mu}_{0, i},
+    \boldsymbol{\Sigma}_{0, i}
+    \right)
+  }.
+
+The covariate coefficients of types 1 and 2
+(\eqn{\boldsymbol{\Gamma}_{i}} and \eqn{\boldsymbol{\kappa}_{i}})
+vary across individuals in the same way.
 }
 \examples{
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 # In this example, phi varies across individuals.
 set.seed(42)
 ## number of individuals
@@ -228,7 +280,7 @@ kappa <- list(
   diag(x = 0.10, nrow = k, ncol = j)
 )
 
-# Type 0
+# Type 0 --------------------------------------------------------------------
 ssm <- SimSSMOUIVary(
   n = n,
   time = time,
@@ -246,7 +298,7 @@ ssm <- SimSSMOUIVary(
 
 plot(ssm)
 
-# Type 1
+# Type 1 --------------------------------------------------------------------
 ssm <- SimSSMOUIVary(
   n = n,
   time = time,
@@ -266,7 +318,7 @@ ssm <- SimSSMOUIVary(
 
 plot(ssm)
 
-# Type 2
+# Type 2 --------------------------------------------------------------------
 ssm <- SimSSMOUIVary(
   n = n,
   time = time,
@@ -311,68 +363,24 @@ Cambridge University Press.
 Oravecz, Z., Tuerlinckx, F., & Vandekerckhove, J. (2011).
 A hierarchical latent stochastic differential equation model
 for affective dynamics.
-Psychological Methods,
-16 (4), 468-490.
+\emph{Psychological Methods},
+16(4), 468-490.
 \doi{10.1037/a0024375}
 
 Uhlenbeck, G. E., & Ornstein, L. S. (1930).
-On the theory of the brownian motion.
-Physical Review,
-36 (5), 823-841.
+On the theory of the Brownian motion.
+\emph{Physical Review},
+36(5), 823-841.
 \doi{10.1103/physrev.36.823}
 }
 \seealso{
-Other Simulation of State Space Models Data Functions:
-\code{\link[=CompanionMat]{CompanionMat()}},
-\code{\link[=ExpMat]{ExpMat()}},
-\code{\link[=LinSDECovDeltaT]{LinSDECovDeltaT()}},
-\code{\link[=LinSDECovEta]{LinSDECovEta()}},
-\code{\link[=LinSDECovY]{LinSDECovY()}},
-\code{\link[=LinSDEInterceptEta]{LinSDEInterceptEta()}},
-\code{\link[=LinSDEInterceptY]{LinSDEInterceptY()}},
-\code{\link[=LinSDEMeanEta]{LinSDEMeanEta()}},
-\code{\link[=LinSDEMeanY]{LinSDEMeanY()}},
-\code{\link[=LogMat]{LogMat()}},
-\code{\link[=ProjectToHurwitz]{ProjectToHurwitz()}},
-\code{\link[=ProjectToStability]{ProjectToStability()}},
-\code{\link[=SSMCovEta]{SSMCovEta()}},
-\code{\link[=SSMCovY]{SSMCovY()}},
-\code{\link[=SSMInterceptEta]{SSMInterceptEta()}},
-\code{\link[=SSMInterceptY]{SSMInterceptY()}},
-\code{\link[=SSMMeanEta]{SSMMeanEta()}},
-\code{\link[=SSMMeanY]{SSMMeanY()}},
-\code{\link[=SimAlphaN]{SimAlphaN()}},
-\code{\link[=SimBetaN]{SimBetaN()}},
-\code{\link[=SimBetaN2]{SimBetaN2()}},
-\code{\link[=SimBetaNCovariate]{SimBetaNCovariate()}},
-\code{\link[=SimCovDiagN]{SimCovDiagN()}},
-\code{\link[=SimCovN]{SimCovN()}},
-\code{\link[=SimIotaN]{SimIotaN()}},
-\code{\link[=SimMVN]{SimMVN()}},
-\code{\link[=SimMuN]{SimMuN()}},
-\code{\link[=SimNuN]{SimNuN()}},
-\code{\link[=SimPhiN]{SimPhiN()}},
-\code{\link[=SimPhiN2]{SimPhiN2()}},
-\code{\link[=SimPhiNCovariate]{SimPhiNCovariate()}},
-\code{\link[=SimSSMFixed]{SimSSMFixed()}},
-\code{\link[=SimSSMIVary]{SimSSMIVary()}},
-\code{\link[=SimSSMLinGrowth]{SimSSMLinGrowth()}},
-\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}},
-\code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}},
-\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}},
-\code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}},
-\code{\link[=SimSSMVARFixed]{SimSSMVARFixed()}},
-\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}},
-\code{\link[=SpectralRadius]{SpectralRadius()}},
-\code{\link[=TestPhi]{TestPhi()}},
-\code{\link[=TestPhiHurwitz]{TestPhiHurwitz()}},
-\code{\link[=TestStability]{TestStability()}},
-\code{\link[=TestStationarity]{TestStationarity()}}
+Other Ornstein-Uhlenbeck Model Functions:
+\code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Simulation of State Space Models Data Functions}
+\concept{Ornstein-Uhlenbeck Model Functions}
 \keyword{ou}
 \keyword{sim}
 \keyword{simStateSpace}

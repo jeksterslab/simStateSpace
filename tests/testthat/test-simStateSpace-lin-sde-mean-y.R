@@ -6,8 +6,8 @@ lapply(
                  tol) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         nu <- c(0.5, 1, -0.5, 0.2)
         lambda <- matrix(
@@ -21,19 +21,19 @@ lapply(
           mean_eta = mean_eta
         )
         testthat::expect_true(
-          is.null(dim(mean_y)) && length(mean_y) == 4
+          object = is.null(x = dim(x = mean_y)) && length(x = mean_y) == 4
         )
         # mean_y = nu + lambda mean_eta
         testthat::expect_true(
-          all(
-            abs(mean_y - c(nu + lambda %*% mean_eta)) <= tol
+          object = all(
+            abs(x = mean_y - c(nu + lambda %*% mean_eta)) <= tol
           )
         )
         # round trip
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              LinSDEInterceptY(
+              x = LinSDEInterceptY(
                 mean_y = mean_y,
                 mean_eta = mean_eta,
                 lambda = lambda

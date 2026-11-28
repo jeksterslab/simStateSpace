@@ -11,13 +11,69 @@
 #'   by providing a list of parameter values.
 #'   If the length of any of the parameters
 #'   (`mu0`,
-#'   `sigma0`,
-#'   `mu`,
+#'   `sigma0_l`,
 #'   `theta_l`,
 #'   `gamma`, or
 #'   `kappa`)
-#'   is less the `n`,
+#'   is less than `n`,
 #'   the function will cycle through the available values.
+#'
+#'   For individual \eqn{i},
+#'   the type 0 model of [SimSSMLinGrowth()] becomes
+#'   \deqn{
+#'     Y_{i, t}
+#'     =
+#'     \left(
+#'     \begin{array}{cc}
+#'       1 & 0 \\
+#'     \end{array}
+#'     \right)
+#'     \boldsymbol{\eta}_{i, t}
+#'     +
+#'     \varepsilon_{i, t},
+#'     \quad
+#'     \mathrm{with}
+#'     \quad
+#'     \varepsilon_{i, t}
+#'     \sim
+#'     \mathcal{N}
+#'     \left(
+#'     0,
+#'     \theta_{i}
+#'     \right)
+#'   }
+#'   and
+#'   \deqn{
+#'     \boldsymbol{\eta}_{i, t}
+#'     =
+#'     \left(
+#'     \begin{array}{cc}
+#'       1 & 1 \\
+#'       0 & 1 \\
+#'     \end{array}
+#'     \right)
+#'     \boldsymbol{\eta}_{i, t - 1}
+#'   }
+#'   where
+#'   \eqn{
+#'     \boldsymbol{\eta}_{i, t}
+#'     =
+#'     \left( \eta_{0_{i, t}}, \eta_{1_{i, t}} \right)^{\prime}
+#'   }
+#'   holds the intercept and the slope,
+#'   with the initial condition
+#'   \eqn{
+#'     \boldsymbol{\eta}_{i, 0}
+#'     \sim
+#'     \mathcal{N}
+#'     \left(
+#'     \boldsymbol{\mu}_{0, i},
+#'     \boldsymbol{\Sigma}_{0, i}
+#'     \right)
+#'   }.
+#'   The covariate coefficients of types 1 and 2
+#'   (\eqn{\boldsymbol{\Gamma}_{i}} and \eqn{\boldsymbol{\kappa}_{i}})
+#'   vary across individuals in the same way.
 #'
 #' @param type Integer.
 #'   State space model type.
@@ -39,13 +95,14 @@
 #'   is the square root of the common measurement error variance.
 #' @inheritParams SimSSMIVary
 #'
-#' @inherit SimSSMFixed references return
+#' @inherit SimSSMFixed return
+#' @inherit SimSSMLinGrowth references
 #'
 #' @examples
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' # In this example, the mean vector of the intercept and slope vary.
 #' # Specifically,
-#' # there are two sets of values representing two latent classes.
+#' # There are two sets of values representing two latent classes.
 #' set.seed(42)
 #' ## number of individuals
 #' n <- 10
@@ -89,7 +146,7 @@
 #'   diag(x = 0.10, nrow = k, ncol = j)
 #' )
 #'
-#' # Type 0
+#' # Type 0 --------------------------------------------------------------------
 #' ssm <- SimSSMLinGrowthIVary(
 #'   n = n,
 #'   time = time,
@@ -101,7 +158,7 @@
 #'
 #' plot(ssm)
 #'
-#' # Type 1
+#' # Type 1 --------------------------------------------------------------------
 #' ssm <- SimSSMLinGrowthIVary(
 #'   n = n,
 #'   time = time,
@@ -115,7 +172,7 @@
 #'
 #' plot(ssm)
 #'
-#' # Type 2
+#' # Type 2 --------------------------------------------------------------------
 #' ssm <- SimSSMLinGrowthIVary(
 #'   n = n,
 #'   time = time,
@@ -130,10 +187,10 @@
 #'
 #' plot(ssm)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Growth Curve Model Functions
 #' @keywords simStateSpace sim growth
 #' @export
-#' @family Simulation of State Space Models Data Functions
+#' @family Growth Curve Model Functions
 #' @keywords simStateSpace sim growth
 #' @export
 SimSSMLinGrowthIVary <- function(n, time,
@@ -143,15 +200,15 @@ SimSSMLinGrowthIVary <- function(n, time,
   p <- 2
   k <- 1
   stopifnot(
-    length(mu0[[1]]) == p,
-    dim(sigma0_l[[1]]) == c(p, p)
+    length(x = mu0[[1]]) == p,
+    dim(x = sigma0_l[[1]]) == c(p, p)
   )
   theta_l <- lapply(
     X = theta_l,
     FUN = as.matrix
   )
   stopifnot(
-    dim(theta_l[[1]]) == c(k, k)
+    dim(x = theta_l[[1]]) == c(k, k)
   )
   covariates <- FALSE
   if (type > 0) {
@@ -227,9 +284,9 @@ SimSSMLinGrowthIVary <- function(n, time,
     data = data,
     fun = fun
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "simstatespace",
-    class(out)
+    class(x = out)
   )
   out
 }

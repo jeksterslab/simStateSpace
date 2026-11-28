@@ -7,8 +7,8 @@ lapply(
                  tol_chow) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         delta_t <- 0.2
         k <- p <- 2
@@ -34,8 +34,8 @@ lapply(
           ),
           nrow = p
         )
-        sigma_l <- t(chol(sigma))
-        I <- diag(p)
+        sigma_l <- t(x = chol(x = sigma))
+        I <- diag(x = p)
         beta <- simStateSpace::ExpMat(
           x = phi * delta_t
         )
@@ -46,8 +46,8 @@ lapply(
           a = phi,
           b = (beta - I) %*% iota
         )
-        phi_hashtag <- kronecker(phi, I) + kronecker(I, phi)
-        J <- diag(p * p)
+        phi_hashtag <- kronecker(X = phi, Y = I) + kronecker(X = I, Y = phi)
+        J <- diag(x = p * p)
         psi_vec <- solve(
           a = phi_hashtag,
           b = (
@@ -60,8 +60,8 @@ lapply(
           data = psi_vec,
           nrow = p
         )
-        psi <- (psi + t(psi)) / 2
-        psi_l <- t(chol(psi))
+        psi <- (psi + t(x = psi)) / 2
+        psi_l <- t(x = chol(x = psi))
         ssm <- simStateSpace::LinSDE2SSM(
           iota = iota,
           phi = phi,
@@ -69,30 +69,30 @@ lapply(
           delta_t = delta_t
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              c(phi_log) - c(phi)
+              x = c(phi_log) - c(phi)
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              c(ssm$alpha) - c(alpha)
+              x = c(ssm$alpha) - c(alpha)
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              c(ssm$beta) - c(beta)
+              x = c(ssm$beta) - c(beta)
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              c(ssm$psi_l) - c(psi_l)
+              x = c(ssm$psi_l) - c(psi_l)
             ) <= tol
           )
         )
@@ -103,23 +103,23 @@ lapply(
           delta_t = delta_t
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              c(linsde$iota) - c(iota)
+              x = c(linsde$iota) - c(iota)
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              c(linsde$phi) - c(phi)
+              x = c(linsde$phi) - c(phi)
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              c(linsde$sigma_l) - c(sigma_l)
+              x = c(linsde$sigma_l) - c(sigma_l)
             ) <= tol
           )
         )
@@ -148,23 +148,23 @@ lapply(
           nrow = p
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              c(ssm$alpha) - c(alpha_chow)
+              x = c(ssm$alpha) - c(alpha_chow)
             ) <= tol_chow
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              c(ssm$beta) - c(beta_chow)
+              x = c(ssm$beta) - c(beta_chow)
             ) <= tol_chow
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              c(psi) - c(psi_chow)
+              x = c(psi) - c(psi_chow)
             ) <= tol_chow
           )
         )

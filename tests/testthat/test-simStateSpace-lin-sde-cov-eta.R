@@ -6,8 +6,8 @@ lapply(
                  tol) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         phi <- matrix(
           data = c(-0.357, 0.771, -0.450, 0.0, -0.511, 0.729, 0, 0, -0.693),
@@ -26,29 +26,29 @@ lapply(
           sigma = sigma
         )
         testthat::expect_true(
-          isSymmetric(cov_eta)
+          object = isSymmetric(object = cov_eta)
         )
         # phi cov + cov phi' + sigma = 0
         testthat::expect_true(
-          all(
-            abs(phi %*% cov_eta + cov_eta %*% t(phi) + sigma) <= tol
+          object = all(
+            abs(x = phi %*% cov_eta + cov_eta %*% t(x = phi) + sigma) <= tol
           )
         )
         # internal solvers: A X + X B + C = 0
         syl <- .SolveSyl(
           A = phi,
-          B = t(phi),
+          B = t(x = phi),
           C = sigma
         )
         testthat::expect_true(
-          all(
-            abs(phi %*% syl + syl %*% t(phi) + sigma) <= tol
+          object = all(
+            abs(x = phi %*% syl + syl %*% t(x = phi) + sigma) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              .SolveLya(
+              x = .SolveLya(
                 A = phi,
                 Q = sigma
               ) - cov_eta

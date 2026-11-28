@@ -19,14 +19,29 @@ values less than \code{0.0} enforce a stricter stability margin.}
 for the diagonal elements of \eqn{\boldsymbol{\Phi}}.
 Default is \code{0.0}, requiring all diagonal values to be \eqn{\leq 0}.}
 }
-\description{
-Both have to be true for the function to return \code{TRUE}.
-\itemize{
-\item Test that the real part of all eigenvalues of \eqn{\boldsymbol{\Phi}}
-are less than zero.
-\item Test that the diagonal values of \eqn{\boldsymbol{\Phi}}
-are between 0 to negative inifinity.
+\value{
+Returns a logical scalar.
 }
+\description{
+Tests whether a drift matrix is stable
+and has nonpositive diagonal elements.
+}
+\details{
+The function returns \code{TRUE} when both conditions hold:
+\deqn{
+    \max_{j} \mathrm{Re} \left( \lambda_{j} \right) < m
+    \quad
+    \mathrm{and}
+    \quad
+    \phi_{jj} \leq u
+    \quad
+    \mathrm{for \ all} \ j
+  }
+where \eqn{\lambda_{j}} are the eigenvalues
+and \eqn{\phi_{jj}} the diagonal elements
+of the drift matrix \eqn{\boldsymbol{\Phi}},
+\eqn{m} is \code{margin},
+and \eqn{u} is \code{auto_ubound}.
 }
 \examples{
 phi <- matrix(
@@ -40,50 +55,28 @@ phi <- matrix(
 TestPhi(phi = phi)
 
 }
+\references{
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling
+and state-space modeling techniques.
+\emph{Structural Equation Modeling: A Multidisciplinary Journal},
+17(2), 303-332.
+\doi{10.1080/10705511003661553}
+
+Chow, S.-M., Losardo, D., Park, J., & Molenaar, P. C. M. (2023).
+Continuous-time dynamic models:
+Connections to structural equation models and other discrete-time models.
+In R. H. Hoyle (Ed.),
+Handbook of structural equation modeling (2nd ed.).
+The Guilford Press.
+
+Harvey, A. C. (1990).
+Forecasting, structural time series models and the Kalman filter.
+Cambridge University Press.
+\doi{10.1017/cbo9781107049994}
+}
 \seealso{
-Other Simulation of State Space Models Data Functions:
-\code{\link[=CompanionMat]{CompanionMat()}},
-\code{\link[=ExpMat]{ExpMat()}},
-\code{\link[=LinSDECovDeltaT]{LinSDECovDeltaT()}},
-\code{\link[=LinSDECovEta]{LinSDECovEta()}},
-\code{\link[=LinSDECovY]{LinSDECovY()}},
-\code{\link[=LinSDEInterceptEta]{LinSDEInterceptEta()}},
-\code{\link[=LinSDEInterceptY]{LinSDEInterceptY()}},
-\code{\link[=LinSDEMeanEta]{LinSDEMeanEta()}},
-\code{\link[=LinSDEMeanY]{LinSDEMeanY()}},
-\code{\link[=LogMat]{LogMat()}},
-\code{\link[=ProjectToHurwitz]{ProjectToHurwitz()}},
-\code{\link[=ProjectToStability]{ProjectToStability()}},
-\code{\link[=SSMCovEta]{SSMCovEta()}},
-\code{\link[=SSMCovY]{SSMCovY()}},
-\code{\link[=SSMInterceptEta]{SSMInterceptEta()}},
-\code{\link[=SSMInterceptY]{SSMInterceptY()}},
-\code{\link[=SSMMeanEta]{SSMMeanEta()}},
-\code{\link[=SSMMeanY]{SSMMeanY()}},
-\code{\link[=SimAlphaN]{SimAlphaN()}},
-\code{\link[=SimBetaN]{SimBetaN()}},
-\code{\link[=SimBetaN2]{SimBetaN2()}},
-\code{\link[=SimBetaNCovariate]{SimBetaNCovariate()}},
-\code{\link[=SimCovDiagN]{SimCovDiagN()}},
-\code{\link[=SimCovN]{SimCovN()}},
-\code{\link[=SimIotaN]{SimIotaN()}},
-\code{\link[=SimMVN]{SimMVN()}},
-\code{\link[=SimMuN]{SimMuN()}},
-\code{\link[=SimNuN]{SimNuN()}},
-\code{\link[=SimPhiN]{SimPhiN()}},
-\code{\link[=SimPhiN2]{SimPhiN2()}},
-\code{\link[=SimPhiNCovariate]{SimPhiNCovariate()}},
-\code{\link[=SimSSMFixed]{SimSSMFixed()}},
-\code{\link[=SimSSMIVary]{SimSSMIVary()}},
-\code{\link[=SimSSMLinGrowth]{SimSSMLinGrowth()}},
-\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}},
-\code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}},
-\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}},
-\code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}},
-\code{\link[=SimSSMOUIVary]{SimSSMOUIVary()}},
-\code{\link[=SimSSMVARFixed]{SimSSMVARFixed()}},
-\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}},
-\code{\link[=SpectralRadius]{SpectralRadius()}},
+Other Test Functions:
 \code{\link[=TestPhiHurwitz]{TestPhiHurwitz()}},
 \code{\link[=TestStability]{TestStability()}},
 \code{\link[=TestStationarity]{TestStationarity()}}
@@ -91,7 +84,7 @@ Other Simulation of State Space Models Data Functions:
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Simulation of State Space Models Data Functions}
+\concept{Test Functions}
 \keyword{linsde}
 \keyword{simStateSpace}
 \keyword{test}

@@ -10,8 +10,8 @@ lapply(
                  tol) {
     message(text)
     testthat::test_that(
-      paste(text, delta_t),
-      {
+      desc = paste(text, delta_t),
+      code = {
         testthat::skip_on_cran()
         # scalar OU: closed form
         testthat::expect_equal(
@@ -123,8 +123,8 @@ lapply(
                  text) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         testthat::expect_error(
           object = simStateSpace::LinSDECovDeltaT(

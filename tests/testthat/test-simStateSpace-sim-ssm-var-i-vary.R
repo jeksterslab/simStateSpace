@@ -5,8 +5,8 @@ lapply(
                  text) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         # parameters are lists of length 2, recycled over n = 5
         n <- 5
@@ -15,8 +15,8 @@ lapply(
         j <- 2
         mu0 <- list(c(1, -1), c(0, 0.5))
         sigma0_l <- list(
-          t(chol(matrix(data = c(1, 0.3, 0.3, 0.5), nrow = p))),
-          diag(c(0.5, 0.2))
+          t(x = chol(x = matrix(data = c(1, 0.3, 0.3, 0.5), nrow = p))),
+          diag(x = c(0.5, 0.2))
         )
         alpha <- list(c(0.2, -0.1), c(0, 0.3))
         beta <- list(
@@ -24,12 +24,12 @@ lapply(
           matrix(data = c(0.3, -0.2, 0.1, 0.5), nrow = p)
         )
         psi_l <- list(
-          t(chol(matrix(data = c(0.3, 0.1, 0.1, 0.2), nrow = p))),
-          diag(c(0.1, 0.4))
+          t(x = chol(x = matrix(data = c(0.3, 0.1, 0.1, 0.2), nrow = p))),
+          diag(x = c(0.1, 0.4))
         )
-        set.seed(42)
+        set.seed(seed = 42)
         x <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             matrix(data = stats::rnorm(n = j * time), nrow = j, ncol = time)
           }
@@ -39,7 +39,7 @@ lapply(
           matrix(data = c(0, 0.4, 0.1, 0), nrow = p)
         )
         for (type in 0:1) {
-          set.seed(type)
+          set.seed(seed = type)
           ssm <- SimSSMVARIVary(
             n = n,
             time = time,
@@ -52,7 +52,7 @@ lapply(
             x = x,
             gamma = gamma
           )
-          set.seed(type)
+          set.seed(seed = type)
           noise <- .RefNoise(n = n, time = time, p = p)
           ref <- .RefSim(
             noise = noise,
@@ -62,8 +62,12 @@ lapply(
             alpha = alpha,
             beta = beta,
             psi_l = psi_l,
-            x = if (type > 0) x,
-            gamma = if (type > 0) gamma
+            x = if (type > 0) {
+              x
+            },
+            gamma = if (type > 0) {
+              gamma
+            }
           )
           .RefExpectData(object = ssm, ref = ref)
           .RefExpectMethods(object = ssm, ref = ref)

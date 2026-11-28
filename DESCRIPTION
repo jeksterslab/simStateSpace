@@ -23,20 +23,20 @@ Description: Provides a streamlined and user-friendly framework
     particularly when the number of subjects/units (n) exceeds one,
     a scenario commonly encountered in social and behavioral sciences.
     This package was designed to generate data for the simulations
-    performed in Pesigan, Russell, and Chow (2025) <doi:10.1037/met0000779>.    
+    performed in Pesigan, Russell, and Chow (2025) <doi:10.1037/met0000779>.
 URL: https://github.com/jeksterslab/simStateSpace,
         https://jeksterslab.github.io/simStateSpace/
 BugReports: https://github.com/jeksterslab/simStateSpace/issues
-License: GPL (>= 3)
+License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-Depends: R (>= 4.1.0)
+Depends: R (>= 4.3.0)
 LinkingTo: Rcpp (>= 1.0.12), RcppArmadillo (>= 15.0.2-2)
 Imports: Rcpp (>= 1.0.12), stats
 Suggests: knitr, rmarkdown, testthat
 Config/roxygen2/version: 8.1.1.9000
 NeedsCompilation: yes
-Packaged: 2026-11-05 08:11:41 UTC; root
+Packaged: 2026-11-28 01:29:51 UTC; root
 Author: Ivan Jacob Agaloos Pesigan [aut, cre, cph] (ORCID:
     <https://orcid.org/0000-0003-4818-8420>),
   Michael A. Russell [ctb] (ORCID:

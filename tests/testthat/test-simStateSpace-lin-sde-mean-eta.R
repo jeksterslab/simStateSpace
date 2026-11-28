@@ -6,8 +6,8 @@ lapply(
                  tol) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         iota <- c(1, -0.5, 0.3)
         phi <- matrix(
@@ -19,19 +19,19 @@ lapply(
           iota = iota
         )
         testthat::expect_true(
-          is.null(dim(mean_eta)) && length(mean_eta) == 3
+          object = is.null(x = dim(x = mean_eta)) && length(x = mean_eta) == 3
         )
         # phi mean + iota = 0
         testthat::expect_true(
-          all(
-            abs(phi %*% mean_eta + iota) <= tol
+          object = all(
+            abs(x = phi %*% mean_eta + iota) <= tol
           )
         )
         # round trip
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              LinSDEInterceptEta(
+              x = LinSDEInterceptEta(
                 phi = phi,
                 mean_eta = mean_eta
               ) - iota

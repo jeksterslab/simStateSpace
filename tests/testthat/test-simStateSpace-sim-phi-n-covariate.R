@@ -14,14 +14,14 @@ lapply(
     phi1[1, 1] <- 0.1
     phi1[2, 2] <- -0.2
     phi1[5, 1] <- 0.05
-    vcov_phi_vec_l <- t(chol(0.01 * diag(9)))
+    vcov_phi_vec_l <- t(x = chol(x = 0.01 * diag(x = 9)))
     testthat::test_that(
-      paste(text, "hurwitz and bounds"),
-      {
+      desc = paste(text, "hurwitz and bounds"),
+      code = {
         testthat::skip_on_cran()
-        set.seed(1)
+        set.seed(seed = 1)
         x <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             stats::rnorm(n = 2)
           }
@@ -31,7 +31,7 @@ lapply(
         phi_ubound <- matrix(data = NA, nrow = 3, ncol = 3)
         phi_ubound[2, 1] <- 1.2
         for (bound in c(FALSE, TRUE)) {
-          set.seed(42)
+          set.seed(seed = 42)
           draws <- SimPhiNCovariate(
             n = n,
             phi0 = phi0,
@@ -43,7 +43,7 @@ lapply(
             phi_ubound = phi_ubound,
             bound = bound
           )
-          set.seed(42)
+          set.seed(seed = 42)
           z <- .RefStdNormal(n = 100 * n, q = 9)
           ref <- .RefDraw(
             n = n,
@@ -64,9 +64,9 @@ lapply(
             }
           )
           testthat::expect_true(
-            attr(ref, "attempts") > n
+            object = attr(x = ref, which = "attempts") > n
           )
-          attr(ref, "attempts") <- NULL
+          attr(x = ref, which = "attempts") <- NULL
           testthat::expect_equal(
             object = draws,
             expected = ref,
@@ -76,38 +76,38 @@ lapply(
       }
     )
     testthat::test_that(
-      paste(text, "errors"),
-      {
+      desc = paste(text, "errors"),
+      code = {
         testthat::skip_on_cran()
         x <- rep(x = list(c(0, 0)), times = 5)
         testthat::expect_error(
-          SimPhiNCovariate(
+          object = SimPhiNCovariate(
             n = 5,
             phi0 = phi0,
             vcov_phi_vec_l = vcov_phi_vec_l,
             phi1 = phi1,
             x = x,
-            phi_lbound = diag(2),
+            phi_lbound = diag(x = 2),
             bound = TRUE
           ),
           regexp = "phi_lbound dims must match phi0."
         )
         testthat::expect_error(
-          SimPhiNCovariate(
+          object = SimPhiNCovariate(
             n = 5,
             phi0 = phi0,
             vcov_phi_vec_l = vcov_phi_vec_l,
             phi1 = phi1,
             x = x,
-            phi_ubound = diag(2),
+            phi_ubound = diag(x = 2),
             bound = TRUE
           ),
           regexp = "phi_ubound dims must match phi0."
         )
         testthat::expect_error(
-          SimPhiNCovariate(
+          object = SimPhiNCovariate(
             n = 5,
-            phi0 = diag(3),
+            phi0 = diag(x = 3),
             vcov_phi_vec_l = vcov_phi_vec_l,
             phi1 = phi1,
             x = x,

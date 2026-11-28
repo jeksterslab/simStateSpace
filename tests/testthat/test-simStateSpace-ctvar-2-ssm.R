@@ -5,14 +5,14 @@ lapply(
                  text) {
     message(text)
     testthat::test_that(
-      paste(text, "column matrix iota"),
-      {
+      desc = paste(text, "column matrix iota"),
+      code = {
         testthat::skip_on_cran()
         phi <- list(
           matrix(data = c(-0.5, 0.1, 0, -0.4), nrow = 2),
           matrix(data = c(-0.3, 0, 0.05, -0.2), nrow = 2)
         )
-        sigma_l <- diag(c(0.3, 0.2))
+        sigma_l <- diag(x = c(0.3, 0.2))
         testthat::expect_identical(
           object = simStateSpace::CTVAR2SSM(
             iota = matrix(data = c(0.1, -0.2), ncol = 1),

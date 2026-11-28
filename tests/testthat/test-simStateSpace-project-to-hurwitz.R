@@ -5,8 +5,8 @@ lapply(
                  text) {
     message(text)
     testthat::test_that(
-      paste0(text, "< 0"),
-      {
+      desc = paste0(text, "< 0"),
+      code = {
         testthat::skip_on_cran()
         x <- matrix(
           data = c(
@@ -16,16 +16,16 @@ lapply(
           nrow = 2
         )
         testthat::expect_true(
-          SpectralAbscissa(x = x) < 0
+          object = SpectralAbscissa(x = x) < 0
         )
         testthat::expect_true(
-          identical(ProjectToHurwitz(x = x), x)
+          object = identical(x = ProjectToHurwitz(x = x), y = x)
         )
       }
     )
     testthat::test_that(
-      paste0(text, ">= 0"),
-      {
+      desc = paste0(text, ">= 0"),
+      code = {
         testthat::skip_on_cran()
         x <- matrix(
           data = c(
@@ -35,10 +35,10 @@ lapply(
           nrow = 2
         )
         testthat::expect_true(
-          SpectralAbscissa(x = x) >= 0
+          object = SpectralAbscissa(x = x) >= 0
         )
         testthat::expect_true(
-          SpectralAbscissa(x = ProjectToHurwitz(x = x)) <= -1e-3
+          object = SpectralAbscissa(x = ProjectToHurwitz(x = x)) <= -1e-3
         )
       }
     )

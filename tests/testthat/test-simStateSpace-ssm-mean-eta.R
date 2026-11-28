@@ -6,8 +6,8 @@ lapply(
                  tol) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         alpha <- c(0.5, -0.2, 1)
         beta <- matrix(
@@ -19,19 +19,19 @@ lapply(
           alpha = alpha
         )
         testthat::expect_true(
-          is.null(dim(mean_eta)) && length(mean_eta) == 3
+          object = is.null(x = dim(x = mean_eta)) && length(x = mean_eta) == 3
         )
         # mean = alpha + beta mean
         testthat::expect_true(
-          all(
-            abs(mean_eta - c(alpha + beta %*% mean_eta)) <= tol
+          object = all(
+            abs(x = mean_eta - c(alpha + beta %*% mean_eta)) <= tol
           )
         )
         # round trip
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              SSMInterceptEta(
+              x = SSMInterceptEta(
                 beta = beta,
                 mean_eta = mean_eta
               ) - alpha

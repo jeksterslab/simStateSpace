@@ -157,10 +157,10 @@
 #'     \right)
 #'     +
 #'     \boldsymbol{\Gamma}
-#'     \mathbf{x}_{i, t}
+#'     \boldsymbol{x}_{i, t}
 #'   }
 #'   where
-#'   \eqn{\mathbf{x}_{i, t}} represents a vector of covariates
+#'   \eqn{\boldsymbol{x}_{i, t}} represents a vector of covariates
 #'   at time \eqn{t} and individual \eqn{i},
 #'   and \eqn{\boldsymbol{\Gamma}} the coefficient matrix
 #'   linking the covariates to the latent variables.
@@ -184,7 +184,7 @@
 #'     \right)
 #'     +
 #'     \boldsymbol{\kappa}
-#'     \mathbf{x}_{i, t}
+#'     \boldsymbol{x}_{i, t}
 #'     +
 #'     \boldsymbol{\varepsilon}_{i, t},
 #'     \quad
@@ -225,7 +225,7 @@
 #'     \right)
 #'     +
 #'     \boldsymbol{\Gamma}
-#'     \mathbf{x}_{i, t} .
+#'     \boldsymbol{x}_{i, t} .
 #'   }
 #'
 #' @author Ivan Jacob Agaloos Pesigan
@@ -246,7 +246,7 @@
 #' @inherit SimSSMFixed references return
 #'
 #' @examples
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' set.seed(42)
 #' ## number of individuals
 #' n <- 5
@@ -283,7 +283,7 @@
 #' gamma <- diag(x = 0.10, nrow = p, ncol = j)
 #' kappa <- diag(x = 0.10, nrow = k, ncol = j)
 #'
-#' # Type 0
+#' # Type 0 --------------------------------------------------------------------
 #' ssm <- SimSSMLinGrowth(
 #'   n = n,
 #'   time = time,
@@ -295,7 +295,7 @@
 #'
 #' plot(ssm)
 #'
-#' # Type 1
+#' # Type 1 --------------------------------------------------------------------
 #' ssm <- SimSSMLinGrowth(
 #'   n = n,
 #'   time = time,
@@ -309,7 +309,7 @@
 #'
 #' plot(ssm)
 #'
-#' # Type 2
+#' # Type 2 --------------------------------------------------------------------
 #' ssm <- SimSSMLinGrowth(
 #'   n = n,
 #'   time = time,
@@ -324,7 +324,7 @@
 #'
 #' plot(ssm)
 #'
-#' @family Simulation of State Space Models Data Functions
+#' @family Growth Curve Model Functions
 #' @keywords simStateSpace sim growth
 #' @export
 SimSSMLinGrowth <- function(n, time,
@@ -334,14 +334,14 @@ SimSSMLinGrowth <- function(n, time,
   p <- 2
   k <- 1
   stopifnot(
-    length(mu0) == p,
-    dim(sigma0_l) == c(p, p)
+    length(x = mu0) == p,
+    dim(x = sigma0_l) == c(p, p)
   )
   theta_l <- as.matrix(
-    theta_l
+    x = theta_l
   )
   stopifnot(
-    dim(theta_l) == c(k, k)
+    dim(x = theta_l) == c(k, k)
   )
   covariates <- FALSE
   if (type > 0) {
@@ -407,9 +407,9 @@ SimSSMLinGrowth <- function(n, time,
     data = data,
     fun = fun
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "simstatespace",
-    class(out)
+    class(x = out)
   )
   out
 }

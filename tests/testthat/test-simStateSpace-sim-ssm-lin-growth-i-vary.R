@@ -5,8 +5,8 @@ lapply(
                  text) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         # parameters are lists of length 2, recycled over n = 5
         n <- 5
@@ -14,13 +14,13 @@ lapply(
         j <- 2
         mu0 <- list(c(0.6, 0.3), c(-0.2, 0.1))
         sigma0_l <- list(
-          t(chol(matrix(data = c(1, 0.2, 0.2, 0.5), nrow = 2))),
-          diag(c(0.3, 0.2))
+          t(x = chol(x = matrix(data = c(1, 0.2, 0.2, 0.5), nrow = 2))),
+          diag(x = c(0.3, 0.2))
         )
         theta_l <- list(0.5, 0.2)
-        set.seed(42)
+        set.seed(seed = 42)
         x <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             matrix(data = stats::rnorm(n = j * time), nrow = j, ncol = time)
           }
@@ -34,7 +34,7 @@ lapply(
           matrix(data = c(0.3, 0), nrow = 1)
         )
         for (type in 0:2) {
-          set.seed(type)
+          set.seed(seed = type)
           ssm <- SimSSMLinGrowthIVary(
             n = n,
             time = time,
@@ -46,7 +46,7 @@ lapply(
             gamma = gamma,
             kappa = kappa
           )
-          set.seed(type)
+          set.seed(seed = type)
           noise <- .RefNoise(n = n, time = time, p = 2, k = 1)
           ref <- .RefSim(
             noise = noise,
@@ -59,9 +59,15 @@ lapply(
             nu = 0,
             lambda = matrix(data = c(1, 0), nrow = 1),
             theta_l = lapply(X = theta_l, FUN = as.matrix),
-            x = if (type > 0) x,
-            gamma = if (type > 0) gamma,
-            kappa = if (type > 1) kappa
+            x = if (type > 0) {
+              x
+            },
+            gamma = if (type > 0) {
+              gamma
+            },
+            kappa = if (type > 1) {
+              kappa
+            }
           )
           .RefExpectData(object = ssm, ref = ref)
           .RefExpectMethods(object = ssm, ref = ref)

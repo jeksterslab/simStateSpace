@@ -6,8 +6,8 @@ lapply(
                  tol) {
     message(text)
     testthat::test_that(
-      "CompanionMat() returns the input matrix for order 1.",
-      {
+      desc = "CompanionMat() returns the input matrix for order 1.",
+      code = {
         testthat::skip_on_cran()
         beta <- list(
           matrix(
@@ -30,8 +30,11 @@ lapply(
     )
 
     testthat::test_that(
-      "CompanionMat() creates the correct order 2 block companion matrix.",
-      {
+      desc = paste(
+        "CompanionMat() creates the correct order 2",
+        "block companion matrix."
+      ),
+      code = {
         testthat::skip_on_cran()
         beta <- list(
           matrix(
@@ -73,8 +76,11 @@ lapply(
     )
 
     testthat::test_that(
-      "CompanionMat() creates the correct order 3 block companion matrix.",
-      {
+      desc = paste(
+        "CompanionMat() creates the correct order 3",
+        "block companion matrix."
+      ),
+      code = {
         testthat::skip_on_cran()
         beta <- list(
           matrix(
@@ -112,8 +118,8 @@ lapply(
         expected[1:2, 1:2] <- beta[[1]]
         expected[1:2, 3:4] <- beta[[2]]
         expected[1:2, 5:6] <- beta[[3]]
-        expected[3:4, 1:2] <- diag(2)
-        expected[5:6, 3:4] <- diag(2)
+        expected[3:4, 1:2] <- diag(x = 2)
+        expected[5:6, 3:4] <- diag(x = 2)
 
         out <- CompanionMat(x = beta)
 
@@ -125,8 +131,11 @@ lapply(
     )
 
     testthat::test_that(
-      "CompanionMat() handles integer matrices by converting them to double.",
-      {
+      desc = paste(
+        "CompanionMat() handles integer matrices by",
+        "converting them to double."
+      ),
+      code = {
         testthat::skip_on_cran()
         beta <- list(
           matrix(
@@ -155,7 +164,7 @@ lapply(
 
         expected[1:2, 1:2] <- beta[[1]]
         expected[1:2, 3:4] <- beta[[2]]
-        expected[3:4, 1:2] <- diag(2)
+        expected[3:4, 1:2] <- diag(x = 2)
 
         out <- CompanionMat(x = beta)
 

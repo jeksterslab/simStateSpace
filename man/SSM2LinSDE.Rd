@@ -9,8 +9,8 @@ SSM2LinSDE(
   beta,
   psi_l,
   delta_t,
-  tol = sqrt(.Machine$double.eps),
-  tol_psi_l = sqrt(.Machine$double.eps)
+  tol = sqrt(x = .Machine$double.eps),
+  tol_psi_l = sqrt(x = .Machine$double.eps)
 )
 }
 \arguments{
@@ -89,7 +89,7 @@ covariance is not positive semidefinite.
 All inputs must contain finite values and have compatible dimensions.
 }
 \examples{
-# Example 1: Recover the parameters of a bivariate linear SDE
+# Example 1: Recover the parameters of a bivariate linear SDE ---------------
 iota <- c(0.32, 0.23)
 
 phi <- matrix(
@@ -135,14 +135,14 @@ Cambridge University Press.
 \seealso{
 \code{\link[=LinSDE2SSM]{LinSDE2SSM()}}, \code{\link[=CTVAR2SSM]{CTVAR2SSM()}}
 
-Other Parameter Transformation Functions:
+Other Transformation Functions:
 \code{\link[=CTVAR2SSM]{CTVAR2SSM()}},
 \code{\link[=LinSDE2SSM]{LinSDE2SSM()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Parameter Transformation Functions}
+\concept{Transformation Functions}
 \keyword{linsde}
 \keyword{simStateSpace}
 \keyword{ssm}

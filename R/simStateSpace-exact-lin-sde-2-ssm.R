@@ -28,17 +28,17 @@
 #' \deqn{
 #'   \mathrm{d}\boldsymbol{\eta}(t)
 #'   = (\boldsymbol{\iota} + \boldsymbol{\Phi}\boldsymbol{\eta}(t))
-#'     \mathrm{d}t + \mathbf{L}\,\mathrm{d}\mathbf{W}(t),
+#'     \mathrm{d}t + \boldsymbol{L}\,\mathrm{d}\boldsymbol{W}(t),
 #' }
-#' where \eqn{\mathbf{L}} is `sigma_l` and
-#' \eqn{\boldsymbol{\Sigma} = \mathbf{L}\mathbf{L}^{\prime}}.
+#' where \eqn{\boldsymbol{L}} is `sigma_l` and
+#' \eqn{\boldsymbol{\Sigma} = \boldsymbol{L}\boldsymbol{L}^{\prime}}.
 #' Over a sampling interval \eqn{\Delta t}, the state equation is
 #' \deqn{
 #'   \boldsymbol{\eta}(t + \Delta t)
 #'   = \boldsymbol{\alpha} + \boldsymbol{\beta}\boldsymbol{\eta}(t)
 #'     + \boldsymbol{\zeta}(t),
 #'   \qquad \boldsymbol{\zeta}(t) \sim
-#'   \mathcal{N}(\mathbf{0}, \boldsymbol{\Psi}).
+#'   \mathcal{N}(\boldsymbol{0}, \boldsymbol{\Psi}).
 #' }
 #' The exact discrete-time parameters are
 #' \deqn{
@@ -77,7 +77,7 @@
 #'   \doi{10.1017/cbo9781107049994}
 #'
 #' @examples
-#' # Example 1: Exact sampling of a bivariate linear SDE
+#' # Example 1: Exact sampling of a bivariate linear SDE -----------------------
 #' iota <- c(0.32, 0.23)
 #'
 #' phi <- matrix(
@@ -106,7 +106,7 @@
 #'   delta_t = delta_t
 #' )
 #'
-#' # Example 2: Zero drift (Brownian motion with a constant drift term)
+#' # Example 2: Zero drift (Brownian motion with a constant drift term) --------
 #' LinSDE2SSM(
 #'   iota = 0.2,
 #'   phi = matrix(0),
@@ -115,50 +115,50 @@
 #' )
 #'
 #' @seealso [SSM2LinSDE()], [CTVAR2SSM()]
-#' @family Parameter Transformation Functions
+#' @family Transformation Functions
 #' @keywords simStateSpace transformation linsde
 #' @export
 LinSDE2SSM <- function(iota,
                        phi,
                        sigma_l,
                        delta_t = 1.0) {
-  tol <- sqrt(.Machine$double.eps)
-  if (is.matrix(iota)) {
-    dim(iota) <- NULL
+  tol <- sqrt(x = .Machine$double.eps)
+  if (is.matrix(x = iota)) {
+    dim(x = iota) <- NULL
   }
   stopifnot(
-    "`phi` must be a matrix." = is.matrix(phi),
-    "`phi` must be numeric." = is.numeric(phi),
-    "`phi` must contain only finite values." = all(is.finite(phi)),
-    "`phi` must have positive dimensions." = nrow(phi) > 0L,
-    "`phi` must be a square matrix." = nrow(phi) == ncol(phi),
-    "`iota` must be a vector." = is.null(dim(iota)),
-    "`iota` must be numeric." = is.numeric(iota),
-    "`iota` must contain only finite values." = all(is.finite(iota)),
+    "`phi` must be a matrix." = is.matrix(x = phi),
+    "`phi` must be numeric." = is.numeric(x = phi),
+    "`phi` must contain only finite values." = all(is.finite(x = phi)),
+    "`phi` must have positive dimensions." = nrow(x = phi) > 0L,
+    "`phi` must be a square matrix." = nrow(x = phi) == ncol(x = phi),
+    "`iota` must be a vector." = is.null(x = dim(x = iota)),
+    "`iota` must be numeric." = is.numeric(x = iota),
+    "`iota` must contain only finite values." = all(is.finite(x = iota)),
     "`nrow(phi)` and `length(iota)` must match." = identical(
-      x = nrow(phi),
-      y = length(iota)
+      x = nrow(x = phi),
+      y = length(x = iota)
     ),
-    "`sigma_l` must be a matrix." = is.matrix(sigma_l),
-    "`sigma_l` must be numeric." = is.numeric(sigma_l),
-    "`sigma_l` must contain only finite values." = all(is.finite(sigma_l)),
-    "`delta_t` must be numeric." = is.numeric(delta_t),
-    "`delta_t` must have length 1." = length(delta_t) == 1L,
-    "`delta_t` must be finite." = is.finite(delta_t),
+    "`sigma_l` must be a matrix." = is.matrix(x = sigma_l),
+    "`sigma_l` must be numeric." = is.numeric(x = sigma_l),
+    "`sigma_l` must contain only finite values." = all(is.finite(x = sigma_l)),
+    "`delta_t` must be numeric." = is.numeric(x = delta_t),
+    "`delta_t` must have length 1." = length(x = delta_t) == 1L,
+    "`delta_t` must be finite." = is.finite(x = delta_t),
     "`delta_t` must be positive." = delta_t > 0.0
   )
-  q <- nrow(phi)
+  q <- nrow(x = phi)
   stopifnot(
     "`sigma_l` must have dimensions compatible with `phi`." =
       identical(
-        x = dim(sigma_l),
+        x = dim(x = sigma_l),
         y = c(q, q)
       ),
     "`sigma_l` must be lower triangular." = all(
-      abs(sigma_l[upper.tri(sigma_l)]) <= tol
+      abs(x = sigma_l[upper.tri(x = sigma_l)]) <= tol
     ),
     "`sigma_l` must have non-negative diagonal values." = all(
-      diag(sigma_l) >= -tol
+      diag(x = sigma_l) >= -tol
     )
   )
   .LinSDE2SSM(

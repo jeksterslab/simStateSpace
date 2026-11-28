@@ -18,7 +18,14 @@ at the previous to the current time point
 Vector of constant values for the dynamic model
 (\eqn{\boldsymbol{\alpha}}).}
 }
+\value{
+Returns a numeric vector.
+}
 \description{
+Computes the steady-state mean vector for the latent
+variables in the state space model.
+}
+\details{
 The steady-state mean vector
 for the latent variables
 in the state space model
@@ -28,7 +35,7 @@ is given by
   \mathrm{Mean} \left( \boldsymbol{\eta} \right)
   =
   \left(
-    \mathbf{I} - \boldsymbol{\beta}
+    \boldsymbol{I} - \boldsymbol{\beta}
   \right)^{-1}
   \boldsymbol{\alpha}
 }
@@ -39,7 +46,7 @@ at the previous to the current time point,
 \eqn{\boldsymbol{\alpha}}
 is a vector of constant values for the dynamic model,
 and
-\eqn{\mathbf{I}}
+\eqn{\boldsymbol{I}}
 is an identity matrix.
 }
 \examples{
@@ -58,19 +65,16 @@ SSMMeanEta(
 )
 
 }
+\references{
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling
+and state-space modeling techniques.
+\emph{Structural Equation Modeling: A Multidisciplinary Journal},
+17(2), 303-332.
+\doi{10.1080/10705511003661553}
+}
 \seealso{
-Other Simulation of State Space Models Data Functions:
-\code{\link[=CompanionMat]{CompanionMat()}},
-\code{\link[=ExpMat]{ExpMat()}},
-\code{\link[=LinSDECovDeltaT]{LinSDECovDeltaT()}},
-\code{\link[=LinSDECovEta]{LinSDECovEta()}},
-\code{\link[=LinSDECovY]{LinSDECovY()}},
-\code{\link[=LinSDEInterceptEta]{LinSDEInterceptEta()}},
-\code{\link[=LinSDEInterceptY]{LinSDEInterceptY()}},
-\code{\link[=LinSDEMeanEta]{LinSDEMeanEta()}},
-\code{\link[=LinSDEMeanY]{LinSDEMeanY()}},
-\code{\link[=LogMat]{LogMat()}},
-\code{\link[=ProjectToHurwitz]{ProjectToHurwitz()}},
+Other State Space Model Functions:
 \code{\link[=ProjectToStability]{ProjectToStability()}},
 \code{\link[=SSMCovEta]{SSMCovEta()}},
 \code{\link[=SSMCovY]{SSMCovY()}},
@@ -87,28 +91,13 @@ Other Simulation of State Space Models Data Functions:
 \code{\link[=SimMVN]{SimMVN()}},
 \code{\link[=SimMuN]{SimMuN()}},
 \code{\link[=SimNuN]{SimNuN()}},
-\code{\link[=SimPhiN]{SimPhiN()}},
-\code{\link[=SimPhiN2]{SimPhiN2()}},
-\code{\link[=SimPhiNCovariate]{SimPhiNCovariate()}},
 \code{\link[=SimSSMFixed]{SimSSMFixed()}},
 \code{\link[=SimSSMIVary]{SimSSMIVary()}},
-\code{\link[=SimSSMLinGrowth]{SimSSMLinGrowth()}},
-\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}},
-\code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}},
-\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}},
-\code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}},
-\code{\link[=SimSSMOUIVary]{SimSSMOUIVary()}},
-\code{\link[=SimSSMVARFixed]{SimSSMVARFixed()}},
-\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}},
-\code{\link[=SpectralRadius]{SpectralRadius()}},
-\code{\link[=TestPhi]{TestPhi()}},
-\code{\link[=TestPhiHurwitz]{TestPhiHurwitz()}},
-\code{\link[=TestStability]{TestStability()}},
-\code{\link[=TestStationarity]{TestStationarity()}}
+\code{\link[=SpectralRadius]{SpectralRadius()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Simulation of State Space Models Data Functions}
+\concept{State Space Model Functions}
 \keyword{simStateSpace}
 \keyword{ssm}

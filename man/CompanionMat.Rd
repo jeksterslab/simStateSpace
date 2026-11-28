@@ -17,11 +17,31 @@ Creates a block companion matrix from a list of coefficient matrices.
 }
 \details{
 Let \code{x} be a list of coefficient matrices
-\eqn{\{\Beta_1, \Beta_2, \ldots, \Beta_p\}},
-where each \eqn{\Beta_j} is a \eqn{q \times q} matrix.
+\eqn{
+  \boldsymbol{\beta}_{1}, \boldsymbol{\beta}_{2}, \ldots,
+  \boldsymbol{\beta}_{p}
+},
+where each \eqn{\boldsymbol{\beta}_{j}} is a \eqn{q \times q} matrix.
 This function returns the \eqn{pq \times pq} block companion matrix
-whose first block row contains the coefficient matrices and whose
-lower block subdiagonal contains identity matrices.
+\deqn{
+  \left(
+  \begin{array}{ccccc}
+    \boldsymbol{\beta}_{1} & \boldsymbol{\beta}_{2} & \cdots &
+    \boldsymbol{\beta}_{p - 1} & \boldsymbol{\beta}_{p} \\
+    \boldsymbol{I} & \boldsymbol{0} & \cdots &
+    \boldsymbol{0} & \boldsymbol{0} \\
+    \boldsymbol{0} & \boldsymbol{I} & \cdots &
+    \boldsymbol{0} & \boldsymbol{0} \\
+    \vdots & \vdots & \ddots & \vdots & \vdots \\
+    \boldsymbol{0} & \boldsymbol{0} & \cdots &
+    \boldsymbol{I} & \boldsymbol{0} \\
+  \end{array}
+  \right)
+}
+whose first block row holds the coefficient matrices
+and whose block subdiagonal holds \eqn{q \times q} identity matrices,
+so that a VAR(\eqn{p}) model can be written as a VAR(1) model
+of the stacked state vector.
 }
 \examples{
 beta <- list(
@@ -46,57 +66,28 @@ beta <- list(
 CompanionMat(x = beta)
 
 }
+\references{
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling
+and state-space modeling techniques.
+\emph{Structural Equation Modeling: A Multidisciplinary Journal},
+17(2), 303-332.
+\doi{10.1080/10705511003661553}
+
+Shumway, R. H., & Stoffer, D. S. (2017).
+\emph{Time series analysis and its applications: With R examples}
+(4th ed.).
+Springer International Publishing.
+\doi{10.1007/978-3-319-52452-8}
+}
 \seealso{
-Other Simulation of State Space Models Data Functions:
-\code{\link[=ExpMat]{ExpMat()}},
-\code{\link[=LinSDECovDeltaT]{LinSDECovDeltaT()}},
-\code{\link[=LinSDECovEta]{LinSDECovEta()}},
-\code{\link[=LinSDECovY]{LinSDECovY()}},
-\code{\link[=LinSDEInterceptEta]{LinSDEInterceptEta()}},
-\code{\link[=LinSDEInterceptY]{LinSDEInterceptY()}},
-\code{\link[=LinSDEMeanEta]{LinSDEMeanEta()}},
-\code{\link[=LinSDEMeanY]{LinSDEMeanY()}},
-\code{\link[=LogMat]{LogMat()}},
-\code{\link[=ProjectToHurwitz]{ProjectToHurwitz()}},
-\code{\link[=ProjectToStability]{ProjectToStability()}},
-\code{\link[=SSMCovEta]{SSMCovEta()}},
-\code{\link[=SSMCovY]{SSMCovY()}},
-\code{\link[=SSMInterceptEta]{SSMInterceptEta()}},
-\code{\link[=SSMInterceptY]{SSMInterceptY()}},
-\code{\link[=SSMMeanEta]{SSMMeanEta()}},
-\code{\link[=SSMMeanY]{SSMMeanY()}},
-\code{\link[=SimAlphaN]{SimAlphaN()}},
-\code{\link[=SimBetaN]{SimBetaN()}},
-\code{\link[=SimBetaN2]{SimBetaN2()}},
-\code{\link[=SimBetaNCovariate]{SimBetaNCovariate()}},
-\code{\link[=SimCovDiagN]{SimCovDiagN()}},
-\code{\link[=SimCovN]{SimCovN()}},
-\code{\link[=SimIotaN]{SimIotaN()}},
-\code{\link[=SimMVN]{SimMVN()}},
-\code{\link[=SimMuN]{SimMuN()}},
-\code{\link[=SimNuN]{SimNuN()}},
-\code{\link[=SimPhiN]{SimPhiN()}},
-\code{\link[=SimPhiN2]{SimPhiN2()}},
-\code{\link[=SimPhiNCovariate]{SimPhiNCovariate()}},
-\code{\link[=SimSSMFixed]{SimSSMFixed()}},
-\code{\link[=SimSSMIVary]{SimSSMIVary()}},
-\code{\link[=SimSSMLinGrowth]{SimSSMLinGrowth()}},
-\code{\link[=SimSSMLinGrowthIVary]{SimSSMLinGrowthIVary()}},
-\code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}},
-\code{\link[=SimSSMLinSDEIVary]{SimSSMLinSDEIVary()}},
-\code{\link[=SimSSMOUFixed]{SimSSMOUFixed()}},
-\code{\link[=SimSSMOUIVary]{SimSSMOUIVary()}},
+Other Vector Autoregressive Model Functions:
 \code{\link[=SimSSMVARFixed]{SimSSMVARFixed()}},
-\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}},
-\code{\link[=SpectralRadius]{SpectralRadius()}},
-\code{\link[=TestPhi]{TestPhi()}},
-\code{\link[=TestPhiHurwitz]{TestPhiHurwitz()}},
-\code{\link[=TestStability]{TestStability()}},
-\code{\link[=TestStationarity]{TestStationarity()}}
+\code{\link[=SimSSMVARIVary]{SimSSMVARIVary()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan
 }
-\concept{Simulation of State Space Models Data Functions}
+\concept{Vector Autoregressive Model Functions}
 \keyword{simStateSpace}
 \keyword{var}

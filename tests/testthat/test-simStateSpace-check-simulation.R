@@ -5,8 +5,8 @@ lapply(
                  text) {
     message(text)
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         p <- 2
         k <- 3
@@ -14,22 +14,22 @@ lapply(
         n <- 2
         time <- 4
         x <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
-            matrix(data = 0.1 * seq_len(j * time), nrow = j)
+            matrix(data = 0.1 * seq_len(length.out = j * time), nrow = j)
           }
         )
         args <- list(
           n = n,
           time = time,
           mu0 = rep(x = 0, times = p),
-          sigma0_l = diag(p),
+          sigma0_l = diag(x = p),
           alpha = rep(x = 0, times = p),
-          beta = diag(0.5, p),
-          psi_l = diag(p),
+          beta = diag(x = 0.5, nrow = p),
+          psi_l = diag(x = p),
           nu = rep(x = 0, times = k),
           lambda = matrix(data = 1, nrow = k, ncol = p),
-          theta_l = diag(k),
+          theta_l = diag(x = k),
           type = 2,
           x = x,
           gamma = matrix(data = 0.1, nrow = p, ncol = j),
@@ -38,7 +38,7 @@ lapply(
         Run <- function(fun = SimSSMFixed, ...) {
           a <- args
           val <- list(...)
-          a[names(val)] <- val
+          a[names(x = val)] <- val
           do.call(what = fun, args = a)
         }
         Err <- function(regexp, ...) {
@@ -61,12 +61,12 @@ lapply(
         Err("`kappa` is required", kappa = NULL)
         Err(
           "`beta` must be a numeric 2 by 2 matrix.",
-          beta = diag(0.5, p + 1)
+          beta = diag(x = 0.5, nrow = p + 1)
         )
         Err("`alpha` must be a numeric vector of length 2.", alpha = 0)
         Err(
           "`theta_l` must be a numeric 3 by 3 matrix.",
-          theta_l = diag(c(1, 1, NA))
+          theta_l = diag(x = c(1, 1, NA))
         )
         Err(
           "`kappa` must be a numeric 3 by 2 matrix.",
@@ -74,7 +74,9 @@ lapply(
         )
         Err(
           "`x` must be a list of numeric matrices with 2 rows",
-          x = lapply(X = x, FUN = function(i) i[, -1])
+          x = lapply(X = x, FUN = function(i) {
+            i[, -1]
+          })
         )
         # VAR: types 0 and 1 only
         testthat::expect_error(
@@ -99,7 +101,7 @@ lapply(
             mu0 = list(args$mu0),
             sigma0_l = list(args$sigma0_l),
             alpha = list(args$alpha),
-            beta = list(args$beta, diag(p + 1)),
+            beta = list(args$beta, diag(x = p + 1)),
             psi_l = list(args$psi_l),
             nu = list(args$nu),
             lambda = list(args$lambda),
@@ -132,8 +134,8 @@ lapply(
             mu0 = list(args$mu0),
             sigma0_l = list(args$sigma0_l),
             iota = list(c(0, 0, 0)),
-            phi = list(-diag(p)),
-            sigma_l = list(diag(p)),
+            phi = list(-diag(x = p)),
+            sigma_l = list(diag(x = p)),
             nu = list(args$nu),
             lambda = list(args$lambda),
             theta_l = list(args$theta_l)
@@ -148,8 +150,8 @@ lapply(
             mu0 = list(args$mu0),
             sigma0_l = list(args$sigma0_l),
             mu = list(args$mu0),
-            phi = list(-diag(p)),
-            sigma_l = list(diag(p + 1)),
+            phi = list(-diag(x = p)),
+            sigma_l = list(diag(x = p + 1)),
             nu = list(args$nu),
             lambda = list(args$lambda),
             theta_l = list(args$theta_l)
@@ -164,8 +166,8 @@ lapply(
             mu0 = args$mu0,
             sigma0_l = args$sigma0_l,
             mu = c(0, 0, 0),
-            phi = -diag(p),
-            sigma_l = diag(p),
+            phi = -diag(x = p),
+            sigma_l = diag(x = p),
             nu = args$nu,
             lambda = args$lambda,
             theta_l = args$theta_l

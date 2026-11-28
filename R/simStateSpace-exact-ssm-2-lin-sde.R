@@ -74,7 +74,7 @@
 #'   \doi{10.1017/cbo9781107049994}
 #'
 #' @examples
-#' # Example 1: Recover the parameters of a bivariate linear SDE
+#' # Example 1: Recover the parameters of a bivariate linear SDE ---------------
 #' iota <- c(0.32, 0.23)
 #'
 #' phi <- matrix(
@@ -111,61 +111,63 @@
 #' )
 #'
 #' @seealso [LinSDE2SSM()], [CTVAR2SSM()]
-#' @family Parameter Transformation Functions
+#' @family Transformation Functions
 #' @keywords simStateSpace transformation linsde ssm
 #' @export
 SSM2LinSDE <- function(alpha,
                        beta,
                        psi_l,
                        delta_t,
-                       tol = sqrt(.Machine$double.eps),
-                       tol_psi_l = sqrt(.Machine$double.eps)) {
+                       tol = sqrt(x = .Machine$double.eps),
+                       tol_psi_l = sqrt(x = .Machine$double.eps)) {
   stopifnot(
-    "`tol` must be a finite non-negative numeric scalar." =
-      is.numeric(tol) && length(tol) == 1L && is.finite(tol) && tol >= 0,
+    "`tol` must be a finite non-negative numeric scalar." = (
+      is.numeric(x = tol) && length(x = tol) == 1L &&
+        is.finite(x = tol) && tol >= 0
+    ),
     "`tol_psi_l` must be a finite non-negative numeric scalar." = all(
-      is.numeric(tol_psi_l),
-      length(tol_psi_l) == 1L,
-      is.finite(tol_psi_l),
+      is.numeric(x = tol_psi_l),
+      length(x = tol_psi_l) == 1L,
+      is.finite(x = tol_psi_l),
       tol_psi_l >= 0
     )
   )
-  if (is.matrix(alpha)) {
-    dim(alpha) <- NULL
+  if (is.matrix(x = alpha)) {
+    dim(x = alpha) <- NULL
   }
   stopifnot(
-    "`beta` must be a matrix." = is.matrix(beta),
-    "`beta` must be numeric." = is.numeric(beta),
-    "`beta` must contain only finite values." = all(is.finite(beta)),
-    "`beta` must have positive dimensions." = nrow(beta) > 0L,
-    "`beta` must be a square matrix." = nrow(beta) == ncol(beta),
-    "`alpha` must be a vector." = is.null(dim(alpha)),
-    "`alpha` must be numeric." = is.numeric(alpha),
-    "`alpha` must contain only finite values." = all(is.finite(alpha)),
+    "`beta` must be a matrix." = is.matrix(x = beta),
+    "`beta` must be numeric." = is.numeric(x = beta),
+    "`beta` must contain only finite values." = all(is.finite(x = beta)),
+    "`beta` must have positive dimensions." = nrow(x = beta) > 0L,
+    "`beta` must be a square matrix." = nrow(x = beta) == ncol(x = beta),
+    "`alpha` must be a vector." = is.null(x = dim(x = alpha)),
+    "`alpha` must be numeric." = is.numeric(x = alpha),
+    "`alpha` must contain only finite values." = all(is.finite(x = alpha)),
     "`nrow(beta)` and `length(alpha)` must match." = identical(
-      x = nrow(beta),
-      y = length(alpha)
+      x = nrow(x = beta),
+      y = length(x = alpha)
     ),
-    "`psi_l` must be a matrix." = is.matrix(psi_l),
-    "`psi_l` must be numeric." = is.numeric(psi_l),
-    "`psi_l` must contain only finite values." = all(is.finite(psi_l)),
-    "`delta_t` must be numeric." = is.numeric(delta_t),
-    "`delta_t` must have length 1." = length(delta_t) == 1L,
-    "`delta_t` must be finite." = is.finite(delta_t),
+    "`psi_l` must be a matrix." = is.matrix(x = psi_l),
+    "`psi_l` must be numeric." = is.numeric(x = psi_l),
+    "`psi_l` must contain only finite values." = all(is.finite(x = psi_l)),
+    "`delta_t` must be numeric." = is.numeric(x = delta_t),
+    "`delta_t` must have length 1." = length(x = delta_t) == 1L,
+    "`delta_t` must be finite." = is.finite(x = delta_t),
     "`delta_t` must be positive." = delta_t > 0.0
   )
-  q <- nrow(beta)
+  q <- nrow(x = beta)
   stopifnot(
     "`psi_l` must have dimensions compatible with `beta`." =
       identical(
-        x = dim(psi_l),
+        x = dim(x = psi_l),
         y = c(q, q)
       ),
     "`psi_l` must be lower triangular." = all(
-      abs(psi_l[upper.tri(psi_l)]) <= tol_psi_l
+      abs(x = psi_l[upper.tri(x = psi_l)]) <= tol_psi_l
     ),
     "`psi_l` must have non-negative diagonal values." = all(
-      diag(psi_l) >= -tol_psi_l
+      diag(x = psi_l) >= -tol_psi_l
     )
   )
   .SSM2LinSDE(
