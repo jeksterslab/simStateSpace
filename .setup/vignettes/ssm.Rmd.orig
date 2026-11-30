@@ -80,7 +80,7 @@ see the vignette on the vector autoregressive model.
 #| echo = FALSE
 options(scipen = 999)
 set.seed(42)
-n <- 100
+n <- 10
 time <- 200
 k <- p <- 3
 iden <- diag(k)

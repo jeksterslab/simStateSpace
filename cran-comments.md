@@ -17,12 +17,16 @@ This is a patch update (1.2.16 -> 1.2.17).
   local image (non-portable compilation flags set by the image; no HTML Tidy).
 - win-builder, Windows (ucrt): R-devel (2026-11-17 r90926), R-release 4.6.2, R-oldrelease 4.5.3:
   Status: OK.
-- R-hub (GitHub Actions: rhub 1 essential, rhub 2 memory): TODO, from the runs at PUB.
+- R-hub (GitHub Actions, 2026-11-27): ubuntu-release, ubuntu-next, ubuntu-clang, ubuntu-gcc16, nosuggests,
+  donttest, gcc-asan, valgrind, rchk, m1-san, atlas, blis, mkl, clang23, gcc16, lto, nold, vnu: Status: OK.
+  clang-asan, clang-ubsan, debian-clang: Status: 1 NOTE, the non-portable flag `-Wp,-D_FORTIFY_SOURCE=3` set
+  by the R-hub containers, not by the package; no sanitizer errors.
 
 ## R CMD check results
 
 0 errors | 0 warnings | 0 notes (win-builder: R-devel, R-release, R-oldrelease; Linux, R 4.6.2, apart from
-the two NOTEs of the local image above).
+the two NOTEs of the local image above; R-hub: OK, apart from the
+containers' flag NOTE above).
 
 ## Reverse dependencies
 
