@@ -30,6 +30,9 @@ in the scaling factor to avoid division by zero
 }
 \value{
 Returns a list of random transition matrices.
+The attribute \code{projected} is a logical vector of length \code{n}:
+\code{TRUE} where the projection changed the draw.
+See \code{\link[=RealizedMoments]{RealizedMoments()}}.
 }
 \description{
 This function simulates random transition matrices
@@ -62,6 +65,7 @@ and state-space modeling techniques.
 \seealso{
 Other State Space Model Functions:
 \code{\link[=ProjectToStability]{ProjectToStability()}},
+\code{\link[=RealizedMoments]{RealizedMoments()}},
 \code{\link[=SSMCovEta]{SSMCovEta()}},
 \code{\link[=SSMCovY]{SSMCovY()}},
 \code{\link[=SSMInterceptEta]{SSMInterceptEta()}},

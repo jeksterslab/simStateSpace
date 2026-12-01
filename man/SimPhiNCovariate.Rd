@@ -60,6 +60,10 @@ if TRUE, resample until all elements respect bounds (NA bounds ignored).}
 }
 \value{
 Returns a list of random drift matrices.
+The attribute \code{draws} is an integer vector of length \code{n}:
+the number of draws made for each accepted matrix
+(1 means accepted on the first draw).
+See \code{\link[=RealizedMoments]{RealizedMoments()}}.
 }
 \description{
 This function simulates random drift matrices

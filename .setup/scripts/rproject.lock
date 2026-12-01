@@ -1,14 +1,14 @@
 # Written by rProject::Lock() at make auto. Do not edit.
 # make project restores it (locally and in GitHub Actions);
 # make upgrade moves it forward at the next make auto.
-rproject_sha <- "8046828081e3d9862108b564bd698fe19e28e4a5"
-rproject_version <- "0.0.83"
+rproject_sha <- "d53f72c79a1a757647ca0fdb14ada216c58c7e54"
+rproject_version <- "0.0.84"
 # the image: CI runs `image` (a digest), or `image_name`:latest
 # when it has no digest; packages the image lacks come from the
 # Posit Package Manager snapshot of `snapshot`
-image <- "docker.io/ijapesigan/docs@sha256:88f5eabcd1467c6aadc84a8d751008d78a6a4192bf15f828a951643aae66016b"
+image <- "docker.io/ijapesigan/docs@sha256:751503f0662e7161d33454d3005cc22c857ded75674c964cc4d7b2ac6a1171b8"
 image_name <- "docker.io/ijapesigan/docs"
-snapshot <- "2026-11-27"
+snapshot <- "2026-11-30"
 r_version <- "4.6.2"
 # packages the project adds (project.R): version or commit
 extra_cran <- c("Rcpp" = "1.1.2", "RcppArmadillo" = "15.8.0-1", "lavaan" = "0.7-3")

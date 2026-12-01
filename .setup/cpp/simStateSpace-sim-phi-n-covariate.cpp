@@ -48,6 +48,10 @@
 //'   if TRUE, resample until all elements respect bounds (NA bounds ignored).
 //' @param max_iter Safety cap on resampling attempts per draw.
 //' @return Returns a list of random drift matrices.
+//'   The attribute `draws` is an integer vector of length `n`:
+//'   the number of draws made for each accepted matrix
+//'   (1 means accepted on the first draw).
+//'   See [RealizedMoments()].
 //'
 //' @examples
 //' n <- 5
@@ -135,6 +139,7 @@ Rcpp::List SimPhiNCovariate(
   };
 
   Rcpp::List output(n);
+  Rcpp::IntegerVector draws(n);
   const arma::vec phi_vec = arma::vectorise(phi0);
   arma::vec z(p, arma::fill::none), phi_vec_i(p, arma::fill::none);
   arma::mat phi_i(nr, nc, arma::fill::none);
@@ -162,9 +167,11 @@ Rcpp::List SimPhiNCovariate(
       }
 
       output[i] = phi_i;
+      draws[i] = static_cast<int>(iter);
       break;
     }
   }
 
+  output.attr("draws") = draws;
   return output;
 }

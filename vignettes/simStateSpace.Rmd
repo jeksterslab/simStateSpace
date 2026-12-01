@@ -131,6 +131,34 @@ head(data)
 plot(x = sim)
 ```
 
+## Screening and Realized Moments
+
+Person-specific transition matrices drawn with `SimBetaN()`
+are redrawn until each one is stationary.
+The screening changes the distribution of the draws,
+so the realized moments can differ from the nominal values.
+The attribute `draws` records the number of draws made
+for each accepted matrix,
+and `RealizedMoments()` returns the realized means,
+their Monte Carlo standard errors, the covariance matrix,
+and the rejection rate.
+`SimBetaN2()` and `SimPhiN2()` project the draws instead,
+and record the projected draws in the attribute `projected`.
+
+```{r}
+set.seed(42)
+beta_i <- SimBetaN(
+  n = 1000,
+  beta = matrix(data = c(0.7, 0.0, 0.0, 0.6), nrow = 2),
+  vcov_beta_vec_l = t(chol(0.04 * diag(4)))
+)
+RealizedMoments(x = beta_i)
+```
+
+To report the true values of a simulation study on the realized scale,
+draw a large number of matrices (for example, `1e5`) once,
+with the settings of the study.
+
 ## Other Features
 
 The package provides the following functions,
@@ -148,6 +176,7 @@ grouped as in the
 | `SSMMeanEta()`, `SSMCovEta()`, `LinSDEMeanEta()`, `LinSDECovEta()`, ... | Steady-state means, covariances, and intercepts |
 | `LinSDE2SSM()`, `SSM2LinSDE()`, `CTVAR2SSM()`, `ExpMat()`, `LogMat()` | Transformations between continuous-time and discrete-time parameters |
 | `TestStability()`, `TestStationarity()`, `TestPhi()`, `ProjectToStability()`, `ProjectToHurwitz()` | Stability and stationarity tests and projections |
+| `RealizedMoments()` | Realized moments and rejection or projection rates of screened person-specific matrices |
 
 The `as.data.frame()`, `as.matrix()`, `plot()`, and `print()` methods
 are available for the simulated data.

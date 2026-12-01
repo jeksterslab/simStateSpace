@@ -26,6 +26,9 @@ is \eqn{\le -\text{margin}} (default \code{1e-3}).}
 }
 \value{
 Returns a list of random drift matrices.
+The attribute \code{projected} is a logical vector of length \code{n}:
+\code{TRUE} where the projection changed the draw.
+See \code{\link[=RealizedMoments]{RealizedMoments()}}.
 }
 \description{
 This function simulates random dirft matrices

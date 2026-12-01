@@ -34,6 +34,9 @@
 //'   in the scaling factor to avoid division by zero
 //'   (default = 1e-12).
 //' @return Returns a list of random transition matrices.
+//'   The attribute `projected` is a logical vector of length `n`:
+//'   `TRUE` where the projection changed the draw.
+//'   See [RealizedMoments()].
 //'
 //' @examples
 //' n <- 10
@@ -56,6 +59,7 @@ Rcpp::List SimBetaN2(const arma::uword& n, const arma::mat& beta,
                      const arma::mat& vcov_beta_vec_l,
                      const double margin = 0.98, const double tol = 1e-12) {
   Rcpp::List output(n);
+  Rcpp::LogicalVector projected(n);
   arma::vec beta_vec = arma::vectorise(beta);
   arma::vec beta_vec_i(beta.n_rows * beta.n_cols, arma::fill::none);
   arma::mat beta_i(beta.n_rows, beta.n_cols, arma::fill::none);
@@ -63,8 +67,11 @@ Rcpp::List SimBetaN2(const arma::uword& n, const arma::mat& beta,
     beta_vec_i =
         beta_vec + (vcov_beta_vec_l * arma::randn(beta.n_rows * beta.n_cols));
     beta_i = arma::reshape(beta_vec_i, beta.n_rows, beta.n_cols);
+    arma::mat raw_i = beta_i;
     beta_i = ProjectToStability(beta_i, margin, tol);
+    projected[i] = arma::any(arma::vectorise(beta_i != raw_i));
     output[i] = beta_i;
   }
+  output.attr("projected") = projected;
   return output;
 }

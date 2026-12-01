@@ -124,6 +124,48 @@ plot(x = sim)
 
 <img src="man/figures/vignettes-unnamed-chunk-7-1.png" alt="" width="100%" /><img src="man/figures/vignettes-unnamed-chunk-7-2.png" alt="" width="100%" />
 
+## Screening and Realized Moments
+
+Person-specific transition matrices drawn with `SimBetaN()` are redrawn
+until each one is stationary. The screening changes the distribution of
+the draws, so the realized moments can differ from the nominal values.
+The attribute `draws` records the number of draws made for each accepted
+matrix, and `RealizedMoments()` returns the realized means, their Monte
+Carlo standard errors, the covariance matrix, and the rejection rate.
+`SimBetaN2()` and `SimPhiN2()` project the draws instead, and record the
+projected draws in the attribute `projected`.
+
+``` r
+set.seed(42)
+beta_i <- SimBetaN(
+  n = 1000,
+  beta = matrix(data = c(0.7, 0.0, 0.0, 0.6), nrow = 2),
+  vcov_beta_vec_l = t(chol(0.04 * diag(4)))
+)
+RealizedMoments(x = beta_i)
+#> Realized moments of 1000 matrices
+#> 
+#> Mean:
+#>        [,1]   [,2]
+#> [1,] 0.6655 0.0130
+#> [2,] 0.0011 0.5868
+#> 
+#> Monte Carlo standard error of the mean:
+#>        [,1]   [,2]
+#> [1,] 0.0055 0.0061
+#> [2,] 0.0063 0.0058
+#> 
+#> Variances of the elements (column-major order):
+#> [1] 0.0303 0.0401 0.0375 0.0339
+#> 
+#> Draws: 1121 
+#> Rejection rate: 0.1079
+```
+
+To report the true values of a simulation study on the realized scale,
+draw a large number of matrices (for example, `1e5`) once, with the
+settings of the study.
+
 ## Other Features
 
 The package provides the following functions, grouped as in the
@@ -141,6 +183,7 @@ index](https://jeksterslab.github.io/simStateSpace/reference/index.html).
 | `SSMMeanEta()`, `SSMCovEta()`, `LinSDEMeanEta()`, `LinSDECovEta()`, … | Steady-state means, covariances, and intercepts |
 | `LinSDE2SSM()`, `SSM2LinSDE()`, `CTVAR2SSM()`, `ExpMat()`, `LogMat()` | Transformations between continuous-time and discrete-time parameters |
 | `TestStability()`, `TestStationarity()`, `TestPhi()`, `ProjectToStability()`, `ProjectToHurwitz()` | Stability and stationarity tests and projections |
+| `RealizedMoments()` | Realized moments and rejection or projection rates of screened person-specific matrices |
 
 The `as.data.frame()`, `as.matrix()`, `plot()`, and `print()` methods
 are available for the simulated data.

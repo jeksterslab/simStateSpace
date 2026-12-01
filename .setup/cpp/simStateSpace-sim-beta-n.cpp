@@ -33,6 +33,10 @@
 //'   if TRUE, resample until all elements respect bounds (NA bounds ignored).
 //' @param max_iter Safety cap on resampling attempts per draw.
 //' @return Returns a list of random transition matrices.
+//'   The attribute `draws` is an integer vector of length `n`:
+//'   the number of draws made for each accepted matrix
+//'   (1 means accepted on the first draw).
+//'   See [RealizedMoments()].
 //'
 //' @examples
 //' n <- 10
@@ -111,6 +115,7 @@ Rcpp::List SimBetaN(
   };
 
   Rcpp::List out(n);
+  Rcpp::IntegerVector draws(n);
   const arma::vec beta_vec = arma::vectorise(beta);
   arma::vec z(p, arma::fill::none), beta_vec_i(p, arma::fill::none);
   arma::mat beta_i(nr, nc, arma::fill::none);
@@ -137,9 +142,11 @@ Rcpp::List SimBetaN(
       }
 
       out[i] = beta_i;
+      draws[i] = static_cast<int>(iter);
       break;
     }
   }
 
+  out.attr("draws") = draws;
   return out;
 }

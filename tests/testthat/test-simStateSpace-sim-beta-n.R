@@ -41,6 +41,19 @@ lapply(
               object = attr(x = ref, which = "attempts") > n
             )
           }
+          # draws per accepted matrix
+          testthat::expect_equal(
+            object = length(x = attr(x = draws, which = "draws")),
+            expected = n
+          )
+          testthat::expect_true(
+            object = all(attr(x = draws, which = "draws") >= 1)
+          )
+          testthat::expect_equal(
+            object = sum(attr(x = draws, which = "draws")),
+            expected = attr(x = ref, which = "attempts")
+          )
+          attr(x = draws, which = "draws") <- NULL
           attr(x = ref, which = "attempts") <- NULL
           testthat::expect_equal(
             object = draws,
@@ -84,6 +97,19 @@ lapply(
         testthat::expect_true(
           object = attr(x = ref, which = "attempts") > n
         )
+        # draws per accepted matrix
+        testthat::expect_equal(
+          object = length(x = attr(x = draws, which = "draws")),
+          expected = n
+        )
+        testthat::expect_true(
+          object = all(attr(x = draws, which = "draws") >= 1)
+        )
+        testthat::expect_equal(
+          object = sum(attr(x = draws, which = "draws")),
+          expected = attr(x = ref, which = "attempts")
+        )
+        attr(x = draws, which = "draws") <- NULL
         attr(x = ref, which = "attempts") <- NULL
         testthat::expect_equal(
           object = draws,
