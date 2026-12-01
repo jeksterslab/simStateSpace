@@ -137,7 +137,11 @@ if TRUE, resample until all elements respect bounds (NA bounds ignored).</p></dd
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>Returns a list of random drift matrices.</p>
+    <p>Returns a list of random drift matrices.
+The attribute <code>draws</code> is an integer vector of length <code>n</code>:
+the number of draws made for each accepted matrix
+(1 means accepted on the first draw).
+See <code><a href="RealizedMoments.html">RealizedMoments()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -205,35 +209,37 @@ Cambridge University Press.
 <span class="r-in"><span>  x <span class="op">=</span> <span class="va">x</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]        [,2]        [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3765914 -0.01058848 -0.04617385</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.8166669 -0.54811423 -0.01558777</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4811700  0.68307304 -0.66308147</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]          [,2]        [,3]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.2791541 -0.0001532354 -0.04201311</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7414178 -0.4813203773  0.00285082</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4421492  0.7270547056 -0.63947324</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[2]]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]        [,2]        [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.1827693 -0.04749673 -0.02039162</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7541351 -0.53188626  0.08655416</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4355784  0.71807782 -0.64235630</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.2008855 -0.01250347  0.02415298</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7144577 -0.53946560 -0.01705159</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4380454  0.71160597 -0.64001967</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[3]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]         [,2]        [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.4355311 -0.009941172 -0.02135158</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7472695 -0.540460856 -0.05944341</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4138522  0.734597964 -0.71644021</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]        [,2]        [,3]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.4226670 -0.05512608  0.03327734</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7668545 -0.50342780  0.01482658</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4389415  0.73188659 -0.68079210</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[4]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]        [,2]         [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3917425 -0.01756875  0.001208828</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7840805 -0.48789034  0.017578063</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4818337  0.74712907 -0.708353500</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]        [,2]        [,3]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3242765  0.03679132 -0.01736801</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7455229 -0.49245560  0.02222366</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4423517  0.70534476 -0.71133549</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[5]]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]         [,2]        [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.1258044  0.005440268  0.05875903</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7839044 -0.521210732  0.00491790</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4534969  0.687419498 -0.64692547</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.1258880  0.002722394  0.05868638</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.8041466 -0.513463261 -0.05347503</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4232230  0.686202108 -0.70261077</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"draws")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1 1 1 1 1</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

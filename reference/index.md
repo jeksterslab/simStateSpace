@@ -6,6 +6,8 @@
   : Convert CTVAR Parameters to State Space Parameters
 - [`ProjectToStability()`](https://jeksterslab.github.io/simStateSpace/reference/ProjectToStability.md)
   : Project Matrix to Stability
+- [`RealizedMoments()`](https://jeksterslab.github.io/simStateSpace/reference/RealizedMoments.md)
+  : Realized Moments of Random Person-Specific Matrices
 - [`SSM2LinSDE()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2LinSDE.md)
   : Convert State Space Parameters to Linear SDE Parameters
 - [`SSMCovEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovEta.md)
@@ -186,6 +188,11 @@
   :
 
   Plot Method for an Object of Class `simstatespace`
+
+- [`print(`*`<realizedmoments>`*`)`](https://jeksterslab.github.io/simStateSpace/reference/print.realizedmoments.md)
+  :
+
+  Print Method for an Object of Class `realizedmoments`
 
 - [`print(`*`<simstatespace>`*`)`](https://jeksterslab.github.io/simStateSpace/reference/print.simstatespace.md)
   :

@@ -27,6 +27,24 @@
 - The model vignettes (on the package website) compare the estimates of
   OpenMx, dynr, and other methods on each simulated data set, with path
   and state space diagrams.
+- [`SimBetaN()`](https://jeksterslab.github.io/simStateSpace/reference/SimBetaN.md),
+  [`SimPhiN()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiN.md),
+  [`SimBetaNCovariate()`](https://jeksterslab.github.io/simStateSpace/reference/SimBetaNCovariate.md),
+  and
+  [`SimPhiNCovariate()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiNCovariate.md)
+  return the attribute `draws`, the number of draws made for each
+  accepted matrix;
+  [`SimBetaN2()`](https://jeksterslab.github.io/simStateSpace/reference/SimBetaN2.md)
+  and
+  [`SimPhiN2()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiN2.md)
+  return the attribute `projected`, `TRUE` where the projection changed
+  the draw. The same seed gives the same matrices as before.
+- Added
+  [`RealizedMoments()`](https://jeksterslab.github.io/simStateSpace/reference/RealizedMoments.md)
+  for the realized means, covariance matrix, Monte Carlo standard
+  errors, and rejection or projection rate of screened person-specific
+  matrices, so that simulation studies can report their true values on
+  the realized scale.
 - Added
   [`ExpMat()`](https://jeksterslab.github.io/simStateSpace/reference/ExpMat.md)
   and

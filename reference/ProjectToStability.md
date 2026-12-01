@@ -51,6 +51,7 @@ Multidisciplinary Journal*, 17(2), 303-332.
 ## See also
 
 Other State Space Model Functions:
+[`RealizedMoments()`](https://jeksterslab.github.io/simStateSpace/reference/RealizedMoments.md),
 [`SSMCovEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovEta.md),
 [`SSMCovY()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovY.md),
 [`SSMInterceptEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMInterceptEta.md),

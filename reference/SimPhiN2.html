@@ -82,7 +82,10 @@ is \(\le -\text{margin}\) (default <code>1e-3</code>).</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>Returns a list of random drift matrices.</p>
+    <p>Returns a list of random drift matrices.
+The attribute <code>projected</code> is a logical vector of length <code>n</code>:
+<code>TRUE</code> where the projection changed the draw.
+See <code><a href="RealizedMoments.html">RealizedMoments()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -141,64 +144,66 @@ Cambridge University Press.
 <span class="r-in"><span><span class="fu">SimPhiN2</span><span class="op">(</span>n <span class="op">=</span> <span class="va">n</span>, phi <span class="op">=</span> <span class="va">phi</span>, vcov_phi_vec_l <span class="op">=</span> <span class="va">vcov_phi_vec_l</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]        [,2]        [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3898905 -0.00553865 -0.01778982</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7938146 -0.53407038  0.03052566</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.5122352  0.74059043 -0.69089644</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3665841  0.02817124 -0.04129504</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.8230607 -0.47481374  0.02190297</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4706833  0.69994606 -0.65171267</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[2]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]       [,2]        [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3676836 -0.0039967 -0.06034504</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7744181 -0.4793175  0.03005414</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4750508  0.7039543 -0.65819457</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]        [,2]         [,3]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3673816 -0.03806897 -0.004031504</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7442987 -0.50976025  0.024625191</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4631249  0.68858103 -0.639463784</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[3]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]         [,2]         [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3648512  0.005999648  0.004565715</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7460663 -0.545095278  0.002514716</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4587547  0.718689032 -0.655266780</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]         [,2]        [,3]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3360939 -0.001098926 -0.03305881</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7107980 -0.567996635 -0.02084843</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4270504  0.688958595 -0.73002621</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[4]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]         [,2]          [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3646226  0.002226638  0.0001713893</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7623997 -0.513546670 -0.0401962759</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4712947  0.759137005 -0.7331935022</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]         [,2]         [,3]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3597767  0.007607618  0.008701521</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7699960 -0.516304065 -0.058718322</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4250745  0.785090401 -0.683662434</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[5]]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]        [,2]        [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3374115 -0.03631547 -0.03522833</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7829520 -0.51424701 -0.02122889</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4593276  0.71458045 -0.72769393</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3716244  0.01208888  0.01873928</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7309890 -0.48989799 -0.05202310</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4382249  0.71646607 -0.71361722</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[6]]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]        [,2]        [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3639378 -0.02178019  0.03261244</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7968141 -0.51485211  0.00289716</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4635005  0.69815458 -0.66238104</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.4041651  0.04071929 -0.01808045</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.8049719 -0.48818039  0.01817745</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.3904628  0.72950318 -0.75544923</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[7]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]        [,2]        [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3942297  0.02094066 -0.02158031</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7984825 -0.53096047  0.03250162</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4819357  0.74745080 -0.70935891</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]        [,2]         [,3]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3965349  0.01230369  0.024537618</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7289765 -0.51438771  0.004424916</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4089459  0.74821837 -0.671591371</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[8]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]       [,2]        [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3657105  0.0333104 -0.02528062</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.8121938 -0.5232222 -0.04990546</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4275957  0.7362539 -0.64011685</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]        [,2]        [,3]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3857985 -0.02790938 -0.02713357</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7565946 -0.51450870 -0.01315138</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4434794  0.73741845 -0.70585406</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[9]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]         [,2]        [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3276867  0.002224122  0.02757431</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7527464 -0.564012342 -0.02370732</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4262468  0.724154016 -0.70016594</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]        [,2]         [,3]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3513430  0.04739559  0.008537934</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7771177 -0.50543436  0.032753495</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4198681  0.73458864 -0.686157734</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[10]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]        [,2]         [,3]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3434785 -0.03717281 -0.026153021</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.8416886 -0.56042143  0.001184558</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4619536  0.76184134 -0.731455246</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]        [,2]        [,3]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3906311  0.02079933 -0.02104302</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.7844661 -0.50564679  0.02132734</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.4351141  0.68231535 -0.69674305</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"projected")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

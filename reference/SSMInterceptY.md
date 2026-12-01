@@ -54,6 +54,7 @@ Multidisciplinary Journal*, 17(2), 303-332.
 
 Other State Space Model Functions:
 [`ProjectToStability()`](https://jeksterslab.github.io/simStateSpace/reference/ProjectToStability.md),
+[`RealizedMoments()`](https://jeksterslab.github.io/simStateSpace/reference/RealizedMoments.md),
 [`SSMCovEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovEta.md),
 [`SSMCovY()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovY.md),
 [`SSMInterceptEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMInterceptEta.md),

@@ -51,6 +51,7 @@ Multidisciplinary Journal*, 17(2), 303-332.
 
 Other State Space Model Functions:
 [`ProjectToStability()`](https://jeksterslab.github.io/simStateSpace/reference/ProjectToStability.md),
+[`RealizedMoments()`](https://jeksterslab.github.io/simStateSpace/reference/RealizedMoments.md),
 [`SSMCovEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovEta.md),
 [`SSMCovY()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovY.md),
 [`SSMInterceptEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMInterceptEta.md),
@@ -82,33 +83,33 @@ mu <- c(0, 0, 0)
 sigma_l <- t(chol(0.001 * diag(3)))
 SimMVN(n = n, mu = mu, sigma_l = sigma_l)
 #> [[1]]
-#> [1]  0.040770037 -0.026217983  0.008281761
+#> [1] -0.045799089  0.003461657  0.028761883
 #> 
 #> [[2]]
-#> [1] -0.04008987  0.04394645 -0.02669320
+#> [1]  0.01010698 -0.05421288  0.02274277
 #> 
 #> [[3]]
-#> [1] 0.005175554 0.004878003 0.014484618
+#> [1]  0.005097414  0.002140303 -0.008641563
 #> 
 #> [[4]]
-#> [1]  0.005608641  0.028381893 -0.022871889
+#> [1] -0.0190974119  0.0001831841 -0.0379254155
 #> 
 #> [[5]]
-#> [1] 0.014337823 0.021865137 0.007149303
+#> [1] -0.066401284  0.036256625 -0.001893884
 #> 
 #> [[6]]
-#> [1] -0.021604931 -0.001307357 -0.048671658
+#> [1]  0.019432759 -0.002789362  0.017402767
 #> 
 #> [[7]]
-#> [1] -0.02821143  0.00963608  0.04793082
+#> [1] 0.01847289 0.05534821 0.03052987
 #> 
 #> [[8]]
-#> [1] -0.006411421  0.002284498  0.064332877
+#> [1]  0.01504529  0.01093471 -0.01628622
 #> 
 #> [[9]]
-#> [1] 0.006097939 0.064089228 0.018345579
+#> [1]  0.053556368 -0.008636470 -0.008970522
 #> 
 #> [[10]]
-#> [1] -0.06179864 -0.04235275 -0.03622121
+#> [1] -0.005154067 -0.012737534 -0.026906790
 #> 
 ```

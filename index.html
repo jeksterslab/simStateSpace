@@ -136,6 +136,37 @@
 </div>
 </div>
 <div class="section level2">
+<h2 id="screening-and-realized-moments">Screening and Realized Moments<a class="anchor" aria-label="anchor" href="#screening-and-realized-moments"></a>
+</h2>
+<p>Person-specific transition matrices drawn with <code><a href="reference/SimBetaN.html">SimBetaN()</a></code> are redrawn until each one is stationary. The screening changes the distribution of the draws, so the realized moments can differ from the nominal values. The attribute <code>draws</code> records the number of draws made for each accepted matrix, and <code><a href="reference/RealizedMoments.html">RealizedMoments()</a></code> returns the realized means, their Monte Carlo standard errors, the covariance matrix, and the rejection rate. <code><a href="reference/SimBetaN2.html">SimBetaN2()</a></code> and <code><a href="reference/SimPhiN2.html">SimPhiN2()</a></code> project the draws instead, and record the projected draws in the attribute <code>projected</code>.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
+<span><span class="va">beta_i</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/SimBetaN.html">SimBetaN</a></span><span class="op">(</span></span>
+<span>  n <span class="op">=</span> <span class="fl">1000</span>,</span>
+<span>  beta <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.7</span>, <span class="fl">0.0</span>, <span class="fl">0.0</span>, <span class="fl">0.6</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
+<span>  vcov_beta_vec_l <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chol.html" class="external-link">chol</a></span><span class="op">(</span><span class="fl">0.04</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/RealizedMoments.html">RealizedMoments</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">beta_i</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Realized moments of 1000 matrices</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Mean:</span></span>
+<span><span class="co">#&gt;        [,1]   [,2]</span></span>
+<span><span class="co">#&gt; [1,] 0.6655 0.0130</span></span>
+<span><span class="co">#&gt; [2,] 0.0011 0.5868</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Monte Carlo standard error of the mean:</span></span>
+<span><span class="co">#&gt;        [,1]   [,2]</span></span>
+<span><span class="co">#&gt; [1,] 0.0055 0.0061</span></span>
+<span><span class="co">#&gt; [2,] 0.0063 0.0058</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Variances of the elements (column-major order):</span></span>
+<span><span class="co">#&gt; [1] 0.0303 0.0401 0.0375 0.0339</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Draws: 1121 </span></span>
+<span><span class="co">#&gt; Rejection rate: 0.1079</span></span></code></pre></div>
+<p>To report the true values of a simulation study on the realized scale, draw a large number of matrices (for example, <code>1e5</code>) once, with the settings of the study.</p>
+</div>
+<div class="section level2">
 <h2 id="other-features">Other Features<a class="anchor" aria-label="anchor" href="#other-features"></a>
 </h2>
 <p>The package provides the following functions, grouped as in the <a href="https://jeksterslab.github.io/simStateSpace/reference/index.html">reference index</a>.</p>
@@ -200,6 +231,10 @@
 <code><a href="reference/TestStability.html">TestStability()</a></code>, <code><a href="reference/TestStationarity.html">TestStationarity()</a></code>, <code><a href="reference/TestPhi.html">TestPhi()</a></code>, <code><a href="reference/ProjectToStability.html">ProjectToStability()</a></code>, <code><a href="reference/ProjectToHurwitz.html">ProjectToHurwitz()</a></code>
 </td>
 <td>Stability and stationarity tests and projections</td>
+</tr>
+<tr>
+<td><code><a href="reference/RealizedMoments.html">RealizedMoments()</a></code></td>
+<td>Realized moments and rejection or projection rates of screened person-specific matrices</td>
 </tr>
 </tbody>
 </table>

@@ -59,7 +59,7 @@
                         <h4 data-toc-skip class="author">Ivan Jacob
 Agaloos Pesigan</h4>
             
-            <h4 data-toc-skip class="date">2026-11-30</h4>
+            <h4 data-toc-skip class="date">2026-12-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/jeksterslab/simStateSpace/blob/main/vignettes/lcs.Rmd" class="external-link"><code>vignettes/lcs.Rmd</code></a></small>
       <div class="d-none name"><code>lcs.Rmd</code></div>
@@ -450,10 +450,7 @@ and the observed variables.</p>
 <span>  id <span class="op">=</span> <span class="st">"id"</span>,</span>
 <span>  time <span class="op">=</span> <span class="st">"time"</span>,</span>
 <span>  observed <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"y1"</span>, <span class="st">"y2"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; Registered S3 method overwritten by 'car':</span></span>
-<span><span class="co">#&gt;   method           from</span></span>
-<span><span class="co">#&gt;   na.action.merMod lme4</span></span></code></pre></div>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="prepare-initial-condition">Prepare Initial Condition<a class="anchor" aria-label="anchor" href="#prepare-initial-condition"></a>
@@ -565,7 +562,7 @@ names.</p>
 <span><span class="co">#&gt; Optimization terminated successfully: ftol_rel or ftol_abs was reached. </span></span>
 <span><span class="co">#&gt; Original fitted parameters:  -0.2111052 -0.29736 0.1117813 0.1928005 -1.627613 </span></span>
 <span><span class="co">#&gt; -1.624232 2.0052 0.9912427 0.5111888 0.4009262 0.02999263 0.3074729 0.1540763 </span></span>
-<span><span class="co">#&gt; 0.06532563 -0.0973672 0.003555894 0.1489334 -1.37127 0.1642432 -1.483718 </span></span>
+<span><span class="co">#&gt; 0.06532563 -0.0973672 0.003555893 0.1489334 -1.37127 0.1642432 -1.483718 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Transformed fitted parameters:  -0.2111052 -0.29736 0.1117813 0.1928005 </span></span>
 <span><span class="co">#&gt; 0.1963977 0.1970629 2.0052 0.9912427 0.5111888 0.4009262 1.030447 0.3168345 </span></span>
@@ -574,8 +571,8 @@ names.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Doing end processing</span></span>
 <span><span class="co">#&gt; Successful trial</span></span>
-<span><span class="co">#&gt; Total Time: 1.071895 </span></span>
-<span><span class="co">#&gt; Backend Time: 1.065624</span></span></code></pre></div>
+<span><span class="co">#&gt; Total Time: 1.201151 </span></span>
+<span><span class="co">#&gt; Backend Time: 1.19491</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
@@ -585,26 +582,26 @@ names.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Coefficients:</span></span>
 <span><span class="co">#&gt;             Estimate Std. Error t value  ci.lower  ci.upper</span></span>
-<span><span class="co">#&gt; b_1        -0.211105   0.009469 -22.295 -0.229663 -0.192547</span></span>
-<span><span class="co">#&gt; b_2        -0.297360   0.008052 -36.931 -0.313141 -0.281579</span></span>
-<span><span class="co">#&gt; g_1_2       0.111781   0.008077  13.840  0.095951  0.127611</span></span>
-<span><span class="co">#&gt; g_2_1       0.192801   0.009444  20.416  0.174292  0.211310</span></span>
-<span><span class="co">#&gt; theta_1_1   0.196398   0.003113  63.082  0.190296  0.202500</span></span>
-<span><span class="co">#&gt; theta_2_2   0.197063   0.003137  62.823  0.190915  0.203211</span></span>
-<span><span class="co">#&gt; mu0_1_1     2.005200   0.024303  82.507  1.957566  2.052834</span></span>
-<span><span class="co">#&gt; mu0_2_1     0.991243   0.024135  41.071  0.943939  1.038546</span></span>
-<span><span class="co">#&gt; mu0_3_1     0.511189   0.020627  24.782  0.470760  0.551618</span></span>
-<span><span class="co">#&gt; mu0_4_1     0.400926   0.020259  19.790  0.361218  0.440634</span></span>
-<span><span class="co">#&gt; sigma0_1_1  1.030447   0.036772  28.023  0.958375  1.102519</span></span>
-<span><span class="co">#&gt; sigma0_2_1  0.316834   0.026613  11.905  0.264674  0.368995</span></span>
-<span><span class="co">#&gt; sigma0_3_1  0.158767   0.014193  11.186  0.130949  0.186586</span></span>
-<span><span class="co">#&gt; sigma0_4_1  0.067315   0.014578   4.617  0.038742  0.095887</span></span>
-<span><span class="co">#&gt; sigma0_2_2  1.004641   0.036331  27.653  0.933434  1.075847</span></span>
-<span><span class="co">#&gt; sigma0_3_2  0.052043   0.014124   3.685  0.024359  0.079726</span></span>
-<span><span class="co">#&gt; sigma0_4_2  0.155813   0.013392  11.635  0.129565  0.182061</span></span>
-<span><span class="co">#&gt; sigma0_3_3  0.278258   0.012877  21.610  0.253021  0.303496</span></span>
-<span><span class="co">#&gt; sigma0_4_3  0.052534   0.008431   6.231  0.036010  0.069059</span></span>
-<span><span class="co">#&gt; sigma0_4_4  0.258160   0.010700  24.128  0.237189  0.279130</span></span>
+<span><span class="co">#&gt; b_1        -0.211105   0.009455 -22.327 -0.229637 -0.192573</span></span>
+<span><span class="co">#&gt; b_2        -0.297360   0.008043 -36.971 -0.313124 -0.281596</span></span>
+<span><span class="co">#&gt; g_1_2       0.111781   0.008064  13.861  0.095976  0.127587</span></span>
+<span><span class="co">#&gt; g_2_1       0.192801   0.009433  20.439  0.174312  0.211289</span></span>
+<span><span class="co">#&gt; theta_1_1   0.196398   0.003113  63.096  0.190297  0.202498</span></span>
+<span><span class="co">#&gt; theta_2_2   0.197063   0.003136  62.831  0.190916  0.203210</span></span>
+<span><span class="co">#&gt; mu0_1_1     2.005200   0.024297  82.527  1.957578  2.052822</span></span>
+<span><span class="co">#&gt; mu0_2_1     0.991243   0.024115  41.105  0.943979  1.038507</span></span>
+<span><span class="co">#&gt; mu0_3_1     0.511189   0.020632  24.776  0.470750  0.551627</span></span>
+<span><span class="co">#&gt; mu0_4_1     0.400926   0.020267  19.782  0.361203  0.440650</span></span>
+<span><span class="co">#&gt; sigma0_1_1  1.030447   0.036712  28.068  0.958492  1.102402</span></span>
+<span><span class="co">#&gt; sigma0_2_1  0.316834   0.026609  11.907  0.264682  0.368987</span></span>
+<span><span class="co">#&gt; sigma0_3_1  0.158767   0.014196  11.184  0.130944  0.186590</span></span>
+<span><span class="co">#&gt; sigma0_4_1  0.067315   0.014579   4.617  0.038740  0.095889</span></span>
+<span><span class="co">#&gt; sigma0_2_2  1.004641   0.036292  27.682  0.933509  1.075773</span></span>
+<span><span class="co">#&gt; sigma0_3_2  0.052043   0.014123   3.685  0.024361  0.079724</span></span>
+<span><span class="co">#&gt; sigma0_4_2  0.155813   0.013393  11.634  0.129563  0.182064</span></span>
+<span><span class="co">#&gt; sigma0_3_3  0.278258   0.012853  21.650  0.253068  0.303449</span></span>
+<span><span class="co">#&gt; sigma0_4_3  0.052534   0.008425   6.236  0.036022  0.069047</span></span>
+<span><span class="co">#&gt; sigma0_4_4  0.258160   0.010698  24.132  0.237192  0.279127</span></span>
 <span><span class="co">#&gt;                        Pr(&gt;|t|)    </span></span>
 <span><span class="co">#&gt; b_1        &lt; 0.0000000000000002 ***</span></span>
 <span><span class="co">#&gt; b_2        &lt; 0.0000000000000002 ***</span></span>
@@ -892,8 +889,8 @@ only if the first run fails.</p>
 <span id="cb12-112"><a href="#cb12-112" tabindex="-1"></a><span class="co">#&gt; AIC:        3898.31               51898.31                 51898.38</span></span>
 <span id="cb12-113"><a href="#cb12-113" tabindex="-1"></a><span class="co">#&gt; BIC:     -173377.72               52046.16                 51982.61</span></span>
 <span id="cb12-114"><a href="#cb12-114" tabindex="-1"></a><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
-<span id="cb12-115"><a href="#cb12-115" tabindex="-1"></a><span class="co">#&gt; timestamp: 2026-11-30 02:21:14 </span></span>
-<span id="cb12-116"><a href="#cb12-116" tabindex="-1"></a><span class="co">#&gt; Wall clock time: 49.20897 secs </span></span>
+<span id="cb12-115"><a href="#cb12-115" tabindex="-1"></a><span class="co">#&gt; timestamp: 2026-12-01 05:38:25 </span></span>
+<span id="cb12-116"><a href="#cb12-116" tabindex="-1"></a><span class="co">#&gt; Wall clock time: 49.24403 secs </span></span>
 <span id="cb12-117"><a href="#cb12-117" tabindex="-1"></a><span class="co">#&gt; optimizer:  SLSQP </span></span>
 <span id="cb12-118"><a href="#cb12-118" tabindex="-1"></a><span class="co">#&gt; OpenMx version number: 2.23.1 </span></span>
 <span id="cb12-119"><a href="#cb12-119" tabindex="-1"></a><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
@@ -1501,8 +1498,8 @@ covariances of the initial true levels and the slopes are one block of
 <span><span class="co">#&gt; AIC:        3898.31               51898.31                 51898.73</span></span>
 <span><span class="co">#&gt; BIC:     -130411.33               52010.33                 51946.79</span></span>
 <span><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
-<span><span class="co">#&gt; timestamp: 2026-11-30 02:21:56 </span></span>
-<span><span class="co">#&gt; Wall clock time: 0.09035873 secs </span></span>
+<span><span class="co">#&gt; timestamp: 2026-12-01 05:39:06 </span></span>
+<span><span class="co">#&gt; Wall clock time: 0.07389688 secs </span></span>
 <span><span class="co">#&gt; optimizer:  SLSQP </span></span>
 <span><span class="co">#&gt; OpenMx version number: 2.23.1 </span></span>
 <span><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
@@ -1650,7 +1647,7 @@ set)</caption>
 <td align="right">0.037</td>
 <td align="right">0.030</td>
 <td align="right">0.958</td>
-<td align="right">1.103</td>
+<td align="right">1.102</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
@@ -1689,7 +1686,7 @@ set)</caption>
 <td align="right">1.005</td>
 <td align="right">0.036</td>
 <td align="right">0.005</td>
-<td align="right">0.933</td>
+<td align="right">0.934</td>
 <td align="right">1.076</td>
 <td align="left">TRUE</td>
 </tr>

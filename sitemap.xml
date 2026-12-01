@@ -30,6 +30,7 @@
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/LogMat.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/ProjectToHurwitz.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/ProjectToStability.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/RealizedMoments.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSM2LinSDE.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSMCovEta.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSMCovY.html</loc></url>
@@ -70,6 +71,7 @@
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/as.matrix.simstatespace.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/index.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/plot.simstatespace.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/print.realizedmoments.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/print.simstatespace.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/simStateSpace-package.html</loc></url>
 </urlset>

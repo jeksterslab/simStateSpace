@@ -111,6 +111,53 @@ covariance matrix of the process.
 
 ![](reference/figures/vignettes-unnamed-chunk-7-1.png)![](reference/figures/vignettes-unnamed-chunk-7-2.png)
 
+## Screening and Realized Moments
+
+Person-specific transition matrices drawn with
+[`SimBetaN()`](https://jeksterslab.github.io/simStateSpace/reference/SimBetaN.md)
+are redrawn until each one is stationary. The screening changes the
+distribution of the draws, so the realized moments can differ from the
+nominal values. The attribute `draws` records the number of draws made
+for each accepted matrix, and
+[`RealizedMoments()`](https://jeksterslab.github.io/simStateSpace/reference/RealizedMoments.md)
+returns the realized means, their Monte Carlo standard errors, the
+covariance matrix, and the rejection rate.
+[`SimBetaN2()`](https://jeksterslab.github.io/simStateSpace/reference/SimBetaN2.md)
+and
+[`SimPhiN2()`](https://jeksterslab.github.io/simStateSpace/reference/SimPhiN2.md)
+project the draws instead, and record the projected draws in the
+attribute `projected`.
+
+\
+[`set.seed`](https://rdrr.io/r/base/Random.html)`(``42``)`\
+`beta_i`` ``<-`` `[`SimBetaN`](https://jeksterslab.github.io/simStateSpace/reference/SimBetaN.md)`(`\
+`  n ``=`` ``1000``,`\
+`  beta ``=`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.7``, ``0.0``, ``0.0``, ``0.6``)``, nrow ``=`` ``2``)``,`\
+`  vcov_beta_vec_l ``=`` `[`t`](https://rdrr.io/r/base/t.html)`(`[`chol`](https://rdrr.io/r/base/chol.html)`(``0.04`` ``*`` `[`diag`](https://rdrr.io/r/base/diag.html)`(``4``)``)``)`\
+`)`\
+[`RealizedMoments`](https://jeksterslab.github.io/simStateSpace/reference/RealizedMoments.md)`(``x ``=`` ``beta_i``)`\
+`#> Realized moments of 1000 matrices`\
+`#> `\
+`#> Mean:`\
+`#>        [,1]   [,2]`\
+`#> [1,] 0.6655 0.0130`\
+`#> [2,] 0.0011 0.5868`\
+`#> `\
+`#> Monte Carlo standard error of the mean:`\
+`#>        [,1]   [,2]`\
+`#> [1,] 0.0055 0.0061`\
+`#> [2,] 0.0063 0.0058`\
+`#> `\
+`#> Variances of the elements (column-major order):`\
+`#> [1] 0.0303 0.0401 0.0375 0.0339`\
+`#> `\
+`#> Draws: 1121 `\
+`#> Rejection rate: 0.1079`
+
+To report the true values of a simulation study on the realized scale,
+draw a large number of matrices (for example, `1e5`) once, with the
+settings of the study.
+
 ## Other Features
 
 The package provides the following functions, grouped as in the
@@ -128,6 +175,7 @@ index](https://jeksterslab.github.io/simStateSpace/reference/index.html).
 | [`SSMMeanEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMMeanEta.md), [`SSMCovEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovEta.md), [`LinSDEMeanEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEMeanEta.md), [`LinSDECovEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDECovEta.md), … | Steady-state means, covariances, and intercepts |
 | [`LinSDE2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDE2SSM.md), [`SSM2LinSDE()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2LinSDE.md), [`CTVAR2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CTVAR2SSM.md), [`ExpMat()`](https://jeksterslab.github.io/simStateSpace/reference/ExpMat.md), [`LogMat()`](https://jeksterslab.github.io/simStateSpace/reference/LogMat.md) | Transformations between continuous-time and discrete-time parameters |
 | [`TestStability()`](https://jeksterslab.github.io/simStateSpace/reference/TestStability.md), [`TestStationarity()`](https://jeksterslab.github.io/simStateSpace/reference/TestStationarity.md), [`TestPhi()`](https://jeksterslab.github.io/simStateSpace/reference/TestPhi.md), [`ProjectToStability()`](https://jeksterslab.github.io/simStateSpace/reference/ProjectToStability.md), [`ProjectToHurwitz()`](https://jeksterslab.github.io/simStateSpace/reference/ProjectToHurwitz.md) | Stability and stationarity tests and projections |
+| [`RealizedMoments()`](https://jeksterslab.github.io/simStateSpace/reference/RealizedMoments.md) | Realized moments and rejection or projection rates of screened person-specific matrices |
 
 The [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html),
 [`as.matrix()`](https://rdrr.io/r/base/matrix.html),

@@ -85,6 +85,7 @@ and state-space modeling techniques.
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other State Space Model Functions:
 <code><a href="ProjectToStability.html">ProjectToStability()</a></code>,
+<code><a href="RealizedMoments.html">RealizedMoments()</a></code>,
 <code><a href="SSMCovEta.html">SSMCovEta()</a></code>,
 <code><a href="SSMCovY.html">SSMCovY()</a></code>,
 <code><a href="SSMInterceptEta.html">SSMInterceptEta()</a></code>,
@@ -116,34 +117,34 @@ and state-space modeling techniques.
 <span class="r-in"><span><span class="va">vcov_mu_l</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chol.html" class="external-link">chol</a></span><span class="op">(</span><span class="fl">0.001</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">SimMuN</span><span class="op">(</span>n <span class="op">=</span> <span class="va">n</span>, mu <span class="op">=</span> <span class="va">mu</span>, vcov_mu_l <span class="op">=</span> <span class="va">vcov_mu_l</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  0.004195649 -0.022878205  0.052008113</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  0.12793894  0.06365068 -0.02672761</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[2]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  0.01108836 -0.02994697  0.01811022</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.04446026 0.01528052 0.01359743</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[3]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  0.005058385 -0.048432858  0.025792010</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  0.03990129 -0.03656075 -0.02918724</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[4]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  0.01735349 -0.03685342  0.01468496</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.053777657  0.025026212 -0.003610456</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[5]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.01274581 0.01093565 0.02903878</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.0003592364 -0.0106007950 -0.0338327616</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[6]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.004008343  0.025064182  0.063727909</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.02468958  0.01017301 -0.04126546</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[7]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  0.010631861  0.007198799 -0.033914896</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.008044810 -0.009975384  0.001085200</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[8]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.034511046  0.001020017  0.008503482</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  0.001591918 -0.007051113  0.028669449</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[9]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.080797255  0.012859861 -0.007423875</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.004165489 -0.022180558  0.005412362</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [[10]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.02193760 -0.00686005 -0.01838142</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  0.003646378 -0.032267801 -0.006642710</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

@@ -76,7 +76,10 @@ SimBetaNCovariate(
 
 ## Value
 
-Returns a list of random transition matrices.
+Returns a list of random transition matrices. The attribute `draws` is
+an integer vector of length `n`: the number of draws made for each
+accepted matrix (1 means accepted on the first draw). See
+[`RealizedMoments()`](https://jeksterslab.github.io/simStateSpace/reference/RealizedMoments.md).
 
 ## References
 
@@ -90,6 +93,7 @@ Multidisciplinary Journal*, 17(2), 303-332.
 
 Other State Space Model Functions:
 [`ProjectToStability()`](https://jeksterslab.github.io/simStateSpace/reference/ProjectToStability.md),
+[`RealizedMoments()`](https://jeksterslab.github.io/simStateSpace/reference/RealizedMoments.md),
 [`SSMCovEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovEta.md),
 [`SSMCovY()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovY.md),
 [`SSMInterceptEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMInterceptEta.md),
@@ -139,33 +143,35 @@ SimBetaNCovariate(
   x = x
 )
 #> [[1]]
-#>             [,1]       [,2]        [,3]
-#> [1,]  0.73036823 0.01429155  0.01462578
-#> [2,]  0.52649681 0.58576430 -0.01684809
-#> [3,] -0.09953784 0.36629745  0.48667642
+#>            [,1]       [,2]          [,3]
+#> [1,]  0.6933682 -0.0123412 -0.0004600356
+#> [2,]  0.4935324  0.6067452  0.0229283828
+#> [3,] -0.1187133  0.4100903  0.4909473679
 #> 
 #> [[2]]
-#>            [,1]       [,2]        [,3]
-#> [1,]  0.8134643 0.01219682 -0.02611926
-#> [2,]  0.5396417 0.63603814  0.04816789
-#> [3,] -0.1243459 0.35616216  0.50670407
+#>             [,1]        [,2]        [,3]
+#> [1,]  0.80362526 -0.01420002  0.01766290
+#> [2,]  0.49440194  0.57376240 -0.03615802
+#> [3,] -0.08542185  0.43481634  0.52677201
 #> 
 #> [[3]]
-#>            [,1]      [,2]       [,3]
-#> [1,]  0.5689039 0.0076459 0.03714275
-#> [2,]  0.5728070 0.6275588 0.01045990
-#> [3,] -0.1382798 0.4065403 0.54284297
+#>             [,1]         [,2]         [,3]
+#> [1,]  0.55026674 -0.001670066  0.045365097
+#> [2,]  0.51524871  0.591761694 -0.007182911
+#> [3,] -0.08148288  0.359997924  0.490658664
 #> 
 #> [[4]]
-#>            [,1]        [,2]         [,3]
-#> [1,]  0.7709233 -0.02241639 -0.004537512
-#> [2,]  0.5144626  0.59795605 -0.016906034
-#> [3,] -0.1105184  0.40153767  0.504346010
+#>            [,1]       [,2]         [,3]
+#> [1,]  0.7319114 0.01445726  0.003965274
+#> [2,]  0.5173525 0.60887563 -0.034187452
+#> [3,] -0.1010890 0.40945682  0.482942873
 #> 
 #> [[5]]
-#>             [,1]       [,2]        [,3]
-#> [1,]  0.86296094 0.02006462 0.036298455
-#> [2,]  0.50408761 0.57342670 0.004114273
-#> [3,] -0.08904397 0.46268561 0.534090175
+#>            [,1]       [,2]        [,3]
+#> [1,]  0.9148760 0.03371343  0.03944548
+#> [2,]  0.4774006 0.62352590 -0.04417218
+#> [3,] -0.1206321 0.42673233  0.43340007
 #> 
+#> attr(,"draws")
+#> [1] 1 1 1 1 2
 ```
