@@ -54,6 +54,10 @@ if TRUE, resample until all elements respect bounds (NA bounds ignored).}
 }
 \value{
 Returns a list of random transition matrices.
+The attribute \code{draws} is an integer vector of length \code{n}:
+the number of draws made for each accepted matrix
+(1 means accepted on the first draw).
+See \code{\link[=RealizedMoments]{RealizedMoments()}}.
 }
 \description{
 This function simulates random transition matrices from a multivariate
@@ -98,6 +102,7 @@ and state-space modeling techniques.
 \seealso{
 Other State Space Model Functions:
 \code{\link[=ProjectToStability]{ProjectToStability()}},
+\code{\link[=RealizedMoments]{RealizedMoments()}},
 \code{\link[=SSMCovEta]{SSMCovEta()}},
 \code{\link[=SSMCovY]{SSMCovY()}},
 \code{\link[=SSMInterceptEta]{SSMInterceptEta()}},

@@ -751,6 +751,9 @@ inline bool matrix_in_bounds(const arma::mat& x, const arma::mat* lb_ptr,
 //'   in the scaling factor to avoid division by zero
 //'   (default = 1e-12).
 //' @return Returns a list of random transition matrices.
+//'   The attribute `projected` is a logical vector of length `n`:
+//'   `TRUE` where the projection changed the draw.
+//'   See [RealizedMoments()].
 //'
 //' @examples
 //' n <- 10
@@ -773,6 +776,7 @@ Rcpp::List SimBetaN2(const arma::uword& n, const arma::mat& beta,
                      const arma::mat& vcov_beta_vec_l,
                      const double margin = 0.98, const double tol = 1e-12) {
   Rcpp::List output(n);
+  Rcpp::LogicalVector projected(n);
   arma::vec beta_vec = arma::vectorise(beta);
   arma::vec beta_vec_i(beta.n_rows * beta.n_cols, arma::fill::none);
   arma::mat beta_i(beta.n_rows, beta.n_cols, arma::fill::none);
@@ -780,9 +784,12 @@ Rcpp::List SimBetaN2(const arma::uword& n, const arma::mat& beta,
     beta_vec_i =
         beta_vec + (vcov_beta_vec_l * arma::randn(beta.n_rows * beta.n_cols));
     beta_i = arma::reshape(beta_vec_i, beta.n_rows, beta.n_cols);
+    arma::mat raw_i = beta_i;
     beta_i = ProjectToStability(beta_i, margin, tol);
+    projected[i] = arma::any(arma::vectorise(beta_i != raw_i));
     output[i] = beta_i;
   }
+  output.attr("projected") = projected;
   return output;
 }
 // -----------------------------------------------------------------------------
@@ -827,6 +834,10 @@ Rcpp::List SimBetaN2(const arma::uword& n, const arma::mat& beta,
 //'   if TRUE, resample until all elements respect bounds (NA bounds ignored).
 //' @param max_iter Safety cap on resampling attempts per draw.
 //' @return Returns a list of random transition matrices.
+//'   The attribute `draws` is an integer vector of length `n`:
+//'   the number of draws made for each accepted matrix
+//'   (1 means accepted on the first draw).
+//'   See [RealizedMoments()].
 //'
 //' @examples
 //' n <- 5
@@ -917,6 +928,7 @@ Rcpp::List SimBetaNCovariate(
   };
 
   Rcpp::List out(n);
+  Rcpp::IntegerVector draws(n);
   const arma::vec beta_vec = arma::vectorise(beta0);
   arma::vec z(p, arma::fill::none), beta_vec_i(p, arma::fill::none);
   arma::mat beta_i(nr, nc, arma::fill::none);
@@ -944,10 +956,12 @@ Rcpp::List SimBetaNCovariate(
       }
 
       out[i] = beta_i;
+      draws[i] = static_cast<int>(iter);
       break;
     }
   }
 
+  out.attr("draws") = draws;
   return out;
 }
 // -----------------------------------------------------------------------------
@@ -985,6 +999,10 @@ Rcpp::List SimBetaNCovariate(
 //'   if TRUE, resample until all elements respect bounds (NA bounds ignored).
 //' @param max_iter Safety cap on resampling attempts per draw.
 //' @return Returns a list of random transition matrices.
+//'   The attribute `draws` is an integer vector of length `n`:
+//'   the number of draws made for each accepted matrix
+//'   (1 means accepted on the first draw).
+//'   See [RealizedMoments()].
 //'
 //' @examples
 //' n <- 10
@@ -1063,6 +1081,7 @@ Rcpp::List SimBetaN(
   };
 
   Rcpp::List out(n);
+  Rcpp::IntegerVector draws(n);
   const arma::vec beta_vec = arma::vectorise(beta);
   arma::vec z(p, arma::fill::none), beta_vec_i(p, arma::fill::none);
   arma::mat beta_i(nr, nc, arma::fill::none);
@@ -1089,10 +1108,12 @@ Rcpp::List SimBetaN(
       }
 
       out[i] = beta_i;
+      draws[i] = static_cast<int>(iter);
       break;
     }
   }
 
+  out.attr("draws") = draws;
   return out;
 }
 // -----------------------------------------------------------------------------
@@ -1298,6 +1319,9 @@ Rcpp::List SimMVN(const arma::uword& n, const arma::vec& mu,
 //'   Target buffer so that the spectral abscissa
 //'   is \eqn{\le -\text{margin}} (default `1e-3`).
 //' @return Returns a list of random drift matrices.
+//'   The attribute `projected` is a logical vector of length `n`:
+//'   `TRUE` where the projection changed the draw.
+//'   See [RealizedMoments()].
 //'
 //' @examples
 //' n <- 10
@@ -1320,6 +1344,7 @@ Rcpp::List SimPhiN2(const arma::uword& n, const arma::mat& phi,
                     const arma::mat& vcov_phi_vec_l,
                     const double margin = 1e-3) {
   Rcpp::List output(n);
+  Rcpp::LogicalVector projected(n);
   arma::vec phi_vec = arma::vectorise(phi);
   arma::vec phi_vec_i(phi.n_rows * phi.n_cols, arma::fill::none);
   arma::mat phi_i(phi.n_rows, phi.n_cols, arma::fill::none);
@@ -1327,9 +1352,12 @@ Rcpp::List SimPhiN2(const arma::uword& n, const arma::mat& phi,
     phi_vec_i =
         phi_vec + (vcov_phi_vec_l * arma::randn(phi.n_rows * phi.n_cols));
     phi_i = arma::reshape(phi_vec_i, phi.n_rows, phi.n_cols);
+    arma::mat raw_i = phi_i;
     phi_i = ProjectToHurwitz(phi_i, margin);
+    projected[i] = arma::any(arma::vectorise(phi_i != raw_i));
     output[i] = phi_i;
   }
+  output.attr("projected") = projected;
   return output;
 }
 // -----------------------------------------------------------------------------
@@ -1382,6 +1410,10 @@ Rcpp::List SimPhiN2(const arma::uword& n, const arma::mat& phi,
 //'   if TRUE, resample until all elements respect bounds (NA bounds ignored).
 //' @param max_iter Safety cap on resampling attempts per draw.
 //' @return Returns a list of random drift matrices.
+//'   The attribute `draws` is an integer vector of length `n`:
+//'   the number of draws made for each accepted matrix
+//'   (1 means accepted on the first draw).
+//'   See [RealizedMoments()].
 //'
 //' @examples
 //' n <- 5
@@ -1469,6 +1501,7 @@ Rcpp::List SimPhiNCovariate(
   };
 
   Rcpp::List output(n);
+  Rcpp::IntegerVector draws(n);
   const arma::vec phi_vec = arma::vectorise(phi0);
   arma::vec z(p, arma::fill::none), phi_vec_i(p, arma::fill::none);
   arma::mat phi_i(nr, nc, arma::fill::none);
@@ -1496,10 +1529,12 @@ Rcpp::List SimPhiNCovariate(
       }
 
       output[i] = phi_i;
+      draws[i] = static_cast<int>(iter);
       break;
     }
   }
 
+  output.attr("draws") = draws;
   return output;
 }
 // -----------------------------------------------------------------------------
@@ -1545,6 +1580,10 @@ Rcpp::List SimPhiNCovariate(
 //'   if TRUE, resample until all elements respect bounds (NA bounds ignored).
 //' @param max_iter Safety cap on resampling attempts per draw.
 //' @return Returns a list of random drift matrices.
+//'   The attribute `draws` is an integer vector of length `n`:
+//'   the number of draws made for each accepted matrix
+//'   (1 means accepted on the first draw).
+//'   See [RealizedMoments()].
 //'
 //' @examples
 //' n <- 10
@@ -1622,6 +1661,7 @@ Rcpp::List SimPhiN(const arma::uword& n, const arma::mat& phi,
   };
 
   Rcpp::List output(n);
+  Rcpp::IntegerVector draws(n);
   const arma::vec phi_vec = arma::vectorise(phi);
   arma::vec z(p, arma::fill::none), phi_vec_i(p, arma::fill::none);
   arma::mat phi_i(nr, nc, arma::fill::none);
@@ -1648,10 +1688,12 @@ Rcpp::List SimPhiN(const arma::uword& n, const arma::mat& phi,
       }
 
       output[i] = phi_i;
+      draws[i] = static_cast<int>(iter);
       break;
     }
   }
 
+  output.attr("draws") = draws;
   return output;
 }
 // -----------------------------------------------------------------------------

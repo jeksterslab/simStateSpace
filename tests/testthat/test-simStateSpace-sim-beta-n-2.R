@@ -34,6 +34,18 @@ lapply(
             }
           )
           attr(x = raw, which = "attempts") <- NULL
+          # projected where the raw draw was not stable
+          testthat::expect_identical(
+            object = attr(x = draws, which = "projected"),
+            expected = vapply(
+              X = raw,
+              FUN = function(r) {
+                !.RefStationary(x = r, margin = margin)
+              },
+              FUN.VALUE = logical(length = 1)
+            )
+          )
+          attr(x = draws, which = "projected") <- NULL
           testthat::expect_false(
             object = all(
               vapply(

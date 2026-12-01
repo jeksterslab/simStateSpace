@@ -269,6 +269,9 @@ ProjectToStability <- function(x, margin = 0.98, tol = 1e-12) {
 #'   in the scaling factor to avoid division by zero
 #'   (default = 1e-12).
 #' @return Returns a list of random transition matrices.
+#'   The attribute `projected` is a logical vector of length `n`:
+#'   `TRUE` where the projection changed the draw.
+#'   See [RealizedMoments()].
 #'
 #' @examples
 #' n <- 10
@@ -327,6 +330,10 @@ SimBetaN2 <- function(n, beta, vcov_beta_vec_l, margin = 0.98, tol = 1e-12) {
 #'   if TRUE, resample until all elements respect bounds (NA bounds ignored).
 #' @param max_iter Safety cap on resampling attempts per draw.
 #' @return Returns a list of random transition matrices.
+#'   The attribute `draws` is an integer vector of length `n`:
+#'   the number of draws made for each accepted matrix
+#'   (1 means accepted on the first draw).
+#'   See [RealizedMoments()].
 #'
 #' @examples
 #' n <- 5
@@ -389,6 +396,10 @@ SimBetaNCovariate <- function(n, beta0, vcov_beta_vec_l, beta1, x, margin = 1.0,
 #'   if TRUE, resample until all elements respect bounds (NA bounds ignored).
 #' @param max_iter Safety cap on resampling attempts per draw.
 #' @return Returns a list of random transition matrices.
+#'   The attribute `draws` is an integer vector of length `n`:
+#'   the number of draws made for each accepted matrix
+#'   (1 means accepted on the first draw).
+#'   See [RealizedMoments()].
 #'
 #' @examples
 #' n <- 10
@@ -530,6 +541,9 @@ SimCovN <- function(n, sigma, vcov_sigma_vech_l) {
 #'   Target buffer so that the spectral abscissa
 #'   is \eqn{\le -\text{margin}} (default `1e-3`).
 #' @return Returns a list of random drift matrices.
+#'   The attribute `projected` is a logical vector of length `n`:
+#'   `TRUE` where the projection changed the draw.
+#'   See [RealizedMoments()].
 #'
 #' @examples
 #' n <- 10
@@ -593,6 +607,10 @@ SimPhiN2 <- function(n, phi, vcov_phi_vec_l, margin = 1e-3) {
 #'   if TRUE, resample until all elements respect bounds (NA bounds ignored).
 #' @param max_iter Safety cap on resampling attempts per draw.
 #' @return Returns a list of random drift matrices.
+#'   The attribute `draws` is an integer vector of length `n`:
+#'   the number of draws made for each accepted matrix
+#'   (1 means accepted on the first draw).
+#'   See [RealizedMoments()].
 #'
 #' @examples
 #' n <- 5
@@ -659,6 +677,10 @@ SimPhiNCovariate <- function(n, phi0, vcov_phi_vec_l, phi1, x, margin = 0.0, aut
 #'   if TRUE, resample until all elements respect bounds (NA bounds ignored).
 #' @param max_iter Safety cap on resampling attempts per draw.
 #' @return Returns a list of random drift matrices.
+#'   The attribute `draws` is an integer vector of length `n`:
+#'   the number of draws made for each accepted matrix
+#'   (1 means accepted on the first draw).
+#'   See [RealizedMoments()].
 #'
 #' @examples
 #' n <- 10

@@ -97,6 +97,7 @@ and state-space modeling techniques.
 \seealso{
 Other State Space Model Functions:
 \code{\link[=ProjectToStability]{ProjectToStability()}},
+\code{\link[=RealizedMoments]{RealizedMoments()}},
 \code{\link[=SSMCovEta]{SSMCovEta()}},
 \code{\link[=SSMCovY]{SSMCovY()}},
 \code{\link[=SSMInterceptEta]{SSMInterceptEta()}},
