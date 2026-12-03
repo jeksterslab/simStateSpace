@@ -534,8 +534,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 38.1686 `\
-`#> Backend Time: 38.16133`
+`#> Total Time: 38.00119 `\
+`#> Backend Time: 37.99385`
 
 \
 `# keep the dynr model for the refit in All Methods`\
@@ -964,8 +964,8 @@ summary(fit_mx_ssm)
 #> AIC:      -170777.7               429222.3                 429222.3
 #> BIC:     -3024370.0               429507.6                 429412.3
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-01 06:29:29 
-#> Wall clock time: 603.9197 secs 
+#> timestamp: 2026-12-03 05:48:46 
+#> Wall clock time: 605.6079 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
@@ -1164,8 +1164,8 @@ optimum and agrees with `OpenMx`. The table uses this refit, so its
 `#> Warning: Some parameters were left at their starting values.`\
 `#> Model might not be identified, need bounds, or need different starting values.`\
 `#> Parameters that were unmoved: mu_1_1, mu_2_1, mu_3_1, phi_1_1, phi_1_2, phi_1_3, phi_2_1, phi_2_2, phi_2_3, phi_3_1, phi_3_2, phi_3_3, sigma_1_1, sigma_2_1, sigma_3_1, sigma_2_2, sigma_3_2, sigma_3_3, theta_1_1, theta_2_2, theta_3_3, mu0_1_1, mu0_2_1, mu0_3_1, sigma0_1_1, sigma0_2_1, sigma0_3_1, sigma0_2_2, sigma0_3_2, sigma0_3_3`\
-`#> Total Time: 23.73867 `\
-`#> Backend Time: 23.73176`\
+`#> Total Time: 23.61344 `\
+`#> Backend Time: 23.6066`\
 `dynr_est`` ``<-`` `[`coef`](https://rdrr.io/r/stats/coef.html)`(``dynr_refit``)`
 
 \

@@ -38,7 +38,7 @@
 `#>  [7] pracma_2.4.6        digest_0.6.39       rpart_4.1.27       `\
 `#> [10] lifecycle_1.0.5     cluster_2.1.8.3     survival_3.8-12    `\
 `#> [13] magrittr_2.0.5      compiler_4.6.2      rlang_1.3.0        `\
-`#> [16] tools_4.6.2         rProject_0.0.84     knitr_1.52         `\
+`#> [16] tools_4.6.2         rProject_0.0.85     knitr_1.52         `\
 `#> [19] labeling_0.4.3      mclust_6.1.4        mnormt_2.1.2       `\
 `#> [22] plyr_1.8.9          dynr_0.1.16-112     RColorBrewer_1.1-3 `\
 `#> [25] rainbow_3.8         abind_1.4-8         KernSmooth_2.23-27 `\
@@ -62,7 +62,7 @@
 `#> [79] R6_2.6.1            Rdpack_2.6.6        ks_1.15.3          `\
 `#> [82] pbivnorm_0.6.0      evaluate_1.0.5      lattice_0.23-1     `\
 `#> [85] rbibutils_2.4.1     backports_1.5.1     broom_1.0.13       `\
-`#> [88] Rcpp_1.1.2          nlme_3.1-171        xfun_0.62          `\
+`#> [88] Rcpp_1.1.2          nlme_3.1-171        xfun_0.63          `\
 `#> [91] pkgconfig_2.0.3`
 
 ## Packages
@@ -70,7 +70,7 @@
 \
 `utils``::`[`installed.packages`](https://rdrr.io/r/utils/installed.packages.html)`(``)``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Package"``, ``"Version"``)``]`\
 `#>                   Package             Version     `\
-`#> rProject          "rProject"          "0.0.84"    `\
+`#> rProject          "rProject"          "0.0.85"    `\
 `#> simStateSpace     "simStateSpace"     "1.2.17"    `\
 `#> abind             "abind"             "1.4-8"     `\
 `#> Amelia            "Amelia"            "1.8.3"     `\
@@ -370,7 +370,7 @@
 `#> roxygen2          "roxygen2"          "8.1.1.9000"`\
 `#> rpf               "rpf"               "1.0.15"    `\
 `#> RPostgres         "RPostgres"         "1.4.10"    `\
-`#> rProject          "rProject"          "0.0.84"    `\
+`#> rProject          "rProject"          "0.0.85"    `\
 `#> rprojroot         "rprojroot"         "2.1.1"     `\
 `#> rsample           "rsample"           "1.3.2"     `\
 `#> RSQLite           "RSQLite"           "3.54.1"    `\
@@ -441,7 +441,7 @@
 `#> withr             "withr"             "3.0.3"     `\
 `#> workflows         "workflows"         "1.3.0"     `\
 `#> workflowsets      "workflowsets"      "1.1.1"     `\
-`#> xfun              "xfun"              "0.62"      `\
+`#> xfun              "xfun"              "0.63"      `\
 `#> xml2              "xml2"              "1.6.0"     `\
 `#> xmlparsedata      "xmlparsedata"      "1.0.5"     `\
 `#> xopen             "xopen"             "1.0.1"     `\
@@ -497,10 +497,10 @@
     #> Socket(s):                               1
     #> Stepping:                                0
     #> Frequency boost:                         enabled
-    #> CPU(s) scaling MHz:                      49%
+    #> CPU(s) scaling MHz:                      47%
     #> CPU max MHz:                             5060.9761
     #> CPU min MHz:                             1219.5129
-    #> BogoMIPS:                                4990.74
+    #> BogoMIPS:                                4990.84
     #> Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx_vnni avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect movdiri movdir64b overflow_recov succor smca fsrm avx512_vp2intersect flush_l1d amd_lbr_pmc_freeze
     #> Virtualization:                          AMD-V
     #> L1d cache:                               768 KiB (16 instances)
@@ -532,6 +532,6 @@
 ## Memory
 
     #>                total        used        free      shared  buff/cache   available
-    #> Mem:            44Gi       3.2Gi        23Gi        13Mi        18Gi        41Gi
+    #> Mem:            44Gi       3.1Gi        35Gi        13Mi       6.0Gi        41Gi
     #> Swap:           22Gi          0B        22Gi
-    #> Total:          66Gi       3.2Gi        45Gi
+    #> Total:          66Gi       3.1Gi        58Gi

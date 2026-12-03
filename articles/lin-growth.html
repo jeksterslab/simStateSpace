@@ -59,7 +59,7 @@
                         <h4 data-toc-skip class="author">Ivan Jacob
 Agaloos Pesigan</h4>
             
-            <h4 data-toc-skip class="date">2026-12-01</h4>
+            <h4 data-toc-skip class="date">2026-12-03</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/jeksterslab/simStateSpace/blob/main/vignettes/lin-growth.Rmd" class="external-link"><code>vignettes/lin-growth.Rmd</code></a></small>
       <div class="d-none name"><code>lin-growth.Rmd</code></div>
@@ -351,7 +351,7 @@ models by maximum likelihood using the Kalman filter.</p>
 <p>A <code>dynr</code> model is built from pieces that match the
 equations above: the data, the initial condition, the measurement model,
 the dynamic model, and the noise. Each parameter gets a name (for
-example, <code>sigma_eta_1_eta_0</code> for <span class="math inline">\sigma_{\eta_{1}, \eta_{0}}</span>), and the same
+example, <code>sigma0_1_0</code> for <span class="math inline">\sigma_{\eta_{1}, \eta_{0}}</span>), and the same
 name used in two places means one shared parameter. The starting values
 are set to the population values for convenience; with real data, they
 would be rough guesses. The intercept and slope are indexed 0 and 1 in
@@ -375,20 +375,20 @@ and the observed variables.</p>
 <p>The mean and covariance of the initial state are the means,
 variances, and covariance of the intercept and slope, so these are the
 main parameters of the growth model. The covariance matrix is symmetric,
-so <code>sigma_eta_1_eta_0</code> appears both above and below the
+so <code>sigma0_1_0</code> appears both above and below the
 diagonal.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dynr_initial</span> <span class="op">&lt;-</span> <span class="fu">dynr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dynr/man/prep.initial.html" class="external-link">prep.initial</a></span><span class="op">(</span></span>
 <span>  values.inistate <span class="op">=</span> <span class="va">mu0</span>,</span>
 <span>  params.inistate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"mu_eta_0"</span>,</span>
-<span>    <span class="st">"mu_eta_1"</span></span>
+<span>    <span class="st">"mu0_0"</span>,</span>
+<span>    <span class="st">"mu0_1"</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  values.inicov <span class="op">=</span> <span class="va">sigma0</span>,</span>
 <span>  params.inicov <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>      <span class="st">"sigma_eta_0_eta_0"</span>, <span class="st">"sigma_eta_1_eta_0"</span>,</span>
-<span>      <span class="st">"sigma_eta_1_eta_0"</span>, <span class="st">"sigma_eta_1_eta_1"</span></span>
+<span>      <span class="st">"sigma0_0_0"</span>, <span class="st">"sigma0_1_0"</span>,</span>
+<span>      <span class="st">"sigma0_1_0"</span>, <span class="st">"sigma0_1_1"</span></span>
 <span>    <span class="op">)</span>,</span>
 <span>    nrow <span class="op">=</span> <span class="fl">2</span></span>
 <span>  <span class="op">)</span></span>
@@ -502,8 +502,8 @@ names.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Doing end processing</span></span>
 <span><span class="co">#&gt; Successful trial</span></span>
-<span><span class="co">#&gt; Total Time: 5.861057 </span></span>
-<span><span class="co">#&gt; Backend Time: 5.437813</span></span></code></pre></div>
+<span><span class="co">#&gt; Total Time: 6.088334 </span></span>
+<span><span class="co">#&gt; Backend Time: 5.662983</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
@@ -512,20 +512,20 @@ names.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Coefficients:</span></span>
-<span><span class="co">#&gt;                   Estimate Std. Error t value ci.lower ci.upper</span></span>
-<span><span class="co">#&gt; theta              0.59365    0.01084   54.78  0.57241  0.61489</span></span>
-<span><span class="co">#&gt; mu_eta_0           0.62005    0.03299   18.79  0.55538  0.68471</span></span>
-<span><span class="co">#&gt; mu_eta_1           0.98597    0.01783   55.30  0.95102  1.02091</span></span>
-<span><span class="co">#&gt; sigma_eta_0_eta_0  1.82038    0.06912   26.34  1.68491  1.95584</span></span>
-<span><span class="co">#&gt; sigma_eta_1_eta_0  0.55735    0.02815   19.80  0.50216  0.61253</span></span>
-<span><span class="co">#&gt; sigma_eta_1_eta_1  0.57653    0.02014   28.63  0.53706  0.61599</span></span>
-<span><span class="co">#&gt;                              Pr(&gt;|t|)    </span></span>
-<span><span class="co">#&gt; theta             &lt;0.0000000000000002 ***</span></span>
-<span><span class="co">#&gt; mu_eta_0          &lt;0.0000000000000002 ***</span></span>
-<span><span class="co">#&gt; mu_eta_1          &lt;0.0000000000000002 ***</span></span>
-<span><span class="co">#&gt; sigma_eta_0_eta_0 &lt;0.0000000000000002 ***</span></span>
-<span><span class="co">#&gt; sigma_eta_1_eta_0 &lt;0.0000000000000002 ***</span></span>
-<span><span class="co">#&gt; sigma_eta_1_eta_1 &lt;0.0000000000000002 ***</span></span>
+<span><span class="co">#&gt;            Estimate Std. Error t value ci.lower ci.upper            Pr(&gt;|t|)</span></span>
+<span><span class="co">#&gt; theta       0.59365    0.01084   54.78  0.57241  0.61489 &lt;0.0000000000000002</span></span>
+<span><span class="co">#&gt; mu0_0       0.62005    0.03299   18.79  0.55538  0.68471 &lt;0.0000000000000002</span></span>
+<span><span class="co">#&gt; mu0_1       0.98597    0.01783   55.30  0.95102  1.02091 &lt;0.0000000000000002</span></span>
+<span><span class="co">#&gt; sigma0_0_0  1.82038    0.06912   26.34  1.68491  1.95584 &lt;0.0000000000000002</span></span>
+<span><span class="co">#&gt; sigma0_1_0  0.55735    0.02815   19.80  0.50216  0.61253 &lt;0.0000000000000002</span></span>
+<span><span class="co">#&gt; sigma0_1_1  0.57653    0.02014   28.63  0.53706  0.61599 &lt;0.0000000000000002</span></span>
+<span><span class="co">#&gt;               </span></span>
+<span><span class="co">#&gt; theta      ***</span></span>
+<span><span class="co">#&gt; mu0_0      ***</span></span>
+<span><span class="co">#&gt; mu0_1      ***</span></span>
+<span><span class="co">#&gt; sigma0_0_0 ***</span></span>
+<span><span class="co">#&gt; sigma0_1_0 ***</span></span>
+<span><span class="co">#&gt; sigma0_1_1 ***</span></span>
 <span><span class="co">#&gt; ---</span></span>
 <span><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -641,8 +641,8 @@ noise (<code>Q</code> is zero).</p>
 <span>  free <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  values <span class="op">=</span> <span class="va">sigma0</span>,</span>
 <span>  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"sigma_eta_0_eta_0"</span>, <span class="st">"sigma_eta_1_eta_0"</span>,</span>
-<span>    <span class="st">"sigma_eta_1_eta_0"</span>, <span class="st">"sigma_eta_1_eta_1"</span></span>
+<span>    <span class="st">"sigma0_0_0"</span>, <span class="st">"sigma0_1_0"</span>,</span>
+<span>    <span class="st">"sigma0_1_0"</span>, <span class="st">"sigma0_1_1"</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  name <span class="op">=</span> <span class="st">"sigma0"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -731,13 +731,13 @@ only if the first run fails.</p>
 <span id="cb12-76"><a href="#cb12-76" tabindex="-1"></a><span class="co">#&gt; Summary of lin_growth </span></span>
 <span id="cb12-77"><a href="#cb12-77" tabindex="-1"></a><span class="co">#&gt;  </span></span>
 <span id="cb12-78"><a href="#cb12-78" tabindex="-1"></a><span class="co">#&gt; free parameters:</span></span>
-<span id="cb12-79"><a href="#cb12-79" tabindex="-1"></a><span class="co">#&gt;                name matrix row col  Estimate  Std.Error A</span></span>
-<span id="cb12-80"><a href="#cb12-80" tabindex="-1"></a><span class="co">#&gt; 1             theta      R   1   1 0.5936771 0.01083943  </span></span>
-<span id="cb12-81"><a href="#cb12-81" tabindex="-1"></a><span class="co">#&gt; 2             mu0_0    mu0   1   1 0.6201697 0.03299043  </span></span>
-<span id="cb12-82"><a href="#cb12-82" tabindex="-1"></a><span class="co">#&gt; 3             mu0_1    mu0   2   1 0.9860179 0.01783248  </span></span>
-<span id="cb12-83"><a href="#cb12-83" tabindex="-1"></a><span class="co">#&gt; 4 sigma_eta_0_eta_0 sigma0   1   1 1.8202777 0.06914596  </span></span>
-<span id="cb12-84"><a href="#cb12-84" tabindex="-1"></a><span class="co">#&gt; 5 sigma_eta_1_eta_0 sigma0   2   1 0.5573863 0.02815680  </span></span>
-<span id="cb12-85"><a href="#cb12-85" tabindex="-1"></a><span class="co">#&gt; 6 sigma_eta_1_eta_1 sigma0   2   2 0.5765853 0.02014077  </span></span>
+<span id="cb12-79"><a href="#cb12-79" tabindex="-1"></a><span class="co">#&gt;         name matrix row col  Estimate  Std.Error A</span></span>
+<span id="cb12-80"><a href="#cb12-80" tabindex="-1"></a><span class="co">#&gt; 1      theta      R   1   1 0.5936771 0.01083943  </span></span>
+<span id="cb12-81"><a href="#cb12-81" tabindex="-1"></a><span class="co">#&gt; 2      mu0_0    mu0   1   1 0.6201697 0.03299043  </span></span>
+<span id="cb12-82"><a href="#cb12-82" tabindex="-1"></a><span class="co">#&gt; 3      mu0_1    mu0   2   1 0.9860179 0.01783248  </span></span>
+<span id="cb12-83"><a href="#cb12-83" tabindex="-1"></a><span class="co">#&gt; 4 sigma0_0_0 sigma0   1   1 1.8202777 0.06914596  </span></span>
+<span id="cb12-84"><a href="#cb12-84" tabindex="-1"></a><span class="co">#&gt; 5 sigma0_1_0 sigma0   2   1 0.5573863 0.02815680  </span></span>
+<span id="cb12-85"><a href="#cb12-85" tabindex="-1"></a><span class="co">#&gt; 6 sigma0_1_1 sigma0   2   2 0.5765853 0.02014077  </span></span>
 <span id="cb12-86"><a href="#cb12-86" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb12-87"><a href="#cb12-87" tabindex="-1"></a><span class="co">#&gt; Model Statistics: </span></span>
 <span id="cb12-88"><a href="#cb12-88" tabindex="-1"></a><span class="co">#&gt;                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)</span></span>
@@ -751,8 +751,8 @@ only if the first run fails.</p>
 <span id="cb12-96"><a href="#cb12-96" tabindex="-1"></a><span class="co">#&gt; AIC:       13437.11               33437.11                 33437.11</span></span>
 <span id="cb12-97"><a href="#cb12-97" tabindex="-1"></a><span class="co">#&gt; BIC:      -58623.04               33480.37                 33461.30</span></span>
 <span id="cb12-98"><a href="#cb12-98" tabindex="-1"></a><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
-<span id="cb12-99"><a href="#cb12-99" tabindex="-1"></a><span class="co">#&gt; timestamp: 2026-12-01 05:39:50 </span></span>
-<span id="cb12-100"><a href="#cb12-100" tabindex="-1"></a><span class="co">#&gt; Wall clock time: 16.10402 secs </span></span>
+<span id="cb12-99"><a href="#cb12-99" tabindex="-1"></a><span class="co">#&gt; timestamp: 2026-12-03 04:59:15 </span></span>
+<span id="cb12-100"><a href="#cb12-100" tabindex="-1"></a><span class="co">#&gt; Wall clock time: 16.46996 secs </span></span>
 <span id="cb12-101"><a href="#cb12-101" tabindex="-1"></a><span class="co">#&gt; optimizer:  SLSQP </span></span>
 <span id="cb12-102"><a href="#cb12-102" tabindex="-1"></a><span class="co">#&gt; OpenMx version number: 2.23.1 </span></span>
 <span id="cb12-103"><a href="#cb12-103" tabindex="-1"></a><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
@@ -799,9 +799,9 @@ equal, as in the state space model.</p>
 <span><span class="st">  eta0 ~ mu0_0 * 1</span></span>
 <span><span class="st">  eta1 ~ mu0_1 * 1</span></span>
 <span><span class="st">  # variances and covariances of latent variables</span></span>
-<span><span class="st">  eta0 ~~ sigma_eta_0_eta_0 * eta0</span></span>
-<span><span class="st">  eta0 ~~ sigma_eta_1_eta_0 * eta1</span></span>
-<span><span class="st">  eta1 ~~ sigma_eta_1_eta_1 * eta1</span></span>
+<span><span class="st">  eta0 ~~ sigma0_0_0 * eta0</span></span>
+<span><span class="st">  eta0 ~~ sigma0_1_0 * eta1</span></span>
+<span><span class="st">  eta1 ~~ sigma0_1_1 * eta1</span></span>
 <span><span class="st">  # constrain error variance theta to be equal</span></span>
 <span><span class="st">  y1_0 ~~ theta * y1_0</span></span>
 <span><span class="st">  y1_1 ~~ theta * y1_1</span></span>
@@ -859,7 +859,7 @@ equal, as in the state space model.</p>
 <span><span class="co">#&gt; Covariances:</span></span>
 <span><span class="co">#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)</span></span>
 <span><span class="co">#&gt;   eta0 ~~                                             </span></span>
-<span><span class="co">#&gt;     eta1    (s__1)    0.557    0.028   19.794    0.000</span></span>
+<span><span class="co">#&gt;     eta1    (s0_1)    0.557    0.028   19.794    0.000</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Intercepts:</span></span>
 <span><span class="co">#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)</span></span>
@@ -868,8 +868,8 @@ equal, as in the state space model.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variances:</span></span>
 <span><span class="co">#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)</span></span>
-<span><span class="co">#&gt;     eta0    (s__0)    1.820    0.069   26.330    0.000</span></span>
-<span><span class="co">#&gt;     eta1    (s__1)    0.577    0.020   28.629    0.000</span></span>
+<span><span class="co">#&gt;     eta0    (s0_0)    1.820    0.069   26.330    0.000</span></span>
+<span><span class="co">#&gt;     eta1    (s0_1)    0.577    0.020   28.629    0.000</span></span>
 <span><span class="co">#&gt;    .y1_0    (thet)    0.594    0.011   54.772    0.000</span></span>
 <span><span class="co">#&gt;    .y1_1    (thet)    0.594    0.011   54.772    0.000</span></span>
 <span><span class="co">#&gt;    .y1_2    (thet)    0.594    0.011   54.772    0.000</span></span>
@@ -933,8 +933,8 @@ the starting values are the population values.</p>
 <span><span class="va">m_values</span><span class="op">[</span><span class="fl">1</span>, <span class="va">latent</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">mu0</span></span>
 <span><span class="co"># variances and covariances of latent variables</span></span>
 <span><span class="va">s_labels</span><span class="op">[</span><span class="va">latent</span>, <span class="va">latent</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>  <span class="st">"sigma_eta_0_eta_0"</span>, <span class="st">"sigma_eta_1_eta_0"</span>,</span>
-<span>  <span class="st">"sigma_eta_1_eta_0"</span>, <span class="st">"sigma_eta_1_eta_1"</span></span>
+<span>  <span class="st">"sigma0_0_0"</span>, <span class="st">"sigma0_1_0"</span>,</span>
+<span>  <span class="st">"sigma0_1_0"</span>, <span class="st">"sigma0_1_1"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">s_values</span><span class="op">[</span><span class="va">latent</span>, <span class="va">latent</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">sigma0</span></span>
 <span><span class="co"># error variance theta, equal over time</span></span>
@@ -1006,13 +1006,13 @@ the starting values are the population values.</p>
 <span><span class="co">#&gt; Summary of lin_growth_sem </span></span>
 <span><span class="co">#&gt;  </span></span>
 <span><span class="co">#&gt; free parameters:</span></span>
-<span><span class="co">#&gt;                name matrix  row  col  Estimate  Std.Error A</span></span>
-<span><span class="co">#&gt; 1             theta      S y1_0 y1_0 0.5936771 0.01083906  </span></span>
-<span><span class="co">#&gt; 2 sigma_eta_0_eta_0      S eta0 eta0 1.8202777 0.06913399  </span></span>
-<span><span class="co">#&gt; 3 sigma_eta_1_eta_0      S eta0 eta1 0.5573863 0.02815924  </span></span>
-<span><span class="co">#&gt; 4 sigma_eta_1_eta_1      S eta1 eta1 0.5765853 0.02013960  </span></span>
-<span><span class="co">#&gt; 5             mu0_0      M    1 eta0 0.6201697 0.03298763  </span></span>
-<span><span class="co">#&gt; 6             mu0_1      M    1 eta1 0.9860179 0.01783185  </span></span>
+<span><span class="co">#&gt;         name matrix  row  col  Estimate  Std.Error A</span></span>
+<span><span class="co">#&gt; 1      theta      S y1_0 y1_0 0.5936771 0.01083906  </span></span>
+<span><span class="co">#&gt; 2 sigma0_0_0      S eta0 eta0 1.8202777 0.06913399  </span></span>
+<span><span class="co">#&gt; 3 sigma0_1_0      S eta0 eta1 0.5573863 0.02815924  </span></span>
+<span><span class="co">#&gt; 4 sigma0_1_1      S eta1 eta1 0.5765853 0.02013960  </span></span>
+<span><span class="co">#&gt; 5      mu0_0      M    1 eta0 0.6201697 0.03298763  </span></span>
+<span><span class="co">#&gt; 6      mu0_1      M    1 eta1 0.9860179 0.01783185  </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Statistics: </span></span>
 <span><span class="co">#&gt;                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)</span></span>
@@ -1026,8 +1026,8 @@ the starting values are the population values.</p>
 <span><span class="co">#&gt; AIC:       13437.11               33437.11                 33437.15</span></span>
 <span><span class="co">#&gt; BIC:      -42538.31               33470.71                 33451.65</span></span>
 <span><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
-<span><span class="co">#&gt; timestamp: 2026-12-01 05:40:26 </span></span>
-<span><span class="co">#&gt; Wall clock time: 0.01408339 secs </span></span>
+<span><span class="co">#&gt; timestamp: 2026-12-03 04:59:51 </span></span>
+<span><span class="co">#&gt; Wall clock time: 0.01425314 secs </span></span>
 <span><span class="co">#&gt; optimizer:  SLSQP </span></span>
 <span><span class="co">#&gt; OpenMx version number: 2.23.1 </span></span>
 <span><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
@@ -1040,8 +1040,8 @@ model of the long data: the occasions are nested in individuals, the
 fixed intercept and slope are the means <span class="math inline">\mu_{\eta_{0}}</span> and <span class="math inline">\mu_{\eta_{1}}</span> (<code>mu0_0</code> and
 <code>mu0_1</code>), the random intercept and slope have the covariance
 matrix <span class="math inline">\boldsymbol{\Sigma}_{0}</span>
-(<code>sigma_eta_0_eta_0</code>, <code>sigma_eta_1_eta_0</code>, and
-<code>sigma_eta_1_eta_1</code>), and the residual variance is <span class="math inline">\theta</span>. <code><a href="https://rdrr.io/pkg/lme4/man/lmer.html" class="external-link">lme4::lmer()</a></code> fits it
+(<code>sigma0_0_0</code>, <code>sigma0_1_0</code>, and
+<code>sigma0_1_1</code>), and the residual variance is <span class="math inline">\theta</span>. <code><a href="https://rdrr.io/pkg/lme4/man/lmer.html" class="external-link">lme4::lmer()</a></code> fits it
 with a random intercept and a random slope of <code>time</code> for each
 <code>id</code> <span class="citation">(Bates et al., 2015)</span>.
 <code>REML = FALSE</code> gives maximum likelihood estimates, as in the
@@ -1118,9 +1118,9 @@ parameter names are the dynr names in every table.</p>
 <code class="sourceCode R"><span><span class="va">population</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  mu0_0 <span class="op">=</span> <span class="va">mu0</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>,</span>
 <span>  mu0_1 <span class="op">=</span> <span class="va">mu0</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>,</span>
-<span>  sigma_eta_0_eta_0 <span class="op">=</span> <span class="va">sigma0</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">]</span>,</span>
-<span>  sigma_eta_1_eta_0 <span class="op">=</span> <span class="va">sigma0</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">]</span>,</span>
-<span>  sigma_eta_1_eta_1 <span class="op">=</span> <span class="va">sigma0</span><span class="op">[</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">]</span>,</span>
+<span>  sigma0_0_0 <span class="op">=</span> <span class="va">sigma0</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">]</span>,</span>
+<span>  sigma0_1_0 <span class="op">=</span> <span class="va">sigma0</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">]</span>,</span>
+<span>  sigma0_1_1 <span class="op">=</span> <span class="va">sigma0</span><span class="op">[</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">]</span>,</span>
 <span>  theta <span class="op">=</span> <span class="va">theta</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="section level3">
@@ -1141,16 +1141,6 @@ parameter names are the dynr names in every table.</p>
 <table class="table">
 <caption>Population values and dynr estimates (one simulated data
 set)</caption>
-<colgroup>
-<col width="25%">
-<col width="15%">
-<col width="12%">
-<col width="8%">
-<col width="10%">
-<col width="8%">
-<col width="8%">
-<col width="10%">
-</colgroup>
 <thead><tr class="header">
 <th align="left">Parameter</th>
 <th align="right">Population</th>
@@ -1165,25 +1155,25 @@ set)</caption>
 <tr class="odd">
 <td align="left">mu0_0</td>
 <td align="right">0.615</td>
-<td align="right">NA</td>
-<td align="right">NA</td>
-<td align="right">NA</td>
-<td align="right">NA</td>
-<td align="right">NA</td>
-<td align="left">NA</td>
+<td align="right">0.620</td>
+<td align="right">0.033</td>
+<td align="right">0.005</td>
+<td align="right">0.555</td>
+<td align="right">0.685</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">mu0_1</td>
 <td align="right">1.006</td>
-<td align="right">NA</td>
-<td align="right">NA</td>
-<td align="right">NA</td>
-<td align="right">NA</td>
-<td align="right">NA</td>
-<td align="left">NA</td>
+<td align="right">0.986</td>
+<td align="right">0.018</td>
+<td align="right">-0.020</td>
+<td align="right">0.951</td>
+<td align="right">1.021</td>
+<td align="left">TRUE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma_eta_0_eta_0</td>
+<td align="left">sigma0_0_0</td>
 <td align="right">1.932</td>
 <td align="right">1.820</td>
 <td align="right">0.069</td>
@@ -1193,7 +1183,7 @@ set)</caption>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
-<td align="left">sigma_eta_1_eta_0</td>
+<td align="left">sigma0_1_0</td>
 <td align="right">0.618</td>
 <td align="right">0.557</td>
 <td align="right">0.028</td>
@@ -1203,7 +1193,7 @@ set)</caption>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma_eta_1_eta_1</td>
+<td align="left">sigma0_1_1</td>
 <td align="right">0.587</td>
 <td align="right">0.577</td>
 <td align="right">0.020</td>
@@ -1246,16 +1236,6 @@ set)</caption>
 <table class="table">
 <caption>Population values and OpenMx state space estimates (one
 simulated data set)</caption>
-<colgroup>
-<col width="25%">
-<col width="15%">
-<col width="12%">
-<col width="8%">
-<col width="10%">
-<col width="8%">
-<col width="8%">
-<col width="10%">
-</colgroup>
 <thead><tr class="header">
 <th align="left">Parameter</th>
 <th align="right">Population</th>
@@ -1288,7 +1268,7 @@ simulated data set)</caption>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma_eta_0_eta_0</td>
+<td align="left">sigma0_0_0</td>
 <td align="right">1.932</td>
 <td align="right">1.820</td>
 <td align="right">0.069</td>
@@ -1298,7 +1278,7 @@ simulated data set)</caption>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
-<td align="left">sigma_eta_1_eta_0</td>
+<td align="left">sigma0_1_0</td>
 <td align="right">0.618</td>
 <td align="right">0.557</td>
 <td align="right">0.028</td>
@@ -1308,7 +1288,7 @@ simulated data set)</caption>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma_eta_1_eta_1</td>
+<td align="left">sigma0_1_1</td>
 <td align="right">0.587</td>
 <td align="right">0.577</td>
 <td align="right">0.020</td>
@@ -1351,16 +1331,6 @@ simulated data set)</caption>
 <table class="table">
 <caption>Population values and lavaan estimates (one simulated data
 set)</caption>
-<colgroup>
-<col width="25%">
-<col width="15%">
-<col width="12%">
-<col width="8%">
-<col width="10%">
-<col width="8%">
-<col width="8%">
-<col width="10%">
-</colgroup>
 <thead><tr class="header">
 <th align="left">Parameter</th>
 <th align="right">Population</th>
@@ -1393,7 +1363,7 @@ set)</caption>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma_eta_0_eta_0</td>
+<td align="left">sigma0_0_0</td>
 <td align="right">1.932</td>
 <td align="right">1.820</td>
 <td align="right">0.069</td>
@@ -1403,7 +1373,7 @@ set)</caption>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
-<td align="left">sigma_eta_1_eta_0</td>
+<td align="left">sigma0_1_0</td>
 <td align="right">0.618</td>
 <td align="right">0.557</td>
 <td align="right">0.028</td>
@@ -1413,7 +1383,7 @@ set)</caption>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma_eta_1_eta_1</td>
+<td align="left">sigma0_1_1</td>
 <td align="right">0.587</td>
 <td align="right">0.577</td>
 <td align="right">0.020</td>
@@ -1453,16 +1423,6 @@ set)</caption>
 <table class="table">
 <caption>Population values and OpenMx SEM estimates (one simulated data
 set)</caption>
-<colgroup>
-<col width="25%">
-<col width="15%">
-<col width="12%">
-<col width="8%">
-<col width="10%">
-<col width="8%">
-<col width="8%">
-<col width="10%">
-</colgroup>
 <thead><tr class="header">
 <th align="left">Parameter</th>
 <th align="right">Population</th>
@@ -1495,7 +1455,7 @@ set)</caption>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma_eta_0_eta_0</td>
+<td align="left">sigma0_0_0</td>
 <td align="right">1.932</td>
 <td align="right">1.820</td>
 <td align="right">0.069</td>
@@ -1505,7 +1465,7 @@ set)</caption>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
-<td align="left">sigma_eta_1_eta_0</td>
+<td align="left">sigma0_1_0</td>
 <td align="right">0.618</td>
 <td align="right">0.557</td>
 <td align="right">0.028</td>
@@ -1515,7 +1475,7 @@ set)</caption>
 <td align="left">FALSE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma_eta_1_eta_1</td>
+<td align="left">sigma0_1_1</td>
 <td align="right">0.587</td>
 <td align="right">0.577</td>
 <td align="right">0.020</td>
@@ -1549,9 +1509,9 @@ standard deviation, squared; lme4 has no interval for a covariance.</p>
 <span><span class="va">lme4_est</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  mu0_0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="fu">lme4</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/nlme/man/fixed.effects.html" class="external-link">fixef</a></span><span class="op">(</span><span class="va">fit_lme4</span><span class="op">)</span><span class="op">[</span><span class="st">"(Intercept)"</span><span class="op">]</span><span class="op">)</span>,</span>
 <span>  mu0_1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html" class="external-link">unname</a></span><span class="op">(</span><span class="fu">lme4</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/nlme/man/fixed.effects.html" class="external-link">fixef</a></span><span class="op">(</span><span class="va">fit_lme4</span><span class="op">)</span><span class="op">[</span><span class="st">"time"</span><span class="op">]</span><span class="op">)</span>,</span>
-<span>  sigma_eta_0_eta_0 <span class="op">=</span> <span class="va">random</span><span class="op">$</span><span class="va">vcov</span><span class="op">[</span><span class="va">random</span><span class="op">$</span><span class="va">var1</span> <span class="op">==</span> <span class="st">"(Intercept)"</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">random</span><span class="op">$</span><span class="va">var2</span><span class="op">)</span><span class="op">]</span>,</span>
-<span>  sigma_eta_1_eta_0 <span class="op">=</span> <span class="va">random</span><span class="op">$</span><span class="va">vcov</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">random</span><span class="op">$</span><span class="va">var2</span><span class="op">)</span><span class="op">]</span>,</span>
-<span>  sigma_eta_1_eta_1 <span class="op">=</span> <span class="va">random</span><span class="op">$</span><span class="va">vcov</span><span class="op">[</span><span class="va">random</span><span class="op">$</span><span class="va">var1</span> <span class="op">==</span> <span class="st">"time"</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">random</span><span class="op">$</span><span class="va">var2</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>  sigma0_0_0 <span class="op">=</span> <span class="va">random</span><span class="op">$</span><span class="va">vcov</span><span class="op">[</span><span class="va">random</span><span class="op">$</span><span class="va">var1</span> <span class="op">==</span> <span class="st">"(Intercept)"</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">random</span><span class="op">$</span><span class="va">var2</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>  sigma0_1_0 <span class="op">=</span> <span class="va">random</span><span class="op">$</span><span class="va">vcov</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">random</span><span class="op">$</span><span class="va">var2</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>  sigma0_1_1 <span class="op">=</span> <span class="va">random</span><span class="op">$</span><span class="va">vcov</span><span class="op">[</span><span class="va">random</span><span class="op">$</span><span class="va">var1</span> <span class="op">==</span> <span class="st">"time"</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">random</span><span class="op">$</span><span class="va">var2</span><span class="op">)</span><span class="op">]</span>,</span>
 <span>  theta <span class="op">=</span> <span class="va">vc</span><span class="op">$</span><span class="va">vcov</span><span class="op">[</span><span class="va">vc</span><span class="op">$</span><span class="va">grp</span> <span class="op">==</span> <span class="st">"Residual"</span><span class="op">]</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">lme4_se</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
@@ -1569,16 +1529,16 @@ standard deviation, squared; lme4 has no interval for a covariance.</p>
 <span><span class="va">z</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">qnorm</a></span><span class="op">(</span>p <span class="op">=</span> <span class="fl">0.975</span><span class="op">)</span></span>
 <span><span class="va">lme4_ll</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  <span class="va">lme4_est</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span> <span class="op">-</span> <span class="va">z</span> <span class="op">*</span> <span class="va">lme4_se</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>,</span>
-<span>  sigma_eta_0_eta_0 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_(Intercept)|id"</span>, <span class="fl">1</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
-<span>  sigma_eta_1_eta_0 <span class="op">=</span> <span class="cn">NA</span>,</span>
-<span>  sigma_eta_1_eta_1 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_time|id"</span>, <span class="fl">1</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
+<span>  sigma0_0_0 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_(Intercept)|id"</span>, <span class="fl">1</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
+<span>  sigma0_1_0 <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  sigma0_1_1 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_time|id"</span>, <span class="fl">1</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
 <span>  theta <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sigma"</span>, <span class="fl">1</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">lme4_ul</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  <span class="va">lme4_est</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span> <span class="op">+</span> <span class="va">z</span> <span class="op">*</span> <span class="va">lme4_se</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>,</span>
-<span>  sigma_eta_0_eta_0 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_(Intercept)|id"</span>, <span class="fl">2</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
-<span>  sigma_eta_1_eta_0 <span class="op">=</span> <span class="cn">NA</span>,</span>
-<span>  sigma_eta_1_eta_1 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_time|id"</span>, <span class="fl">2</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
+<span>  sigma0_0_0 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_(Intercept)|id"</span>, <span class="fl">2</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
+<span>  sigma0_1_0 <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  sigma0_1_1 <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sd_time|id"</span>, <span class="fl">2</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span>,</span>
 <span>  theta <span class="op">=</span> <span class="va">profile_ci</span><span class="op">[</span><span class="st">"sigma"</span>, <span class="fl">2</span><span class="op">]</span><span class="op">^</span><span class="fl">2</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
@@ -1598,16 +1558,6 @@ standard deviation, squared; lme4 has no interval for a covariance.</p>
 <table class="table">
 <caption>Population values and lme4 estimates (one simulated data set);
 intervals for the variances: profile likelihood</caption>
-<colgroup>
-<col width="25%">
-<col width="15%">
-<col width="12%">
-<col width="8%">
-<col width="10%">
-<col width="8%">
-<col width="8%">
-<col width="10%">
-</colgroup>
 <thead><tr class="header">
 <th align="left">Parameter</th>
 <th align="right">Population</th>
@@ -1640,7 +1590,7 @@ intervals for the variances: profile likelihood</caption>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma_eta_0_eta_0</td>
+<td align="left">sigma0_0_0</td>
 <td align="right">1.932</td>
 <td align="right">1.820</td>
 <td align="right">NA</td>
@@ -1650,7 +1600,7 @@ intervals for the variances: profile likelihood</caption>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
-<td align="left">sigma_eta_1_eta_0</td>
+<td align="left">sigma0_1_0</td>
 <td align="right">0.618</td>
 <td align="right">0.557</td>
 <td align="right">NA</td>
@@ -1660,7 +1610,7 @@ intervals for the variances: profile likelihood</caption>
 <td align="left">NA</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma_eta_1_eta_1</td>
+<td align="left">sigma0_1_1</td>
 <td align="right">0.587</td>
 <td align="right">0.577</td>
 <td align="right">NA</td>
@@ -1705,12 +1655,12 @@ same likelihood, so their estimates should agree closely.</p>
 <table class="table">
 <caption>Population values and the estimates of every method</caption>
 <colgroup>
-<col width="24%">
-<col width="14%">
+<col width="16%">
+<col width="16%">
 <col width="8%">
-<col width="17%">
-<col width="9%">
-<col width="17%">
+<col width="19%">
+<col width="10%">
+<col width="19%">
 <col width="8%">
 </colgroup>
 <thead><tr class="header">
@@ -1726,7 +1676,7 @@ same likelihood, so their estimates should agree closely.</p>
 <tr class="odd">
 <td align="left">mu0_0</td>
 <td align="right">0.615</td>
-<td align="right">NA</td>
+<td align="right">0.620</td>
 <td align="right">0.620</td>
 <td align="right">0.620</td>
 <td align="right">0.620</td>
@@ -1735,14 +1685,14 @@ same likelihood, so their estimates should agree closely.</p>
 <tr class="even">
 <td align="left">mu0_1</td>
 <td align="right">1.006</td>
-<td align="right">NA</td>
+<td align="right">0.986</td>
 <td align="right">0.986</td>
 <td align="right">0.986</td>
 <td align="right">0.986</td>
 <td align="right">0.986</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma_eta_0_eta_0</td>
+<td align="left">sigma0_0_0</td>
 <td align="right">1.932</td>
 <td align="right">1.820</td>
 <td align="right">1.820</td>
@@ -1751,7 +1701,7 @@ same likelihood, so their estimates should agree closely.</p>
 <td align="right">1.820</td>
 </tr>
 <tr class="even">
-<td align="left">sigma_eta_1_eta_0</td>
+<td align="left">sigma0_1_0</td>
 <td align="right">0.618</td>
 <td align="right">0.557</td>
 <td align="right">0.557</td>
@@ -1760,7 +1710,7 @@ same likelihood, so their estimates should agree closely.</p>
 <td align="right">0.557</td>
 </tr>
 <tr class="odd">
-<td align="left">sigma_eta_1_eta_1</td>
+<td align="left">sigma0_1_1</td>
 <td align="right">0.587</td>
 <td align="right">0.577</td>
 <td align="right">0.577</td>
