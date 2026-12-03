@@ -1,4 +1,4 @@
-.PHONY: all release build clean cleanall cleanpkg cleanproj cleanpush cleantinytex bib libcheck libformat bibrproject clone coverage data dependencies readme docs dotfiles aiglobal secretscan verify status spec log fixup upload sizecheck template tree conform public ai manifest install latex lint local localforce pdf pkg pkgdown project push quarto style tinytex tikz tinytexforce vignettes upgrade
+.PHONY: all release build clean cleanall cleanpkg cleanproj cleanpush cleantinytex bib libcheck libformat bibrproject clone coverage data dependencies readme docs dotfiles aiglobal secretscan verify status spec log fixup upload sizecheck template tree conform public ai manifest install latex latexclean lint local localforce pdf pkg pkgdown project push quarto style tinytex tikz tinytexforce vignettes upgrade
 
 push: build docs latex coverage cleanpush
 
@@ -207,6 +207,13 @@ latex:
 pdf:
 	@echo "\n\nCompiling latex...\n\n"
 	@Rscript -e "rProject::LatexMake(\"${PWD}\", clean = TRUE)"
+
+# make latexclean FILE=<stem>: a folder per document with tracked changes, in
+# .setup/latex/clean/ (private): the .tex with the changes accepted, its
+# figures and styles, the cited references, the PDF, and the tracked PDF
+latexclean:
+	@echo "\n\nWriting the clean LaTeX copies...\n\n"
+	@Rscript -e "rProject::LatexClean(\"${PWD}\", file = if (nzchar(\"$(FILE)\")) \"$(FILE)\")"
 
 pkgdown:
 	@echo "\n\nBuilding pkgdown website...\n\n"

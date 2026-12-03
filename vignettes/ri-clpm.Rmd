@@ -1,7 +1,7 @@
 ---
 title: "The Random Intercept Cross-Lagged Panel Model"
 author: "Ivan Jacob Agaloos Pesigan"
-date: "2026-12-01"
+date: "2026-12-03"
 bibliography: "vignettes.bib"
 csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl
 nocite: |
@@ -630,8 +630,8 @@ results <- dynr::dynr.cook(
 #> 
 #> Doing end processing
 #> Successful trial
-#> Total Time: 31.11033 
-#> Backend Time: 30.71428
+#> Total Time: 31.15992 
+#> Backend Time: 30.76907
 ```
 
 #### Summary
@@ -931,8 +931,8 @@ summary(fit_mx_ssm)
 #> AIC:       9498.416               49498.42                 49498.46
 #> BIC:    -134600.237               49606.57                 49558.90
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-01 06:54:43 
-#> Wall clock time: 29.81435 secs 
+#> timestamp: 2026-12-03 06:13:53 
+#> Wall clock time: 29.90935 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
@@ -1452,8 +1452,8 @@ summary(fit_mx_sem)
 #> AIC:       9498.416               49498.42                 49498.66
 #> BIC:    -102435.620               49582.43                 49534.77
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-01 06:55:22 
-#> Wall clock time: 0.03102016 secs 
+#> timestamp: 2026-12-03 06:14:31 
+#> Wall clock time: 0.03117442 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
