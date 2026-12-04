@@ -350,6 +350,31 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// SimSSMKernelCT
+Rcpp::List SimSSMKernelCT(const arma::uword n, const arma::uword time, const Rcpp::List& delta_t, const Rcpp::List& mu0, const Rcpp::List& sigma0_l, const Rcpp::List& iota, const Rcpp::List& phi, const Rcpp::List& sigma_l, const bool ou, const Rcpp::List& nu, const Rcpp::List& lambda, const Rcpp::List& theta_l, const Rcpp::List& x, const Rcpp::List& gamma, const Rcpp::List& kappa);
+RcppExport SEXP _simStateSpace_SimSSMKernelCT(SEXP nSEXP, SEXP timeSEXP, SEXP delta_tSEXP, SEXP mu0SEXP, SEXP sigma0_lSEXP, SEXP iotaSEXP, SEXP phiSEXP, SEXP sigma_lSEXP, SEXP ouSEXP, SEXP nuSEXP, SEXP lambdaSEXP, SEXP theta_lSEXP, SEXP xSEXP, SEXP gammaSEXP, SEXP kappaSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const arma::uword >::type n(nSEXP);
+    Rcpp::traits::input_parameter< const arma::uword >::type time(timeSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type delta_t(delta_tSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type mu0(mu0SEXP);
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type sigma0_l(sigma0_lSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type iota(iotaSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type phi(phiSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type sigma_l(sigma_lSEXP);
+    Rcpp::traits::input_parameter< const bool >::type ou(ouSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type nu(nuSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type lambda(lambdaSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type theta_l(theta_lSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type x(xSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type gamma(gammaSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type kappa(kappaSEXP);
+    rcpp_result_gen = Rcpp::wrap(SimSSMKernelCT(n, time, delta_t, mu0, sigma0_l, iota, phi, sigma_l, ou, nu, lambda, theta_l, x, gamma, kappa));
+    return rcpp_result_gen;
+END_RCPP
+}
 // SimSSMKernel
 Rcpp::List SimSSMKernel(const arma::uword n, const arma::uword time, const double delta_t, const Rcpp::List& mu0, const Rcpp::List& sigma0_l, const Rcpp::List& alpha, const Rcpp::List& beta, const Rcpp::List& psi_l, const Rcpp::List& nu, const Rcpp::List& lambda, const Rcpp::List& theta_l, const Rcpp::List& x, const Rcpp::List& gamma, const Rcpp::List& kappa);
 RcppExport SEXP _simStateSpace_SimSSMKernel(SEXP nSEXP, SEXP timeSEXP, SEXP delta_tSEXP, SEXP mu0SEXP, SEXP sigma0_lSEXP, SEXP alphaSEXP, SEXP betaSEXP, SEXP psi_lSEXP, SEXP nuSEXP, SEXP lambdaSEXP, SEXP theta_lSEXP, SEXP xSEXP, SEXP gammaSEXP, SEXP kappaSEXP) {
@@ -571,6 +596,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_simStateSpace_SimPhiN2", (DL_FUNC) &_simStateSpace_SimPhiN2, 4},
     {"_simStateSpace_SimPhiNCovariate", (DL_FUNC) &_simStateSpace_SimPhiNCovariate, 11},
     {"_simStateSpace_SimPhiN", (DL_FUNC) &_simStateSpace_SimPhiN, 9},
+    {"_simStateSpace_SimSSMKernelCT", (DL_FUNC) &_simStateSpace_SimSSMKernelCT, 15},
     {"_simStateSpace_SimSSMKernel", (DL_FUNC) &_simStateSpace_SimSSMKernel, 14},
     {"_simStateSpace_SolveLya", (DL_FUNC) &_simStateSpace_SolveLya, 2},
     {"_simStateSpace_SolveSyl", (DL_FUNC) &_simStateSpace_SolveSyl, 3},

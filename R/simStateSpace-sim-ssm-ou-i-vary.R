@@ -82,6 +82,18 @@
 #' @param type Integer.
 #'   State space model type.
 #'   See Details in [SimSSMOUFixed()] for more information.
+#' @param delta_t Numeric.
+#'   Time interval:
+#'   a positive number (equal intervals),
+#'   a numeric vector of `time - 1` positive intervals
+#'   (the same intervals for every person),
+#'   or a list of `n` such vectors (person-specific intervals).
+#'   Each interval is discretized exactly,
+#'   and the `time` column holds the cumulative times.
+#'   See [ScheduleRandom()], [ScheduleExp()], and [ScheduleBurst()].
+#'   Distinct intervals are discretized one by one;
+#'   with a multithreaded BLAS, set it to one thread
+#'   (for example, `OPENBLAS_NUM_THREADS=1`) for speed.
 #' @inheritParams SimSSMIVary
 #' @param mu List of numeric vectors.
 #'   Each element of the list
@@ -275,27 +287,43 @@ SimSSMOUIVary <- function(n, time, delta_t = 1.0,
     ),
     type = type, types = 0:2,
     x = x, gamma = gamma, kappa = kappa,
-    fixed = FALSE
+    fixed = FALSE,
+    irregular = TRUE
   )
-  ssm <- .LinSDE2SSMSets(
-    n = n,
-    iota = mu,
-    phi = phi,
-    sigma_l = sigma_l,
-    delta_t = delta_t,
-    ou = TRUE
-  )
-  data <- .SimSSMData(
-    n = n,
-    time = time,
-    delta_t = delta_t,
-    mu0 = mu0, sigma0_l = sigma0_l,
-    alpha = ssm$alpha, beta = ssm$beta, psi_l = ssm$psi_l,
-    nu = nu, lambda = lambda, theta_l = theta_l,
-    type = type,
-    x = x, gamma = gamma, kappa = kappa,
-    fixed = FALSE
-  )
+  if (.Irregular(delta_t = delta_t)) {
+    data <- .SimSSMDataCT(
+      n = n,
+      time = time,
+      delta_t = delta_t,
+      mu0 = mu0, sigma0_l = sigma0_l,
+      iota = mu, phi = phi, sigma_l = sigma_l,
+      nu = nu, lambda = lambda, theta_l = theta_l,
+      type = type,
+      x = x, gamma = gamma, kappa = kappa,
+      fixed = FALSE,
+      ou = TRUE
+    )
+  } else {
+    ssm <- .LinSDE2SSMSets(
+      n = n,
+      iota = mu,
+      phi = phi,
+      sigma_l = sigma_l,
+      delta_t = delta_t,
+      ou = TRUE
+    )
+    data <- .SimSSMData(
+      n = n,
+      time = time,
+      delta_t = delta_t,
+      mu0 = mu0, sigma0_l = sigma0_l,
+      alpha = ssm$alpha, beta = ssm$beta, psi_l = ssm$psi_l,
+      nu = nu, lambda = lambda, theta_l = theta_l,
+      type = type,
+      x = x, gamma = gamma, kappa = kappa,
+      fixed = FALSE
+    )
+  }
   out <- list(
     call = call,
     args = args,

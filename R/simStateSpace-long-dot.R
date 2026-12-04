@@ -103,7 +103,7 @@
       )
     )
   }
-  if (burnin > 0) {
+  if (burnin > 0 && same) {
     time <- sort(x = time)
     m <- length(x = time)
     if (burnin >= m) {
@@ -117,20 +117,36 @@
         x = out[, "time"] %in% time
       ),
     ]
-    if (!same) {
-      kept <- vapply(
-        X = x$data,
-        FUN = function(i) {
-          any(i$time %in% time)
-        },
-        FUN.VALUE = logical(length = 1)
-      )
-      ids <- ids[kept]
-    }
     if (reset_time) {
       out[, "time"] <- out[, "time"] - time[1]
       time <- time - time[1]
     }
+  }
+  if (burnin > 0 && !same) {
+    # occasions differ across persons (irregular intervals or schedules):
+    # drop the first `burnin` occasions of each person
+    kept <- rows > burnin
+    if (!any(kept)) {
+      stop(
+        "`burnin` should not be greater than the measurement occasions.\n"
+      )
+    }
+    index <- unlist(
+      x = lapply(
+        X = which(x = kept),
+        FUN = function(i) {
+          (last[i] - rows[i] + burnin + 1):last[i]
+        }
+      )
+    )
+    out <- out[index, , drop = FALSE]
+    ids <- ids[kept]
+    if (reset_time) {
+      # each person's own first remaining time
+      first <- match(x = out[, "id"], table = out[, "id"])
+      out[, "time"] <- out[, "time"] - out[first, "time"]
+    }
+    time <- unique(x = out[, "time"])
   }
   attributes(x = out)$n <- length(
     x = unique(x = ids)

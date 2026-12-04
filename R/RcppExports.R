@@ -702,6 +702,10 @@ SimPhiN <- function(n, phi, vcov_phi_vec_l, margin = 0.0, auto_ubound = 0.0, phi
     .Call(`_simStateSpace_SimPhiN`, n, phi, vcov_phi_vec_l, margin, auto_ubound, phi_lbound, phi_ubound, bound, max_iter)
 }
 
+.SimSSMKernelCT <- function(n, time, delta_t, mu0, sigma0_l, iota, phi, sigma_l, ou, nu, lambda, theta_l, x, gamma, kappa) {
+    .Call(`_simStateSpace_SimSSMKernelCT`, n, time, delta_t, mu0, sigma0_l, iota, phi, sigma_l, ou, nu, lambda, theta_l, x, gamma, kappa)
+}
+
 .SimSSMKernel <- function(n, time, delta_t, mu0, sigma0_l, alpha, beta, psi_l, nu, lambda, theta_l, x, gamma, kappa) {
     .Call(`_simStateSpace_SimSSMKernel`, n, time, delta_t, mu0, sigma0_l, alpha, beta, psi_l, nu, lambda, theta_l, x, gamma, kappa)
 }
