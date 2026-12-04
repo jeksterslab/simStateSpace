@@ -45,6 +45,68 @@
   errors, and rejection or projection rate of screened person-specific
   matrices, so that simulation studies can report their true values on
   the realized scale.
+- [`SimSSMLinSDEFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEFixed.md),
+  [`SimSSMLinSDEIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEIVary.md),
+  [`SimSSMOUFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMOUFixed.md),
+  and
+  [`SimSSMOUIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMOUIVary.md)
+  accept irregular intervals: `delta_t` can be a vector of `time - 1`
+  intervals (the same for every person) or a list of `n` such vectors
+  (person-specific intervals). Each interval is discretized exactly,
+  once per distinct interval and parameter set. A single `delta_t` gives
+  the same data as before.
+- Added
+  [`ScheduleRandom()`](https://jeksterslab.github.io/simStateSpace/reference/ScheduleRandom.md)
+  (jittered grid),
+  [`ScheduleExp()`](https://jeksterslab.github.io/simStateSpace/reference/ScheduleExp.md)
+  (exponential intervals), and
+  [`ScheduleBurst()`](https://jeksterslab.github.io/simStateSpace/reference/ScheduleBurst.md)
+  (measurement bursts of daily prompts within a waking window) for
+  observation times and intervals, and
+  [`SimMissing()`](https://jeksterslab.github.io/simStateSpace/reference/SimMissing.md)
+  for measurement schedules on a grid, dropout, missingness at random on
+  the previous observed values, and missingness completely at random.
+  The vignette “Irregular Intervals, Missingness, and Measurement
+  Bursts” shows them.
+- Added translators that return the state space form of common panel and
+  longitudinal models, ready for
+  [`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md)
+  and
+  [`SimSSMIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMIVary.md):
+  [`CLPM2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CLPM2SSM.md)
+  (cross-lagged panel model),
+  [`RICLPM2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/RICLPM2SSM.md)
+  (random intercept CLPM),
+  [`STARTS2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/STARTS2SSM.md)
+  (stable trait, autoregressive trait, and state model),
+  [`LCS2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LCS2SSM.md)
+  (latent and dual change score models),
+  [`LCMSR2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LCMSR2SSM.md)
+  (latent curve model with structured residuals),
+  [`GCLM2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/GCLM2SSM.md)
+  (random intercepts with a VARMA(1,1) within-person process, the
+  stationary core of the general cross-lagged model), and
+  [`CTPanel2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CTPanel2SSM.md)
+  (traits plus an Ornstein-Uhlenbeck within-person process with
+  measurement error; also returns the continuous-time form for
+  [`SimSSMLinSDEFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEFixed.md)
+  with irregular intervals). Each takes any number of variables, starts
+  the dynamic states at their stationary distribution unless given
+  otherwise, and returns the states’ names and which states carry the
+  lagged effects (class `ssmmodel`, with a
+  [`print()`](https://rdrr.io/r/base/print.html) method).
+- Added
+  [`SimSSMRICLPM()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMRICLPM.md),
+  [`SimSSMLCS()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLCS.md),
+  and
+  [`SimSSMLCMSR()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLCMSR.md),
+  which simulate from the translators. The model vignettes (RI-CLPM,
+  STARTS, LCS, LCM-SR) build their matrices with the translators too.
+- [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) and
+  [`as.matrix()`](https://rdrr.io/r/base/matrix.html) with `burnin` drop
+  each person’s first occasions when the occasions differ across
+  persons, and [`plot()`](https://rdrr.io/r/graphics/plot.default.html)
+  handles missing values.
 - Added
   [`ExpMat()`](https://jeksterslab.github.io/simStateSpace/reference/ExpMat.md)
   and

@@ -289,6 +289,85 @@ columns `id`, `time`, `y1`, and `y2`.
 
 ![](fig-vignettes-ri-clpm-error-ri-clpm-1.png)![](fig-vignettes-ri-clpm-error-ri-clpm-2.png)
 
+### The Same Matrices from `RICLPM2SSM()`
+
+[`RICLPM2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/RICLPM2SSM.md)
+builds the state space matrices above from the parameters of the model:
+the means and covariance matrix of the traits and the parameters of the
+within-person dynamics. It returns the arguments of
+[`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md),
+the names of the states, and which states carry the lagged effects
+(`dynamic`).
+
+\
+`ssm`` ``<-`` `[`RICLPM2SSM`](https://jeksterslab.github.io/simStateSpace/reference/RICLPM2SSM.md)`(`\
+`  mu ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``3``, ``2``)``,`\
+`  sigma_trait_l ``=`` `[`t`](https://rdrr.io/r/base/t.html)`(`[`chol`](https://rdrr.io/r/base/chol.html)`(`[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1.0``, ``0.5``, ``0.5``, ``1.0``)``, nrow ``=`` ``2``)``)``)``,`\
+`  beta ``=`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.50``, ``0.10``, ``0.15``, ``0.40``)``, nrow ``=`` ``2``)``,`\
+`  psi_l ``=`` `[`t`](https://rdrr.io/r/base/t.html)`(`[`chol`](https://rdrr.io/r/base/chol.html)`(`[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.5``, ``0.1``, ``0.1``, ``0.5``)``, nrow ``=`` ``2``)``)``)`\
+`)`\
+`ssm`\
+`#> `\
+`#> State space form of the model: riclpm `\
+`#> `\
+`#> States: trait_1, trait_2, within_1, within_2 `\
+`#> Dynamic states: within_1, within_2 `\
+`#> `\
+`#> mu0`\
+`#>  trait_1  trait_2 within_1 within_2 `\
+`#>        3        2        0        0 `\
+`#> `\
+`#> sigma0_l`\
+`#>          trait_1 trait_2 within_1 within_2`\
+`#> trait_1      1.0   0.000   0.0000   0.0000`\
+`#> trait_2      0.5   0.866   0.0000   0.0000`\
+`#> within_1     0.0   0.000   0.8543   0.0000`\
+`#> within_2     0.0   0.000   0.2595   0.7468`\
+`#> `\
+`#> alpha`\
+`#>  trait_1  trait_2 within_1 within_2 `\
+`#>        0        0        0        0 `\
+`#> `\
+`#> beta`\
+`#>          trait_1 trait_2 within_1 within_2`\
+`#> trait_1        1       0      0.0     0.00`\
+`#> trait_2        0       1      0.0     0.00`\
+`#> within_1       0       0      0.5     0.15`\
+`#> within_2       0       0      0.1     0.40`\
+`#> `\
+`#> psi_l`\
+`#>          trait_1 trait_2 within_1 within_2`\
+`#> trait_1        0       0   0.0000   0.0000`\
+`#> trait_2        0       0   0.0000   0.0000`\
+`#> within_1       0       0   0.7071   0.0000`\
+`#> within_2       0       0   0.1414   0.6928`\
+`#> `\
+`#> nu`\
+`#> y_1 y_2 `\
+`#>   0   0 `\
+`#> `\
+`#> lambda`\
+`#>     trait_1 trait_2 within_1 within_2`\
+`#> y_1       1       0        1        0`\
+`#> y_2       0       1        0        1`\
+`#> `\
+`#> theta_l`\
+`#>     y_1 y_2`\
+`#> y_1   0   0`\
+`#> y_2   0   0`\
+[`all.equal`](https://rdrr.io/r/base/all.equal.html)`(`\
+`  target ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``mu0``, ``sigma0_l``, ``alpha``, ``beta``, ``psi_l``, ``nu``, ``lambda``, ``theta_l``)``,`\
+`  current ``=`` `[`unclass`](https://rdrr.io/r/base/class.html)`(``ssm``)``[`\
+`    `[`c`](https://rdrr.io/r/base/c.html)`(``"mu0"``, ``"sigma0_l"``, ``"alpha"``, ``"beta"``, ``"psi_l"``, ``"nu"``, ``"lambda"``, ``"theta_l"``)`\
+`  ``]``,`\
+`  check.attributes ``=`` ``FALSE`\
+`)`\
+`#> [1] TRUE`
+
+[`SimSSMRICLPM()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMRICLPM.md)
+simulates from these parameters directly, with the same arguments plus
+`n` and `time`.
+
 ## Model Fitting
 
 The same simulated data are fitted as a state space model with `dynr`
@@ -445,8 +524,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 31.15992 `\
-`#> Backend Time: 30.76907`
+`#> Total Time: 30.96188 `\
+`#> Backend Time: 30.57201`
 
 #### Summary
 
@@ -737,8 +816,8 @@ summary(fit_mx_ssm)
 #> AIC:       9498.416               49498.42                 49498.46
 #> BIC:    -134600.237               49606.57                 49558.90
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-03 06:13:53 
-#> Wall clock time: 29.90935 secs 
+#> timestamp: 2026-12-04 06:45:29 
+#> Wall clock time: 30.87083 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
@@ -1245,8 +1324,8 @@ population values.
 `#> AIC:       9498.416               49498.42                 49498.66`\
 `#> BIC:    -102435.620               49582.43                 49534.77`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-12-03 06:14:31 `\
-`#> Wall clock time: 0.03117442 secs `\
+`#> timestamp: 2026-12-04 06:46:08 `\
+`#> Wall clock time: 0.03259325 secs `\
 `#> optimizer:  SLSQP `\
 `#> OpenMx version number: 2.23.1 `\
 `#> Need help?  See help(mxSummary)`

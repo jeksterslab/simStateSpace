@@ -2,6 +2,7 @@
 <url><loc>https://jeksterslab.github.io/simStateSpace//404.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//LICENSE-text.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//LICENSE.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//articles/design.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//articles/index.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//articles/lcm-sr.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//articles/lcs.html</loc></url>
@@ -16,9 +17,14 @@
 <url><loc>https://jeksterslab.github.io/simStateSpace//authors.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//index.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//news/index.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/CLPM2SSM.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/CTPanel2SSM.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/CTVAR2SSM.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/CompanionMat.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/ExpMat.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/GCLM2SSM.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/LCMSR2SSM.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/LCS2SSM.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/LinSDE2SSM.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/LinSDECovDeltaT.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/LinSDECovEta.html</loc></url>
@@ -30,6 +36,7 @@
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/LogMat.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/ProjectToHurwitz.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/ProjectToStability.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/RICLPM2SSM.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/RealizedMoments.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSM2LinSDE.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSMCovEta.html</loc></url>
@@ -38,6 +45,10 @@
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSMInterceptY.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSMMeanEta.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSMMeanY.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/STARTS2SSM.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/ScheduleBurst.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/ScheduleExp.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/ScheduleRandom.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimAlphaN.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimBetaN.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimBetaN2.html</loc></url>
@@ -46,6 +57,7 @@
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimCovN.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimIotaN.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimMVN.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimMissing.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimMuN.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimNuN.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimPhiN.html</loc></url>
@@ -53,12 +65,15 @@
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimPhiNCovariate.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimSSMFixed.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimSSMIVary.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimSSMLCMSR.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimSSMLCS.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimSSMLinGrowth.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimSSMLinGrowthIVary.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimSSMLinSDEFixed.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimSSMLinSDEIVary.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimSSMOUFixed.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimSSMOUIVary.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimSSMRICLPM.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimSSMVARFixed.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SimSSMVARIVary.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SpectralAbscissa.html</loc></url>
@@ -73,6 +88,7 @@
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/plot.simstatespace.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/print.realizedmoments.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/print.simstatespace.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/print.ssmmodel.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/simStateSpace-package.html</loc></url>
 </urlset>
 

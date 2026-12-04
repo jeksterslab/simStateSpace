@@ -11,6 +11,11 @@
 - [The Ornstein-Uhlenbeck
   Model](https://jeksterslab.github.io/simStateSpace/articles/ou.md):
 
+### Measurement Designs
+
+- [Irregular Intervals, Missingness, and Measurement
+  Bursts](https://jeksterslab.github.io/simStateSpace/articles/design.md):
+
 ### Panel Models
 
 - [The Random Intercept Cross-Lagged Panel

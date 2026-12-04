@@ -88,12 +88,17 @@ Number of time points.</p></dd>
 
 <dt id="arg-delta-t">delta_t<a class="anchor" aria-label="anchor" href="#arg-delta-t"></a></dt>
 <dd><p>Numeric.
-Time interval.
-The default value is <code>1.0</code>
-with an option to use a numeric value
-for the discretized state space model
-parameterization of the
-linear stochastic differential equation model.</p></dd>
+Time interval:
+a positive number (equal intervals),
+a numeric vector of <code>time - 1</code> positive intervals
+(the same intervals for every person),
+or a list of <code>n</code> such vectors (person-specific intervals).
+Each interval is discretized exactly,
+and the <code>time</code> column holds the cumulative times.
+See <code><a href="ScheduleRandom.html">ScheduleRandom()</a></code>, <code><a href="ScheduleExp.html">ScheduleExp()</a></code>, and <code><a href="ScheduleBurst.html">ScheduleBurst()</a></code>.
+Distinct intervals are discretized one by one;
+with a multithreaded BLAS, set it to one thread
+(for example, <code>OPENBLAS_NUM_THREADS=1</code>) for speed.</p></dd>
 
 
 <dt id="arg-mu-">mu0<a class="anchor" aria-label="anchor" href="#arg-mu-"></a></dt>

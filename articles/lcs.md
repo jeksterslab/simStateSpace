@@ -271,6 +271,85 @@ columns `id`, `time`, `y1`, and `y2`.
 
 ![](fig-vignettes-lcs-error-lcs-1.png)![](fig-vignettes-lcs-error-lcs-2.png)
 
+### The Same Matrices from `LCS2SSM()`
+
+[`LCS2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LCS2SSM.md)
+builds the state space matrices above from the parameters of the model:
+the initial levels and slopes, the self-feedback and coupling effects,
+and the measurement error. It returns the arguments of
+[`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md),
+the names of the states, and which states carry the lagged effects
+(`dynamic`).
+
+\
+`ssm`` ``<-`` `[`LCS2SSM`](https://jeksterslab.github.io/simStateSpace/reference/LCS2SSM.md)`(`\
+`  mu0 ``=`` ``mu0``,`\
+`  sigma0_l ``=`` ``sigma0_l``,`\
+`  b ``=`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``-``0.2``, ``0.2``, ``0.1``, ``-``0.3``)``, nrow ``=`` ``2``)``,`\
+`  theta_l ``=`` `[`t`](https://rdrr.io/r/base/t.html)`(`[`chol`](https://rdrr.io/r/base/chol.html)`(`[`diag`](https://rdrr.io/r/base/diag.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``0.2``, ``0.2``)``)``)``)`\
+`)`\
+`ssm`\
+`#> `\
+`#> State space form of the model: lcs `\
+`#> `\
+`#> States: level_1, level_2, slope_1, slope_2 `\
+`#> Dynamic states: level_1, level_2 `\
+`#> `\
+`#> mu0`\
+`#> level_1 level_2 slope_1 slope_2 `\
+`#>     2.0     1.0     0.5     0.4 `\
+`#> `\
+`#> sigma0_l`\
+`#>         level_1 level_2 slope_1 slope_2`\
+`#> level_1    1.00  0.0000  0.0000  0.0000`\
+`#> level_2    0.30  0.9539  0.0000  0.0000`\
+`#> slope_1    0.15  0.0052  0.4769  0.0000`\
+`#> slope_2    0.05  0.1415  0.0876  0.4688`\
+`#> `\
+`#> alpha`\
+`#> level_1 level_2 slope_1 slope_2 `\
+`#>       0       0       0       0 `\
+`#> `\
+`#> beta`\
+`#>         level_1 level_2 slope_1 slope_2`\
+`#> level_1     0.8     0.1       1       0`\
+`#> level_2     0.2     0.7       0       1`\
+`#> slope_1     0.0     0.0       1       0`\
+`#> slope_2     0.0     0.0       0       1`\
+`#> `\
+`#> psi_l`\
+`#>         level_1 level_2 slope_1 slope_2`\
+`#> level_1       0       0       0       0`\
+`#> level_2       0       0       0       0`\
+`#> slope_1       0       0       0       0`\
+`#> slope_2       0       0       0       0`\
+`#> `\
+`#> nu`\
+`#> y_1 y_2 `\
+`#>   0   0 `\
+`#> `\
+`#> lambda`\
+`#>     level_1 level_2 slope_1 slope_2`\
+`#> y_1       1       0       0       0`\
+`#> y_2       0       1       0       0`\
+`#> `\
+`#> theta_l`\
+`#>        y_1    y_2`\
+`#> y_1 0.4472 0.0000`\
+`#> y_2 0.0000 0.4472`\
+[`all.equal`](https://rdrr.io/r/base/all.equal.html)`(`\
+`  target ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``mu0``, ``sigma0_l``, ``alpha``, ``beta``, ``psi_l``, ``nu``, ``lambda``, ``theta_l``)``,`\
+`  current ``=`` `[`unclass`](https://rdrr.io/r/base/class.html)`(``ssm``)``[`\
+`    `[`c`](https://rdrr.io/r/base/c.html)`(``"mu0"``, ``"sigma0_l"``, ``"alpha"``, ``"beta"``, ``"psi_l"``, ``"nu"``, ``"lambda"``, ``"theta_l"``)`\
+`  ``]``,`\
+`  check.attributes ``=`` ``FALSE`\
+`)`\
+`#> [1] TRUE`
+
+[`SimSSMLCS()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLCS.md)
+simulates from these parameters directly, with the same arguments plus
+`n` and `time`.
+
 ## Model Fitting
 
 The same simulated data are fitted as a state space model with `dynr`
@@ -423,8 +502,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 1.198953 `\
-`#> Backend Time: 1.192448`
+`#> Total Time: 1.104126 `\
+`#> Backend Time: 1.097023`
 
 #### Summary
 
@@ -748,8 +827,8 @@ summary(fit_mx_ssm)
 #> AIC:        3898.31               51898.31                 51898.38
 #> BIC:     -173377.72               52046.16                 51982.61
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-03 04:57:50 
-#> Wall clock time: 51.58113 secs 
+#> timestamp: 2026-12-04 05:29:23 
+#> Wall clock time: 51.78813 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
@@ -1361,8 +1440,8 @@ levels and the slopes are one block of `S`: the label matrix and
 `#> AIC:        3898.31               51898.31                 51898.73`\
 `#> BIC:     -130411.33               52010.33                 51946.79`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-12-03 04:58:30 `\
-`#> Wall clock time: 0.0756197 secs `\
+`#> timestamp: 2026-12-04 05:30:05 `\
+`#> Wall clock time: 0.08441401 secs `\
 `#> optimizer:  SLSQP `\
 `#> OpenMx version number: 2.23.1 `\
 `#> Need help?  See help(mxSummary)`

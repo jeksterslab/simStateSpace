@@ -381,8 +381,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 6.088334 `\
-`#> Backend Time: 5.662983`
+`#> Total Time: 5.796219 `\
+`#> Backend Time: 5.383249`
 
 #### Summary
 
@@ -638,8 +638,8 @@ summary(fit_mx_ssm)
 #> AIC:       13437.11               33437.11                 33437.11
 #> BIC:      -58623.04               33480.37                 33461.30
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-03 04:59:15 
-#> Wall clock time: 16.46996 secs 
+#> timestamp: 2026-12-04 05:30:50 
+#> Wall clock time: 16.56501 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
@@ -915,8 +915,8 @@ population values.
 `#> AIC:       13437.11               33437.11                 33437.15`\
 `#> BIC:      -42538.31               33470.71                 33451.65`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-12-03 04:59:51 `\
-`#> Wall clock time: 0.01425314 secs `\
+`#> timestamp: 2026-12-04 05:31:25 `\
+`#> Wall clock time: 0.01440811 secs `\
 `#> optimizer:  SLSQP `\
 `#> OpenMx version number: 2.23.1 `\
 `#> Need help?  See help(mxSummary)`
@@ -940,6 +940,9 @@ other methods.
 `  data ``=`` ``data``,`\
 `  REML ``=`` ``FALSE`\
 `)`\
+`#> Registered S3 method overwritten by 'lme4':`\
+`#>   method           from`\
+`#>   na.action.merMod car`\
 [`summary`](https://rdrr.io/r/base/summary.html)`(``fit_lme4``)`\
 `#> Linear mixed model fit by maximum likelihood  ['lmerMod']`\
 `#> Formula: y1 ~ time + (time | id)`\

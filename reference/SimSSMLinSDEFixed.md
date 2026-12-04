@@ -38,7 +38,18 @@ SimSSMLinSDEFixed(
 
 - delta_t:
 
-  Positive finite numeric scalar. Sampling interval \\(\Delta t\\).
+  Numeric. Time interval: a positive number (equal intervals), a numeric
+  vector of `time - 1` positive intervals (the same intervals for every
+  person), or a list of `n` such vectors (person-specific intervals).
+  Each interval is discretized exactly, and the `time` column holds the
+  cumulative times. See
+  [`ScheduleRandom()`](https://jeksterslab.github.io/simStateSpace/reference/ScheduleRandom.md),
+  [`ScheduleExp()`](https://jeksterslab.github.io/simStateSpace/reference/ScheduleExp.md),
+  and
+  [`ScheduleBurst()`](https://jeksterslab.github.io/simStateSpace/reference/ScheduleBurst.md).
+  Distinct intervals are discretized one by one; with a multithreaded
+  BLAS, set it to one thread (for example, `OPENBLAS_NUM_THREADS=1`) for
+  speed.
 
 - mu0:
 

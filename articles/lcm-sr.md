@@ -292,6 +292,103 @@ columns `id`, `time`, `y1`, and `y2`.
 
 ![](fig-vignettes-lcm-sr-error-lcm-sr-1.png)![](fig-vignettes-lcm-sr-error-lcm-sr-2.png)
 
+### The Same Matrices from `LCMSR2SSM()`
+
+[`LCMSR2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LCMSR2SSM.md)
+builds the state space matrices above from the parameters of the model:
+the means and covariance matrix of the intercepts and slopes and the
+parameters of the structured residuals. It returns the arguments of
+[`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md),
+the names of the states, and which states carry the lagged effects
+(`dynamic`).
+
+\
+`ssm`` ``<-`` `[`LCMSR2SSM`](https://jeksterslab.github.io/simStateSpace/reference/LCMSR2SSM.md)`(`\
+`  mu_growth ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2``, ``1``, ``0.5``, ``0.3``)``,`\
+`  sigma_growth_l ``=`` `[`t`](https://rdrr.io/r/base/t.html)`(`\
+`    `[`chol`](https://rdrr.io/r/base/chol.html)`(`\
+`      `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`\
+`        data ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`\
+`          ``1.00``, ``0.40``, ``0.10``, ``0.05``,`\
+`          ``0.40``, ``1.00``, ``0.05``, ``0.10``,`\
+`          ``0.10``, ``0.05``, ``0.10``, ``0.03``,`\
+`          ``0.05``, ``0.10``, ``0.03``, ``0.10`\
+`        ``)``,`\
+`        nrow ``=`` ``4`\
+`      ``)`\
+`    ``)`\
+`  ``)``,`\
+`  beta ``=`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.40``, ``0.15``, ``0.10``, ``0.30``)``, nrow ``=`` ``2``)``,`\
+`  psi_l ``=`` `[`t`](https://rdrr.io/r/base/t.html)`(`[`chol`](https://rdrr.io/r/base/chol.html)`(`[`matrix`](https://rdrr.io/r/base/matrix.html)`(``data ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.4``, ``0.1``, ``0.1``, ``0.4``)``, nrow ``=`` ``2``)``)``)`\
+`)`\
+`ssm`\
+`#> `\
+`#> State space form of the model: lcmsr `\
+`#> `\
+`#> States: level_1, level_2, slope_1, slope_2, residual_1, residual_2 `\
+`#> Dynamic states: residual_1, residual_2 `\
+`#> `\
+`#> mu0`\
+`#>    level_1    level_2    slope_1    slope_2 residual_1 residual_2 `\
+`#>        2.0        1.0        0.5        0.3        0.0        0.0 `\
+`#> `\
+`#> sigma0_l`\
+`#>            level_1 level_2 slope_1 slope_2 residual_1 residual_2`\
+`#> level_1       1.00  0.0000  0.0000  0.0000     0.0000     0.0000`\
+`#> level_2       0.40  0.9165  0.0000  0.0000     0.0000     0.0000`\
+`#> slope_1       0.10  0.0109  0.2998  0.0000     0.0000     0.0000`\
+`#> slope_2       0.05  0.0873  0.0802  0.2889     0.0000     0.0000`\
+`#> residual_1    0.00  0.0000  0.0000  0.0000     0.7054     0.0000`\
+`#> residual_2    0.00  0.0000  0.0000  0.0000     0.2358     0.6424`\
+`#> `\
+`#> alpha`\
+`#>    level_1    level_2    slope_1    slope_2 residual_1 residual_2 `\
+`#>          0          0          0          0          0          0 `\
+`#> `\
+`#> beta`\
+`#>            level_1 level_2 slope_1 slope_2 residual_1 residual_2`\
+`#> level_1          1       0       1       0       0.00        0.0`\
+`#> level_2          0       1       0       1       0.00        0.0`\
+`#> slope_1          0       0       1       0       0.00        0.0`\
+`#> slope_2          0       0       0       1       0.00        0.0`\
+`#> residual_1       0       0       0       0       0.40        0.1`\
+`#> residual_2       0       0       0       0       0.15        0.3`\
+`#> `\
+`#> psi_l`\
+`#>            level_1 level_2 slope_1 slope_2 residual_1 residual_2`\
+`#> level_1          0       0       0       0     0.0000     0.0000`\
+`#> level_2          0       0       0       0     0.0000     0.0000`\
+`#> slope_1          0       0       0       0     0.0000     0.0000`\
+`#> slope_2          0       0       0       0     0.0000     0.0000`\
+`#> residual_1       0       0       0       0     0.6325     0.0000`\
+`#> residual_2       0       0       0       0     0.1581     0.6124`\
+`#> `\
+`#> nu`\
+`#> y_1 y_2 `\
+`#>   0   0 `\
+`#> `\
+`#> lambda`\
+`#>     level_1 level_2 slope_1 slope_2 residual_1 residual_2`\
+`#> y_1       1       0       0       0          1          0`\
+`#> y_2       0       1       0       0          0          1`\
+`#> `\
+`#> theta_l`\
+`#>     y_1 y_2`\
+`#> y_1   0   0`\
+`#> y_2   0   0`\
+[`all.equal`](https://rdrr.io/r/base/all.equal.html)`(`\
+`  target ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``mu0``, ``sigma0_l``, ``alpha``, ``beta``, ``psi_l``, ``nu``, ``lambda``, ``theta_l``)``,`\
+`  current ``=`` `[`unclass`](https://rdrr.io/r/base/class.html)`(``ssm``)``[`\
+`    `[`c`](https://rdrr.io/r/base/c.html)`(``"mu0"``, ``"sigma0_l"``, ``"alpha"``, ``"beta"``, ``"psi_l"``, ``"nu"``, ``"lambda"``, ``"theta_l"``)`\
+`  ``]``,`\
+`  check.attributes ``=`` ``FALSE`\
+`)`\
+`#> [1] TRUE`
+
+[`SimSSMLCMSR()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLCMSR.md)
+simulates from these parameters directly, with the same arguments plus
+`n` and `time`.
+
 ## Model Fitting
 
 The same simulated data are fitted as a state space model with `dynr`
@@ -323,10 +420,7 @@ observed variables.
 `  id ``=`` ``"id"``,`\
 `  time ``=`` ``"time"``,`\
 `  observed ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"y1"``, ``"y2"``)`\
-`)`\
-`#> Registered S3 method overwritten by 'car':`\
-`#>   method           from`\
-`#>   na.action.merMod lme4`
+`)`
 
 #### Prepare Initial Condition
 
@@ -470,8 +564,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 1.5549 `\
-`#> Backend Time: 1.547831`
+`#> Total Time: 2.424151 `\
+`#> Backend Time: 2.408374`
 
 \
 `# keep the dynr model for the refit in All Methods`\
@@ -790,8 +884,8 @@ summary(fit_mx_ssm)
 #> AIC:       10597.09               50597.09                 50597.21
 #> BIC:     -133436.67               50770.13                 50693.87
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-03 04:53:16 
-#> Wall clock time: 96.94342 secs 
+#> timestamp: 2026-12-04 05:25:21 
+#> Wall clock time: 83.4399 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
@@ -1362,8 +1456,8 @@ matrix and of \boldsymbol{\Sigma}\_{0}.
 `#> AIC:       10597.09               50597.09                 50597.69`\
 `#> BIC:     -101286.54               50731.51                 50655.26`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-12-03 04:54:20 `\
-`#> Wall clock time: 0.06599045 secs `\
+`#> timestamp: 2026-12-04 05:26:06 `\
+`#> Wall clock time: 0.069278 secs `\
 `#> optimizer:  SLSQP `\
 `#> OpenMx version number: 2.23.1 `\
 `#> Need help?  See help(mxSummary)`
@@ -1652,8 +1746,8 @@ not an independent fit.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 57.89686 `\
-`#> Backend Time: 57.39768`\
+`#> Total Time: 49.08907 `\
+`#> Backend Time: 48.60493`\
 `dynr_est`` ``<-`` `[`coef`](https://rdrr.io/r/stats/coef.html)`(``dynr_refit``)`
 
 \

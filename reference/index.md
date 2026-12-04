@@ -152,6 +152,41 @@
   : Simulate Data from the Ornstein-Uhlenbeck Model using a State Space
   Model Parameterization (Individual-Varying Parameters)
 
+## Measurement Designs
+
+- [`ScheduleBurst()`](https://jeksterslab.github.io/simStateSpace/reference/ScheduleBurst.md)
+  : Measurement-Burst Schedule
+- [`ScheduleExp()`](https://jeksterslab.github.io/simStateSpace/reference/ScheduleExp.md)
+  : Exponential Measurement Schedule
+- [`ScheduleRandom()`](https://jeksterslab.github.io/simStateSpace/reference/ScheduleRandom.md)
+  : Jittered Measurement Schedule
+- [`SimMissing()`](https://jeksterslab.github.io/simStateSpace/reference/SimMissing.md)
+  : Simulate Missing Data and Measurement Schedules
+
+## Panel and Longitudinal Models
+
+- [`CLPM2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CLPM2SSM.md)
+  : Cross-Lagged Panel Model in State Space Form
+- [`CTPanel2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CTPanel2SSM.md)
+  : Continuous-Time Panel Model with Traits in State Space Form
+- [`GCLM2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/GCLM2SSM.md)
+  : General Cross-Lagged Panel Model in State Space Form
+- [`LCMSR2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LCMSR2SSM.md)
+  : Latent Curve Model with Structured Residuals in State Space Form
+- [`LCS2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LCS2SSM.md)
+  : Latent Change Score Model in State Space Form
+- [`RICLPM2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/RICLPM2SSM.md)
+  : Random Intercept Cross-Lagged Panel Model in State Space Form
+- [`STARTS2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/STARTS2SSM.md)
+  : Stable Trait, Autoregressive Trait, and State Model in State Space
+  Form
+- [`SimSSMLCMSR()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLCMSR.md)
+  : Simulate Data from the Latent Curve Model with Structured Residuals
+- [`SimSSMLCS()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLCS.md)
+  : Simulate Data from the Latent Change Score Model
+- [`SimSSMRICLPM()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMRICLPM.md)
+  : Simulate Data from the Random Intercept Cross-Lagged Panel Model
+
 ## Transformation
 
 - [`CTVAR2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CTVAR2SSM.md)
@@ -198,3 +233,8 @@
   :
 
   Print Method for an Object of Class `simstatespace`
+
+- [`print(`*`<ssmmodel>`*`)`](https://jeksterslab.github.io/simStateSpace/reference/print.ssmmodel.md)
+  :
+
+  Print Method for an Object of Class `ssmmodel`

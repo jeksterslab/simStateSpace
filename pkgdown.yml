@@ -2,6 +2,7 @@ pandoc: '3.14'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  design: design.html
   lcm-sr: lcm-sr.html
   lcs: lcs.html
   lin-growth: lin-growth.html
@@ -12,7 +13,7 @@ articles:
   ssm: ssm.html
   starts: starts.html
   var: var.html
-last_built: 2026-12-03T07:19Z
+last_built: 2026-12-04T08:11Z
 urls:
   reference: https://jeksterslab.github.io/simStateSpace//reference
   article: https://jeksterslab.github.io/simStateSpace//articles

@@ -238,6 +238,79 @@ columns `id`, `time`, and `y1`.
 
 ![](fig-vignettes-starts-error-starts-1.png)
 
+### The Same Matrices from `STARTS2SSM()`
+
+[`STARTS2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/STARTS2SSM.md)
+builds the state space matrices above from the parameters of the model:
+the mean and variance of the stable trait, the autoregression and
+process noise variance of the autoregressive trait, and the state
+variance. It returns the arguments of
+[`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md),
+the names of the states, and which states carry the lagged effects
+(`dynamic`).
+
+\
+`ssm`` ``<-`` `[`STARTS2SSM`](https://jeksterslab.github.io/simStateSpace/reference/STARTS2SSM.md)`(`\
+`  mu ``=`` ``3``,`\
+`  sigma_trait_l ``=`` `[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(``0.5``)``,`\
+`  beta ``=`` ``0.6``,`\
+`  psi_l ``=`` `[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(``0.32``)``,`\
+`  theta_l ``=`` `[`sqrt`](https://rdrr.io/r/base/MathFun.html)`(``0.3``)`\
+`)`\
+`ssm`\
+`#> `\
+`#> State space form of the model: starts `\
+`#> `\
+`#> States: trait_1, ar_1 `\
+`#> Dynamic states: ar_1 `\
+`#> `\
+`#> mu0`\
+`#> trait_1    ar_1 `\
+`#>       3       0 `\
+`#> `\
+`#> sigma0_l`\
+`#>         trait_1   ar_1`\
+`#> trait_1  0.7071 0.0000`\
+`#> ar_1     0.0000 0.7071`\
+`#> `\
+`#> alpha`\
+`#> trait_1    ar_1 `\
+`#>       0       0 `\
+`#> `\
+`#> beta`\
+`#>         trait_1 ar_1`\
+`#> trait_1       1  0.0`\
+`#> ar_1          0  0.6`\
+`#> `\
+`#> psi_l`\
+`#>         trait_1   ar_1`\
+`#> trait_1       0 0.0000`\
+`#> ar_1          0 0.5657`\
+`#> `\
+`#> nu`\
+`#> y_1 `\
+`#>   0 `\
+`#> `\
+`#> lambda`\
+`#>     trait_1 ar_1`\
+`#> y_1       1    1`\
+`#> `\
+`#> theta_l`\
+`#>        y_1`\
+`#> y_1 0.5477`\
+[`all.equal`](https://rdrr.io/r/base/all.equal.html)`(`\
+`  target ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``mu0``, ``sigma0_l``, ``alpha``, ``beta``, ``psi_l``, ``nu``, ``lambda``, ``theta_l``)``,`\
+`  current ``=`` `[`unclass`](https://rdrr.io/r/base/class.html)`(``ssm``)``[`\
+`    `[`c`](https://rdrr.io/r/base/c.html)`(``"mu0"``, ``"sigma0_l"``, ``"alpha"``, ``"beta"``, ``"psi_l"``, ``"nu"``, ``"lambda"``, ``"theta_l"``)`\
+`  ``]``,`\
+`  check.attributes ``=`` ``FALSE`\
+`)`\
+`#> [1] TRUE`
+
+The result goes into
+[`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md)
+as above.
+
 ## Model Fitting
 
 The same simulated data are fitted as a state space model with `dynr`
@@ -380,8 +453,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 25.87598 `\
-`#> Backend Time: 25.48519`
+`#> Total Time: 25.302 `\
+`#> Backend Time: 24.93248`
 
 #### Summary
 
@@ -634,8 +707,8 @@ summary(fit_mx_ssm)
 #> AIC:       30184.19               130184.2                 130184.2
 #> BIC:     -410751.81               130237.1                 130218.0
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-03 06:24:49 
-#> Wall clock time: 83.39781 secs 
+#> timestamp: 2026-12-04 06:56:46 
+#> Wall clock time: 81.55283 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
@@ -1061,8 +1134,8 @@ population values.
 `#> AIC:       30184.19               130184.2                 130184.2`\
 `#> BIC:     -295636.37               130223.3                 130204.2`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-12-03 06:27:46 `\
-`#> Wall clock time: 0.03046775 secs `\
+`#> timestamp: 2026-12-04 06:59:42 `\
+`#> Wall clock time: 0.03074479 secs `\
 `#> optimizer:  SLSQP `\
 `#> OpenMx version number: 2.23.1 `\
 `#> Need help?  See help(mxSummary)`
