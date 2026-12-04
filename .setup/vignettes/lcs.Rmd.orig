@@ -444,6 +444,35 @@ summary(data)
 plot(sim)
 ```
 
+### The Same Matrices from `LCS2SSM()`
+
+`LCS2SSM()` builds the state space matrices above
+from the parameters of the model:
+the initial levels and slopes, the self-feedback and coupling effects, and the measurement error.
+It returns the arguments of `SimSSMFixed()`,
+the names of the states,
+and which states carry the lagged effects (`dynamic`).
+
+```{r}
+ssm <- LCS2SSM(
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  b = matrix(data = c(-0.2, 0.2, 0.1, -0.3), nrow = 2),
+  theta_l = t(chol(diag(c(0.2, 0.2))))
+)
+ssm
+all.equal(
+  target = list(mu0, sigma0_l, alpha, beta, psi_l, nu, lambda, theta_l),
+  current = unclass(ssm)[
+    c("mu0", "sigma0_l", "alpha", "beta", "psi_l", "nu", "lambda", "theta_l")
+  ],
+  check.attributes = FALSE
+)
+```
+
+`SimSSMLCS()` simulates from these parameters directly,
+with the same arguments plus `n` and `time`.
+
 ## Model Fitting
 
 The same simulated data are fitted

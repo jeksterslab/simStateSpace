@@ -2,6 +2,13 @@
                   eta,
                   burnin = 0,
                   reset_time = TRUE) {
+  if (is.list(x = x$args$delta_t)) {
+    stop(
+      "The wide format needs occasions shared by every person; ",
+      "with person-specific intervals, use `long = TRUE`.",
+      call. = FALSE
+    )
+  }
   long <- .Long(
     x = x,
     eta = eta,

@@ -20,6 +20,12 @@ reference:
 - title: Ornstein-Uhlenbeck Model
   contents:
   - has_keyword("ou")
+- title: Measurement Designs
+  contents:
+  - has_keyword("design")
+- title: Panel and Longitudinal Models
+  contents:
+  - has_keyword("translator")
 - title: Transformation
   contents:
   - has_keyword("transformation")
@@ -37,6 +43,9 @@ articles:
   - ssm
   - var
   - ou
+- title: Measurement Designs
+  contents:
+  - design
 - title: Panel Models
   contents:
   - ri-clpm

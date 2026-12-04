@@ -33,12 +33,17 @@ Number of individuals.}
 Number of time points.}
 
 \item{delta_t}{Numeric.
-Time interval.
-The default value is \code{1.0}
-with an option to use a numeric value
-for the discretized state space model
-parameterization of the
-linear stochastic differential equation model.}
+Time interval:
+a positive number (equal intervals),
+a numeric vector of \code{time - 1} positive intervals
+(the same intervals for every person),
+or a list of \code{n} such vectors (person-specific intervals).
+Each interval is discretized exactly,
+and the \code{time} column holds the cumulative times.
+See \code{\link[=ScheduleRandom]{ScheduleRandom()}}, \code{\link[=ScheduleExp]{ScheduleExp()}}, and \code{\link[=ScheduleBurst]{ScheduleBurst()}}.
+Distinct intervals are discretized one by one;
+with a multithreaded BLAS, set it to one thread
+(for example, \code{OPENBLAS_NUM_THREADS=1}) for speed.}
 
 \item{mu0}{List of numeric vectors.
 Each element of the list

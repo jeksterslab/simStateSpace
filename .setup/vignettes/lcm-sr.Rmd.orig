@@ -505,6 +505,47 @@ summary(data)
 plot(sim)
 ```
 
+### The Same Matrices from `LCMSR2SSM()`
+
+`LCMSR2SSM()` builds the state space matrices above
+from the parameters of the model:
+the means and covariance matrix of the intercepts and slopes and the parameters of the structured residuals.
+It returns the arguments of `SimSSMFixed()`,
+the names of the states,
+and which states carry the lagged effects (`dynamic`).
+
+```{r}
+ssm <- LCMSR2SSM(
+  mu_growth = c(2, 1, 0.5, 0.3),
+  sigma_growth_l = t(
+    chol(
+      matrix(
+        data = c(
+          1.00, 0.40, 0.10, 0.05,
+          0.40, 1.00, 0.05, 0.10,
+          0.10, 0.05, 0.10, 0.03,
+          0.05, 0.10, 0.03, 0.10
+        ),
+        nrow = 4
+      )
+    )
+  ),
+  beta = matrix(data = c(0.40, 0.15, 0.10, 0.30), nrow = 2),
+  psi_l = t(chol(matrix(data = c(0.4, 0.1, 0.1, 0.4), nrow = 2)))
+)
+ssm
+all.equal(
+  target = list(mu0, sigma0_l, alpha, beta, psi_l, nu, lambda, theta_l),
+  current = unclass(ssm)[
+    c("mu0", "sigma0_l", "alpha", "beta", "psi_l", "nu", "lambda", "theta_l")
+  ],
+  check.attributes = FALSE
+)
+```
+
+`SimSSMLCMSR()` simulates from these parameters directly,
+with the same arguments plus `n` and `time`.
+
 ## Model Fitting
 
 The same simulated data are fitted

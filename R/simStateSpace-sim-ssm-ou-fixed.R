@@ -423,31 +423,70 @@ SimSSMOUFixed <- function(n, time, delta_t = 1.0,
     ),
     type = type, types = 0:2,
     x = x, gamma = gamma, kappa = kappa,
-    fixed = TRUE
+    fixed = TRUE,
+    irregular = TRUE
   )
   iota <- -phi %*% mu
-  ssm <- LinSDE2SSM(
-    iota = iota,
-    phi = phi,
-    sigma_l = sigma_l,
-    delta_t = delta_t
-  )
-  out <- SimSSMFixed(
-    n = n, time = time, delta_t = delta_t,
-    mu0 = mu0, sigma0_l = sigma0_l,
-    alpha = ssm$alpha, beta = ssm$beta, psi_l = ssm$psi_l,
-    nu = nu, lambda = lambda, theta_l = theta_l,
-    type = type,
-    x = x, gamma = gamma, kappa = kappa
-  )
-  out$args <- c(
-    out$args,
-    mu = mu,
-    iota = iota,
-    phi = phi,
-    sigma_l = sigma_l
-  )
-  out$model$model <- "ou"
-  out$fun <- "SimSSMOUFixed"
+  if (.Irregular(delta_t = delta_t)) {
+    out <- list(
+      call = match.call(),
+      args = list(
+        n = n, time = time, delta_t = delta_t,
+        mu0 = mu0, sigma0_l = sigma0_l,
+        mu = mu,
+        iota = iota, phi = phi, sigma_l = sigma_l,
+        nu = nu, lambda = lambda, theta_l = theta_l,
+        type = type,
+        x = x, gamma = gamma, kappa = kappa
+      ),
+      model = list(
+        model = "ou",
+        covariates = type > 0,
+        fixed = TRUE,
+        vary_i = FALSE
+      ),
+      data = .SimSSMDataCT(
+        n = n,
+        time = time,
+        delta_t = delta_t,
+        mu0 = mu0, sigma0_l = sigma0_l,
+        iota = as.vector(x = iota), phi = phi, sigma_l = sigma_l,
+        nu = nu, lambda = lambda, theta_l = theta_l,
+        type = type,
+        x = x, gamma = gamma, kappa = kappa,
+        fixed = TRUE,
+        ou = FALSE
+      ),
+      fun = "SimSSMOUFixed"
+    )
+    class(x = out) <- c(
+      "simstatespace",
+      class(x = out)
+    )
+  } else {
+    ssm <- LinSDE2SSM(
+      iota = iota,
+      phi = phi,
+      sigma_l = sigma_l,
+      delta_t = delta_t
+    )
+    out <- SimSSMFixed(
+      n = n, time = time, delta_t = delta_t,
+      mu0 = mu0, sigma0_l = sigma0_l,
+      alpha = ssm$alpha, beta = ssm$beta, psi_l = ssm$psi_l,
+      nu = nu, lambda = lambda, theta_l = theta_l,
+      type = type,
+      x = x, gamma = gamma, kappa = kappa
+    )
+    out$args <- c(
+      out$args,
+      mu = mu,
+      iota = iota,
+      phi = phi,
+      sigma_l = sigma_l
+    )
+    out$model$model <- "ou"
+    out$fun <- "SimSSMOUFixed"
+  }
   out
 }

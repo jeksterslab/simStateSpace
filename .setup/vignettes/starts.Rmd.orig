@@ -388,6 +388,35 @@ summary(data)
 plot(sim)
 ```
 
+### The Same Matrices from `STARTS2SSM()`
+
+`STARTS2SSM()` builds the state space matrices above
+from the parameters of the model:
+the mean and variance of the stable trait, the autoregression and process noise variance of the autoregressive trait, and the state variance.
+It returns the arguments of `SimSSMFixed()`,
+the names of the states,
+and which states carry the lagged effects (`dynamic`).
+
+```{r}
+ssm <- STARTS2SSM(
+  mu = 3,
+  sigma_trait_l = sqrt(0.5),
+  beta = 0.6,
+  psi_l = sqrt(0.32),
+  theta_l = sqrt(0.3)
+)
+ssm
+all.equal(
+  target = list(mu0, sigma0_l, alpha, beta, psi_l, nu, lambda, theta_l),
+  current = unclass(ssm)[
+    c("mu0", "sigma0_l", "alpha", "beta", "psi_l", "nu", "lambda", "theta_l")
+  ],
+  check.attributes = FALSE
+)
+```
+
+The result goes into `SimSSMFixed()` as above.
+
 ## Model Fitting
 
 The same simulated data are fitted

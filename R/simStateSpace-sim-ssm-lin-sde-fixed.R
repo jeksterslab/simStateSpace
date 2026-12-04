@@ -288,6 +288,18 @@
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
+#' @param delta_t Numeric.
+#'   Time interval:
+#'   a positive number (equal intervals),
+#'   a numeric vector of `time - 1` positive intervals
+#'   (the same intervals for every person),
+#'   or a list of `n` such vectors (person-specific intervals).
+#'   Each interval is discretized exactly,
+#'   and the `time` column holds the cumulative times.
+#'   See [ScheduleRandom()], [ScheduleExp()], and [ScheduleBurst()].
+#'   Distinct intervals are discretized one by one;
+#'   with a multithreaded BLAS, set it to one thread
+#'   (for example, `OPENBLAS_NUM_THREADS=1`) for speed.
 #' @inheritParams LinSDE2SSM
 #' @inheritParams SimSSMFixed
 #' @inherit SimSSMFixed return
@@ -443,29 +455,67 @@ SimSSMLinSDEFixed <- function(n, time, delta_t = 1.0,
     ),
     type = type, types = 0:2,
     x = x, gamma = gamma, kappa = kappa,
-    fixed = TRUE
+    fixed = TRUE,
+    irregular = TRUE
   )
-  ssm <- LinSDE2SSM(
-    iota = iota,
-    phi = phi,
-    sigma_l = sigma_l,
-    delta_t = delta_t
-  )
-  out <- SimSSMFixed(
-    n = n, time = time, delta_t = delta_t,
-    mu0 = mu0, sigma0_l = sigma0_l,
-    alpha = ssm$alpha, beta = ssm$beta, psi_l = ssm$psi_l,
-    nu = nu, lambda = lambda, theta_l = theta_l,
-    type = type,
-    x = x, gamma = gamma, kappa = kappa
-  )
-  out$args <- c(
-    out$args,
-    iota = iota,
-    phi = phi,
-    sigma_l = sigma_l
-  )
-  out$model$model <- "linsde"
-  out$fun <- "SimSSMLinSDEFixed"
+  if (.Irregular(delta_t = delta_t)) {
+    out <- list(
+      call = match.call(),
+      args = list(
+        n = n, time = time, delta_t = delta_t,
+        mu0 = mu0, sigma0_l = sigma0_l,
+        iota = iota, phi = phi, sigma_l = sigma_l,
+        nu = nu, lambda = lambda, theta_l = theta_l,
+        type = type,
+        x = x, gamma = gamma, kappa = kappa
+      ),
+      model = list(
+        model = "linsde",
+        covariates = type > 0,
+        fixed = TRUE,
+        vary_i = FALSE
+      ),
+      data = .SimSSMDataCT(
+        n = n,
+        time = time,
+        delta_t = delta_t,
+        mu0 = mu0, sigma0_l = sigma0_l,
+        iota = as.vector(x = iota), phi = phi, sigma_l = sigma_l,
+        nu = nu, lambda = lambda, theta_l = theta_l,
+        type = type,
+        x = x, gamma = gamma, kappa = kappa,
+        fixed = TRUE,
+        ou = FALSE
+      ),
+      fun = "SimSSMLinSDEFixed"
+    )
+    class(x = out) <- c(
+      "simstatespace",
+      class(x = out)
+    )
+  } else {
+    ssm <- LinSDE2SSM(
+      iota = iota,
+      phi = phi,
+      sigma_l = sigma_l,
+      delta_t = delta_t
+    )
+    out <- SimSSMFixed(
+      n = n, time = time, delta_t = delta_t,
+      mu0 = mu0, sigma0_l = sigma0_l,
+      alpha = ssm$alpha, beta = ssm$beta, psi_l = ssm$psi_l,
+      nu = nu, lambda = lambda, theta_l = theta_l,
+      type = type,
+      x = x, gamma = gamma, kappa = kappa
+    )
+    out$args <- c(
+      out$args,
+      iota = iota,
+      phi = phi,
+      sigma_l = sigma_l
+    )
+    out$model$model <- "linsde"
+    out$fun <- "SimSSMLinSDEFixed"
+  }
   out
 }

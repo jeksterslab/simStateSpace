@@ -2,13 +2,16 @@
                              par,
                              type, types = 0:2,
                              x = NULL, gamma = NULL, kappa = NULL,
-                             fixed = TRUE) {
+                             fixed = TRUE,
+                             irregular = FALSE) {
   # Input checks shared by every `Sim*` function.
   # `par` is a named list of the model parameters other than `gamma` and
   # `kappa`: one set each with `fixed = TRUE`, lists of sets otherwise.
   # Vectors: `mu0`, `alpha`, `iota`, `mu`, `nu`; matrices: the rest.
   # Only structure is checked (numeric, finite, dimensions),
   # so estimated parameters always pass.
+  # With `irregular = TRUE` (continuous-time models), `delta_t` may also
+  # hold intervals (`.CheckDeltaT()`).
   Count <- function(x) {
     is.numeric(x = x) && length(x = x) == 1L && is.finite(x = x) &&
       x >= 1 && x == round(x = x)
@@ -16,11 +19,17 @@
   stopifnot(
     "`n` must be a positive integer." = Count(n),
     "`time` must be a positive integer." = Count(time),
-    "`delta_t` must be a positive number." = is.numeric(x = delta_t) &&
-      length(x = delta_t) == 1L && is.finite(x = delta_t) && delta_t > 0,
     "`type` must be one of the types this model supports." =
       length(x = type) == 1L && type %in% types
   )
+  if (irregular) {
+    .CheckDeltaT(delta_t = delta_t, n = n, time = time)
+  } else {
+    stopifnot(
+      "`delta_t` must be a positive number." = is.numeric(x = delta_t) &&
+        length(x = delta_t) == 1L && is.finite(x = delta_t) && delta_t > 0
+    )
+  }
   if (type > 0) {
     stopifnot(
       "`x` and `gamma` are required when `type` is 1 or 2." =

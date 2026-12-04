@@ -533,6 +533,35 @@ summary(data)
 plot(sim)
 ```
 
+### The Same Matrices from `RICLPM2SSM()`
+
+`RICLPM2SSM()` builds the state space matrices above
+from the parameters of the model:
+the means and covariance matrix of the traits and the parameters of the within-person dynamics.
+It returns the arguments of `SimSSMFixed()`,
+the names of the states,
+and which states carry the lagged effects (`dynamic`).
+
+```{r}
+ssm <- RICLPM2SSM(
+  mu = c(3, 2),
+  sigma_trait_l = t(chol(matrix(data = c(1.0, 0.5, 0.5, 1.0), nrow = 2))),
+  beta = matrix(data = c(0.50, 0.10, 0.15, 0.40), nrow = 2),
+  psi_l = t(chol(matrix(data = c(0.5, 0.1, 0.1, 0.5), nrow = 2)))
+)
+ssm
+all.equal(
+  target = list(mu0, sigma0_l, alpha, beta, psi_l, nu, lambda, theta_l),
+  current = unclass(ssm)[
+    c("mu0", "sigma0_l", "alpha", "beta", "psi_l", "nu", "lambda", "theta_l")
+  ],
+  check.attributes = FALSE
+)
+```
+
+`SimSSMRICLPM()` simulates from these parameters directly,
+with the same arguments plus `n` and `time`.
+
 ## Model Fitting
 
 The same simulated data are fitted

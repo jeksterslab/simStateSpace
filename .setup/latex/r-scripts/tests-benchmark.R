@@ -57,7 +57,23 @@ invisible(
       if (length(x = x) > 0) {
         lapply(
           X = x,
-          FUN = source
+          FUN = function(file) {
+            # a file-level skip (testthat::skip_on_cran() outside
+            # test_that()) skips that file, not the build
+            tryCatch(
+              expr = source(file = file),
+              skip = function(cond) {
+                message(
+                  paste0(
+                    "Skipped ",
+                    basename(path = file),
+                    ": ",
+                    conditionMessage(c = cond)
+                  )
+                )
+              }
+            )
+          }
         )
       }
     }
