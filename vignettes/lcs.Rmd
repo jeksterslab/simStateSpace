@@ -1,7 +1,7 @@
 ---
 title: "The Bivariate Dual Change Score Model"
 author: "Ivan Jacob Agaloos Pesigan"
-date: "2026-12-04"
+date: "2026-12-06"
 bibliography: "vignettes.bib"
 csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl
 nocite: |
@@ -636,8 +636,8 @@ results <- dynr::dynr.cook(
 #> 
 #> Doing end processing
 #> Successful trial
-#> Total Time: 1.104126 
-#> Backend Time: 1.097023
+#> Total Time: 1.086955 
+#> Backend Time: 1.080027
 ```
 
 #### Summary
@@ -972,8 +972,8 @@ summary(fit_mx_ssm)
 #> AIC:        3898.31               51898.31                 51898.38
 #> BIC:     -173377.72               52046.16                 51982.61
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-04 05:29:23 
-#> Wall clock time: 51.78813 secs 
+#> timestamp: 2026-12-06 07:53:20 
+#> Wall clock time: 50.63417 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
@@ -1601,8 +1601,8 @@ summary(fit_mx_sem)
 #> AIC:        3898.31               51898.31                 51898.73
 #> BIC:     -130411.33               52010.33                 51946.79
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-04 05:30:05 
-#> Wall clock time: 0.08441401 secs 
+#> timestamp: 2026-12-06 07:54:01 
+#> Wall clock time: 0.08489394 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
