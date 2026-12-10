@@ -59,7 +59,7 @@
                         <h4 data-toc-skip class="author">Ivan Jacob
 Agaloos Pesigan</h4>
             
-            <h4 data-toc-skip class="date">2026-12-04</h4>
+            <h4 data-toc-skip class="date">2026-12-10</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/jeksterslab/simStateSpace/blob/main/vignettes/lcm-sr.Rmd" class="external-link"><code>vignettes/lcm-sr.Rmd</code></a></small>
       <div class="d-none name"><code>lcm-sr.Rmd</code></div>
@@ -730,8 +730,8 @@ names.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Doing end processing</span></span>
 <span><span class="co">#&gt; Successful trial</span></span>
-<span><span class="co">#&gt; Total Time: 2.709303 </span></span>
-<span><span class="co">#&gt; Backend Time: 2.695667</span></span></code></pre></div>
+<span><span class="co">#&gt; Total Time: 1.527471 </span></span>
+<span><span class="co">#&gt; Backend Time: 1.520274</span></span></code></pre></div>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># keep the dynr model for the refit in All Methods</span></span>
 <span><span class="va">dynr_model</span> <span class="op">&lt;-</span> <span class="va">model</span></span></code></pre></div>
@@ -1042,10 +1042,10 @@ only if the first run fails.</p>
 <span id="cb14-114"><a href="#cb14-114" tabindex="-1"></a><span class="co">#&gt; AIC:       10597.09               50597.09                 50597.21</span></span>
 <span id="cb14-115"><a href="#cb14-115" tabindex="-1"></a><span class="co">#&gt; BIC:     -133436.67               50770.13                 50693.87</span></span>
 <span id="cb14-116"><a href="#cb14-116" tabindex="-1"></a><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
-<span id="cb14-117"><a href="#cb14-117" tabindex="-1"></a><span class="co">#&gt; timestamp: 2026-12-04 01:49:53 </span></span>
-<span id="cb14-118"><a href="#cb14-118" tabindex="-1"></a><span class="co">#&gt; Wall clock time: 111.2199 secs </span></span>
+<span id="cb14-117"><a href="#cb14-117" tabindex="-1"></a><span class="co">#&gt; timestamp: 2026-12-10 19:29:37 </span></span>
+<span id="cb14-118"><a href="#cb14-118" tabindex="-1"></a><span class="co">#&gt; Wall clock time: 133.4828 secs </span></span>
 <span id="cb14-119"><a href="#cb14-119" tabindex="-1"></a><span class="co">#&gt; optimizer:  SLSQP </span></span>
-<span id="cb14-120"><a href="#cb14-120" tabindex="-1"></a><span class="co">#&gt; OpenMx version number: 2.23.1 </span></span>
+<span id="cb14-120"><a href="#cb14-120" tabindex="-1"></a><span class="co">#&gt; OpenMx version number: 2.23.3 </span></span>
 <span id="cb14-121"><a href="#cb14-121" tabindex="-1"></a><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -1236,7 +1236,7 @@ every parameter above is exactly the one written.</p>
 <span>  data <span class="op">=</span> <span class="va">data_wide</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu">lavaan</span><span class="fu">::</span><span class="fu">summary</span><span class="op">(</span><span class="va">fit_lavaan</span><span class="op">)</span></span>
-<span><span class="co">#&gt; lavaan 0.7-3 ended normally after 62 iterations</span></span>
+<span><span class="co">#&gt; lavaan 0.7-4 ended normally after 62 iterations</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Estimator                                         ML</span></span>
 <span><span class="co">#&gt;   Optimization method                           NLMINB</span></span>
@@ -1573,30 +1573,30 @@ first four rows and columns of the label matrix and of <span class="math inline"
 <span><span class="co">#&gt;  </span></span>
 <span><span class="co">#&gt; free parameters:</span></span>
 <span><span class="co">#&gt;          name matrix  row  col   Estimate   Std.Error A</span></span>
-<span><span class="co">#&gt; 1    beta_5_5      A r1_1 r1_0 0.39508504 0.033575501  </span></span>
-<span><span class="co">#&gt; 2    beta_6_5      A r2_1 r1_0 0.17864952 0.025935407  </span></span>
-<span><span class="co">#&gt; 3    beta_5_6      A r1_1 r2_0 0.12062687 0.024677842  </span></span>
-<span><span class="co">#&gt; 4    beta_6_6      A r2_1 r2_0 0.34760323 0.031056538  </span></span>
-<span><span class="co">#&gt; 5  sigma0_1_1      S   i1   i1 0.96045384 0.072797717  </span></span>
-<span><span class="co">#&gt; 6  sigma0_2_1      S   i1   i2 0.34275496 0.058886200  </span></span>
-<span><span class="co">#&gt; 7  sigma0_2_2      S   i2   i2 0.93176710 0.068351539  </span></span>
-<span><span class="co">#&gt; 8  sigma0_3_1      S   i1   s1 0.09287861 0.016061051  </span></span>
-<span><span class="co">#&gt; 9  sigma0_3_2      S   i2   s1 0.03800757 0.014408746  </span></span>
-<span><span class="co">#&gt; 10 sigma0_3_3      S   s1   s1 0.09621620 0.006613810  </span></span>
-<span><span class="co">#&gt; 11 sigma0_4_1      S   i1   s2 0.05413668 0.014397899  </span></span>
-<span><span class="co">#&gt; 12 sigma0_4_2      S   i2   s2 0.09974332 0.015325153  </span></span>
-<span><span class="co">#&gt; 13 sigma0_4_3      S   s1   s2 0.02290618 0.005061692  </span></span>
-<span><span class="co">#&gt; 14 sigma0_4_4      S   s2   s2 0.09687428 0.006429170  </span></span>
-<span><span class="co">#&gt; 15 sigma0_5_5      S r1_0 r1_0 0.51779017 0.062766851  </span></span>
-<span><span class="co">#&gt; 16    psi_5_5      S r1_1 r1_1 0.39222845 0.013141242  </span></span>
-<span><span class="co">#&gt; 17 sigma0_6_5      S r1_0 r2_0 0.21425909 0.052051202  </span></span>
-<span><span class="co">#&gt; 18 sigma0_6_6      S r2_0 r2_0 0.50146151 0.058661286  </span></span>
-<span><span class="co">#&gt; 19    psi_6_5      S r1_1 r2_1 0.10962396 0.009749442  </span></span>
-<span><span class="co">#&gt; 20    psi_6_6      S r2_1 r2_1 0.40171153 0.012658541  </span></span>
-<span><span class="co">#&gt; 21    mu0_1_1      M    1   i1 1.97848560 0.026480329  </span></span>
-<span><span class="co">#&gt; 22    mu0_2_1      M    1   i2 1.00473342 0.026066782  </span></span>
-<span><span class="co">#&gt; 23    mu0_3_1      M    1   s1 0.50222924 0.008778677  </span></span>
-<span><span class="co">#&gt; 24    mu0_4_1      M    1   s2 0.30891725 0.008782570  </span></span>
+<span><span class="co">#&gt; 1    beta_5_5      A r1_1 r1_0 0.39508504 0.033593241  </span></span>
+<span><span class="co">#&gt; 2    beta_6_5      A r2_1 r1_0 0.17864952 0.025944737  </span></span>
+<span><span class="co">#&gt; 3    beta_5_6      A r1_1 r2_0 0.12062687 0.024688005  </span></span>
+<span><span class="co">#&gt; 4    beta_6_6      A r2_1 r2_0 0.34760322 0.031066966  </span></span>
+<span><span class="co">#&gt; 5  sigma0_1_1      S   i1   i1 0.96045385 0.072862757  </span></span>
+<span><span class="co">#&gt; 6  sigma0_2_1      S   i1   i2 0.34275497 0.058935363  </span></span>
+<span><span class="co">#&gt; 7  sigma0_2_2      S   i2   i2 0.93176710 0.068404371  </span></span>
+<span><span class="co">#&gt; 8  sigma0_3_1      S   i1   s1 0.09287861 0.016070079  </span></span>
+<span><span class="co">#&gt; 9  sigma0_3_2      S   i2   s1 0.03800757 0.014415443  </span></span>
+<span><span class="co">#&gt; 10 sigma0_3_3      S   s1   s1 0.09621620 0.006616568  </span></span>
+<span><span class="co">#&gt; 11 sigma0_4_1      S   i1   s2 0.05413667 0.014404517  </span></span>
+<span><span class="co">#&gt; 12 sigma0_4_2      S   i2   s2 0.09974332 0.015332206  </span></span>
+<span><span class="co">#&gt; 13 sigma0_4_3      S   s1   s2 0.02290618 0.005064059  </span></span>
+<span><span class="co">#&gt; 14 sigma0_4_4      S   s2   s2 0.09687428 0.006431347  </span></span>
+<span><span class="co">#&gt; 15 sigma0_5_5      S r1_0 r1_0 0.51779017 0.062826971  </span></span>
+<span><span class="co">#&gt; 16    psi_5_5      S r1_1 r1_1 0.39222844 0.013147342  </span></span>
+<span><span class="co">#&gt; 17 sigma0_6_5      S r1_0 r2_0 0.21425909 0.052103332  </span></span>
+<span><span class="co">#&gt; 18 sigma0_6_6      S r2_0 r2_0 0.50146151 0.058712943  </span></span>
+<span><span class="co">#&gt; 19    psi_6_5      S r1_1 r2_1 0.10962396 0.009754167  </span></span>
+<span><span class="co">#&gt; 20    psi_6_6      S r2_1 r2_1 0.40171153 0.012662685  </span></span>
+<span><span class="co">#&gt; 21    mu0_1_1      M    1   i1 1.97848560 0.026480576  </span></span>
+<span><span class="co">#&gt; 22    mu0_2_1      M    1   i2 1.00473342 0.026067254  </span></span>
+<span><span class="co">#&gt; 23    mu0_3_1      M    1   s1 0.50222924 0.008778701  </span></span>
+<span><span class="co">#&gt; 24    mu0_4_1      M    1   s2 0.30891725 0.008782586  </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Statistics: </span></span>
 <span><span class="co">#&gt;                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)</span></span>
@@ -1610,10 +1610,10 @@ first four rows and columns of the label matrix and of <span class="math inline"
 <span><span class="co">#&gt; AIC:       10597.09               50597.09                 50597.69</span></span>
 <span><span class="co">#&gt; BIC:     -101286.54               50731.51                 50655.26</span></span>
 <span><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
-<span><span class="co">#&gt; timestamp: 2026-12-04 01:51:04 </span></span>
-<span><span class="co">#&gt; Wall clock time: 0.128839 secs </span></span>
+<span><span class="co">#&gt; timestamp: 2026-12-10 19:30:35 </span></span>
+<span><span class="co">#&gt; Wall clock time: 0.08623028 secs </span></span>
 <span><span class="co">#&gt; optimizer:  SLSQP </span></span>
-<span><span class="co">#&gt; OpenMx version number: 2.23.1 </span></span>
+<span><span class="co">#&gt; OpenMx version number: 2.23.3 </span></span>
 <span><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
 </div>
 </div>
@@ -2695,7 +2695,7 @@ set)</caption>
 <td align="right">0.059</td>
 <td align="right">0.033</td>
 <td align="right">0.386</td>
-<td align="right">0.616</td>
+<td align="right">0.617</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
@@ -2725,7 +2725,7 @@ set)</caption>
 <td align="right">0.026</td>
 <td align="right">0.029</td>
 <td align="right">0.128</td>
-<td align="right">0.229</td>
+<td align="right">0.230</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
@@ -2809,8 +2809,8 @@ refit, so its <code>dynr</code> column is not an independent fit.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Doing end processing</span></span>
 <span><span class="co">#&gt; Successful trial</span></span>
-<span><span class="co">#&gt; Total Time: 1.495084 </span></span>
-<span><span class="co">#&gt; Backend Time: 1.484096</span></span>
+<span><span class="co">#&gt; Total Time: 58.7563 </span></span>
+<span><span class="co">#&gt; Backend Time: 58.17163</span></span>
 <span><span class="va">dynr_est</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">dynr_refit</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>

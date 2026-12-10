@@ -59,7 +59,7 @@
                         <h4 data-toc-skip class="author">Ivan Jacob
 Agaloos Pesigan</h4>
             
-            <h4 data-toc-skip class="date">2026-12-04</h4>
+            <h4 data-toc-skip class="date">2026-12-10</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/jeksterslab/simStateSpace/blob/main/vignettes/lcs.Rmd" class="external-link"><code>vignettes/lcs.Rmd</code></a></small>
       <div class="d-none name"><code>lcs.Rmd</code></div>
@@ -647,8 +647,8 @@ names.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Doing end processing</span></span>
 <span><span class="co">#&gt; Successful trial</span></span>
-<span><span class="co">#&gt; Total Time: 1.972826 </span></span>
-<span><span class="co">#&gt; Backend Time: 1.96278</span></span></code></pre></div>
+<span><span class="co">#&gt; Total Time: 1.09032 </span></span>
+<span><span class="co">#&gt; Backend Time: 1.081626</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
@@ -965,10 +965,10 @@ only if the first run fails.</p>
 <span id="cb13-112"><a href="#cb13-112" tabindex="-1"></a><span class="co">#&gt; AIC:        3898.31               51898.31                 51898.38</span></span>
 <span id="cb13-113"><a href="#cb13-113" tabindex="-1"></a><span class="co">#&gt; BIC:     -173377.72               52046.16                 51982.61</span></span>
 <span id="cb13-114"><a href="#cb13-114" tabindex="-1"></a><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
-<span id="cb13-115"><a href="#cb13-115" tabindex="-1"></a><span class="co">#&gt; timestamp: 2026-12-04 01:56:46 </span></span>
-<span id="cb13-116"><a href="#cb13-116" tabindex="-1"></a><span class="co">#&gt; Wall clock time: 84.69933 secs </span></span>
+<span id="cb13-115"><a href="#cb13-115" tabindex="-1"></a><span class="co">#&gt; timestamp: 2026-12-10 19:34:03 </span></span>
+<span id="cb13-116"><a href="#cb13-116" tabindex="-1"></a><span class="co">#&gt; Wall clock time: 52.75319 secs </span></span>
 <span id="cb13-117"><a href="#cb13-117" tabindex="-1"></a><span class="co">#&gt; optimizer:  SLSQP </span></span>
-<span id="cb13-118"><a href="#cb13-118" tabindex="-1"></a><span class="co">#&gt; OpenMx version number: 2.23.1 </span></span>
+<span id="cb13-118"><a href="#cb13-118" tabindex="-1"></a><span class="co">#&gt; OpenMx version number: 2.23.3 </span></span>
 <span id="cb13-119"><a href="#cb13-119" tabindex="-1"></a><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -1177,7 +1177,7 @@ every parameter above is exactly the one written.</p>
 <span>  data <span class="op">=</span> <span class="va">data_wide</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu">lavaan</span><span class="fu">::</span><span class="fu">summary</span><span class="op">(</span><span class="va">fit_lavaan</span><span class="op">)</span></span>
-<span><span class="co">#&gt; lavaan 0.7-3 ended normally after 48 iterations</span></span>
+<span><span class="co">#&gt; lavaan 0.7-4 ended normally after 48 iterations</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Estimator                                         ML</span></span>
 <span><span class="co">#&gt;   Optimization method                           NLMINB</span></span>
@@ -1541,26 +1541,26 @@ covariances of the initial true levels and the slopes are one block of
 <span><span class="co">#&gt;  </span></span>
 <span><span class="co">#&gt; free parameters:</span></span>
 <span><span class="co">#&gt;          name matrix  row  col    Estimate   Std.Error A</span></span>
-<span><span class="co">#&gt; 1         b_1      A d1_1 l1_0 -0.21096858 0.009462393  </span></span>
-<span><span class="co">#&gt; 2       g_2_1      A d2_1 l1_0  0.19289389 0.009438994  </span></span>
-<span><span class="co">#&gt; 3       g_1_2      A d1_1 l2_0  0.11179913 0.008071393  </span></span>
-<span><span class="co">#&gt; 4         b_2      A d2_1 l2_0 -0.29733010 0.008047536  </span></span>
-<span><span class="co">#&gt; 5   theta_1_1      S y1_0 y1_0  0.19640814 0.003113180  </span></span>
-<span><span class="co">#&gt; 6   theta_2_2      S y2_0 y2_0  0.19707365 0.003136680  </span></span>
-<span><span class="co">#&gt; 7  sigma0_1_1      S l1_0 l1_0  1.03052285 0.036715998  </span></span>
-<span><span class="co">#&gt; 8  sigma0_2_1      S l1_0 l2_0  0.31692473 0.026608563  </span></span>
-<span><span class="co">#&gt; 9  sigma0_2_2      S l2_0 l2_0  1.00468893 0.036312085  </span></span>
-<span><span class="co">#&gt; 10 sigma0_3_1      S l1_0   s1  0.15875743 0.014194454  </span></span>
-<span><span class="co">#&gt; 11 sigma0_3_2      S l2_0   s1  0.05206261 0.014123396  </span></span>
-<span><span class="co">#&gt; 12 sigma0_3_3      S   s1   s1  0.27814602 0.012861056  </span></span>
-<span><span class="co">#&gt; 13 sigma0_4_1      S l1_0   s2  0.06730386 0.014579721  </span></span>
-<span><span class="co">#&gt; 14 sigma0_4_2      S l2_0   s2  0.15580819 0.013391110  </span></span>
-<span><span class="co">#&gt; 15 sigma0_4_3      S   s1   s2  0.05246000 0.008425212  </span></span>
-<span><span class="co">#&gt; 16 sigma0_4_4      S   s2   s2  0.25812078 0.010696046  </span></span>
-<span><span class="co">#&gt; 17    mu0_1_1      M    1 l1_0  2.00533053 0.024302200  </span></span>
-<span><span class="co">#&gt; 18    mu0_2_1      M    1 l2_0  0.99136005 0.024125775  </span></span>
-<span><span class="co">#&gt; 19    mu0_3_1      M    1   s1  0.51095027 0.020625935  </span></span>
-<span><span class="co">#&gt; 20    mu0_4_1      M    1   s2  0.40072153 0.020261966  </span></span>
+<span><span class="co">#&gt; 1         b_1      A d1_1 l1_0 -0.21096858 0.009462490  </span></span>
+<span><span class="co">#&gt; 2       g_2_1      A d2_1 l1_0  0.19289389 0.009439169  </span></span>
+<span><span class="co">#&gt; 3       g_1_2      A d1_1 l2_0  0.11179913 0.008071499  </span></span>
+<span><span class="co">#&gt; 4         b_2      A d2_1 l2_0 -0.29733010 0.008047734  </span></span>
+<span><span class="co">#&gt; 5   theta_1_1      S y1_0 y1_0  0.19640814 0.003113179  </span></span>
+<span><span class="co">#&gt; 6   theta_2_2      S y2_0 y2_0  0.19707365 0.003136684  </span></span>
+<span><span class="co">#&gt; 7  sigma0_1_1      S l1_0 l1_0  1.03052285 0.036719516  </span></span>
+<span><span class="co">#&gt; 8  sigma0_2_1      S l1_0 l2_0  0.31692473 0.026608368  </span></span>
+<span><span class="co">#&gt; 9  sigma0_2_2      S l2_0 l2_0  1.00468893 0.036311673  </span></span>
+<span><span class="co">#&gt; 10 sigma0_3_1      S l1_0   s1  0.15875743 0.014194137  </span></span>
+<span><span class="co">#&gt; 11 sigma0_3_2      S l2_0   s1  0.05206261 0.014123126  </span></span>
+<span><span class="co">#&gt; 12 sigma0_3_3      S   s1   s1  0.27814602 0.012861117  </span></span>
+<span><span class="co">#&gt; 13 sigma0_4_1      S l1_0   s2  0.06730386 0.014579851  </span></span>
+<span><span class="co">#&gt; 14 sigma0_4_2      S l2_0   s2  0.15580819 0.013390682  </span></span>
+<span><span class="co">#&gt; 15 sigma0_4_3      S   s1   s2  0.05246000 0.008425255  </span></span>
+<span><span class="co">#&gt; 16 sigma0_4_4      S   s2   s2  0.25812078 0.010696148  </span></span>
+<span><span class="co">#&gt; 17    mu0_1_1      M    1 l1_0  2.00533053 0.024302137  </span></span>
+<span><span class="co">#&gt; 18    mu0_2_1      M    1 l2_0  0.99136005 0.024125396  </span></span>
+<span><span class="co">#&gt; 19    mu0_3_1      M    1   s1  0.51095027 0.020626032  </span></span>
+<span><span class="co">#&gt; 20    mu0_4_1      M    1   s2  0.40072153 0.020262172  </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Statistics: </span></span>
 <span><span class="co">#&gt;                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)</span></span>
@@ -1574,10 +1574,10 @@ covariances of the initial true levels and the slopes are one block of
 <span><span class="co">#&gt; AIC:        3898.31               51898.31                 51898.73</span></span>
 <span><span class="co">#&gt; BIC:     -130411.33               52010.33                 51946.79</span></span>
 <span><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
-<span><span class="co">#&gt; timestamp: 2026-12-04 01:57:51 </span></span>
-<span><span class="co">#&gt; Wall clock time: 0.1411312 secs </span></span>
+<span><span class="co">#&gt; timestamp: 2026-12-10 19:34:47 </span></span>
+<span><span class="co">#&gt; Wall clock time: 0.0863018 secs </span></span>
 <span><span class="co">#&gt; optimizer:  SLSQP </span></span>
-<span><span class="co">#&gt; OpenMx version number: 2.23.1 </span></span>
+<span><span class="co">#&gt; OpenMx version number: 2.23.3 </span></span>
 <span><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
 </div>
 </div>

@@ -453,8 +453,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 42.45751 `\
-`#> Backend Time: 41.93213`
+`#> Total Time: 1.083483 `\
+`#> Backend Time: 1.068315`
 
 #### Summary
 
@@ -707,10 +707,10 @@ summary(fit_mx_ssm)
 #> AIC:       30184.19               130184.2                 130184.2
 #> BIC:     -410751.81               130237.1                 130218.0
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-04 02:06:37 
-#> Wall clock time: 125.8456 secs 
+#> timestamp: 2026-12-10 22:26:05 
+#> Wall clock time: 186.2257 secs 
 #> optimizer:  SLSQP 
-#> OpenMx version number: 2.23.1 
+#> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
 ```
 
@@ -854,7 +854,7 @@ one written.
 `  data ``=`` ``data_wide`\
 `)`\
 `lavaan``::``summary``(``fit_lavaan``)`\
-`#> lavaan 0.7-3 ended normally after 36 iterations`\
+`#> lavaan 0.7-4 ended normally after 36 iterations`\
 `#> `\
 `#>   Estimator                                         ML`\
 `#>   Optimization method                           NLMINB`\
@@ -1134,10 +1134,10 @@ population values.
 `#> AIC:       30184.19               130184.2                 130184.2`\
 `#> BIC:     -295636.37               130223.3                 130204.2`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-12-04 02:11:18 `\
-`#> Wall clock time: 0.05517745 secs `\
+`#> timestamp: 2026-12-10 22:32:45 `\
+`#> Wall clock time: 0.1276984 secs `\
 `#> optimizer:  SLSQP `\
-`#> OpenMx version number: 2.23.1 `\
+`#> OpenMx version number: 2.23.3 `\
 `#> Need help?  See help(mxSummary)`
 
 ## Population Values and Estimates

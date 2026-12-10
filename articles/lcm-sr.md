@@ -564,8 +564,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 2.709303 `\
-`#> Backend Time: 2.695667`
+`#> Total Time: 1.527471 `\
+`#> Backend Time: 1.520274`
 
 \
 `# keep the dynr model for the refit in All Methods`\
@@ -884,10 +884,10 @@ summary(fit_mx_ssm)
 #> AIC:       10597.09               50597.09                 50597.21
 #> BIC:     -133436.67               50770.13                 50693.87
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-04 01:49:53 
-#> Wall clock time: 111.2199 secs 
+#> timestamp: 2026-12-10 19:29:37 
+#> Wall clock time: 133.4828 secs 
 #> optimizer:  SLSQP 
-#> OpenMx version number: 2.23.1 
+#> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
 ```
 
@@ -1082,7 +1082,7 @@ one written.
 `  data ``=`` ``data_wide`\
 `)`\
 `lavaan``::``summary``(``fit_lavaan``)`\
-`#> lavaan 0.7-3 ended normally after 62 iterations`\
+`#> lavaan 0.7-4 ended normally after 62 iterations`\
 `#> `\
 `#>   Estimator                                         ML`\
 `#>   Optimization method                           NLMINB`\
@@ -1419,30 +1419,30 @@ matrix and of \boldsymbol{\Sigma}\_{0}.
 `#>  `\
 `#> free parameters:`\
 `#>          name matrix  row  col   Estimate   Std.Error A`\
-`#> 1    beta_5_5      A r1_1 r1_0 0.39508504 0.033575501  `\
-`#> 2    beta_6_5      A r2_1 r1_0 0.17864952 0.025935407  `\
-`#> 3    beta_5_6      A r1_1 r2_0 0.12062687 0.024677842  `\
-`#> 4    beta_6_6      A r2_1 r2_0 0.34760323 0.031056538  `\
-`#> 5  sigma0_1_1      S   i1   i1 0.96045384 0.072797717  `\
-`#> 6  sigma0_2_1      S   i1   i2 0.34275496 0.058886200  `\
-`#> 7  sigma0_2_2      S   i2   i2 0.93176710 0.068351539  `\
-`#> 8  sigma0_3_1      S   i1   s1 0.09287861 0.016061051  `\
-`#> 9  sigma0_3_2      S   i2   s1 0.03800757 0.014408746  `\
-`#> 10 sigma0_3_3      S   s1   s1 0.09621620 0.006613810  `\
-`#> 11 sigma0_4_1      S   i1   s2 0.05413668 0.014397899  `\
-`#> 12 sigma0_4_2      S   i2   s2 0.09974332 0.015325153  `\
-`#> 13 sigma0_4_3      S   s1   s2 0.02290618 0.005061692  `\
-`#> 14 sigma0_4_4      S   s2   s2 0.09687428 0.006429170  `\
-`#> 15 sigma0_5_5      S r1_0 r1_0 0.51779017 0.062766851  `\
-`#> 16    psi_5_5      S r1_1 r1_1 0.39222845 0.013141242  `\
-`#> 17 sigma0_6_5      S r1_0 r2_0 0.21425909 0.052051202  `\
-`#> 18 sigma0_6_6      S r2_0 r2_0 0.50146151 0.058661286  `\
-`#> 19    psi_6_5      S r1_1 r2_1 0.10962396 0.009749442  `\
-`#> 20    psi_6_6      S r2_1 r2_1 0.40171153 0.012658541  `\
-`#> 21    mu0_1_1      M    1   i1 1.97848560 0.026480329  `\
-`#> 22    mu0_2_1      M    1   i2 1.00473342 0.026066782  `\
-`#> 23    mu0_3_1      M    1   s1 0.50222924 0.008778677  `\
-`#> 24    mu0_4_1      M    1   s2 0.30891725 0.008782570  `\
+`#> 1    beta_5_5      A r1_1 r1_0 0.39508504 0.033593241  `\
+`#> 2    beta_6_5      A r2_1 r1_0 0.17864952 0.025944737  `\
+`#> 3    beta_5_6      A r1_1 r2_0 0.12062687 0.024688005  `\
+`#> 4    beta_6_6      A r2_1 r2_0 0.34760322 0.031066966  `\
+`#> 5  sigma0_1_1      S   i1   i1 0.96045385 0.072862757  `\
+`#> 6  sigma0_2_1      S   i1   i2 0.34275497 0.058935363  `\
+`#> 7  sigma0_2_2      S   i2   i2 0.93176710 0.068404371  `\
+`#> 8  sigma0_3_1      S   i1   s1 0.09287861 0.016070079  `\
+`#> 9  sigma0_3_2      S   i2   s1 0.03800757 0.014415443  `\
+`#> 10 sigma0_3_3      S   s1   s1 0.09621620 0.006616568  `\
+`#> 11 sigma0_4_1      S   i1   s2 0.05413667 0.014404517  `\
+`#> 12 sigma0_4_2      S   i2   s2 0.09974332 0.015332206  `\
+`#> 13 sigma0_4_3      S   s1   s2 0.02290618 0.005064059  `\
+`#> 14 sigma0_4_4      S   s2   s2 0.09687428 0.006431347  `\
+`#> 15 sigma0_5_5      S r1_0 r1_0 0.51779017 0.062826971  `\
+`#> 16    psi_5_5      S r1_1 r1_1 0.39222844 0.013147342  `\
+`#> 17 sigma0_6_5      S r1_0 r2_0 0.21425909 0.052103332  `\
+`#> 18 sigma0_6_6      S r2_0 r2_0 0.50146151 0.058712943  `\
+`#> 19    psi_6_5      S r1_1 r2_1 0.10962396 0.009754167  `\
+`#> 20    psi_6_6      S r2_1 r2_1 0.40171153 0.012662685  `\
+`#> 21    mu0_1_1      M    1   i1 1.97848560 0.026480576  `\
+`#> 22    mu0_2_1      M    1   i2 1.00473342 0.026067254  `\
+`#> 23    mu0_3_1      M    1   s1 0.50222924 0.008778701  `\
+`#> 24    mu0_4_1      M    1   s2 0.30891725 0.008782586  `\
 `#> `\
 `#> Model Statistics: `\
 `#>                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)`\
@@ -1456,10 +1456,10 @@ matrix and of \boldsymbol{\Sigma}\_{0}.
 `#> AIC:       10597.09               50597.09                 50597.69`\
 `#> BIC:     -101286.54               50731.51                 50655.26`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-12-04 01:51:04 `\
-`#> Wall clock time: 0.128839 secs `\
+`#> timestamp: 2026-12-10 19:30:35 `\
+`#> Wall clock time: 0.08623028 secs `\
 `#> optimizer:  SLSQP `\
-`#> OpenMx version number: 2.23.1 `\
+`#> OpenMx version number: 2.23.3 `\
 `#> Need help?  See help(mxSummary)`
 
 ## Population Values and Estimates
@@ -1695,10 +1695,10 @@ Population values and lavaan estimates (one simulated data set) {.table}
 | sigma0_4_4 |      0.100 |    0.097 | 0.006 | -0.003 | 0.084 | 0.109 | TRUE   |
 | sigma0_5_5 |      0.498 |    0.518 | 0.063 |  0.020 | 0.395 | 0.641 | TRUE   |
 | sigma0_6_5 |      0.166 |    0.214 | 0.052 |  0.048 | 0.112 | 0.316 | TRUE   |
-| sigma0_6_6 |      0.468 |    0.501 | 0.059 |  0.033 | 0.386 | 0.616 | TRUE   |
+| sigma0_6_6 |      0.468 |    0.501 | 0.059 |  0.033 | 0.386 | 0.617 | TRUE   |
 | beta_5_5   |      0.400 |    0.395 | 0.034 | -0.005 | 0.329 | 0.461 | TRUE   |
 | beta_5_6   |      0.100 |    0.121 | 0.025 |  0.021 | 0.072 | 0.169 | TRUE   |
-| beta_6_5   |      0.150 |    0.179 | 0.026 |  0.029 | 0.128 | 0.229 | TRUE   |
+| beta_6_5   |      0.150 |    0.179 | 0.026 |  0.029 | 0.128 | 0.230 | TRUE   |
 | beta_6_6   |      0.300 |    0.348 | 0.031 |  0.048 | 0.287 | 0.408 | TRUE   |
 | psi_5_5    |      0.400 |    0.392 | 0.013 | -0.008 | 0.366 | 0.418 | TRUE   |
 | psi_6_5    |      0.100 |    0.110 | 0.010 |  0.010 | 0.091 | 0.129 | TRUE   |
@@ -1746,8 +1746,8 @@ not an independent fit.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 1.495084 `\
-`#> Backend Time: 1.484096`\
+`#> Total Time: 58.7563 `\
+`#> Backend Time: 58.17163`\
 `dynr_est`` ``<-`` `[`coef`](https://rdrr.io/r/stats/coef.html)`(``dynr_refit``)`
 
 \
