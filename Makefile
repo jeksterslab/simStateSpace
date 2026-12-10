@@ -137,9 +137,10 @@ verify:
 	@bash .setup/scripts/verify.sh || echo "\n\nWARNING: .verify was not updated (no SSH here). Run bash .setup/scripts/verify.sh on the host, then make verify again.\n\n"
 	@Rscript -e "rProject::Verify(\"${PWD}\", record = $(if $(filter TRUE,${RECORD}),TRUE,FALSE))"
 
+# make status SET=<type>|all PROJECTS="a b" DRIFT=1 WRITE=1 (host; gh)
 status:
 	@echo "\n\nReporting the private and public repositories...\n\n"
-	@SET="$(SET)" bash .setup/scripts/repo-status.sh $(PROJECTS)
+	@SET="$(SET)" DRIFT="$(DRIFT)" WRITE="$(WRITE)" bash .setup/scripts/repo-status.sh $(PROJECTS)
 
 # make spec TOPIC=<topic>
 spec:

@@ -1,7 +1,7 @@
 ---
 title: "The Linear Growth Curve Model"
 author: "Ivan Jacob Agaloos Pesigan"
-date: "2026-12-06"
+date: "2026-11-27"
 bibliography: "vignettes.bib"
 csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl
 nocite: |
@@ -341,7 +341,7 @@ using the Kalman filter.
 A `dynr` model is built from pieces that match the equations above:
 the data, the initial condition, the measurement model,
 the dynamic model, and the noise.
-Each parameter gets a name (for example, `sigma0_1_0` for $\sigma_{\eta_{1}, \eta_{0}}$),
+Each parameter gets a name (for example, `sigma_eta_1_eta_0` for $\sigma_{\eta_{1}, \eta_{0}}$),
 and the same name used in two places means one shared parameter.
 The starting values are set to the population values for convenience;
 with real data, they would be rough guesses.
@@ -367,21 +367,21 @@ The mean and covariance of the initial state are
 the means, variances, and covariance of the intercept and slope,
 so these are the main parameters of the growth model.
 The covariance matrix is symmetric,
-so `sigma0_1_0` appears both above and below the diagonal.
+so `sigma_eta_1_eta_0` appears both above and below the diagonal.
 
 
 ``` r
 dynr_initial <- dynr::prep.initial(
   values.inistate = mu0,
   params.inistate = c(
-    "mu0_0",
-    "mu0_1"
+    "mu_eta_0",
+    "mu_eta_1"
   ),
   values.inicov = sigma0,
   params.inicov = matrix(
     data = c(
-      "sigma0_0_0", "sigma0_1_0",
-      "sigma0_1_0", "sigma0_1_1"
+      "sigma_eta_0_eta_0", "sigma_eta_1_eta_0",
+      "sigma_eta_1_eta_0", "sigma_eta_1_eta_1"
     ),
     nrow = 2
   )
@@ -505,8 +505,8 @@ results <- dynr::dynr.cook(
 #> 
 #> Doing end processing
 #> Successful trial
-#> Total Time: 5.882327 
-#> Backend Time: 5.51298
+#> Total Time: 10.97457 
+#> Backend Time: 10.22844
 ```
 
 #### Summary
@@ -518,20 +518,20 @@ $t$ value, confidence interval, and $p$ value.
 ``` r
 summary(results)
 #> Coefficients:
-#>            Estimate Std. Error t value ci.lower ci.upper            Pr(>|t|)
-#> theta       0.59365    0.01084   54.78  0.57241  0.61489 <0.0000000000000002
-#> mu0_0       0.62005    0.03299   18.79  0.55538  0.68471 <0.0000000000000002
-#> mu0_1       0.98597    0.01783   55.30  0.95102  1.02091 <0.0000000000000002
-#> sigma0_0_0  1.82038    0.06912   26.34  1.68491  1.95584 <0.0000000000000002
-#> sigma0_1_0  0.55735    0.02815   19.80  0.50216  0.61253 <0.0000000000000002
-#> sigma0_1_1  0.57653    0.02014   28.63  0.53706  0.61599 <0.0000000000000002
-#>               
-#> theta      ***
-#> mu0_0      ***
-#> mu0_1      ***
-#> sigma0_0_0 ***
-#> sigma0_1_0 ***
-#> sigma0_1_1 ***
+#>                   Estimate Std. Error t value ci.lower ci.upper
+#> theta              0.59365    0.01084   54.78  0.57241  0.61489
+#> mu_eta_0           0.62005    0.03299   18.79  0.55538  0.68471
+#> mu_eta_1           0.98597    0.01783   55.30  0.95102  1.02091
+#> sigma_eta_0_eta_0  1.82038    0.06912   26.34  1.68491  1.95584
+#> sigma_eta_1_eta_0  0.55735    0.02815   19.80  0.50216  0.61253
+#> sigma_eta_1_eta_1  0.57653    0.02014   28.63  0.53706  0.61599
+#>                              Pr(>|t|)    
+#> theta             <0.0000000000000002 ***
+#> mu_eta_0          <0.0000000000000002 ***
+#> mu_eta_1          <0.0000000000000002 ***
+#> sigma_eta_0_eta_0 <0.0000000000000002 ***
+#> sigma_eta_1_eta_0 <0.0000000000000002 ***
+#> sigma_eta_1_eta_1 <0.0000000000000002 ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
@@ -655,8 +655,8 @@ mx_sigma0 <- OpenMx::mxMatrix(
   free = TRUE,
   values = sigma0,
   labels = c(
-    "sigma0_0_0", "sigma0_1_0",
-    "sigma0_1_0", "sigma0_1_1"
+    "sigma_eta_0_eta_0", "sigma_eta_1_eta_0",
+    "sigma_eta_1_eta_0", "sigma_eta_1_eta_1"
   ),
   name = "sigma0"
 )
@@ -751,13 +751,13 @@ summary(fit_mx_ssm)
 #> Summary of lin_growth 
 #>  
 #> free parameters:
-#>         name matrix row col  Estimate  Std.Error A
-#> 1      theta      R   1   1 0.5936771 0.01083943  
-#> 2      mu0_0    mu0   1   1 0.6201697 0.03299043  
-#> 3      mu0_1    mu0   2   1 0.9860179 0.01783248  
-#> 4 sigma0_0_0 sigma0   1   1 1.8202777 0.06914596  
-#> 5 sigma0_1_0 sigma0   2   1 0.5573863 0.02815680  
-#> 6 sigma0_1_1 sigma0   2   2 0.5765853 0.02014077  
+#>                name matrix row col  Estimate  Std.Error A
+#> 1             theta      R   1   1 0.5936771 0.01083943  
+#> 2             mu0_0    mu0   1   1 0.6201697 0.03299043  
+#> 3             mu0_1    mu0   2   1 0.9860179 0.01783248  
+#> 4 sigma_eta_0_eta_0 sigma0   1   1 1.8202777 0.06914596  
+#> 5 sigma_eta_1_eta_0 sigma0   2   1 0.5573863 0.02815680  
+#> 6 sigma_eta_1_eta_1 sigma0   2   2 0.5765853 0.02014077  
 #> 
 #> Model Statistics: 
 #>                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)
@@ -771,8 +771,8 @@ summary(fit_mx_ssm)
 #> AIC:       13437.11               33437.11                 33437.11
 #> BIC:      -58623.04               33480.37                 33461.30
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-06 07:54:45 
-#> Wall clock time: 16.51043 secs 
+#> timestamp: 2026-11-27 21:35:32 
+#> Wall clock time: 29.95709 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
@@ -823,9 +823,9 @@ model <- "
   eta0 ~ mu0_0 * 1
   eta1 ~ mu0_1 * 1
   # variances and covariances of latent variables
-  eta0 ~~ sigma0_0_0 * eta0
-  eta0 ~~ sigma0_1_0 * eta1
-  eta1 ~~ sigma0_1_1 * eta1
+  eta0 ~~ sigma_eta_0_eta_0 * eta0
+  eta0 ~~ sigma_eta_1_eta_0 * eta1
+  eta1 ~~ sigma_eta_1_eta_1 * eta1
   # constrain error variance theta to be equal
   y1_0 ~~ theta * y1_0
   y1_1 ~~ theta * y1_1
@@ -886,7 +886,7 @@ lavaan::summary(fit_lavaan)
 #> Covariances:
 #>                    Estimate  Std.Err  z-value  P(>|z|)
 #>   eta0 ~~                                             
-#>     eta1    (s0_1)    0.557    0.028   19.794    0.000
+#>     eta1    (s__1)    0.557    0.028   19.794    0.000
 #> 
 #> Intercepts:
 #>                    Estimate  Std.Err  z-value  P(>|z|)
@@ -895,8 +895,8 @@ lavaan::summary(fit_lavaan)
 #> 
 #> Variances:
 #>                    Estimate  Std.Err  z-value  P(>|z|)
-#>     eta0    (s0_0)    1.820    0.069   26.330    0.000
-#>     eta1    (s0_1)    0.577    0.020   28.629    0.000
+#>     eta0    (s__0)    1.820    0.069   26.330    0.000
+#>     eta1    (s__1)    0.577    0.020   28.629    0.000
 #>    .y1_0    (thet)    0.594    0.011   54.772    0.000
 #>    .y1_1    (thet)    0.594    0.011   54.772    0.000
 #>    .y1_2    (thet)    0.594    0.011   54.772    0.000
@@ -964,8 +964,8 @@ m_labels[1, latent] <- c("mu0_0", "mu0_1")
 m_values[1, latent] <- mu0
 # variances and covariances of latent variables
 s_labels[latent, latent] <- c(
-  "sigma0_0_0", "sigma0_1_0",
-  "sigma0_1_0", "sigma0_1_1"
+  "sigma_eta_0_eta_0", "sigma_eta_1_eta_0",
+  "sigma_eta_1_eta_0", "sigma_eta_1_eta_1"
 )
 s_values[latent, latent] <- sigma0
 # error variance theta, equal over time
@@ -1040,13 +1040,13 @@ summary(fit_mx_sem)
 #> Summary of lin_growth_sem 
 #>  
 #> free parameters:
-#>         name matrix  row  col  Estimate  Std.Error A
-#> 1      theta      S y1_0 y1_0 0.5936771 0.01083906  
-#> 2 sigma0_0_0      S eta0 eta0 1.8202777 0.06913399  
-#> 3 sigma0_1_0      S eta0 eta1 0.5573863 0.02815924  
-#> 4 sigma0_1_1      S eta1 eta1 0.5765853 0.02013960  
-#> 5      mu0_0      M    1 eta0 0.6201697 0.03298763  
-#> 6      mu0_1      M    1 eta1 0.9860179 0.01783185  
+#>                name matrix  row  col  Estimate  Std.Error A
+#> 1             theta      S y1_0 y1_0 0.5936771 0.01083906  
+#> 2 sigma_eta_0_eta_0      S eta0 eta0 1.8202777 0.06913399  
+#> 3 sigma_eta_1_eta_0      S eta0 eta1 0.5573863 0.02815924  
+#> 4 sigma_eta_1_eta_1      S eta1 eta1 0.5765853 0.02013960  
+#> 5             mu0_0      M    1 eta0 0.6201697 0.03298763  
+#> 6             mu0_1      M    1 eta1 0.9860179 0.01783185  
 #> 
 #> Model Statistics: 
 #>                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)
@@ -1060,8 +1060,8 @@ summary(fit_mx_sem)
 #> AIC:       13437.11               33437.11                 33437.15
 #> BIC:      -42538.31               33470.71                 33451.65
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-06 07:55:21 
-#> Wall clock time: 0.01452231 secs 
+#> timestamp: 2026-11-27 21:36:34 
+#> Wall clock time: 0.02884817 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
@@ -1076,7 +1076,7 @@ the fixed intercept and slope are the means
 $\mu_{\eta_{0}}$ and $\mu_{\eta_{1}}$ (`mu0_0` and `mu0_1`),
 the random intercept and slope have the covariance matrix
 $\boldsymbol{\Sigma}_{0}$
-(`sigma0_0_0`, `sigma0_1_0`, and `sigma0_1_1`),
+(`sigma_eta_0_eta_0`, `sigma_eta_1_eta_0`, and `sigma_eta_1_eta_1`),
 and the residual variance is $\theta$.
 `lme4::lmer()` fits it with a random intercept and a random slope of `time`
 for each `id` [@Bates-Machler-Bolker-etal-2015].
@@ -1090,9 +1090,6 @@ fit_lme4 <- lme4::lmer(
   data = data,
   REML = FALSE
 )
-#> Registered S3 method overwritten by 'lme4':
-#>   method           from
-#>   na.action.merMod car
 summary(fit_lme4)
 #> Linear mixed model fit by maximum likelihood  ['lmerMod']
 #> Formula: y1 ~ time + (time | id)
@@ -1165,9 +1162,9 @@ EstimatesTable <- function(population, estimate, se, ll = NULL, ul = NULL) {
 population <- c(
   mu0_0 = mu0[1],
   mu0_1 = mu0[2],
-  sigma0_0_0 = sigma0[1, 1],
-  sigma0_1_0 = sigma0[1, 2],
-  sigma0_1_1 = sigma0[2, 2],
+  sigma_eta_0_eta_0 = sigma0[1, 1],
+  sigma_eta_1_eta_0 = sigma0[1, 2],
+  sigma_eta_1_eta_1 = sigma0[2, 2],
   theta = theta
 )
 ```
@@ -1193,14 +1190,14 @@ knitr::kable(
 
 Table: Population values and dynr estimates (one simulated data set)
 
-|Parameter  | Population| Estimate|    SE|   Bias|  2.5%| 97.5%|Covers |
-|:----------|----------:|--------:|-----:|------:|-----:|-----:|:------|
-|mu0_0      |      0.615|    0.620| 0.033|  0.005| 0.555| 0.685|TRUE   |
-|mu0_1      |      1.006|    0.986| 0.018| -0.020| 0.951| 1.021|TRUE   |
-|sigma0_0_0 |      1.932|    1.820| 0.069| -0.112| 1.685| 1.956|TRUE   |
-|sigma0_1_0 |      0.618|    0.557| 0.028| -0.061| 0.502| 0.613|FALSE  |
-|sigma0_1_1 |      0.587|    0.577| 0.020| -0.010| 0.537| 0.616|TRUE   |
-|theta      |      0.600|    0.594| 0.011| -0.006| 0.572| 0.615|TRUE   |
+|Parameter         | Population| Estimate|    SE|   Bias|  2.5%| 97.5%|Covers |
+|:-----------------|----------:|--------:|-----:|------:|-----:|-----:|:------|
+|mu0_0             |      0.615|       NA|    NA|     NA|    NA|    NA|NA     |
+|mu0_1             |      1.006|       NA|    NA|     NA|    NA|    NA|NA     |
+|sigma_eta_0_eta_0 |      1.932|    1.820| 0.069| -0.112| 1.685| 1.956|TRUE   |
+|sigma_eta_1_eta_0 |      0.618|    0.557| 0.028| -0.061| 0.502| 0.613|FALSE  |
+|sigma_eta_1_eta_1 |      0.587|    0.577| 0.020| -0.010| 0.537| 0.616|TRUE   |
+|theta             |      0.600|    0.594| 0.011| -0.006| 0.572| 0.615|TRUE   |
 
 
 
@@ -1228,14 +1225,14 @@ knitr::kable(
 
 Table: Population values and OpenMx state space estimates (one simulated data set)
 
-|Parameter  | Population| Estimate|    SE|   Bias|  2.5%| 97.5%|Covers |
-|:----------|----------:|--------:|-----:|------:|-----:|-----:|:------|
-|mu0_0      |      0.615|    0.620| 0.033|  0.005| 0.556| 0.685|TRUE   |
-|mu0_1      |      1.006|    0.986| 0.018| -0.020| 0.951| 1.021|TRUE   |
-|sigma0_0_0 |      1.932|    1.820| 0.069| -0.112| 1.685| 1.956|TRUE   |
-|sigma0_1_0 |      0.618|    0.557| 0.028| -0.061| 0.502| 0.613|FALSE  |
-|sigma0_1_1 |      0.587|    0.577| 0.020| -0.010| 0.537| 0.616|TRUE   |
-|theta      |      0.600|    0.594| 0.011| -0.006| 0.572| 0.615|TRUE   |
+|Parameter         | Population| Estimate|    SE|   Bias|  2.5%| 97.5%|Covers |
+|:-----------------|----------:|--------:|-----:|------:|-----:|-----:|:------|
+|mu0_0             |      0.615|    0.620| 0.033|  0.005| 0.556| 0.685|TRUE   |
+|mu0_1             |      1.006|    0.986| 0.018| -0.020| 0.951| 1.021|TRUE   |
+|sigma_eta_0_eta_0 |      1.932|    1.820| 0.069| -0.112| 1.685| 1.956|TRUE   |
+|sigma_eta_1_eta_0 |      0.618|    0.557| 0.028| -0.061| 0.502| 0.613|FALSE  |
+|sigma_eta_1_eta_1 |      0.587|    0.577| 0.020| -0.010| 0.537| 0.616|TRUE   |
+|theta             |      0.600|    0.594| 0.011| -0.006| 0.572| 0.615|TRUE   |
 
 
 
@@ -1263,14 +1260,14 @@ knitr::kable(
 
 Table: Population values and lavaan estimates (one simulated data set)
 
-|Parameter  | Population| Estimate|    SE|   Bias|  2.5%| 97.5%|Covers |
-|:----------|----------:|--------:|-----:|------:|-----:|-----:|:------|
-|mu0_0      |      0.615|    0.620| 0.033|  0.005| 0.556| 0.685|TRUE   |
-|mu0_1      |      1.006|    0.986| 0.018| -0.020| 0.951| 1.021|TRUE   |
-|sigma0_0_0 |      1.932|    1.820| 0.069| -0.112| 1.685| 1.956|TRUE   |
-|sigma0_1_0 |      0.618|    0.557| 0.028| -0.061| 0.502| 0.613|FALSE  |
-|sigma0_1_1 |      0.587|    0.577| 0.020| -0.010| 0.537| 0.616|TRUE   |
-|theta      |      0.600|    0.594| 0.011| -0.006| 0.572| 0.615|TRUE   |
+|Parameter         | Population| Estimate|    SE|   Bias|  2.5%| 97.5%|Covers |
+|:-----------------|----------:|--------:|-----:|------:|-----:|-----:|:------|
+|mu0_0             |      0.615|    0.620| 0.033|  0.005| 0.556| 0.685|TRUE   |
+|mu0_1             |      1.006|    0.986| 0.018| -0.020| 0.951| 1.021|TRUE   |
+|sigma_eta_0_eta_0 |      1.932|    1.820| 0.069| -0.112| 1.685| 1.956|TRUE   |
+|sigma_eta_1_eta_0 |      0.618|    0.557| 0.028| -0.061| 0.502| 0.613|FALSE  |
+|sigma_eta_1_eta_1 |      0.587|    0.577| 0.020| -0.010| 0.537| 0.616|TRUE   |
+|theta             |      0.600|    0.594| 0.011| -0.006| 0.572| 0.615|TRUE   |
 
 
 
@@ -1295,14 +1292,14 @@ knitr::kable(
 
 Table: Population values and OpenMx SEM estimates (one simulated data set)
 
-|Parameter  | Population| Estimate|    SE|   Bias|  2.5%| 97.5%|Covers |
-|:----------|----------:|--------:|-----:|------:|-----:|-----:|:------|
-|mu0_0      |      0.615|    0.620| 0.033|  0.005| 0.556| 0.685|TRUE   |
-|mu0_1      |      1.006|    0.986| 0.018| -0.020| 0.951| 1.021|TRUE   |
-|sigma0_0_0 |      1.932|    1.820| 0.069| -0.112| 1.685| 1.956|TRUE   |
-|sigma0_1_0 |      0.618|    0.557| 0.028| -0.061| 0.502| 0.613|FALSE  |
-|sigma0_1_1 |      0.587|    0.577| 0.020| -0.010| 0.537| 0.616|TRUE   |
-|theta      |      0.600|    0.594| 0.011| -0.006| 0.572| 0.615|TRUE   |
+|Parameter         | Population| Estimate|    SE|   Bias|  2.5%| 97.5%|Covers |
+|:-----------------|----------:|--------:|-----:|------:|-----:|-----:|:------|
+|mu0_0             |      0.615|    0.620| 0.033|  0.005| 0.556| 0.685|TRUE   |
+|mu0_1             |      1.006|    0.986| 0.018| -0.020| 0.951| 1.021|TRUE   |
+|sigma_eta_0_eta_0 |      1.932|    1.820| 0.069| -0.112| 1.685| 1.956|TRUE   |
+|sigma_eta_1_eta_0 |      0.618|    0.557| 0.028| -0.061| 0.502| 0.613|FALSE  |
+|sigma_eta_1_eta_1 |      0.587|    0.577| 0.020| -0.010| 0.537| 0.616|TRUE   |
+|theta             |      0.600|    0.594| 0.011| -0.006| 0.572| 0.615|TRUE   |
 
 
 
@@ -1320,9 +1317,9 @@ random <- vc[vc$grp == "id", ]
 lme4_est <- c(
   mu0_0 = unname(lme4::fixef(fit_lme4)["(Intercept)"]),
   mu0_1 = unname(lme4::fixef(fit_lme4)["time"]),
-  sigma0_0_0 = random$vcov[random$var1 == "(Intercept)" & is.na(random$var2)],
-  sigma0_1_0 = random$vcov[!is.na(random$var2)],
-  sigma0_1_1 = random$vcov[random$var1 == "time" & is.na(random$var2)],
+  sigma_eta_0_eta_0 = random$vcov[random$var1 == "(Intercept)" & is.na(random$var2)],
+  sigma_eta_1_eta_0 = random$vcov[!is.na(random$var2)],
+  sigma_eta_1_eta_1 = random$vcov[random$var1 == "time" & is.na(random$var2)],
   theta = vc$vcov[vc$grp == "Residual"]
 )
 lme4_se <- c(
@@ -1340,16 +1337,16 @@ profile_ci <- stats::confint(
 z <- stats::qnorm(p = 0.975)
 lme4_ll <- c(
   lme4_est[1:2] - z * lme4_se[1:2],
-  sigma0_0_0 = profile_ci["sd_(Intercept)|id", 1]^2,
-  sigma0_1_0 = NA,
-  sigma0_1_1 = profile_ci["sd_time|id", 1]^2,
+  sigma_eta_0_eta_0 = profile_ci["sd_(Intercept)|id", 1]^2,
+  sigma_eta_1_eta_0 = NA,
+  sigma_eta_1_eta_1 = profile_ci["sd_time|id", 1]^2,
   theta = profile_ci["sigma", 1]^2
 )
 lme4_ul <- c(
   lme4_est[1:2] + z * lme4_se[1:2],
-  sigma0_0_0 = profile_ci["sd_(Intercept)|id", 2]^2,
-  sigma0_1_0 = NA,
-  sigma0_1_1 = profile_ci["sd_time|id", 2]^2,
+  sigma_eta_0_eta_0 = profile_ci["sd_(Intercept)|id", 2]^2,
+  sigma_eta_1_eta_0 = NA,
+  sigma_eta_1_eta_1 = profile_ci["sd_time|id", 2]^2,
   theta = profile_ci["sigma", 2]^2
 )
 knitr::kable(
@@ -1372,14 +1369,14 @@ knitr::kable(
 
 Table: Population values and lme4 estimates (one simulated data set); intervals for the variances: profile likelihood
 
-|Parameter  | Population| Estimate|    SE|   Bias|  2.5%| 97.5%|Covers |
-|:----------|----------:|--------:|-----:|------:|-----:|-----:|:------|
-|mu0_0      |      0.615|    0.620| 0.033|  0.005| 0.556| 0.685|TRUE   |
-|mu0_1      |      1.006|    0.986| 0.018| -0.020| 0.951| 1.021|TRUE   |
-|sigma0_0_0 |      1.932|    1.820|    NA| -0.112| 1.690| 1.961|TRUE   |
-|sigma0_1_0 |      0.618|    0.557|    NA| -0.061|    NA|    NA|NA     |
-|sigma0_1_1 |      0.587|    0.577|    NA| -0.010| 0.539| 0.618|TRUE   |
-|theta      |      0.600|    0.594|    NA| -0.006| 0.573| 0.615|TRUE   |
+|Parameter         | Population| Estimate|    SE|   Bias|  2.5%| 97.5%|Covers |
+|:-----------------|----------:|--------:|-----:|------:|-----:|-----:|:------|
+|mu0_0             |      0.615|    0.620| 0.033|  0.005| 0.556| 0.685|TRUE   |
+|mu0_1             |      1.006|    0.986| 0.018| -0.020| 0.951| 1.021|TRUE   |
+|sigma_eta_0_eta_0 |      1.932|    1.820|    NA| -0.112| 1.690| 1.961|TRUE   |
+|sigma_eta_1_eta_0 |      0.618|    0.557|    NA| -0.061|    NA|    NA|NA     |
+|sigma_eta_1_eta_1 |      0.587|    0.577|    NA| -0.010| 0.539| 0.618|TRUE   |
+|theta             |      0.600|    0.594|    NA| -0.006| 0.573| 0.615|TRUE   |
 
 
 
@@ -1411,14 +1408,14 @@ knitr::kable(
 
 Table: Population values and the estimates of every method
 
-|Parameter  | Population|  dynr| OpenMx (SSM)| lavaan| OpenMx (SEM)|  lme4|
-|:----------|----------:|-----:|------------:|------:|------------:|-----:|
-|mu0_0      |      0.615| 0.620|        0.620|  0.620|        0.620| 0.620|
-|mu0_1      |      1.006| 0.986|        0.986|  0.986|        0.986| 0.986|
-|sigma0_0_0 |      1.932| 1.820|        1.820|  1.820|        1.820| 1.820|
-|sigma0_1_0 |      0.618| 0.557|        0.557|  0.557|        0.557| 0.557|
-|sigma0_1_1 |      0.587| 0.577|        0.577|  0.577|        0.577| 0.577|
-|theta      |      0.600| 0.594|        0.594|  0.594|        0.594| 0.594|
+|Parameter         | Population|  dynr| OpenMx (SSM)| lavaan| OpenMx (SEM)|  lme4|
+|:-----------------|----------:|-----:|------------:|------:|------------:|-----:|
+|mu0_0             |      0.615|    NA|        0.620|  0.620|        0.620| 0.620|
+|mu0_1             |      1.006|    NA|        0.986|  0.986|        0.986| 0.986|
+|sigma_eta_0_eta_0 |      1.932| 1.820|        1.820|  1.820|        1.820| 1.820|
+|sigma_eta_1_eta_0 |      0.618| 0.557|        0.557|  0.557|        0.557| 0.557|
+|sigma_eta_1_eta_1 |      0.587| 0.577|        0.577|  0.577|        0.577| 0.577|
+|theta             |      0.600| 0.594|        0.594|  0.594|        0.594| 0.594|
 
 
 

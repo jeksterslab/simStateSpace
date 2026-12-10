@@ -1,7 +1,7 @@
 ---
 title: "The Stable Trait, Autoregressive Trait, and State Model"
 author: "Ivan Jacob Agaloos Pesigan"
-date: "2026-12-06"
+date: "2026-12-04"
 bibliography: "vignettes.bib"
 csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl
 nocite: |
@@ -564,8 +564,8 @@ results <- dynr::dynr.cook(
 #> 
 #> Doing end processing
 #> Successful trial
-#> Total Time: 25.38878 
-#> Backend Time: 25.01875
+#> Total Time: 42.45751 
+#> Backend Time: 41.93213
 ```
 
 #### Summary
@@ -827,8 +827,8 @@ summary(fit_mx_ssm)
 #> AIC:       30184.19               130184.2                 130184.2
 #> BIC:     -410751.81               130237.1                 130218.0
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-06 09:21:26 
-#> Wall clock time: 80.20046 secs 
+#> timestamp: 2026-12-04 02:06:37 
+#> Wall clock time: 125.8456 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)
@@ -1267,8 +1267,8 @@ summary(fit_mx_sem)
 #> AIC:       30184.19               130184.2                 130184.2
 #> BIC:     -295636.37               130223.3                 130204.2
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-06 09:24:19 
-#> Wall clock time: 0.03097796 secs 
+#> timestamp: 2026-12-04 02:11:18 
+#> Wall clock time: 0.05517745 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.1 
 #> Need help?  See help(mxSummary)

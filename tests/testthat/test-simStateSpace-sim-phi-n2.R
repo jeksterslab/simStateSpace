@@ -1,4 +1,4 @@
-## ---- test-simStateSpace-sim-beta-n-2
+## ---- test-simStateSpace-sim-phi-n2
 lapply(
   X = 1,
   FUN = function(i,
@@ -10,18 +10,18 @@ lapply(
       code = {
         testthat::skip_on_cran()
         n <- 50
-        beta <- matrix(
-          data = c(0.7, 0.5, -0.1, 0.0, 0.6, 0.4, 0, 0, 0.5),
+        phi <- matrix(
+          data = c(-0.357, 0.771, -0.450, 0.0, -0.511, 0.729, 0, 0, -0.693),
           nrow = 3
         )
         # large enough for some draws to be projected
-        vcov_beta_vec_l <- t(x = chol(x = 0.04 * diag(x = 9)))
-        for (margin in c(0.98, 0.9)) {
+        vcov_phi_vec_l <- t(x = chol(x = 0.04 * diag(x = 9)))
+        for (margin in c(1e-3, 0.2)) {
           set.seed(seed = 42)
-          draws <- SimBetaN2(
+          draws <- SimPhiN2(
             n = n,
-            beta = beta,
-            vcov_beta_vec_l = vcov_beta_vec_l,
+            phi = phi,
+            vcov_phi_vec_l = vcov_phi_vec_l,
             margin = margin
           )
           set.seed(seed = 42)
@@ -30,7 +30,7 @@ lapply(
             n = n,
             z = z,
             make = function(i, z_i) {
-              beta + matrix(data = vcov_beta_vec_l %*% z_i, nrow = 3)
+              phi + matrix(data = vcov_phi_vec_l %*% z_i, nrow = 3)
             }
           )
           attr(x = raw, which = "attempts") <- NULL
@@ -40,7 +40,7 @@ lapply(
             expected = vapply(
               X = raw,
               FUN = function(r) {
-                !.RefStationary(x = r, margin = margin)
+                max(Re(z = eigen(x = r, only.values = TRUE)$values)) >= -margin
               },
               FUN.VALUE = logical(length = 1)
             )
@@ -50,7 +50,7 @@ lapply(
             object = all(
               vapply(
                 X = raw,
-                FUN = .RefStationary,
+                FUN = .RefHurwitz,
                 FUN.VALUE = logical(length = 1),
                 margin = margin
               )
@@ -58,7 +58,7 @@ lapply(
           )
           ref <- lapply(
             X = raw,
-            FUN = .RefProjectToStability,
+            FUN = .RefProjectToHurwitz,
             margin = margin
           )
           testthat::expect_equal(
@@ -70,7 +70,7 @@ lapply(
             object = all(
               vapply(
                 X = draws,
-                FUN = .RefStationary,
+                FUN = .RefHurwitz,
                 FUN.VALUE = logical(length = 1),
                 margin = margin
               )
@@ -80,6 +80,6 @@ lapply(
       }
     )
   },
-  text = "test-simStateSpace-sim-beta-n-2",
+  text = "test-simStateSpace-sim-phi-n2",
   tol = 1e-10
 )

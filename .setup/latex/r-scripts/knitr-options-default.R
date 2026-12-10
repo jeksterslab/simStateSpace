@@ -16,6 +16,8 @@ KnitrOptionsDefault <- function(rproj) {
     )
   )$value
   list(
+    # an error stops make latex; a chunk that shows one sets error = TRUE
+    error = FALSE,
     collapse = TRUE,
     comment = "#>",
     fig.width = 6,

@@ -1,6 +1,6 @@
 Package: simStateSpace
 Title: Simulate Data from State Space Models
-Version: 1.2.17
+Version: 1.3.0
 Authors@R: c(
     person(given = "Ivan Jacob Agaloos",
            family = "Pesigan",
@@ -39,7 +39,10 @@ Imports:
     Rcpp (>= 1.0.12),
     stats
 Suggests:
+    dynr,
     knitr,
+    lavaan,
+    OpenMx,
     rmarkdown,
     testthat
 Config/roxygen2/version: 8.1.2.9000

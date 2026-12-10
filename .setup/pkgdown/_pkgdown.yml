@@ -26,6 +26,12 @@ reference:
 - title: Panel and Longitudinal Models
   contents:
   - has_keyword("translator")
+- title: Population Values
+  contents:
+  - has_keyword("population")
+- title: Model Fitting Syntax
+  contents:
+  - has_keyword("syntax")
 - title: Transformation
   contents:
   - has_keyword("transformation")

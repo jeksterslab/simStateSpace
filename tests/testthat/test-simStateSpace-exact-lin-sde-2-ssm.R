@@ -1,4 +1,4 @@
-## ---- test-simStateSpace-lin-sde-2-ssm-and-ssm-2-lin-sde
+## ---- test-simStateSpace-exact-lin-sde-2-ssm
 lapply(
   X = 1,
   FUN = function(i,
@@ -96,33 +96,6 @@ lapply(
             ) <= tol
           )
         )
-        linsde <- simStateSpace::SSM2LinSDE(
-          alpha = alpha,
-          beta = beta,
-          psi_l = psi_l,
-          delta_t = delta_t
-        )
-        testthat::expect_true(
-          object = all(
-            abs(
-              x = c(linsde$iota) - c(iota)
-            ) <= tol
-          )
-        )
-        testthat::expect_true(
-          object = all(
-            abs(
-              x = c(linsde$phi) - c(phi)
-            ) <= tol
-          )
-        )
-        testthat::expect_true(
-          object = all(
-            abs(
-              x = c(linsde$sigma_l) - c(sigma_l)
-            ) <= tol
-          )
-        )
         # Rounded values for delta_t = 0.2.
         # Chow et al. Table 2 reports beta and psi.
         alpha_chow <- c(
@@ -171,7 +144,7 @@ lapply(
       }
     )
   },
-  text = "test-simStateSpace-lin-sde-2-ssm-and-ssm-2-lin-sde",
+  text = "test-simStateSpace-exact-lin-sde-2-ssm",
   tol = 1.0e-08,
   tol_chow = 1.0e-02
 )

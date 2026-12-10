@@ -1,4 +1,4 @@
-## ---- test-simStateSpace-ctvar-2-ssm
+## ---- test-simStateSpace-exact-ctvar-2-ssm
 lapply(
   X = 1,
   FUN = function(i,
@@ -30,5 +30,5 @@ lapply(
       }
     )
   },
-  text = "test-simStateSpace-ctvar-2-ssm"
+  text = "test-simStateSpace-exact-ctvar-2-ssm"
 )
