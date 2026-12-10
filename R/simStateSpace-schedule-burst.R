@@ -89,18 +89,21 @@ ScheduleBurst <- function(n,
     is.numeric(x = x) && length(x = x) == 1L && is.finite(x = x) &&
       x >= min && x == round(x = x)
   }
+  Positive <- function(x) {
+    is.numeric(x = x) && length(x = x) == 1L && is.finite(x = x) && x > 0
+  }
+  Window <- function(x, max) {
+    is.numeric(x = x) && length(x = x) == 2L && all(is.finite(x = x)) &&
+      x[1] >= 0 && x[2] > x[1] && x[2] <= max
+  }
   stopifnot(
     "`bursts` must be a positive integer." = Count(bursts, 1),
     "`days` must be a positive integer." = Count(days, 1),
     "`beeps` must be a positive integer." = Count(beeps, 1),
     "`gap` must be a non-negative integer." = Count(gap, 0),
-    "`day_length` must be a positive number." =
-      is.numeric(x = day_length) && length(x = day_length) == 1L &&
-        is.finite(x = day_length) && day_length > 0,
+    "`day_length` must be a positive number." = Positive(x = day_length),
     "`window` must be increasing and within the day." =
-      is.numeric(x = window) && length(x = window) == 2L &&
-        all(is.finite(x = window)) && window[1] >= 0 &&
-        window[2] > window[1] && window[2] <= day_length,
+      Window(x = window, max = day_length),
     "`bursts * days * beeps` must be at least 2." = bursts * days * beeps > 1
   )
   if (!is.null(x = grid)) {
