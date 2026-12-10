@@ -23,11 +23,11 @@ This is a minor update (1.2.16 -> 1.3.0).
 
 ## Test environments
 
-- Linux (x86_64, Apptainer image, Ubuntu 26.04), R 4.6.2: `R CMD check --as-cran` of 1.3.0 (2026-12-09),
+- Linux (x86_64, Apptainer image, Ubuntu 26.04), R 4.6.2: `R CMD check --as-cran` (2026-12-10):
   Status: 2 NOTEs, both from the local image (non-portable compilation flags set by the image; no HTML Tidy).
-- win-builder, Windows (ucrt), 1.3.0 (2026-12-09): R-devel (2026-12-09 r91045), R-release 4.6.2,
-  R-oldrelease 4.5.3: Status: OK.
-- R-hub: TO RERUN after the public release of 1.3.0. 1.2.17 (GitHub Actions, 2026-11-27): ubuntu-release,
+- win-builder, Windows (ucrt), 2026-12-10: R-devel (2026-12-09 r91045), R-release 4.6.2, R-oldrelease 4.5.3:
+  Status: OK.
+- R-hub: TO RERUN after the public release of the final 1.3.0. 1.2.17 (GitHub Actions, 2026-11-27): ubuntu-release,
   ubuntu-next, ubuntu-clang, ubuntu-gcc16, nosuggests, donttest, gcc-asan, valgrind, rchk, m1-san, atlas, blis,
   mkl, clang23, gcc16, lto, nold, vnu: Status: OK.
   clang-asan, clang-ubsan, debian-clang: Status: 1 NOTE, the non-portable flag `-Wp,-D_FORTIFY_SOURCE=3` set
@@ -40,8 +40,9 @@ the two NOTEs of the local image above).
 
 ## Reverse dependencies
 
-Checked with `R CMD check --as-cran` of the CRAN versions, and of fitVARMxID 1.1.0 (submitted to CRAN
-before this release), against 1.2.16 and 1.3.0 (2026-12-09):
+Checked with `R CMD check --as-cran` of the CRAN versions, and of fitVARMxID 1.1.0, against 1.2.16 and
+1.3.0 (2026-12-09). The final 1.3.0 changes only the `converged` element of `SSMPseudoTrue()` (new in
+this release, used by no reverse dependency) and test skips:
 
 - bootStateSpace 1.0.3: no new problems (same check results as with 1.2.16)
 - cTMed 1.0.10: no new problems (same check results as with 1.2.16)

@@ -11,6 +11,16 @@
   )
 }
 
+# dynr compiles its models at run time and needs GSL (gsl-config) outside
+# Windows; a binary install of dynr does not bring it.
+.SkipNoGSL <- function() {
+  testthat::skip_if(
+    condition = .Platform$OS.type != "windows" &&
+      Sys.which(names = "gsl-config") == "",
+    message = "GSL (gsl-config) is not installed; dynr cannot compile"
+  )
+}
+
 # Proprietary software: never on CI or CRAN, and only where it is found.
 .SkipIfMissing <- function(program) {
   testthat::skip_on_cran()

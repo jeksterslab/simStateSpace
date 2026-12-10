@@ -56,7 +56,11 @@ a list with the elements
 (significance level, default 0.05)
 that returns the power of the likelihood ratio test
 of the fitted model;
-\item \code{converged}: \code{TRUE} when \code{\link[stats:nlminb]{stats::nlminb()}} converged;
+\item \code{converged}: \code{TRUE} when \code{\link[stats:nlminb]{stats::nlminb()}} converged (code 0),
+or when the minimum discrepancy is below \code{1e-10}:
+\eqn{F^{\ast}} is non-negative,
+so a value at zero is the global minimum (an exact fit),
+whatever the optimizer's stopping code;
 \item \code{optim}: the result of \code{\link[stats:nlminb]{stats::nlminb()}}.
 }
 }

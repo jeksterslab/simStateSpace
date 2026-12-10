@@ -91,6 +91,7 @@ lapply(
       code = {
         .SkipSlow()
         testthat::skip_if_not_installed(pkg = "dynr")
+        .SkipNoGSL()
         testthat::skip_if_not_installed(pkg = "lavaan")
         set.seed(42)
         x <- models$riclpm
@@ -119,6 +120,7 @@ lapply(
       code = {
         .SkipSlow()
         testthat::skip_if_not_installed(pkg = "dynr")
+        .SkipNoGSL()
         testthat::skip_if_not_installed(pkg = "lavaan")
         set.seed(1)
         x <- models$gclm

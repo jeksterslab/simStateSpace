@@ -99,7 +99,11 @@
 #'     (significance level, default 0.05)
 #'     that returns the power of the likelihood ratio test
 #'     of the fitted model;
-#'   - `converged`: `TRUE` when [stats::nlminb()] converged;
+#'   - `converged`: `TRUE` when [stats::nlminb()] converged (code 0),
+#'     or when the minimum discrepancy is below `1e-10`:
+#'     \eqn{F^{\ast}} is non-negative,
+#'     so a value at zero is the global minimum (an exact fit),
+#'     whatever the optimizer's stopping code;
 #'   - `optim`: the result of [stats::nlminb()].
 #'
 #' @examples
@@ -279,7 +283,10 @@ SSMPseudoTrue <- function(x,
     },
     pulse = pulse,
     power = Power,
-    converged = opt$convergence == 0,
+    converged = .PseudoTrueConverged(
+      convergence = opt$convergence,
+      discrepancy = discrepancy
+    ),
     optim = opt
   )
   class(x = out) <- c(
