@@ -81,7 +81,10 @@ Returns an object of class `ssmpseudotrue`, a list with the elements
   test of the fitted model;
 
 - `converged`: `TRUE` when
-  [`stats::nlminb()`](https://rdrr.io/r/stats/nlminb.html) converged;
+  [`stats::nlminb()`](https://rdrr.io/r/stats/nlminb.html) converged
+  (code 0), or when the minimum discrepancy is below `1e-10`:
+  \\(F^{\ast}\\) is non-negative, so a value at zero is the global
+  minimum (an exact fit), whatever the optimizer's stopping code;
 
 - `optim`: the result of
   [`stats::nlminb()`](https://rdrr.io/r/stats/nlminb.html).

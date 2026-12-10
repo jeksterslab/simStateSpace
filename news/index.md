@@ -17,6 +17,9 @@
   and
   [`SSMPseudoTrue()`](https://jeksterslab.github.io/simStateSpace/reference/SSMPseudoTrue.md)
   use; the tests skip when a package is not installed.
+- The tests of
+  [`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md)
+  skip when GSL is not installed (dynr compiles its models at run time).
 - [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) and
   [`as.matrix()`](https://rdrr.io/r/base/matrix.html) count the
   individuals and measurement occasions from each individual’s data
@@ -122,6 +125,11 @@
   likelihood to the exact moments of another model, with the
   pulse-response mismatch, the population RMSEA, and the power of the
   likelihood ratio test at a given sample size.
+- [`SSMPseudoTrue()`](https://jeksterslab.github.io/simStateSpace/reference/SSMPseudoTrue.md)
+  reports `converged = TRUE` for an exact fit (a minimum discrepancy
+  below `1e-10`) whatever the stopping code of
+  [`nlminb()`](https://rdrr.io/r/stats/nlminb.html), which on some
+  platforms (macOS) stops at an exact fit with a nonzero code.
 - Added
   [`SSM2Lavaan()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Lavaan.md),
   [`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md),

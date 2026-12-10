@@ -134,7 +134,11 @@ a list with the elements</p><ul><li><p><code>fit</code>: the fitted model at the
 (significance level, default 0.05)
 that returns the power of the likelihood ratio test
 of the fitted model;</p></li>
-<li><p><code>converged</code>: <code>TRUE</code> when <code><a href="https://rdrr.io/r/stats/nlminb.html" class="external-link">stats::nlminb()</a></code> converged;</p></li>
+<li><p><code>converged</code>: <code>TRUE</code> when <code><a href="https://rdrr.io/r/stats/nlminb.html" class="external-link">stats::nlminb()</a></code> converged (code 0),
+or when the minimum discrepancy is below <code>1e-10</code>:
+\(F^{\ast}\) is non-negative,
+so a value at zero is the global minimum (an exact fit),
+whatever the optimizer's stopping code;</p></li>
 <li><p><code>optim</code>: the result of <code><a href="https://rdrr.io/r/stats/nlminb.html" class="external-link">stats::nlminb()</a></code>.</p></li>
 </ul></div>
     <div class="section level2">
