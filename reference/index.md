@@ -187,6 +187,24 @@
 - [`SimSSMRICLPM()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMRICLPM.md)
   : Simulate Data from the Random Intercept Cross-Lagged Panel Model
 
+## Population Values
+
+- [`SSMMomentsWide()`](https://jeksterslab.github.io/simStateSpace/reference/SSMMomentsWide.md)
+  : Implied Wide-Format Moments of a State Space Model
+- [`SSMPseudoTrue()`](https://jeksterslab.github.io/simStateSpace/reference/SSMPseudoTrue.md)
+  : Pseudo-True Values of a Fitted Model
+- [`SSMPulse()`](https://jeksterslab.github.io/simStateSpace/reference/SSMPulse.md)
+  : Pulse Response of a State Space Model
+
+## Model Fitting Syntax
+
+- [`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md)
+  : dynr Code for a State Space Model
+- [`SSM2Lavaan()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Lavaan.md)
+  : lavaan Syntax for a Panel Model
+- [`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md)
+  : OpenMx Code for a State Space Model
+
 ## Transformation
 
 - [`CTVAR2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CTVAR2SSM.md)
@@ -238,3 +256,8 @@
   :
 
   Print Method for an Object of Class `ssmmodel`
+
+- [`print(`*`<ssmpseudotrue>`*`)`](https://jeksterslab.github.io/simStateSpace/reference/print.ssmpseudotrue.md)
+  :
+
+  Print Method for an Object of Class `ssmpseudotrue`

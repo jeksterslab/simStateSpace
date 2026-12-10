@@ -38,13 +38,19 @@
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/ProjectToStability.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/RICLPM2SSM.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/RealizedMoments.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSM2Dynr.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSM2Lavaan.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSM2LinSDE.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSM2OpenMx.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSMCovEta.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSMCovY.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSMInterceptEta.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSMInterceptY.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSMMeanEta.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSMMeanY.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSMMomentsWide.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSMPseudoTrue.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/SSMPulse.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/STARTS2SSM.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/ScheduleBurst.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/ScheduleExp.html</loc></url>
@@ -89,6 +95,7 @@
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/print.realizedmoments.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/print.simstatespace.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/print.ssmmodel.html</loc></url>
+<url><loc>https://jeksterslab.github.io/simStateSpace//reference/print.ssmpseudotrue.html</loc></url>
 <url><loc>https://jeksterslab.github.io/simStateSpace//reference/simStateSpace-package.html</loc></url>
 </urlset>
 

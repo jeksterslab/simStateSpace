@@ -1,8 +1,8 @@
 # Changelog
 
-## simStateSpace 1.2.17
+## simStateSpace 1.3.0
 
-### Patch
+### Minor
 
 - The package is now under the MIT license (was GPL (\>= 3)).
 - Requires R \>= 4.3.0: on Windows, R 4.2 cannot link the matrix
@@ -10,6 +10,13 @@
   [`LogMat()`](https://jeksterslab.github.io/simStateSpace/reference/LogMat.md)
   and
   [`SSM2LinSDE()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2LinSDE.md).
+- `Suggests` adds dynr, lavaan, and OpenMx, which the tests of
+  [`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md),
+  [`SSM2Lavaan()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Lavaan.md),
+  [`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md),
+  and
+  [`SSMPseudoTrue()`](https://jeksterslab.github.io/simStateSpace/reference/SSMPseudoTrue.md)
+  use; the tests skip when a package is not installed.
 - [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) and
   [`as.matrix()`](https://rdrr.io/r/base/matrix.html) count the
   individuals and measurement occasions from each individual’s data
@@ -102,6 +109,42 @@
   [`SimSSMLCMSR()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLCMSR.md),
   which simulate from the translators. The model vignettes (RI-CLPM,
   STARTS, LCS, LCM-SR) build their matrices with the translators too.
+- Added
+  [`SSMMomentsWide()`](https://jeksterslab.github.io/simStateSpace/reference/SSMMomentsWide.md)
+  for the exact implied wide-format means and covariances of the
+  observed variables over a number of occasions (with irregular
+  intervals for continuous-time models),
+  [`SSMPulse()`](https://jeksterslab.github.io/simStateSpace/reference/SSMPulse.md)
+  for the effect of a one-time shift in each variable’s dynamic state on
+  each observed variable a number of occasions later, and
+  [`SSMPseudoTrue()`](https://jeksterslab.github.io/simStateSpace/reference/SSMPseudoTrue.md)
+  for pseudo-true values: a translator’s model fitted by maximum
+  likelihood to the exact moments of another model, with the
+  pulse-response mismatch, the population RMSEA, and the power of the
+  likelihood ratio test at a given sample size.
+- Added
+  [`SSM2Lavaan()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Lavaan.md),
+  [`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md),
+  and
+  [`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md),
+  which write the code that fits a model, with the model’s values as
+  starting values and the translator’s parameter names as labels.
+  [`SSM2Lavaan()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Lavaan.md)
+  writes wide-format syntax for the panel models (with
+  `psi_equal = FALSE`, the process noise covariance matrix is free on
+  every occasion);
+  [`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md)
+  and
+  [`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md)
+  write state space models for the translators and for lists of the
+  arguments of
+  [`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md)
+  or
+  [`SimSSMLinSDEFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEFixed.md)
+  (for the general cross-lagged model,
+  [`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md)
+  estimates the Cholesky factor `psi_l` and computes `psi`). The
+  packages are not needed to write the code.
 - [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) and
   [`as.matrix()`](https://rdrr.io/r/base/matrix.html) with `burnin` drop
   each person’s first occasions when the occasions differ across
