@@ -82,7 +82,7 @@ lapply(
         }
         testthat::expect_equal(
           object = mean(
-            vapply(
+            x = vapply(
               X = miss$data,
               FUN = function(i) {
                 anyNA(x = i$y)

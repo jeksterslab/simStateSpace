@@ -14,7 +14,9 @@
     last <- y[1, ]
     for (t in 2:l) {
       if (occasion) {
-        p <- stats::plogis(q = mar$a + sum(rep_len(x = mar$b, k) * last))
+        p <- stats::plogis(
+          q = mar$a + sum(rep_len(x = mar$b, length.out = k) * last)
+        )
         miss <- rep(x = stats::runif(n = 1) < p, times = k)
       } else {
         lin <- if (is.matrix(x = mar$b)) {

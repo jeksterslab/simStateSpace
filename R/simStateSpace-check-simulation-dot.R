@@ -1,7 +1,12 @@
-.CheckSimulation <- function(n, time, delta_t,
+.CheckSimulation <- function(n,
+                             time,
+                             delta_t,
                              par,
-                             type, types = 0:2,
-                             x = NULL, gamma = NULL, kappa = NULL,
+                             type,
+                             types = 0:2,
+                             x = NULL,
+                             gamma = NULL,
+                             kappa = NULL,
                              fixed = TRUE,
                              irregular = FALSE) {
   # Input checks shared by every `Sim*` function.
@@ -50,7 +55,9 @@
   for (name in names(x = par)) {
     if (!is.list(x = par[[name]]) || length(x = par[[name]]) == 0L) {
       stop(
-        "`", name, "` must be a list with at least one element.",
+        "`",
+        name,
+        "` must be a list with at least one element.",
         call. = FALSE
       )
     }
@@ -67,11 +74,20 @@
     NCOL(x = par$gamma[[1]])
   }
   dims <- list(
-    mu0 = p, alpha = p, iota = p, mu = p, nu = k,
-    sigma0_l = c(p, p), beta = c(p, p), psi_l = c(p, p),
-    phi = c(p, p), sigma_l = c(p, p),
-    lambda = c(k, p), theta_l = c(k, k),
-    gamma = c(p, j), kappa = c(k, j)
+    mu0 = p,
+    alpha = p,
+    iota = p,
+    mu = p,
+    nu = k,
+    sigma0_l = c(p, p),
+    beta = c(p, p),
+    psi_l = c(p, p),
+    phi = c(p, p),
+    sigma_l = c(p, p),
+    lambda = c(k, p),
+    theta_l = c(k, k),
+    gamma = c(p, j),
+    kappa = c(k, j)
   )
   for (name in names(x = par)) {
     d <- dims[[name]]
@@ -115,7 +131,8 @@
     )
     if (!ok) {
       stop(
-        "`x` must be a list of numeric matrices with ", j,
+        "`x` must be a list of numeric matrices with ",
+        j,
         " rows (the columns of `gamma`) and `time` columns.",
         call. = FALSE
       )

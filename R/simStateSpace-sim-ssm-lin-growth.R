@@ -327,10 +327,15 @@
 #' @family Growth Curve Model Functions
 #' @keywords simStateSpace sim growth
 #' @export
-SimSSMLinGrowth <- function(n, time,
-                            mu0, sigma0_l, theta_l,
+SimSSMLinGrowth <- function(n,
+                            time,
+                            mu0,
+                            sigma0_l,
+                            theta_l,
                             type = 0,
-                            x = NULL, gamma = NULL, kappa = NULL) {
+                            x = NULL,
+                            gamma = NULL,
+                            kappa = NULL) {
   p <- 2
   k <- 1
   stopifnot(
@@ -364,12 +369,20 @@ SimSSMLinGrowth <- function(n, time,
   )
   call <- match.call()
   args <- list(
-    n = n, time = time,
-    mu0 = mu0, sigma0_l = sigma0_l,
-    alpha = alpha, beta = beta, psi_l = psi_l,
-    nu = nu, lambda = lambda, theta_l = theta_l,
+    n = n,
+    time = time,
+    mu0 = mu0,
+    sigma0_l = sigma0_l,
+    alpha = alpha,
+    beta = beta,
+    psi_l = psi_l,
+    nu = nu,
+    lambda = lambda,
+    theta_l = theta_l,
     type = type,
-    x = x, gamma = gamma, kappa = kappa
+    x = x,
+    gamma = gamma,
+    kappa = kappa
   )
   model <- list(
     model = "lingrowth",
@@ -379,25 +392,42 @@ SimSSMLinGrowth <- function(n, time,
   )
   fun <- "SimSSMLinGrowth"
   .CheckSimulation(
-    n = n, time = time, delta_t = 1.0,
+    n = n,
+    time = time,
+    delta_t = 1.0,
     par = list(
-      mu0 = mu0, sigma0_l = sigma0_l,
-      alpha = alpha, beta = beta, psi_l = psi_l,
-      nu = nu, lambda = lambda, theta_l = theta_l
+      mu0 = mu0,
+      sigma0_l = sigma0_l,
+      alpha = alpha,
+      beta = beta,
+      psi_l = psi_l,
+      nu = nu,
+      lambda = lambda,
+      theta_l = theta_l
     ),
-    type = type, types = 0:2,
-    x = x, gamma = gamma, kappa = kappa,
+    type = type,
+    types = 0:2,
+    x = x,
+    gamma = gamma,
+    kappa = kappa,
     fixed = TRUE
   )
   data <- .SimSSMData(
     n = n,
     time = time,
     delta_t = 1.0,
-    mu0 = mu0, sigma0_l = sigma0_l,
-    alpha = alpha, beta = beta, psi_l = psi_l,
-    nu = nu, lambda = lambda, theta_l = theta_l,
+    mu0 = mu0,
+    sigma0_l = sigma0_l,
+    alpha = alpha,
+    beta = beta,
+    psi_l = psi_l,
+    nu = nu,
+    lambda = lambda,
+    theta_l = theta_l,
     type = type,
-    x = x, gamma = gamma, kappa = kappa,
+    x = x,
+    gamma = gamma,
+    kappa = kappa,
     fixed = TRUE
   )
   out <- list(

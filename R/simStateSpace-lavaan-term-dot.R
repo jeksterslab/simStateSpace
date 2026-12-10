@@ -30,8 +30,14 @@
     paste0(value, " * ", rhs)
   } else {
     paste0(
-      label, suffix, " * ", rhs,
-      " + start(", value, ") * ", rhs
+      label,
+      suffix,
+      " * ",
+      rhs,
+      " + start(",
+      value,
+      ") * ",
+      rhs
     )
   }
 }

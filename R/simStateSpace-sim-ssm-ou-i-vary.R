@@ -251,24 +251,42 @@
 #' @family Ornstein-Uhlenbeck Model Functions
 #' @keywords simStateSpace sim ou
 #' @export
-SimSSMOUIVary <- function(n, time, delta_t = 1.0,
-                          mu0, sigma0_l,
-                          mu, phi, sigma_l,
-                          nu, lambda, theta_l,
+SimSSMOUIVary <- function(n,
+                          time,
+                          delta_t = 1.0,
+                          mu0,
+                          sigma0_l,
+                          mu,
+                          phi,
+                          sigma_l,
+                          nu,
+                          lambda,
+                          theta_l,
                           type = 0,
-                          x = NULL, gamma = NULL, kappa = NULL) {
+                          x = NULL,
+                          gamma = NULL,
+                          kappa = NULL) {
   covariates <- FALSE
   if (type > 0) {
     covariates <- TRUE
   }
   call <- match.call()
   args <- list(
-    n = n, time = time, delta_t = delta_t,
-    mu0 = mu0, sigma0_l = sigma0_l,
-    iota = mu, phi = phi, sigma_l = sigma_l,
-    nu = nu, lambda = lambda, theta_l = theta_l,
+    n = n,
+    time = time,
+    delta_t = delta_t,
+    mu0 = mu0,
+    sigma0_l = sigma0_l,
+    iota = mu,
+    phi = phi,
+    sigma_l = sigma_l,
+    nu = nu,
+    lambda = lambda,
+    theta_l = theta_l,
     type = type,
-    x = x, gamma = gamma, kappa = kappa,
+    x = x,
+    gamma = gamma,
+    kappa = kappa,
     ou = TRUE
   )
   model <- list(
@@ -279,14 +297,24 @@ SimSSMOUIVary <- function(n, time, delta_t = 1.0,
   )
   fun <- "SimSSMOUIVary"
   .CheckSimulation(
-    n = n, time = time, delta_t = delta_t,
+    n = n,
+    time = time,
+    delta_t = delta_t,
     par = list(
-      mu0 = mu0, sigma0_l = sigma0_l,
-      mu = mu, phi = phi, sigma_l = sigma_l,
-      nu = nu, lambda = lambda, theta_l = theta_l
+      mu0 = mu0,
+      sigma0_l = sigma0_l,
+      mu = mu,
+      phi = phi,
+      sigma_l = sigma_l,
+      nu = nu,
+      lambda = lambda,
+      theta_l = theta_l
     ),
-    type = type, types = 0:2,
-    x = x, gamma = gamma, kappa = kappa,
+    type = type,
+    types = 0:2,
+    x = x,
+    gamma = gamma,
+    kappa = kappa,
     fixed = FALSE,
     irregular = TRUE
   )
@@ -295,11 +323,18 @@ SimSSMOUIVary <- function(n, time, delta_t = 1.0,
       n = n,
       time = time,
       delta_t = delta_t,
-      mu0 = mu0, sigma0_l = sigma0_l,
-      iota = mu, phi = phi, sigma_l = sigma_l,
-      nu = nu, lambda = lambda, theta_l = theta_l,
+      mu0 = mu0,
+      sigma0_l = sigma0_l,
+      iota = mu,
+      phi = phi,
+      sigma_l = sigma_l,
+      nu = nu,
+      lambda = lambda,
+      theta_l = theta_l,
       type = type,
-      x = x, gamma = gamma, kappa = kappa,
+      x = x,
+      gamma = gamma,
+      kappa = kappa,
       fixed = FALSE,
       ou = TRUE
     )
@@ -316,11 +351,18 @@ SimSSMOUIVary <- function(n, time, delta_t = 1.0,
       n = n,
       time = time,
       delta_t = delta_t,
-      mu0 = mu0, sigma0_l = sigma0_l,
-      alpha = ssm$alpha, beta = ssm$beta, psi_l = ssm$psi_l,
-      nu = nu, lambda = lambda, theta_l = theta_l,
+      mu0 = mu0,
+      sigma0_l = sigma0_l,
+      alpha = ssm$alpha,
+      beta = ssm$beta,
+      psi_l = ssm$psi_l,
+      nu = nu,
+      lambda = lambda,
+      theta_l = theta_l,
       type = type,
-      x = x, gamma = gamma, kappa = kappa,
+      x = x,
+      gamma = gamma,
+      kappa = kappa,
       fixed = FALSE
     )
   }

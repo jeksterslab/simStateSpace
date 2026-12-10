@@ -41,6 +41,16 @@ lapply(
           object = LogMat(x = diag(x = c(-1, 1))),
           regexp = "non-negligible imaginary component"
         )
+        # nilpotent: Armadillo finds no logarithm
+        testthat::expect_error(
+          object = LogMat(
+            x = matrix(
+              data = c(0, 1, 0, 0),
+              nrow = 2
+            )
+          ),
+          regexp = "Armadillo failed to compute the matrix logarithm."
+        )
         testthat::expect_error(
           object = ExpMat(x = matrix(data = 1, nrow = 2, ncol = 3)),
           regexp = "`x` must be a square matrix."

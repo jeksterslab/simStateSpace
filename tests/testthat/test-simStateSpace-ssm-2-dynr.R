@@ -93,7 +93,7 @@ lapply(
         testthat::skip_if_not_installed(pkg = "dynr")
         .SkipNoGSL()
         testthat::skip_if_not_installed(pkg = "lavaan")
-        set.seed(42)
+        set.seed(seed = 42)
         x <- models$riclpm
         sim <- do.call(
           what = simStateSpace::SimSSMRICLPM,
@@ -122,7 +122,7 @@ lapply(
         testthat::skip_if_not_installed(pkg = "dynr")
         .SkipNoGSL()
         testthat::skip_if_not_installed(pkg = "lavaan")
-        set.seed(1)
+        set.seed(seed = 1)
         x <- models$gclm
         args <- c(
           "mu0", "sigma0_l", "alpha", "beta", "psi_l", "nu", "lambda",

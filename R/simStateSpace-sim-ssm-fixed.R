@@ -456,24 +456,42 @@
 #' @family State Space Model Functions
 #' @keywords simStateSpace sim ssm
 #' @export
-SimSSMFixed <- function(n, time, delta_t = 1.0,
-                        mu0, sigma0_l,
-                        alpha, beta, psi_l,
-                        nu, lambda, theta_l,
+SimSSMFixed <- function(n,
+                        time,
+                        delta_t = 1.0,
+                        mu0,
+                        sigma0_l,
+                        alpha,
+                        beta,
+                        psi_l,
+                        nu,
+                        lambda,
+                        theta_l,
                         type = 0,
-                        x = NULL, gamma = NULL, kappa = NULL) {
+                        x = NULL,
+                        gamma = NULL,
+                        kappa = NULL) {
   covariates <- FALSE
   if (type > 0) {
     covariates <- TRUE
   }
   call <- match.call()
   args <- list(
-    n = n, time = time, delta_t = delta_t,
-    mu0 = mu0, sigma0_l = sigma0_l,
-    alpha = alpha, beta = beta, psi_l = psi_l,
-    nu = nu, lambda = lambda, theta_l = theta_l,
+    n = n,
+    time = time,
+    delta_t = delta_t,
+    mu0 = mu0,
+    sigma0_l = sigma0_l,
+    alpha = alpha,
+    beta = beta,
+    psi_l = psi_l,
+    nu = nu,
+    lambda = lambda,
+    theta_l = theta_l,
     type = type,
-    x = x, gamma = gamma, kappa = kappa
+    x = x,
+    gamma = gamma,
+    kappa = kappa
   )
   model <- list(
     model = "ssm",
@@ -483,25 +501,42 @@ SimSSMFixed <- function(n, time, delta_t = 1.0,
   )
   fun <- "SimSSMFixed"
   .CheckSimulation(
-    n = n, time = time, delta_t = delta_t,
+    n = n,
+    time = time,
+    delta_t = delta_t,
     par = list(
-      mu0 = mu0, sigma0_l = sigma0_l,
-      alpha = alpha, beta = beta, psi_l = psi_l,
-      nu = nu, lambda = lambda, theta_l = theta_l
+      mu0 = mu0,
+      sigma0_l = sigma0_l,
+      alpha = alpha,
+      beta = beta,
+      psi_l = psi_l,
+      nu = nu,
+      lambda = lambda,
+      theta_l = theta_l
     ),
-    type = type, types = 0:2,
-    x = x, gamma = gamma, kappa = kappa,
+    type = type,
+    types = 0:2,
+    x = x,
+    gamma = gamma,
+    kappa = kappa,
     fixed = TRUE
   )
   data <- .SimSSMData(
     n = n,
     time = time,
     delta_t = delta_t,
-    mu0 = mu0, sigma0_l = sigma0_l,
-    alpha = alpha, beta = beta, psi_l = psi_l,
-    nu = nu, lambda = lambda, theta_l = theta_l,
+    mu0 = mu0,
+    sigma0_l = sigma0_l,
+    alpha = alpha,
+    beta = beta,
+    psi_l = psi_l,
+    nu = nu,
+    lambda = lambda,
+    theta_l = theta_l,
     type = type,
-    x = x, gamma = gamma, kappa = kappa,
+    x = x,
+    gamma = gamma,
+    kappa = kappa,
     fixed = TRUE
   )
   out <- list(

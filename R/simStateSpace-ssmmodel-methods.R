@@ -55,7 +55,7 @@ print.ssmmodel <- function(x,
       dimnames(x = value) <- matrices[[i]]
     }
     cat("\n", i, "\n", sep = "")
-    print(round(x = value, digits = digits))
+    print(x = round(x = value, digits = digits))
   }
   if (!is.null(x = x$delta_t)) {
     cat("\ndelta_t:", x$delta_t, "\n")

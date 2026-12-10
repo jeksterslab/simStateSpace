@@ -13,7 +13,7 @@ lapply(
           beta = matrix(data = c(0.40, 0.10, 0.15, 0.30), nrow = 2),
           psi_l = diag(x = 0.6, nrow = 2)
         )
-        set.seed(42)
+        set.seed(seed = 42)
         sim <- simStateSpace::SimSSMLCMSR(
           n = 3,
           time = 4,
@@ -22,7 +22,7 @@ lapply(
           beta = matrix(data = c(0.40, 0.10, 0.15, 0.30), nrow = 2),
           psi_l = diag(x = 0.6, nrow = 2)
         )
-        set.seed(42)
+        set.seed(seed = 42)
         fixed <- simStateSpace::SimSSMFixed(
           n = 3,
           time = 4,

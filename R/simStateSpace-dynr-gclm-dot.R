@@ -39,9 +39,13 @@
   Shock <- function(i, j) {
     rows <- vars[!is.na(x = psi_l$labels[, j])]
     paste0(
-      "(", spec$beta$labels[pred[i], shock[rows]],
-      " + ", spec$beta_add$labels[pred[i], shock[rows]],
-      ") * ", psi_l$labels[rows, j], " * ",
+      "(",
+      spec$beta$labels[pred[i], shock[rows]],
+      " + ",
+      spec$beta_add$labels[pred[i], shock[rows]],
+      ") * ",
+      psi_l$labels[rows, j],
+      " * ",
       rep(x = spec$states[shock[j]], times = length(x = rows))
     )
   }

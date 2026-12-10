@@ -87,6 +87,33 @@ lapply(
         )
       }
     )
+    testthat::test_that(
+      desc = paste(text, "zero and non-finite process noise"),
+      code = {
+        testthat::skip_on_cran()
+        out <- simStateSpace:::.SSM2LinSDE(
+          alpha = 0,
+          beta = matrix(data = 0.5),
+          psi_l = matrix(data = 0),
+          delta_t = 1,
+          tol = 1e-8
+        )
+        testthat::expect_equal(
+          object = out$sigma_l,
+          expected = matrix(data = 0)
+        )
+        testthat::expect_error(
+          object = simStateSpace:::.SSM2LinSDE(
+            alpha = 0,
+            beta = matrix(data = 0.5),
+            psi_l = matrix(data = Inf),
+            delta_t = 1,
+            tol = 1e-8
+          ),
+          regexp = "sigma must be finite."
+        )
+      }
+    )
   },
   text = "test-simStateSpace-exact-ssm-2-lin-sde",
   tol = 1.0e-08

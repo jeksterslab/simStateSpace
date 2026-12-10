@@ -11,12 +11,20 @@
   # and record the model.
   covariates <- type > 0
   args <- list(
-    n = n, time = time,
-    mu0 = ssm$mu0, sigma0_l = ssm$sigma0_l,
-    alpha = ssm$alpha, beta = ssm$beta, psi_l = ssm$psi_l,
-    nu = ssm$nu, lambda = ssm$lambda, theta_l = ssm$theta_l,
+    n = n,
+    time = time,
+    mu0 = ssm$mu0,
+    sigma0_l = ssm$sigma0_l,
+    alpha = ssm$alpha,
+    beta = ssm$beta,
+    psi_l = ssm$psi_l,
+    nu = ssm$nu,
+    lambda = ssm$lambda,
+    theta_l = ssm$theta_l,
     type = type,
-    x = x, gamma = gamma, kappa = kappa,
+    x = x,
+    gamma = gamma,
+    kappa = kappa,
     ssm = ssm
   )
   model <- list(
@@ -26,25 +34,42 @@
     vary_i = FALSE
   )
   .CheckSimulation(
-    n = n, time = time, delta_t = 1.0,
+    n = n,
+    time = time,
+    delta_t = 1.0,
     par = list(
-      mu0 = ssm$mu0, sigma0_l = ssm$sigma0_l,
-      alpha = ssm$alpha, beta = ssm$beta, psi_l = ssm$psi_l,
-      nu = ssm$nu, lambda = ssm$lambda, theta_l = ssm$theta_l
+      mu0 = ssm$mu0,
+      sigma0_l = ssm$sigma0_l,
+      alpha = ssm$alpha,
+      beta = ssm$beta,
+      psi_l = ssm$psi_l,
+      nu = ssm$nu,
+      lambda = ssm$lambda,
+      theta_l = ssm$theta_l
     ),
-    type = type, types = 0:2,
-    x = x, gamma = gamma, kappa = kappa,
+    type = type,
+    types = 0:2,
+    x = x,
+    gamma = gamma,
+    kappa = kappa,
     fixed = TRUE
   )
   data <- .SimSSMData(
     n = n,
     time = time,
     delta_t = 1.0,
-    mu0 = ssm$mu0, sigma0_l = ssm$sigma0_l,
-    alpha = ssm$alpha, beta = ssm$beta, psi_l = ssm$psi_l,
-    nu = ssm$nu, lambda = ssm$lambda, theta_l = ssm$theta_l,
+    mu0 = ssm$mu0,
+    sigma0_l = ssm$sigma0_l,
+    alpha = ssm$alpha,
+    beta = ssm$beta,
+    psi_l = ssm$psi_l,
+    nu = ssm$nu,
+    lambda = ssm$lambda,
+    theta_l = ssm$theta_l,
     type = type,
-    x = x, gamma = gamma, kappa = kappa,
+    x = x,
+    gamma = gamma,
+    kappa = kappa,
     fixed = TRUE
   )
   out <- list(

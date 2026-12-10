@@ -1,9 +1,18 @@
-.SimSSMDataCT <- function(n, time, delta_t,
-                          mu0, sigma0_l,
-                          iota, phi, sigma_l,
-                          nu = NULL, lambda = NULL, theta_l = NULL,
+.SimSSMDataCT <- function(n,
+                          time,
+                          delta_t,
+                          mu0,
+                          sigma0_l,
+                          iota,
+                          phi,
+                          sigma_l,
+                          nu = NULL,
+                          lambda = NULL,
+                          theta_l = NULL,
                           type = 0,
-                          x = NULL, gamma = NULL, kappa = NULL,
+                          x = NULL,
+                          gamma = NULL,
+                          kappa = NULL,
                           fixed = TRUE,
                           ou = FALSE) {
   # Simulate the linear SDE (or the OU model, `ou = TRUE`, with `iota`
@@ -18,10 +27,16 @@
     kappa <- NULL
   }
   par <- list(
-    mu0 = mu0, sigma0_l = sigma0_l,
-    iota = iota, phi = phi, sigma_l = sigma_l,
-    nu = nu, lambda = lambda, theta_l = theta_l,
-    gamma = gamma, kappa = kappa
+    mu0 = mu0,
+    sigma0_l = sigma0_l,
+    iota = iota,
+    phi = phi,
+    sigma_l = sigma_l,
+    nu = nu,
+    lambda = lambda,
+    theta_l = theta_l,
+    gamma = gamma,
+    kappa = kappa
   )
   par <- lapply(
     X = par,

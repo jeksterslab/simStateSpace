@@ -1,9 +1,18 @@
-.SimSSMData <- function(n, time, delta_t,
-                        mu0, sigma0_l,
-                        alpha, beta, psi_l,
-                        nu = NULL, lambda = NULL, theta_l = NULL,
+.SimSSMData <- function(n,
+                        time,
+                        delta_t,
+                        mu0,
+                        sigma0_l,
+                        alpha,
+                        beta,
+                        psi_l,
+                        nu = NULL,
+                        lambda = NULL,
+                        theta_l = NULL,
                         type = 0,
-                        x = NULL, gamma = NULL, kappa = NULL,
+                        x = NULL,
+                        gamma = NULL,
+                        kappa = NULL,
                         fixed = TRUE) {
   # Simulate the data of every state space model with one kernel.
   # Parameters are lists of parameter sets; person i uses set
@@ -18,10 +27,16 @@
     kappa <- NULL
   }
   par <- list(
-    mu0 = mu0, sigma0_l = sigma0_l,
-    alpha = alpha, beta = beta, psi_l = psi_l,
-    nu = nu, lambda = lambda, theta_l = theta_l,
-    gamma = gamma, kappa = kappa
+    mu0 = mu0,
+    sigma0_l = sigma0_l,
+    alpha = alpha,
+    beta = beta,
+    psi_l = psi_l,
+    nu = nu,
+    lambda = lambda,
+    theta_l = theta_l,
+    gamma = gamma,
+    kappa = kappa
   )
   par <- lapply(
     X = par,

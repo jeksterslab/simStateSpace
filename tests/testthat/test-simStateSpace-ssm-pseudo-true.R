@@ -280,7 +280,7 @@ lapply(
           object = out$rmsea,
           expected = sqrt(x = out$discrepancy / 10)
         )
-        testthat::expect_output(object = print(out), regexp = "Pseudo-true")
+        testthat::expect_output(object = print(x = out), regexp = "Pseudo-true")
         # more free parameters than moments: no df, no power
         under <- simStateSpace::SSMPseudoTrue(
           x = x,
@@ -338,6 +338,45 @@ lapply(
             time = 4
           ),
           regexp = "translator"
+        )
+      }
+    )
+    testthat::test_that(
+      desc = paste(text, "standardized pulse responses"),
+      code = {
+        testthat::skip_on_cran()
+        x <- simStateSpace::CLPM2SSM(
+          mu = c(0, 0),
+          beta = matrix(
+            data = c(
+              0.5, 0.1,
+              0.2, 0.4
+            ),
+            nrow = 2
+          ),
+          psi_l = diag(x = c(1, 2))
+        )
+        raw <- simStateSpace::SSMPseudoTrue(
+          x = x,
+          fit = x,
+          time = 3,
+          lag = 1
+        )
+        std <- simStateSpace::SSMPseudoTrue(
+          x = x,
+          fit = x,
+          time = 3,
+          lag = 1,
+          std = TRUE
+        )
+        # a cross effect is rescaled by the ratio of the standard deviations
+        testthat::expect_false(
+          object = isTRUE(
+            x = all.equal(
+              target = raw$pulse,
+              current = std$pulse
+            )
+          )
         )
       }
     )

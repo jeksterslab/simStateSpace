@@ -27,7 +27,13 @@
     if (!identical(x = dim(x = x), y = as.integer(x = dim))) {
       stop(
         paste0(
-          "`", name, "` must be a ", dim[1], " by ", dim[2], " matrix."
+          "`",
+          name,
+          "` must be a ",
+          dim[1],
+          " by ",
+          dim[2],
+          " matrix."
         )
       )
     }
@@ -39,7 +45,9 @@
       ) {
         stop(
           paste0(
-            "`", name, "` must be lower triangular",
+            "`",
+            name,
+            "` must be lower triangular",
             " with non-negative diagonal values."
           )
         )
