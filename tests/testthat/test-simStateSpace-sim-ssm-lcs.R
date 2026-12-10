@@ -13,7 +13,7 @@ lapply(
           b = matrix(data = c(-0.2, 0.2, 0.1, -0.3), nrow = 2),
           theta_l = diag(x = 0.4, nrow = 2)
         )
-        set.seed(42)
+        set.seed(seed = 42)
         sim <- simStateSpace::SimSSMLCS(
           n = 3,
           time = 4,
@@ -22,7 +22,7 @@ lapply(
           b = matrix(data = c(-0.2, 0.2, 0.1, -0.3), nrow = 2),
           theta_l = diag(x = 0.4, nrow = 2)
         )
-        set.seed(42)
+        set.seed(seed = 42)
         fixed <- simStateSpace::SimSSMFixed(
           n = 3,
           time = 4,

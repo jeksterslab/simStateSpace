@@ -248,24 +248,42 @@
 #' @family Linear Stochastic Differential Equation Model Functions
 #' @keywords simStateSpace sim linsde
 #' @export
-SimSSMLinSDEIVary <- function(n, time, delta_t = 1.0,
-                              mu0, sigma0_l,
-                              iota, phi, sigma_l,
-                              nu, lambda, theta_l,
+SimSSMLinSDEIVary <- function(n,
+                              time,
+                              delta_t = 1.0,
+                              mu0,
+                              sigma0_l,
+                              iota,
+                              phi,
+                              sigma_l,
+                              nu,
+                              lambda,
+                              theta_l,
                               type = 0,
-                              x = NULL, gamma = NULL, kappa = NULL) {
+                              x = NULL,
+                              gamma = NULL,
+                              kappa = NULL) {
   covariates <- FALSE
   if (type > 0) {
     covariates <- TRUE
   }
   call <- match.call()
   args <- list(
-    n = n, time = time, delta_t = delta_t,
-    mu0 = mu0, sigma0_l = sigma0_l,
-    iota = iota, phi = phi, sigma_l = sigma_l,
-    nu = nu, lambda = lambda, theta_l = theta_l,
+    n = n,
+    time = time,
+    delta_t = delta_t,
+    mu0 = mu0,
+    sigma0_l = sigma0_l,
+    iota = iota,
+    phi = phi,
+    sigma_l = sigma_l,
+    nu = nu,
+    lambda = lambda,
+    theta_l = theta_l,
     type = type,
-    x = x, gamma = gamma, kappa = kappa,
+    x = x,
+    gamma = gamma,
+    kappa = kappa,
     ou = FALSE
   )
   model <- list(
@@ -276,14 +294,24 @@ SimSSMLinSDEIVary <- function(n, time, delta_t = 1.0,
   )
   fun <- "SimSSMLinSDEIVary"
   .CheckSimulation(
-    n = n, time = time, delta_t = delta_t,
+    n = n,
+    time = time,
+    delta_t = delta_t,
     par = list(
-      mu0 = mu0, sigma0_l = sigma0_l,
-      iota = iota, phi = phi, sigma_l = sigma_l,
-      nu = nu, lambda = lambda, theta_l = theta_l
+      mu0 = mu0,
+      sigma0_l = sigma0_l,
+      iota = iota,
+      phi = phi,
+      sigma_l = sigma_l,
+      nu = nu,
+      lambda = lambda,
+      theta_l = theta_l
     ),
-    type = type, types = 0:2,
-    x = x, gamma = gamma, kappa = kappa,
+    type = type,
+    types = 0:2,
+    x = x,
+    gamma = gamma,
+    kappa = kappa,
     fixed = FALSE,
     irregular = TRUE
   )
@@ -292,11 +320,18 @@ SimSSMLinSDEIVary <- function(n, time, delta_t = 1.0,
       n = n,
       time = time,
       delta_t = delta_t,
-      mu0 = mu0, sigma0_l = sigma0_l,
-      iota = iota, phi = phi, sigma_l = sigma_l,
-      nu = nu, lambda = lambda, theta_l = theta_l,
+      mu0 = mu0,
+      sigma0_l = sigma0_l,
+      iota = iota,
+      phi = phi,
+      sigma_l = sigma_l,
+      nu = nu,
+      lambda = lambda,
+      theta_l = theta_l,
       type = type,
-      x = x, gamma = gamma, kappa = kappa,
+      x = x,
+      gamma = gamma,
+      kappa = kappa,
       fixed = FALSE,
       ou = FALSE
     )
@@ -313,11 +348,18 @@ SimSSMLinSDEIVary <- function(n, time, delta_t = 1.0,
       n = n,
       time = time,
       delta_t = delta_t,
-      mu0 = mu0, sigma0_l = sigma0_l,
-      alpha = ssm$alpha, beta = ssm$beta, psi_l = ssm$psi_l,
-      nu = nu, lambda = lambda, theta_l = theta_l,
+      mu0 = mu0,
+      sigma0_l = sigma0_l,
+      alpha = ssm$alpha,
+      beta = ssm$beta,
+      psi_l = ssm$psi_l,
+      nu = nu,
+      lambda = lambda,
+      theta_l = theta_l,
       type = type,
-      x = x, gamma = gamma, kappa = kappa,
+      x = x,
+      gamma = gamma,
+      kappa = kappa,
       fixed = FALSE
     )
   }

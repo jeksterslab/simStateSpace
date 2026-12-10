@@ -24,11 +24,19 @@
   )
   paste0(
     "matrix(\n",
-    pad, "  data = c(\n",
-    paste0(pad, "    ", rows, collapse = ",\n"), "\n",
-    pad, "  ),\n",
-    pad, "  nrow = ", nrow(x = x), ",\n",
-    pad, "  byrow = TRUE\n",
-    pad, ")"
+    pad,
+    "  data = c(\n",
+    paste0(pad, "    ", rows, collapse = ",\n"),
+    "\n",
+    pad,
+    "  ),\n",
+    pad,
+    "  nrow = ",
+    nrow(x = x),
+    ",\n",
+    pad,
+    "  byrow = TRUE\n",
+    pad,
+    ")"
   )
 }

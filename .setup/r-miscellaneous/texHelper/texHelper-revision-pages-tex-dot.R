@@ -75,7 +75,9 @@
         paste0(
           "No page in the manuscript for: ",
           paste(
-            "\\texttt{\\detokenize{", absent, "}}",
+            "\\texttt{\\detokenize{",
+            absent,
+            "}}",
             sep = "",
             collapse = ", "
           ),

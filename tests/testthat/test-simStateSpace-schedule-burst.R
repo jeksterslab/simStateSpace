@@ -10,7 +10,7 @@ lapply(
       delta_t <- attr(x = schedule, which = "delta_t")
       for (person in seq_len(length.out = n)) {
         testthat::expect_length(object = schedule[[person]], n = time)
-        testthat::expect_identical(object = schedule[[person]][1], 0)
+        testthat::expect_identical(object = schedule[[person]][1], expected = 0)
         testthat::expect_true(object = all(delta_t[[person]] > 0))
         testthat::expect_equal(
           object = delta_t[[person]],
@@ -37,7 +37,7 @@ lapply(
         index <- attr(x = schedule, which = "index")
         testthat::expect_length(object = index, n = 2)
         for (person in 1:2) {
-          testthat::expect_identical(object = index[[person]][1], 1L)
+          testthat::expect_identical(object = index[[person]][1], expected = 1L)
           testthat::expect_true(object = all(diff(x = index[[person]]) > 0))
           # the gap between the bursts: 7 days plus the night
           testthat::expect_true(
@@ -65,6 +65,27 @@ lapply(
           object = ScheduleBurst(n = 1, bursts = 1, days = 1, beeps = 1)
         )
         testthat::expect_error(object = ScheduleBurst(n = 1, day_length = 0))
+      }
+    )
+    testthat::test_that(
+      desc = paste(text, "without a grid, times fall anywhere in a block"),
+      code = {
+        testthat::skip_on_cran()
+        set.seed(seed = 42)
+        schedule <- ScheduleBurst(
+          n = 2,
+          bursts = 2,
+          days = 3,
+          beeps = 4
+        )
+        Check(
+          schedule = schedule,
+          n = 2,
+          time = 2 * 3 * 4
+        )
+        testthat::expect_false(
+          object = all(unlist(x = schedule) == round(x = unlist(x = schedule)))
+        )
       }
     )
   },

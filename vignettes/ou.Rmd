@@ -1,7 +1,7 @@
 ---
 title: "The Ornstein-Uhlenbeck Model"
 author: "Ivan Jacob Agaloos Pesigan"
-date: "2026-11-27"
+date: "2026-12-10"
 bibliography: "vignettes.bib"
 csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl
 nocite: |
@@ -715,8 +715,8 @@ results <- dynr::dynr.cook(
 #> 
 #> Doing end processing
 #> Successful trial
-#> Total Time: 1.224639 
-#> Backend Time: 1.224411
+#> Total Time: 51.85945 
+#> Backend Time: 51.85088
 ```
 
 
@@ -1159,10 +1159,10 @@ summary(fit_mx_ssm)
 #> AIC:      -170777.7               429222.3                 429222.3
 #> BIC:     -3024370.0               429507.6                 429412.3
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-11-27 23:10:08 
-#> Wall clock time: 1106.422 secs 
+#> timestamp: 2026-12-10 20:53:05 
+#> Wall clock time: 1444.548 secs 
 #> optimizer:  SLSQP 
-#> OpenMx version number: 2.23.1 
+#> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
 ```
 
@@ -1381,8 +1381,8 @@ dynr_refit <- dynr::dynr.cook(
 #> Warning: Some parameters were left at their starting values.
 #> Model might not be identified, need bounds, or need different starting values.
 #> Parameters that were unmoved: mu_1_1, mu_2_1, mu_3_1, phi_1_1, phi_1_2, phi_1_3, phi_2_1, phi_2_2, phi_2_3, phi_3_1, phi_3_2, phi_3_3, sigma_1_1, sigma_2_1, sigma_3_1, sigma_2_2, sigma_3_2, sigma_3_3, theta_1_1, theta_2_2, theta_3_3, mu0_1_1, mu0_2_1, mu0_3_1, sigma0_1_1, sigma0_2_1, sigma0_3_1, sigma0_2_2, sigma0_3_2, sigma0_3_3
-#> Total Time: 53.496 
-#> Backend Time: 53.48398
+#> Total Time: 1.033155 
+#> Backend Time: 1.032987
 dynr_est <- coef(dynr_refit)
 ```
 

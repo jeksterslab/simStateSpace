@@ -15,15 +15,15 @@ lapply(
           delta_t = 2
         )
         testthat::expect_output(
-          object = print(ssm),
+          object = print(x = ssm),
           regexp = "ctpanel"
         )
         testthat::expect_output(
-          object = print(ssm),
+          object = print(x = ssm),
           regexp = "delta_t: 2"
         )
         utils::capture.output(
-          out <- testthat::expect_invisible(call = print(ssm))
+          out <- testthat::expect_invisible(call = print(x = ssm))
         )
         testthat::expect_identical(object = out, expected = ssm)
       }

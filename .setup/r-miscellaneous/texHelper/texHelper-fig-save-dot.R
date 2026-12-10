@@ -19,10 +19,20 @@
   preset <- .FigSize(size = size, height = height)
   files <- c(
     pdf = file.path(
-      path, ".setup", "latex", "figures", "pdf", paste0(name, ".pdf")
+      path,
+      ".setup",
+      "latex",
+      "figures",
+      "pdf",
+      paste0(name, ".pdf")
     ),
     png = file.path(
-      path, ".setup", "latex", "figures", "png", paste0(name, ".png")
+      path,
+      ".setup",
+      "latex",
+      "figures",
+      "png",
+      paste0(name, ".png")
     )
   )
   for (file in files) {

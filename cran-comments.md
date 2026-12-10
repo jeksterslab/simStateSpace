@@ -25,8 +25,8 @@ This is a minor update (1.2.16 -> 1.3.0).
 
 - Linux (x86_64, Apptainer image, Ubuntu 26.04), R 4.6.2: `R CMD check --as-cran` (2026-12-10):
   Status: 2 NOTEs, both from the local image (non-portable compilation flags set by the image; no HTML Tidy).
-- win-builder, Windows (ucrt), 2026-12-10: R-devel (2026-12-09 r91045), R-release 4.6.2, R-oldrelease 4.5.3:
-  Status: OK.
+- win-builder, Windows (ucrt): TO RERUN on the final 1.3.0 (earlier build, 2026-12-09: R-devel (2026-12-09 r91045), R-release 4.6.2,
+  R-oldrelease 4.5.3: Status: OK).
 - R-hub: TO RERUN after the public release of the final 1.3.0. 1.2.17 (GitHub Actions, 2026-11-27): ubuntu-release,
   ubuntu-next, ubuntu-clang, ubuntu-gcc16, nosuggests, donttest, gcc-asan, valgrind, rchk, m1-san, atlas, blis,
   mkl, clang23, gcc16, lto, nold, vnu: Status: OK.

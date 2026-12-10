@@ -1,7 +1,7 @@
 ---
 title: "The State Space Model"
 author: "Ivan Jacob Agaloos Pesigan"
-date: "2026-11-28"
+date: "2026-12-10"
 bibliography: "vignettes.bib"
 csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl
 nocite: |
@@ -707,8 +707,8 @@ results <- dynr::dynr.cook(
 #> 
 #> Doing end processing
 #> Successful trial
-#> Total Time: 9.898467 
-#> Backend Time: 9.884498
+#> Total Time: 12.18675 
+#> Backend Time: 12.16904
 ```
 
 #### Summary
@@ -1075,10 +1075,10 @@ summary(fit_mx_ssm)
 #> AIC:      -14248.47               105751.5                 105751.6
 #> BIC:     -488220.61               105988.6                 105893.3
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-11-28 00:22:07 
-#> Wall clock time: 227.8646 secs 
+#> timestamp: 2026-12-10 22:18:19 
+#> Wall clock time: 332.5424 secs 
 #> optimizer:  SLSQP 
-#> OpenMx version number: 2.23.1 
+#> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
 ```
 

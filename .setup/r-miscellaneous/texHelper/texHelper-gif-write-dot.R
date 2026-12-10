@@ -31,9 +31,12 @@
   dir.create(path = frame_folder, showWarnings = FALSE, recursive = TRUE)
   dir.create(path = gif_folder, showWarnings = FALSE, recursive = TRUE)
   unlink(x = list.files(path = frame_folder, full.names = TRUE))
-  plots <- lapply(X = frames, FUN = function(frame) {
-    fig(frame = frame, size = size)
-  })
+  plots <- lapply(
+    X = frames,
+    FUN = function(frame) {
+      fig(frame = frame, size = size)
+    }
+  )
   pngs <- file.path(
     frame_folder,
     paste0("frame-", seq_along(along.with = plots), ".png")

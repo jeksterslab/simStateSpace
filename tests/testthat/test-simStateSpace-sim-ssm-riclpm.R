@@ -13,7 +13,7 @@ lapply(
           beta = matrix(data = c(0.50, 0.15, 0.10, 0.40), nrow = 2),
           psi_l = diag(x = 0.7, nrow = 2)
         )
-        set.seed(42)
+        set.seed(seed = 42)
         sim <- simStateSpace::SimSSMRICLPM(
           n = 3,
           time = 4,
@@ -22,7 +22,7 @@ lapply(
           beta = matrix(data = c(0.50, 0.15, 0.10, 0.40), nrow = 2),
           psi_l = diag(x = 0.7, nrow = 2)
         )
-        set.seed(42)
+        set.seed(seed = 42)
         fixed <- simStateSpace::SimSSMFixed(
           n = 3,
           time = 4,

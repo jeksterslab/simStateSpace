@@ -1,7 +1,7 @@
 ---
 title: "Irregular Intervals, Missingness, and Measurement Bursts"
 author: "Ivan Jacob Agaloos Pesigan"
-date: "2026-11-30"
+date: "2026-12-10"
 bibliography: "vignettes.bib"
 csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl
 nocite: |

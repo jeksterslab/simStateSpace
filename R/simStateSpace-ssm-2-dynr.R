@@ -125,7 +125,9 @@ SSM2Dynr <- function(x,
       paste0(
         "  startval = c(\n",
         paste0(
-          "    ", labels[keep], " = ",
+          "    ",
+          labels[keep],
+          " = ",
           .CodeNum(values = values[keep], labels = labels[keep]),
           collapse = ",\n"
         ),

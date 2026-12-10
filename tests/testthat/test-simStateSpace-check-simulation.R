@@ -74,9 +74,12 @@ lapply(
         )
         Err(
           "`x` must be a list of numeric matrices with 2 rows",
-          x = lapply(X = x, FUN = function(i) {
-            i[, -1]
-          })
+          x = lapply(
+            X = x,
+            FUN = function(i) {
+              i[, -1]
+            }
+          )
         )
         # VAR: types 0 and 1 only
         testthat::expect_error(

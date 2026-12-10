@@ -33,7 +33,7 @@ lapply(
       code = {
         testthat::skip_on_cran()
         testthat::skip_if_not_installed(pkg = "OpenMx")
-        set.seed(42)
+        set.seed(seed = 42)
         all_models <- c(models, list(list = ssm))
         for (j in names(x = all_models)) {
           x <- all_models[[j]]
@@ -55,7 +55,7 @@ lapply(
       code = {
         testthat::skip_on_cran()
         testthat::skip_if_not_installed(pkg = "OpenMx")
-        set.seed(42)
+        set.seed(seed = 42)
         x <- models$ctpanel
         delta_t <- c(0.3, 1.2, 0.7)
         data <- .SyntaxData(x = x, n = 5, time = 4)
@@ -80,7 +80,7 @@ lapply(
         .SkipSlow()
         testthat::skip_if_not_installed(pkg = "OpenMx")
         testthat::skip_if_not_installed(pkg = "lavaan")
-        set.seed(42)
+        set.seed(seed = 42)
         x <- models$riclpm
         sim <- do.call(
           what = simStateSpace::SimSSMRICLPM,

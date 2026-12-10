@@ -44,12 +44,6 @@ arma::mat ExpMat(const arma::mat& x) {
   if (x.n_rows != x.n_cols) {
     Rcpp::stop("`x` must be a square matrix.");
   }
-  arma::mat out;
-  const bool success = arma::expmat(out, x);
-  if (!success) {
-    // # nocov start
-    Rcpp::stop("Armadillo failed to compute the matrix exponential.");
-    // # nocov end
-  }
-  return out;
+  // expmat() throws when Armadillo cannot compute the exponential
+  return arma::expmat(x);
 }

@@ -407,14 +407,20 @@ if (rproject_self) {
   # (not a namespace left by roxygen); GitHub Actions only installs, with
   # NAMESPACE and man/ as published (make all wrote them)
   rproject_self_code <- paste0(
-    ".libPaths(c(\"", dot_library_folder, "\", .libPaths())); ",
+    ".libPaths(c(\"",
+    dot_library_folder,
+    "\", .libPaths())); ",
     if (identical(x = Sys.getenv(x = "GITHUB_ACTIONS"), y = "true")) {
       ""
     } else {
       paste0("devtools::document(pkg = \"", path, "\"); ")
     },
-    "install.packages(\"", path, "\", repos = NULL, type = \"source\", ",
-    "lib = \"", dot_library_folder, "\")"
+    "install.packages(\"",
+    path,
+    "\", repos = NULL, type = \"source\", ",
+    "lib = \"",
+    dot_library_folder,
+    "\")"
   )
   rproject_self_status <- system2(
     command = file.path(R.home(component = "bin"), "Rscript"),

@@ -178,31 +178,13 @@ SSMPseudoTrue <- function(x,
     out
   }
   Objective <- function(theta) {
-    ssm <- tryCatch(
-      expr = do.call(what = translator, args = Unpack(theta = theta)),
-      error = function(e) {
-        NULL
-      }
+    .PseudoTrueObjective(
+      theta = theta,
+      translator = translator,
+      unpack = Unpack,
+      target = target,
+      time = time
     )
-    if (is.null(x = ssm)) {
-      1e10
-    } else {
-      implied <- SSMMomentsWide(
-        x = ssm,
-        time = time
-      )
-      value <- .MLDiscrepancy(
-        mean_s = target$mean,
-        cov_s = target$cov,
-        mean_m = implied$mean,
-        cov_m = implied$cov
-      )
-      if (is.finite(x = value)) {
-        value
-      } else {
-        1e10
-      }
-    }
   }
   Gradient <- function(theta) {
     # central differences, one-sided at a bound

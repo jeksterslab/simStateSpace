@@ -59,7 +59,7 @@ arma::mat LogMat(const arma::mat& x, const double tol = 1e-10) {
   arma::cx_mat out;
   const bool success = arma::logmat(out, x);
   if (!success) {
-    Rcpp::stop("Armadillo failed to compute the matrix logarithm.");  // # nocov
+    Rcpp::stop("Armadillo failed to compute the matrix logarithm.");
   }
   const double imag_norm = arma::norm(arma::imag(out), "inf");
   if (!std::isfinite(imag_norm) || imag_norm > tol) {

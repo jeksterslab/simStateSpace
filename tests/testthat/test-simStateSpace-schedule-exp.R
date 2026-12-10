@@ -10,7 +10,7 @@ lapply(
       delta_t <- attr(x = schedule, which = "delta_t")
       for (person in seq_len(length.out = n)) {
         testthat::expect_length(object = schedule[[person]], n = time)
-        testthat::expect_identical(object = schedule[[person]][1], 0)
+        testthat::expect_identical(object = schedule[[person]][1], expected = 0)
         testthat::expect_true(object = all(delta_t[[person]] > 0))
         testthat::expect_equal(
           object = delta_t[[person]],

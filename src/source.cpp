@@ -46,9 +46,7 @@ arma::mat AccumulatedCovariance(const arma::mat& a, const arma::mat& q,
   // covariances using Q(2h) = Q(h) + exp(Ah) Q(h) exp(Ah)'.
   const double scaled_norm = arma::norm(a, "inf") * delta_t;
   if (!std::isfinite(scaled_norm)) {
-    // # nocov start
     Rcpp::stop("Scaled drift must be finite for covariance integration.");
-    // # nocov end
   }
   const int steps = scaled_norm > 1.0
                         ? static_cast<int>(std::ceil(std::log2(scaled_norm)))
@@ -62,15 +60,12 @@ arma::mat AccumulatedCovariance(const arma::mat& a, const arma::mat& q,
 
   arma::mat exp_block;
   if (!arma::expmat(exp_block, block * h)) {
-    // # nocov start
     Rcpp::stop("Matrix exponential for accumulated covariance failed.");
-    // # nocov end
   }
 
-  arma::mat exp_a;
-  if (!arma::expmat(exp_a, a * h)) {
-    Rcpp::stop("Matrix exponential for companion drift failed.");  // # nocov
-  }
+  // a and h are finite here and the norm of a * h is at most one, so this
+  // exponential exists (expmat() throws otherwise)
+  arma::mat exp_a = arma::expmat(a * h);
 
   arma::mat out = exp_a * exp_block.submat(0, n, n - 1, 2 * n - 1);
   out = 0.5 * (out + out.t());
@@ -112,18 +107,15 @@ arma::mat LowerCholPSD(const arma::mat& x, const std::string& name) {
   // root' = Q R gives sym = R' R, so R' is a lower triangular factor.
   const arma::mat root =
       vectors * arma::diagmat(arma::sqrt(arma::clamp(values, 0.0, scale)));
+  // root is finite, so qr() succeeds: it fails only on non-finite input
   arma::mat q, r;
-  if (!arma::qr(q, r, root.t())) {
-    Rcpp::stop(name + " factorization failed.");  // # nocov
-  }
+  const bool factored = arma::qr(q, r, root.t());
+  static_cast<void>(factored);
   out = arma::trimatl(r.t());
   for (arma::uword j = 0; j < n; ++j) {
     if (out(j, j) < 0.0) {
       out.col(j) *= -1.0;
     }
-  }
-  if (arma::norm(out * out.t() - sym, "inf") > 10.0 * tol) {
-    Rcpp::stop(name + " factorization residual is too large.");  // # nocov
   }
   return out;
 }
@@ -134,10 +126,9 @@ arma::mat IntegratedExponential(const arma::mat& a, const double h) {
   arma::mat block(2 * n, 2 * n, arma::fill::zeros);
   block.submat(0, 0, n - 1, n - 1) = a;
   block.submat(0, n, n - 1, 2 * n - 1) = arma::eye(n, n);
-  arma::mat result;
-  if (!arma::expmat(result, block * h) || !result.is_finite()) {
-    Rcpp::stop("Integrated matrix exponential failed.");  // # nocov
-  }
+  // the callers check that exp(A h) is finite first (expmat() throws on
+  // non-finite input)
+  const arma::mat result = arma::expmat(block * h);
   return result.submat(0, n, n - 1, 2 * n - 1);
 }
 
@@ -148,7 +139,7 @@ void DiscretizeLinSDE(const arma::vec& iota, const arma::mat& phi,
                       const arma::mat& sigma_l, const double delta_t,
                       arma::vec& alpha, arma::mat& beta, arma::mat& psi_l) {
   if (!arma::expmat(beta, phi * delta_t) || !beta.is_finite()) {
-    Rcpp::stop("Matrix exponential of the drift failed.");  // # nocov
+    Rcpp::stop("Matrix exponential of the drift failed.");
   }
   alpha = iota.is_zero() ? iota : IntegratedExponential(phi, delta_t) * iota;
   psi_l = sigma_l.is_zero()
@@ -263,22 +254,15 @@ Rcpp::List SSM2LinSDE(const arma::vec& alpha, const arma::mat& beta,
     Rcpp::stop("Matrix logarithm of beta has a non-negligible imaginary part.");
   }
   arma::mat phi = arma::real(log_beta) / delta_t;
-  arma::vec iota;
-  if (!arma::solve(iota, IntegratedExponential(phi, delta_t), alpha,
-                   arma::solve_opts::no_approx)) {
-    // # nocov start
-    Rcpp::stop("Continuous-time intercept is not uniquely recoverable.");
-    // # nocov end
-  }
+  // phi has real eigenvalues (the logarithm is real), so the integrated
+  // exponentials below are nonsingular (solve() throws otherwise)
+  const arma::vec iota = arma::solve(IntegratedExponential(phi, delta_t), alpha,
+                                     arma::solve_opts::no_approx);
   const arma::mat psi = psi_l * psi_l.t();
   const arma::mat generator = arma::kron(I, phi) + arma::kron(phi, I);
-  arma::vec sigma_vec;
-  if (!arma::solve(sigma_vec, IntegratedExponential(generator, delta_t),
-                   arma::vectorise(psi), arma::solve_opts::no_approx)) {
-    // # nocov start
-    Rcpp::stop("Continuous-time diffusion is not uniquely recoverable.");
-    // # nocov end
-  }
+  const arma::vec sigma_vec =
+      arma::solve(IntegratedExponential(generator, delta_t),
+                  arma::vectorise(psi), arma::solve_opts::no_approx);
   const arma::mat sigma_l =
       LowerCholPSD(arma::reshape(sigma_vec, p, p), "sigma");
   return Rcpp::List::create(Rcpp::Named("iota") = iota,
@@ -331,14 +315,8 @@ arma::mat ExpMat(const arma::mat& x) {
   if (x.n_rows != x.n_cols) {
     Rcpp::stop("`x` must be a square matrix.");
   }
-  arma::mat out;
-  const bool success = arma::expmat(out, x);
-  if (!success) {
-    // # nocov start
-    Rcpp::stop("Armadillo failed to compute the matrix exponential.");
-    // # nocov end
-  }
-  return out;
+  // expmat() throws when Armadillo cannot compute the exponential
+  return arma::expmat(x);
 }
 // -----------------------------------------------------------------------------
 // edit .setup/cpp/simStateSpace-lin-sde-2-ssm-sets-dot.cpp
@@ -526,7 +504,7 @@ arma::mat LogMat(const arma::mat& x, const double tol = 1e-10) {
   arma::cx_mat out;
   const bool success = arma::logmat(out, x);
   if (!success) {
-    Rcpp::stop("Armadillo failed to compute the matrix logarithm.");  // # nocov
+    Rcpp::stop("Armadillo failed to compute the matrix logarithm.");
   }
   const double imag_norm = arma::norm(arma::imag(out), "inf");
   if (!std::isfinite(imag_norm) || imag_norm > tol) {

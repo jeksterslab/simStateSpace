@@ -1,7 +1,7 @@
 ---
 title: "The Bivariate Dual Change Score Model"
 author: "Ivan Jacob Agaloos Pesigan"
-date: "2026-12-04"
+date: "2026-12-10"
 bibliography: "vignettes.bib"
 csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl
 nocite: |
@@ -636,8 +636,8 @@ results <- dynr::dynr.cook(
 #> 
 #> Doing end processing
 #> Successful trial
-#> Total Time: 1.972826 
-#> Backend Time: 1.96278
+#> Total Time: 1.09032 
+#> Backend Time: 1.081626
 ```
 
 #### Summary
@@ -972,10 +972,10 @@ summary(fit_mx_ssm)
 #> AIC:        3898.31               51898.31                 51898.38
 #> BIC:     -173377.72               52046.16                 51982.61
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-04 01:56:46 
-#> Wall clock time: 84.69933 secs 
+#> timestamp: 2026-12-10 19:34:03 
+#> Wall clock time: 52.75319 secs 
 #> optimizer:  SLSQP 
-#> OpenMx version number: 2.23.1 
+#> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
 ```
 
@@ -1196,7 +1196,7 @@ fit_lavaan <- lavaan::lavaan(
   data = data_wide
 )
 lavaan::summary(fit_lavaan)
-#> lavaan 0.7-3 ended normally after 48 iterations
+#> lavaan 0.7-4 ended normally after 48 iterations
 #> 
 #>   Estimator                                         ML
 #>   Optimization method                           NLMINB
@@ -1568,26 +1568,26 @@ summary(fit_mx_sem)
 #>  
 #> free parameters:
 #>          name matrix  row  col    Estimate   Std.Error A
-#> 1         b_1      A d1_1 l1_0 -0.21096858 0.009462393  
-#> 2       g_2_1      A d2_1 l1_0  0.19289389 0.009438994  
-#> 3       g_1_2      A d1_1 l2_0  0.11179913 0.008071393  
-#> 4         b_2      A d2_1 l2_0 -0.29733010 0.008047536  
-#> 5   theta_1_1      S y1_0 y1_0  0.19640814 0.003113180  
-#> 6   theta_2_2      S y2_0 y2_0  0.19707365 0.003136680  
-#> 7  sigma0_1_1      S l1_0 l1_0  1.03052285 0.036715998  
-#> 8  sigma0_2_1      S l1_0 l2_0  0.31692473 0.026608563  
-#> 9  sigma0_2_2      S l2_0 l2_0  1.00468893 0.036312085  
-#> 10 sigma0_3_1      S l1_0   s1  0.15875743 0.014194454  
-#> 11 sigma0_3_2      S l2_0   s1  0.05206261 0.014123396  
-#> 12 sigma0_3_3      S   s1   s1  0.27814602 0.012861056  
-#> 13 sigma0_4_1      S l1_0   s2  0.06730386 0.014579721  
-#> 14 sigma0_4_2      S l2_0   s2  0.15580819 0.013391110  
-#> 15 sigma0_4_3      S   s1   s2  0.05246000 0.008425212  
-#> 16 sigma0_4_4      S   s2   s2  0.25812078 0.010696046  
-#> 17    mu0_1_1      M    1 l1_0  2.00533053 0.024302200  
-#> 18    mu0_2_1      M    1 l2_0  0.99136005 0.024125775  
-#> 19    mu0_3_1      M    1   s1  0.51095027 0.020625935  
-#> 20    mu0_4_1      M    1   s2  0.40072153 0.020261966  
+#> 1         b_1      A d1_1 l1_0 -0.21096858 0.009462490  
+#> 2       g_2_1      A d2_1 l1_0  0.19289389 0.009439169  
+#> 3       g_1_2      A d1_1 l2_0  0.11179913 0.008071499  
+#> 4         b_2      A d2_1 l2_0 -0.29733010 0.008047734  
+#> 5   theta_1_1      S y1_0 y1_0  0.19640814 0.003113179  
+#> 6   theta_2_2      S y2_0 y2_0  0.19707365 0.003136684  
+#> 7  sigma0_1_1      S l1_0 l1_0  1.03052285 0.036719516  
+#> 8  sigma0_2_1      S l1_0 l2_0  0.31692473 0.026608368  
+#> 9  sigma0_2_2      S l2_0 l2_0  1.00468893 0.036311673  
+#> 10 sigma0_3_1      S l1_0   s1  0.15875743 0.014194137  
+#> 11 sigma0_3_2      S l2_0   s1  0.05206261 0.014123126  
+#> 12 sigma0_3_3      S   s1   s1  0.27814602 0.012861117  
+#> 13 sigma0_4_1      S l1_0   s2  0.06730386 0.014579851  
+#> 14 sigma0_4_2      S l2_0   s2  0.15580819 0.013390682  
+#> 15 sigma0_4_3      S   s1   s2  0.05246000 0.008425255  
+#> 16 sigma0_4_4      S   s2   s2  0.25812078 0.010696148  
+#> 17    mu0_1_1      M    1 l1_0  2.00533053 0.024302137  
+#> 18    mu0_2_1      M    1 l2_0  0.99136005 0.024125396  
+#> 19    mu0_3_1      M    1   s1  0.51095027 0.020626032  
+#> 20    mu0_4_1      M    1   s2  0.40072153 0.020262172  
 #> 
 #> Model Statistics: 
 #>                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)
@@ -1601,10 +1601,10 @@ summary(fit_mx_sem)
 #> AIC:        3898.31               51898.31                 51898.73
 #> BIC:     -130411.33               52010.33                 51946.79
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-04 01:57:51 
-#> Wall clock time: 0.1411312 secs 
+#> timestamp: 2026-12-10 19:34:47 
+#> Wall clock time: 0.0863018 secs 
 #> optimizer:  SLSQP 
-#> OpenMx version number: 2.23.1 
+#> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
 ```
 

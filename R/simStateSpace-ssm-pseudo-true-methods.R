@@ -24,18 +24,23 @@ print.ssmpseudotrue <- function(x,
                                 ...) {
   cat("\nPseudo-true values of the model:", x$fit$model, "\n")
   cat(
-    "\nDiscrepancy:", round(x = x$discrepancy, digits = digits),
-    " Free parameters:", x$npar,
-    " df:", x$df,
-    " RMSEA:", round(x = x$rmsea, digits = digits),
-    " Converged:", x$converged,
+    "\nDiscrepancy:",
+    round(x = x$discrepancy, digits = digits),
+    " Free parameters:",
+    x$npar,
+    " df:",
+    x$df,
+    " RMSEA:",
+    round(x = x$rmsea, digits = digits),
+    " Converged:",
+    x$converged,
     "\n"
   )
   cat("\nPulse responses (generating `tau`, fitted `theta_star`):\n")
   pulse <- x$pulse
   numeric_cols <- c("tau", "theta_star", "mismatch")
   pulse[numeric_cols] <- round(x = pulse[numeric_cols], digits = digits)
-  print(pulse, row.names = FALSE)
-  print(x$fit, digits = digits)
+  print(x = pulse, row.names = FALSE)
+  print(x = x$fit, digits = digits)
   invisible(x = x)
 }

@@ -227,22 +227,32 @@
 #' @family Vector Autoregressive Model Functions
 #' @keywords simStateSpace sim var
 #' @export
-SimSSMVARFixed <- function(n, time,
-                           mu0, sigma0_l,
-                           alpha, beta, psi_l,
+SimSSMVARFixed <- function(n,
+                           time,
+                           mu0,
+                           sigma0_l,
+                           alpha,
+                           beta,
+                           psi_l,
                            type = 0,
-                           x = NULL, gamma = NULL) {
+                           x = NULL,
+                           gamma = NULL) {
   covariates <- FALSE
   if (type > 0) {
     covariates <- TRUE
   }
   call <- match.call()
   args <- list(
-    n = n, time = time,
-    mu0 = mu0, sigma0_l = sigma0_l,
-    alpha = alpha, beta = beta, psi_l = psi_l,
+    n = n,
+    time = time,
+    mu0 = mu0,
+    sigma0_l = sigma0_l,
+    alpha = alpha,
+    beta = beta,
+    psi_l = psi_l,
     type = type,
-    x = x, gamma = gamma
+    x = x,
+    gamma = gamma
   )
   model <- list(
     model = "var",
@@ -252,23 +262,34 @@ SimSSMVARFixed <- function(n, time,
   )
   fun <- "SimSSMVARFixed"
   .CheckSimulation(
-    n = n, time = time, delta_t = 1.0,
+    n = n,
+    time = time,
+    delta_t = 1.0,
     par = list(
-      mu0 = mu0, sigma0_l = sigma0_l,
-      alpha = alpha, beta = beta, psi_l = psi_l
+      mu0 = mu0,
+      sigma0_l = sigma0_l,
+      alpha = alpha,
+      beta = beta,
+      psi_l = psi_l
     ),
-    type = type, types = 0:1,
-    x = x, gamma = gamma,
+    type = type,
+    types = 0:1,
+    x = x,
+    gamma = gamma,
     fixed = TRUE
   )
   data <- .SimSSMData(
     n = n,
     time = time,
     delta_t = 1.0,
-    mu0 = mu0, sigma0_l = sigma0_l,
-    alpha = alpha, beta = beta, psi_l = psi_l,
+    mu0 = mu0,
+    sigma0_l = sigma0_l,
+    alpha = alpha,
+    beta = beta,
+    psi_l = psi_l,
     type = type,
-    x = x, gamma = gamma,
+    x = x,
+    gamma = gamma,
     fixed = TRUE
   )
   out <- list(

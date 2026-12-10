@@ -143,6 +143,21 @@ lapply(
         )
       }
     )
+    testthat::test_that(
+      desc = paste(text, "stops when the drift exponential overflows"),
+      code = {
+        testthat::skip_on_cran()
+        testthat::expect_error(
+          object = simStateSpace:::.LinSDE2SSM(
+            iota = 0,
+            phi = matrix(data = 1000),
+            sigma_l = matrix(data = 1),
+            delta_t = 10
+          ),
+          regexp = "Matrix exponential of the drift failed."
+        )
+      }
+    )
   },
   text = "test-simStateSpace-exact-lin-sde-2-ssm",
   tol = 1.0e-08,

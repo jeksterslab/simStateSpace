@@ -111,9 +111,16 @@ SSM2Lavaan <- function(x,
       index = vars,
       fun = function(i) {
         paste0(
-          name, i, " =~ ",
+          name,
+          i,
+          " =~ ",
           paste0(
-            loadings, " * ", prefix, i, "_", at,
+            loadings,
+            " * ",
+            prefix,
+            i,
+            "_",
+            at,
             collapse = " + "
           )
         )
@@ -137,7 +144,8 @@ SSM2Lavaan <- function(x,
       index = seq_along(along.with = names),
       fun = function(i) {
         paste0(
-          names[i], " ~ ",
+          names[i],
+          " ~ ",
           .LavaanTerm(par = par, i = i, j = 1, rhs = "1")
         )
       }
@@ -268,7 +276,11 @@ SSM2Lavaan <- function(x,
               )
             }
             paste0(
-              outcome, i, "_", t, " ~\n  ",
+              outcome,
+              i,
+              "_",
+              t,
+              " ~\n  ",
               paste(terms, collapse = " +\n  ")
             )
           }

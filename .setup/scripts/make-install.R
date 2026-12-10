@@ -17,7 +17,8 @@ if (
       "r-dependencies"
     ),
     pattern = ".*\\.R",
-    full.names = TRUE, recursive = TRUE
+    full.names = TRUE,
+    recursive = TRUE
   )
   if (length(x = deps) > 0) {
     # a helper renamed or deleted in functions must not stay in R/; a set

@@ -165,6 +165,18 @@ lapply(
         )
       }
     )
+    testthat::test_that(
+      desc = paste(text, "one matrix: no sampling covariance"),
+      code = {
+        testthat::skip_on_cran()
+        out <- RealizedMoments(x = list(diag(x = 2)))
+        testthat::expect_equal(
+          object = out$mean,
+          expected = diag(x = 2)
+        )
+        testthat::expect_true(object = all(is.na(x = out$vcov)))
+      }
+    )
   },
   text = "test-simStateSpace-realized-moments",
   tol = 1e-10

@@ -37,11 +37,20 @@ lapply(
         }
       }
       args <- list(
-        n = n, time = time, delta_t = delta_t,
-        mu0 = Set(mu0), sigma0_l = Set(sigma0_l),
-        phi = Set(phi), sigma_l = Set(sigma_l),
-        nu = Set(nu), lambda = Set(lambda), theta_l = Set(theta_l),
-        type = type, x = x, gamma = Set(gamma), kappa = Set(kappa)
+        n = n,
+        time = time,
+        delta_t = delta_t,
+        mu0 = Set(mu0),
+        sigma0_l = Set(sigma0_l),
+        phi = Set(phi),
+        sigma_l = Set(sigma_l),
+        nu = Set(nu),
+        lambda = Set(lambda),
+        theta_l = Set(theta_l),
+        type = type,
+        x = x,
+        gamma = Set(gamma),
+        kappa = Set(kappa)
       )
       if (grepl(pattern = "OU", x = fun)) {
         args$mu <- Set(mu)
@@ -127,7 +136,7 @@ lapply(
           object = as.data.frame(x = sim, long = FALSE)
         )
         grDevices::pdf(file = NULL)
-        testthat::expect_silent(object = plot(sim))
+        testthat::expect_silent(object = plot(x = sim))
         grDevices::dev.off()
       }
     )

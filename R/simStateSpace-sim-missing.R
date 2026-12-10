@@ -147,11 +147,8 @@ SimMissing <- function(x,
         data_i <- lapply(
           X = data_i,
           FUN = function(j) {
-            if (is.matrix(x = j)) {
-              j[rows, , drop = FALSE]
-            } else {
-              j[rows]
-            }
+            # every element of the simulated data is a matrix
+            j[rows, , drop = FALSE]
           }
         )
       }

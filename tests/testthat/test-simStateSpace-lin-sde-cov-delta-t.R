@@ -160,6 +160,23 @@ lapply(
           ),
           regexp = "positive"
         )
+        # the C++ guards, past the checks in R
+        testthat::expect_error(
+          object = simStateSpace:::.LinSDECovDeltaT(
+            phi = matrix(data = Inf),
+            sigma = matrix(data = 1),
+            delta_t = 1
+          ),
+          regexp = "Scaled drift must be finite"
+        )
+        testthat::expect_error(
+          object = simStateSpace:::.LinSDECovDeltaT(
+            phi = matrix(data = -1),
+            sigma = matrix(data = Inf),
+            delta_t = 1
+          ),
+          regexp = "Matrix exponential for accumulated covariance failed."
+        )
       }
     )
   },
