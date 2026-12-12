@@ -1,4 +1,4 @@
-.PHONY: all release build clean cleanall cleanpkg cleanproj cleanpush cleantinytex bib libcheck libformat bibrproject clone coverage data dependencies readme docs dotfiles aiglobal secretscan verify status spec log fixup upload sizecheck template tree conform public ai manifest install latex latexclean lint local localforce pdf pkg pkgdown project push quarto style tinytex tikz tinytexforce vignettes upgrade
+.PHONY: all release build clean cleanall cleanpkg cleanproj cleanpush cleantinytex bib libcheck libformat bibrproject clone coverage data dependencies readme docs dotfiles aiglobal secretscan verify status spec log fixup upload send share sharepull word wordpull sizecheck template tree conform public ai manifest install latex latexclean lint local localforce pdf pkg pkgdown project push quarto style tinytex tikz tinytexforce vignettes upgrade
 
 push: build docs latex coverage cleanpush
 
@@ -163,6 +163,36 @@ fixup:
 upload:
 	@echo "\n\nBuilding the upload folder...\n\n"
 	@Rscript -e "rProject::Upload(\"${PWD}\", topic = \"${TOPIC}\", fixup = $(if $(filter TRUE,${FIXUP}),TRUE,FALSE))"
+
+# make send TOPIC=<topic> [FIXUP=TRUE] commits the log's files to the private
+# repository clone (.verify); bash .setup/scripts/send.sh pushes (on the host)
+send:
+	@echo "\n\nCommitting the change set to .verify...\n\n"
+	@Rscript -e "rProject::Send(\"${PWD}\", topic = \"${TOPIC}\", fixup = $(if $(filter TRUE,${FIXUP}),TRUE,FALSE))"
+
+# make share FILE=<stem> puts the clean copy in the share clone
+# (<work>/share/<project>); bash .setup/scripts/share.sh pushes (on the host)
+share:
+	@echo "\n\nSharing the clean copy...\n\n"
+	@Rscript -e "rProject::Share(\"${PWD}\", file = \"$(FILE)\")"
+
+# make sharepull FILE=<stem> [DONE=TRUE] writes the co-authors' edits to
+# .setup/latex/clean/<stem>-incoming/; DONE=TRUE records them as ported
+sharepull:
+	@echo "\n\nReading the share repository...\n\n"
+	@Rscript -e "rProject::SharePull(\"${PWD}\", file = \"$(FILE)\", done = $(if $(filter TRUE,${DONE}),TRUE,FALSE))"
+
+# make word FILE=<stem> writes a Word copy of the clean document, for co-authors
+# who do not use LaTeX: .setup/latex/clean/<stem>-word/ (send the PDF with it)
+word:
+	@echo "\n\nWriting the Word copy...\n\n"
+	@Rscript -e "rProject::LatexWord(\"${PWD}\", file = \"$(FILE)\")"
+
+# make wordpull FILE=<stem> DOCX=<file> lists the edits and comments in a
+# returned Word copy: .setup/latex/clean/<stem>-word/incoming-<name>.md
+wordpull:
+	@echo "\n\nReading the returned Word copy...\n\n"
+	@Rscript -e "rProject::WordPull(\"${PWD}\", file = \"$(FILE)\", docx = \"$(DOCX)\")"
 
 # project AI instructions: AGENTS.md, CLAUDE.md, .github/copilot-instructions.md
 ai:

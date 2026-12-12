@@ -36,8 +36,14 @@ log_file="${work}/tmp/$(date +%Y-%m-%d)-verify.log"
 {
   echo "[$(date '+%F %T')] ${project}: ${repo}"
   if [[ -d "${private}/.git" ]]; then
+    # the clone may be on no branch, and send.sh needs one to push: put it on
+    # the default branch of the repository, at the pushed commit
     git -C "${private}" fetch -q origin &&
-      git -C "${private}" reset -q --hard origin/HEAD
+      git -C "${private}" remote set-head origin --auto &&
+      git -C "${private}" reset -q --hard &&
+      branch="$(git -C "${private}" symbolic-ref --short refs/remotes/origin/HEAD)" &&
+      branch="${branch#origin/}" &&
+      git -C "${private}" checkout -q -f -B "${branch}" --track "origin/${branch}"
   else
     git clone -q "git@github.com:${repo}.git" "${private}"
   fi
