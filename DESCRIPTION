@@ -39,9 +39,11 @@ Imports:
     Rcpp (>= 1.0.12),
     stats
 Suggests:
+    dynr,
     knitr,
     lavaan,
     OpenMx,
     rmarkdown,
     testthat
+SystemRequirements: GNU GSL (>= 2.5)
 Config/roxygen2/version: 8.1.2.9000

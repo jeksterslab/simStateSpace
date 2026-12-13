@@ -90,8 +90,8 @@ cover the discrete-time versions.
 #| echo = FALSE
 options(scipen = 999)
 set.seed(42)
-n <- 100
-time <- 1000
+n <- 20
+time <- 200
 delta_t <- 0.10
 k <- p <- 3
 iden <- diag(k)

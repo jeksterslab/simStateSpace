@@ -91,7 +91,7 @@ No prior knowledge of state space models is needed.
 #| echo = FALSE
 options(scipen = 999)
 set.seed(42)
-n <- 5000
+n <- 1000
 time <- 10
 k <- 1
 p <- 2
