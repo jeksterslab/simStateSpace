@@ -15,11 +15,13 @@
   [`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md),
   and
   [`SSMPseudoTrue()`](https://jeksterslab.github.io/simStateSpace/reference/SSMPseudoTrue.md)
-  use; the tests skip when a package is not installed.
+  use, and drops expm, which nothing uses; the tests skip when a package
+  is not installed.
 - The tests of
   [`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md)
-  that fit models run only when dynr and GSL are installed. dynr is not
-  in `Suggests`: it needs GSL to install and to compile its models.
+  that fit models run only when dynr and GSL are installed. dynr stays
+  in `Suggests`, with `SystemRequirements: GNU GSL (>= 2.5)`, since dynr
+  needs GSL to install and to compile its models.
 - [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) and
   [`as.matrix()`](https://rdrr.io/r/base/matrix.html) count the
   individuals and measurement occasions from each individual’s data

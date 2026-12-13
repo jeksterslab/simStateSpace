@@ -126,7 +126,7 @@ the Cholesky factors of \boldsymbol{\Sigma}\_{0} and of \theta
 
 ### Notation
 
-Let t = 5 be the number of time points and n = 2000 be the number of
+Let t = 5 be the number of time points and n = 500 be the number of
 individuals.
 
 Let the measurement error variance \theta be given by
@@ -151,7 +151,7 @@ Cholesky factors (the arguments ending in `_l`).
 
 \
 `n`\
-`#> [1] 2000`\
+`#> [1] 500`\
 `time`\
 `#> [1] 5`\
 `mu0`\
@@ -203,13 +203,13 @@ columns `id`, `time`, and `y1`.
 `#> 5  1    4 5.993965`\
 `#> 6  2    0 1.951861`\
 [`summary`](https://rdrr.io/r/base/summary.html)`(``data``)`\
-`#>        id              time         y1         `\
-`#>  Min.   :   1.0   Min.   :0   Min.   :-8.1963  `\
-`#>  1st Qu.: 500.8   1st Qu.:1   1st Qu.: 0.4226  `\
-`#>  Median :1000.5   Median :2   Median : 2.1950  `\
-`#>  Mean   :1000.5   Mean   :2   Mean   : 2.5922  `\
-`#>  3rd Qu.:1500.2   3rd Qu.:3   3rd Qu.: 4.4219  `\
-`#>  Max.   :2000.0   Max.   :4   Max.   :17.0616`\
+`#>        id             time         y1         `\
+`#>  Min.   :  1.0   Min.   :0   Min.   :-5.4059  `\
+`#>  1st Qu.:125.8   1st Qu.:1   1st Qu.: 0.4094  `\
+`#>  Median :250.5   Median :2   Median : 2.1119  `\
+`#>  Mean   :250.5   Mean   :2   Mean   : 2.5044  `\
+`#>  3rd Qu.:375.2   3rd Qu.:3   3rd Qu.: 4.2512  `\
+`#>  Max.   :500.0   Max.   :4   Max.   :15.2861`\
 [`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``sim``)`
 
 ![](fig-vignettes-lin-growth-error-lin-growth-1.png)
@@ -373,16 +373,16 @@ The plot below shows the model equations with the parameter names.
 `#> Original exit flag:  3 `\
 `#> Modified exit flag:  3 `\
 `#> Optimization terminated successfully: ftol_rel or ftol_abs was reached. `\
-`#> Original fitted parameters:  -0.5214641 0.6200474 0.9859686 0.5990437 0.3061706 `\
-`#> -0.901686 `\
+`#> Original fitted parameters:  -0.5133241 0.6229067 0.9406193 0.6414482 0.25811 `\
+`#> -0.9102643 `\
 `#> `\
-`#> Transformed fitted parameters:  0.5936507 0.6200474 0.9859686 1.820377 `\
-`#> 0.5573459 0.5765277 `\
+`#> Transformed fitted parameters:  0.5985028 0.6229067 0.9406193 1.899229 `\
+`#> 0.4902101 0.528946 `\
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 6.971828 `\
-`#> Backend Time: 6.304535`
+`#> Total Time: 3.162783 `\
+`#> Backend Time: 2.470224`
 
 #### Summary
 
@@ -393,12 +393,12 @@ confidence interval, and p value.
 [`summary`](https://rdrr.io/r/base/summary.html)`(``results``)`\
 `#> Coefficients:`\
 `#>            Estimate Std. Error t value ci.lower ci.upper            Pr(>|t|)`\
-`#> theta       0.59365    0.01084   54.78  0.57241  0.61489 <0.0000000000000002`\
-`#> mu0_0       0.62005    0.03299   18.79  0.55538  0.68471 <0.0000000000000002`\
-`#> mu0_1       0.98597    0.01783   55.30  0.95102  1.02091 <0.0000000000000002`\
-`#> sigma0_0_0  1.82038    0.06912   26.34  1.68491  1.95584 <0.0000000000000002`\
-`#> sigma0_1_0  0.55735    0.02815   19.80  0.50216  0.61253 <0.0000000000000002`\
-`#> sigma0_1_1  0.57653    0.02014   28.63  0.53706  0.61599 <0.0000000000000002`\
+`#> theta       0.59850    0.02185  27.390  0.55567  0.64133 <0.0000000000000002`\
+`#> mu0_0       0.62291    0.06721   9.269  0.49119  0.75463 <0.0000000000000002`\
+`#> mu0_1       0.94062    0.03431  27.412  0.87336  1.00787 <0.0000000000000002`\
+`#> sigma0_0_0  1.89923    0.14336  13.248  1.61825  2.18021 <0.0000000000000002`\
+`#> sigma0_1_0  0.49021    0.05433   9.022  0.38372  0.59670 <0.0000000000000002`\
+`#> sigma0_1_1  0.52895    0.03729  14.184  0.45586  0.60203 <0.0000000000000002`\
 `#>               `\
 `#> theta      ***`\
 `#> mu0_0      ***`\
@@ -409,9 +409,9 @@ confidence interval, and p value.
 `#> ---`\
 `#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1`\
 `#> `\
-`#> -2 log-likelihood value at convergence = 33425.11`\
-`#> AIC = 33437.11`\
-`#> BIC = 33480.37`
+`#> -2 log-likelihood value at convergence = 8368.81`\
+`#> AIC = 8380.81`\
+`#> BIC = 8415.76`
 
 ### OpenMx: State Space Model
 
@@ -610,36 +610,36 @@ fit_mx_ssm <- OpenMx::mxTryHard(
 )
 #> 
 Beginning initial fit attempt
-Fit attempt 0, fit=33425.1055806257, new current best! (was 33432.008312779)
-                                                                            
+Fit attempt 0, fit=8368.811374949, new current best! (was 8379.08311031472)
+                                                                           
 #> 
-#>  Solution found!  Final fit=33425.106 (started at 33432.008)  (1 attempt(s): 1 valid, 0 errors)
+#>  Solution found!  Final fit=8368.8114 (started at 8379.0831)  (1 attempt(s): 1 valid, 0 errors)
 summary(fit_mx_ssm)
 #> Summary of lin_growth 
 #>  
 #> free parameters:
 #>         name matrix row col  Estimate  Std.Error A
-#> 1      theta      R   1   1 0.5936771 0.01083943  
-#> 2      mu0_0    mu0   1   1 0.6201697 0.03299043  
-#> 3      mu0_1    mu0   2   1 0.9860179 0.01783248  
-#> 4 sigma0_0_0 sigma0   1   1 1.8202777 0.06914596  
-#> 5 sigma0_1_0 sigma0   2   1 0.5573863 0.02815680  
-#> 6 sigma0_1_1 sigma0   2   2 0.5765853 0.02014077  
+#> 1      theta      R   1   1 0.5985383 0.02185530  
+#> 2      mu0_0    mu0   1   1 0.6229862 0.06720900  
+#> 3      mu0_1    mu0   2   1 0.9406848 0.03431789  
+#> 4 sigma0_0_0 sigma0   1   1 1.8992311 0.14342691  
+#> 5 sigma0_1_0 sigma0   2   1 0.4903130 0.05434662  
+#> 6 sigma0_1_1 sigma0   2   2 0.5289805 0.03730557  
 #> 
 #> Model Statistics: 
 #>                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)
-#>        Model:              6                   9994              33425.11
+#>        Model:              6                   2494              8368.811
 #>    Saturated:             NA                     NA                    NA
 #> Independence:             NA                     NA                    NA
-#> Number of observations/statistics: 10000/10000
+#> Number of observations/statistics: 2500/2500
 #> 
 #> Information Criteria: 
 #>       |  df Penalty  |  Parameters Penalty  |  Sample-Size Adjusted
-#> AIC:       13437.11               33437.11                 33437.11
-#> BIC:      -58623.04               33480.37                 33461.30
+#> AIC:       3380.811               8380.811                 8380.845
+#> BIC:     -11144.359               8415.756                 8396.692
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-13 04:30:28 
-#> Wall clock time: 21.14995 secs 
+#> timestamp: 2026-12-13 15:27:46 
+#> Wall clock time: 5.191864 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
@@ -704,25 +704,25 @@ the state space model.
 `  data ``=`` ``data_wide`\
 `)`\
 `lavaan``::``summary``(``fit_lavaan``)`\
-`#> lavaan 0.7-4 ended normally after 30 iterations`\
+`#> lavaan 0.7-4 ended normally after 34 iterations`\
 `#> `\
 `#>   Estimator                                         ML`\
 `#>   Optimization method                           NLMINB`\
 `#>   Number of model parameters                        10`\
 `#>   Number of equality constraints                     4`\
 `#> `\
-`#>   Number of observations                          2000`\
+`#>   Number of observations                           500`\
 `#> `\
 `#> Model Test User Model:`\
 `#>                                                       `\
-`#>   Test statistic                                22.264`\
+`#>   Test statistic                                35.804`\
 `#>   Degrees of freedom                                14`\
-`#>   P-value (Chi-square)                           0.073`\
+`#>   P-value (Chi-square)                           0.001`\
 `#>                                                       `\
 `#>   Browne's residual (NT model-based) test             `\
-`#>   Test statistic                                22.030`\
+`#>   Test statistic                                34.244`\
 `#>   Degrees of freedom                                14`\
-`#>   P-value (Chi-square)                           0.078`\
+`#>   P-value (Chi-square)                           0.002`\
 `#> `\
 `#> Parameter Estimates:`\
 `#> `\
@@ -748,22 +748,22 @@ the state space model.
 `#> Covariances:`\
 `#>                    Estimate  Std.Err  z-value  P(>|z|)`\
 `#>   eta0 ~~                                             `\
-`#>     eta1    (s0_1)    0.557    0.028   19.794    0.000`\
+`#>     eta1    (s0_1)    0.490    0.054    9.022    0.000`\
 `#> `\
 `#> Intercepts:`\
 `#>                    Estimate  Std.Err  z-value  P(>|z|)`\
-`#>     eta0    (m0_0)    0.620    0.033   18.800    0.000`\
-`#>     eta1    (m0_1)    0.986    0.018   55.295    0.000`\
+`#>     eta0    (m0_0)    0.623    0.067    9.270    0.000`\
+`#>     eta1    (m0_1)    0.941    0.034   27.411    0.000`\
 `#> `\
 `#> Variances:`\
 `#>                    Estimate  Std.Err  z-value  P(>|z|)`\
-`#>     eta0    (s0_0)    1.820    0.069   26.330    0.000`\
-`#>     eta1    (s0_1)    0.577    0.020   28.629    0.000`\
-`#>    .y1_0    (thet)    0.594    0.011   54.772    0.000`\
-`#>    .y1_1    (thet)    0.594    0.011   54.772    0.000`\
-`#>    .y1_2    (thet)    0.594    0.011   54.772    0.000`\
-`#>    .y1_3    (thet)    0.594    0.011   54.772    0.000`\
-`#>    .y1_4    (thet)    0.594    0.011   54.772    0.000`
+`#>     eta0    (s0_0)    1.899    0.143   13.241    0.000`\
+`#>     eta1    (s0_1)    0.529    0.037   14.180    0.000`\
+`#>    .y1_0    (thet)    0.599    0.022   27.386    0.000`\
+`#>    .y1_1    (thet)    0.599    0.022   27.386    0.000`\
+`#>    .y1_2    (thet)    0.599    0.022   27.386    0.000`\
+`#>    .y1_3    (thet)    0.599    0.022   27.386    0.000`\
+`#>    .y1_4    (thet)    0.599    0.022   27.386    0.000`
 
 ### OpenMx: Structural Equation Model
 
@@ -896,27 +896,27 @@ population values.
 `#>  `\
 `#> free parameters:`\
 `#>         name matrix  row  col  Estimate  Std.Error A`\
-`#> 1      theta      S y1_0 y1_0 0.5936771 0.01083906  `\
-`#> 2 sigma0_0_0      S eta0 eta0 1.8202777 0.06913399  `\
-`#> 3 sigma0_1_0      S eta0 eta1 0.5573863 0.02815924  `\
-`#> 4 sigma0_1_1      S eta1 eta1 0.5765853 0.02013960  `\
-`#> 5      mu0_0      M    1 eta0 0.6201697 0.03298763  `\
-`#> 6      mu0_1      M    1 eta1 0.9860179 0.01783185  `\
+`#> 1      theta      S y1_0 y1_0 0.5985383 0.02185565  `\
+`#> 2 sigma0_0_0      S eta0 eta0 1.8992311 0.14344059  `\
+`#> 3 sigma0_1_0      S eta0 eta1 0.4903130 0.05434627  `\
+`#> 4 sigma0_1_1      S eta1 eta1 0.5289805 0.03730594  `\
+`#> 5      mu0_0      M    1 eta0 0.6229862 0.06720809  `\
+`#> 6      mu0_1      M    1 eta1 0.9406848 0.03431744  `\
 `#> `\
 `#> Model Statistics: `\
 `#>                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)`\
-`#>        Model:              6                   9994              33425.11`\
-`#>    Saturated:             20                   9980                    NA`\
-`#> Independence:             10                   9990                    NA`\
-`#> Number of observations/statistics: 2000/10000`\
+`#>        Model:              6                   2494              8368.811`\
+`#>    Saturated:             20                   2480                    NA`\
+`#> Independence:             10                   2490                    NA`\
+`#> Number of observations/statistics: 500/2500`\
 `#> `\
 `#> Information Criteria: `\
 `#>       |  df Penalty  |  Parameters Penalty  |  Sample-Size Adjusted`\
-`#> AIC:       13437.11               33437.11                 33437.15`\
-`#> BIC:      -42538.31               33470.71                 33451.65`\
+`#> AIC:       3380.811               8380.811                 8380.982`\
+`#> BIC:      -7130.421               8406.099                 8387.055`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-12-13 04:31:09 `\
-`#> Wall clock time: 0.01418161 secs `\
+`#> timestamp: 2026-12-13 15:27:56 `\
+`#> Wall clock time: 0.02472186 secs `\
 `#> optimizer:  SLSQP `\
 `#> OpenMx version number: 2.23.3 `\
 `#> Need help?  See help(mxSummary)`
@@ -949,27 +949,27 @@ other methods.
 `#>    Data: data`\
 `#> `\
 `#>       AIC       BIC    logLik -2*log(L)  df.resid `\
-`#>   33437.1   33480.4  -16712.6   33425.1      9994 `\
+`#>    8380.8    8415.8   -4184.4    8368.8      2494 `\
 `#> `\
 `#> Scaled residuals: `\
 `#>      Min       1Q   Median       3Q      Max `\
-`#> -2.93296 -0.55042  0.01077  0.54126  3.06952 `\
+`#> -2.91151 -0.54432  0.01015  0.54407  2.84853 `\
 `#> `\
 `#> Random effects:`\
 `#>  Groups   Name        Variance Std.Dev. Corr `\
-`#>  id       (Intercept) 1.8203   1.3492        `\
-`#>           time        0.5766   0.7593   0.54 `\
-`#>  Residual             0.5937   0.7705        `\
-`#> Number of obs: 10000, groups:  id, 2000`\
+`#>  id       (Intercept) 1.8993   1.3782        `\
+`#>           time        0.5290   0.7273   0.49 `\
+`#>  Residual             0.5985   0.7737        `\
+`#> Number of obs: 2500, groups:  id, 500`\
 `#> `\
 `#> Fixed effects:`\
 `#>             Estimate Std. Error t value`\
-`#> (Intercept)  0.62017    0.03299    18.8`\
-`#> time         0.98602    0.01783    55.3`\
+`#> (Intercept)  0.62299    0.06721    9.27`\
+`#> time         0.94068    0.03432   27.41`\
 `#> `\
 `#> Correlation of Fixed Effects:`\
 `#>      (Intr)`\
-`#> time 0.373`
+`#> time 0.321`
 
 ## Population Values and Estimates
 
@@ -1031,12 +1031,12 @@ population value. The parameter names are the dynr names in every table.
 
 | Parameter  | Population | Estimate |    SE |   Bias |  2.5% | 97.5% | Covers |
 |:-----------|-----------:|---------:|------:|-------:|------:|------:|:-------|
-| mu0_0      |      0.615 |    0.620 | 0.033 |  0.005 | 0.555 | 0.685 | TRUE   |
-| mu0_1      |      1.006 |    0.986 | 0.018 | -0.020 | 0.951 | 1.021 | TRUE   |
-| sigma0_0_0 |      1.932 |    1.820 | 0.069 | -0.112 | 1.685 | 1.956 | TRUE   |
-| sigma0_1_0 |      0.618 |    0.557 | 0.028 | -0.061 | 0.502 | 0.613 | FALSE  |
-| sigma0_1_1 |      0.587 |    0.577 | 0.020 | -0.010 | 0.537 | 0.616 | TRUE   |
-| theta      |      0.600 |    0.594 | 0.011 | -0.006 | 0.572 | 0.615 | TRUE   |
+| mu0_0      |      0.615 |    0.623 | 0.067 |  0.008 | 0.491 | 0.755 | TRUE   |
+| mu0_1      |      1.006 |    0.941 | 0.034 | -0.065 | 0.873 | 1.008 | TRUE   |
+| sigma0_0_0 |      1.932 |    1.899 | 0.143 | -0.033 | 1.618 | 2.180 | TRUE   |
+| sigma0_1_0 |      0.618 |    0.490 | 0.054 | -0.128 | 0.384 | 0.597 | FALSE  |
+| sigma0_1_1 |      0.587 |    0.529 | 0.037 | -0.058 | 0.456 | 0.602 | TRUE   |
+| theta      |      0.600 |    0.599 | 0.022 | -0.001 | 0.556 | 0.641 | TRUE   |
 
 Population values and dynr estimates (one simulated data set) {.table}
 
@@ -1060,12 +1060,12 @@ Population values and dynr estimates (one simulated data set) {.table}
 
 | Parameter  | Population | Estimate |    SE |   Bias |  2.5% | 97.5% | Covers |
 |:-----------|-----------:|---------:|------:|-------:|------:|------:|:-------|
-| mu0_0      |      0.615 |    0.620 | 0.033 |  0.005 | 0.556 | 0.685 | TRUE   |
-| mu0_1      |      1.006 |    0.986 | 0.018 | -0.020 | 0.951 | 1.021 | TRUE   |
-| sigma0_0_0 |      1.932 |    1.820 | 0.069 | -0.112 | 1.685 | 1.956 | TRUE   |
-| sigma0_1_0 |      0.618 |    0.557 | 0.028 | -0.061 | 0.502 | 0.613 | FALSE  |
-| sigma0_1_1 |      0.587 |    0.577 | 0.020 | -0.010 | 0.537 | 0.616 | TRUE   |
-| theta      |      0.600 |    0.594 | 0.011 | -0.006 | 0.572 | 0.615 | TRUE   |
+| mu0_0      |      0.615 |    0.623 | 0.067 |  0.008 | 0.491 | 0.755 | TRUE   |
+| mu0_1      |      1.006 |    0.941 | 0.034 | -0.065 | 0.873 | 1.008 | TRUE   |
+| sigma0_0_0 |      1.932 |    1.899 | 0.143 | -0.033 | 1.618 | 2.180 | TRUE   |
+| sigma0_1_0 |      0.618 |    0.490 | 0.054 | -0.128 | 0.384 | 0.597 | FALSE  |
+| sigma0_1_1 |      0.587 |    0.529 | 0.037 | -0.058 | 0.456 | 0.602 | TRUE   |
+| theta      |      0.600 |    0.599 | 0.022 | -0.001 | 0.556 | 0.641 | TRUE   |
 
 Population values and OpenMx state space estimates (one simulated data
 set) {.table}
@@ -1090,12 +1090,12 @@ set) {.table}
 
 | Parameter  | Population | Estimate |    SE |   Bias |  2.5% | 97.5% | Covers |
 |:-----------|-----------:|---------:|------:|-------:|------:|------:|:-------|
-| mu0_0      |      0.615 |    0.620 | 0.033 |  0.005 | 0.556 | 0.685 | TRUE   |
-| mu0_1      |      1.006 |    0.986 | 0.018 | -0.020 | 0.951 | 1.021 | TRUE   |
-| sigma0_0_0 |      1.932 |    1.820 | 0.069 | -0.112 | 1.685 | 1.956 | TRUE   |
-| sigma0_1_0 |      0.618 |    0.557 | 0.028 | -0.061 | 0.502 | 0.613 | FALSE  |
-| sigma0_1_1 |      0.587 |    0.577 | 0.020 | -0.010 | 0.537 | 0.616 | TRUE   |
-| theta      |      0.600 |    0.594 | 0.011 | -0.006 | 0.572 | 0.615 | TRUE   |
+| mu0_0      |      0.615 |    0.623 | 0.067 |  0.008 | 0.491 | 0.755 | TRUE   |
+| mu0_1      |      1.006 |    0.941 | 0.034 | -0.065 | 0.873 | 1.008 | TRUE   |
+| sigma0_0_0 |      1.932 |    1.899 | 0.143 | -0.033 | 1.618 | 2.180 | TRUE   |
+| sigma0_1_0 |      0.618 |    0.490 | 0.054 | -0.128 | 0.384 | 0.597 | FALSE  |
+| sigma0_1_1 |      0.587 |    0.529 | 0.037 | -0.058 | 0.456 | 0.602 | TRUE   |
+| theta      |      0.600 |    0.599 | 0.022 | -0.001 | 0.556 | 0.641 | TRUE   |
 
 Population values and lavaan estimates (one simulated data set) {.table}
 
@@ -1116,12 +1116,12 @@ Population values and lavaan estimates (one simulated data set) {.table}
 
 | Parameter  | Population | Estimate |    SE |   Bias |  2.5% | 97.5% | Covers |
 |:-----------|-----------:|---------:|------:|-------:|------:|------:|:-------|
-| mu0_0      |      0.615 |    0.620 | 0.033 |  0.005 | 0.556 | 0.685 | TRUE   |
-| mu0_1      |      1.006 |    0.986 | 0.018 | -0.020 | 0.951 | 1.021 | TRUE   |
-| sigma0_0_0 |      1.932 |    1.820 | 0.069 | -0.112 | 1.685 | 1.956 | TRUE   |
-| sigma0_1_0 |      0.618 |    0.557 | 0.028 | -0.061 | 0.502 | 0.613 | FALSE  |
-| sigma0_1_1 |      0.587 |    0.577 | 0.020 | -0.010 | 0.537 | 0.616 | TRUE   |
-| theta      |      0.600 |    0.594 | 0.011 | -0.006 | 0.572 | 0.615 | TRUE   |
+| mu0_0      |      0.615 |    0.623 | 0.067 |  0.008 | 0.491 | 0.755 | TRUE   |
+| mu0_1      |      1.006 |    0.941 | 0.034 | -0.065 | 0.873 | 1.008 | TRUE   |
+| sigma0_0_0 |      1.932 |    1.899 | 0.143 | -0.033 | 1.618 | 2.180 | TRUE   |
+| sigma0_1_0 |      0.618 |    0.490 | 0.054 | -0.128 | 0.384 | 0.597 | FALSE  |
+| sigma0_1_1 |      0.587 |    0.529 | 0.037 | -0.058 | 0.456 | 0.602 | TRUE   |
+| theta      |      0.600 |    0.599 | 0.022 | -0.001 | 0.556 | 0.641 | TRUE   |
 
 Population values and OpenMx SEM estimates (one simulated data set)
 {.table}
@@ -1187,12 +1187,12 @@ standard deviation, squared; lme4 has no interval for a covariance.
 
 | Parameter  | Population | Estimate |    SE |   Bias |  2.5% | 97.5% | Covers |
 |:-----------|-----------:|---------:|------:|-------:|------:|------:|:-------|
-| mu0_0      |      0.615 |    0.620 | 0.033 |  0.005 | 0.556 | 0.685 | TRUE   |
-| mu0_1      |      1.006 |    0.986 | 0.018 | -0.020 | 0.951 | 1.021 | TRUE   |
-| sigma0_0_0 |      1.932 |    1.820 |    NA | -0.112 | 1.690 | 1.961 | TRUE   |
-| sigma0_1_0 |      0.618 |    0.557 |    NA | -0.061 |    NA |    NA | NA     |
-| sigma0_1_1 |      0.587 |    0.577 |    NA | -0.010 | 0.539 | 0.618 | TRUE   |
-| theta      |      0.600 |    0.594 |    NA | -0.006 | 0.573 | 0.615 | TRUE   |
+| mu0_0      |      0.615 |    0.623 | 0.067 |  0.008 | 0.491 | 0.755 | TRUE   |
+| mu0_1      |      1.006 |    0.941 | 0.034 | -0.065 | 0.873 | 1.008 | TRUE   |
+| sigma0_0_0 |      1.932 |    1.899 |    NA | -0.033 | 1.640 | 2.205 | TRUE   |
+| sigma0_1_0 |      0.618 |    0.490 |    NA | -0.128 |    NA |    NA | NA     |
+| sigma0_1_1 |      0.587 |    0.529 |    NA | -0.058 | 0.461 | 0.609 | TRUE   |
+| theta      |      0.600 |    0.599 |    NA | -0.001 | 0.558 | 0.644 | TRUE   |
 
 Population values and lme4 estimates (one simulated data set); intervals
 for the variances: profile likelihood {.table}
@@ -1220,12 +1220,12 @@ same likelihood, so their estimates should agree closely.
 
 | Parameter  | Population |  dynr | OpenMx (SSM) | lavaan | OpenMx (SEM) |  lme4 |
 |:-----------|-----------:|------:|-------------:|-------:|-------------:|------:|
-| mu0_0      |      0.615 | 0.620 |        0.620 |  0.620 |        0.620 | 0.620 |
-| mu0_1      |      1.006 | 0.986 |        0.986 |  0.986 |        0.986 | 0.986 |
-| sigma0_0_0 |      1.932 | 1.820 |        1.820 |  1.820 |        1.820 | 1.820 |
-| sigma0_1_0 |      0.618 | 0.557 |        0.557 |  0.557 |        0.557 | 0.557 |
-| sigma0_1_1 |      0.587 | 0.577 |        0.577 |  0.577 |        0.577 | 0.577 |
-| theta      |      0.600 | 0.594 |        0.594 |  0.594 |        0.594 | 0.594 |
+| mu0_0      |      0.615 | 0.623 |        0.623 |  0.623 |        0.623 | 0.623 |
+| mu0_1      |      1.006 | 0.941 |        0.941 |  0.941 |        0.941 | 0.941 |
+| sigma0_0_0 |      1.932 | 1.899 |        1.899 |  1.899 |        1.899 | 1.899 |
+| sigma0_1_0 |      0.618 | 0.490 |        0.490 |  0.490 |        0.490 | 0.490 |
+| sigma0_1_1 |      0.587 | 0.529 |        0.529 |  0.529 |        0.529 | 0.529 |
+| theta      |      0.600 | 0.599 |        0.599 |  0.599 |        0.599 | 0.599 |
 
 Population values and the estimates of every method {.table}
 
