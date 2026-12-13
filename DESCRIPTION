@@ -39,7 +39,6 @@ Imports:
     Rcpp (>= 1.0.12),
     stats
 Suggests:
-    dynr,
     knitr,
     lavaan,
     OpenMx,

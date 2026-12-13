@@ -4,8 +4,8 @@
 
 * The package is now under the MIT license (was GPL (>= 3)).
 * Requires R >= 4.3.0: on Windows, R 4.2 cannot link the matrix logarithm used by `LogMat()` and `SSM2LinSDE()`.
-* `Suggests` adds dynr, lavaan, and OpenMx, which the tests of `SSM2Dynr()`, `SSM2Lavaan()`, `SSM2OpenMx()`, and `SSMPseudoTrue()` use; the tests skip when a package is not installed.
-* The tests of `SSM2Dynr()` skip when GSL is not installed (dynr compiles its models at run time).
+* `Suggests` adds lavaan and OpenMx, which the tests of `SSM2Lavaan()`, `SSM2OpenMx()`, and `SSMPseudoTrue()` use; the tests skip when a package is not installed.
+* The tests of `SSM2Dynr()` that fit models run only when dynr and GSL are installed. dynr is not in `Suggests`: it needs GSL to install and to compile its models.
 * `as.data.frame()` and `as.matrix()` count the individuals and measurement occasions from each individual's data instead of from every row, so the long and wide formats are faster for large data; the output is the same as before.
 * Documentation: the README and the landing vignette have an Example (`SimSSMVARFixed()`) and an Other Features table; the steady-state moment and intercept functions, `SimMVN()`, the `Test*()` functions, and the `Sim*IVary()` functions have Details with the model equations and a Value section; help pages are grouped by model (`@family`), cite the model sources, and have sectioned examples.
 * The model vignettes (on the package website) compare the estimates of OpenMx, dynr, and other methods on each simulated data set, with path and state space diagrams.

@@ -17,16 +17,17 @@ This is a minor update (1.2.16 -> 1.3.0).
 - Bug fix: `SSMInterceptY()` and `LinSDEInterceptY()` had the wrong sign (since 1.2.15).
 - All `Sim*` functions share one simulation kernel; the same seed gives the same data as before.
 - Faster `as.data.frame()` and `as.matrix()`; the output is the same as before.
-- `Suggests` adds dynr, lavaan, and OpenMx, used only in tests that skip on CRAN and when a package is not
-  installed.
+- `Suggests` adds lavaan and OpenMx, used only in tests that skip on CRAN and when a package is not installed.
+  The tests that fit the code of `SSM2Dynr()` run only where dynr and GSL are installed; dynr is not in
+  `Suggests`.
 - No exported function was removed or renamed.
 
 ## Test environments
 
 - Linux (x86_64, Apptainer image, Ubuntu 26.04), R 4.6.2: `R CMD check --as-cran` (2026-12-10):
   Status: 2 NOTEs, both from the local image (non-portable compilation flags set by the image; no HTML Tidy).
-- win-builder, Windows (ucrt): TO RERUN on the final 1.3.0 (earlier build, 2026-12-09: R-devel (2026-12-09 r91045), R-release 4.6.2,
-  R-oldrelease 4.5.3: Status: OK).
+- win-builder, Windows (ucrt), 2026-12-10: R-devel (2026-12-09 r91045), R-release 4.6.2, R-oldrelease 4.5.3:
+  Status: OK.
 - R-hub: TO RERUN after the public release of the final 1.3.0. 1.2.17 (GitHub Actions, 2026-11-27): ubuntu-release,
   ubuntu-next, ubuntu-clang, ubuntu-gcc16, nosuggests, donttest, gcc-asan, valgrind, rchk, m1-san, atlas, blis,
   mkl, clang23, gcc16, lto, nold, vnu: Status: OK.
