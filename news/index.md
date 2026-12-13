@@ -10,8 +10,7 @@
   [`LogMat()`](https://jeksterslab.github.io/simStateSpace/reference/LogMat.md)
   and
   [`SSM2LinSDE()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2LinSDE.md).
-- `Suggests` adds dynr, lavaan, and OpenMx, which the tests of
-  [`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md),
+- `Suggests` adds lavaan and OpenMx, which the tests of
   [`SSM2Lavaan()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Lavaan.md),
   [`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md),
   and
@@ -19,7 +18,8 @@
   use; the tests skip when a package is not installed.
 - The tests of
   [`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md)
-  skip when GSL is not installed (dynr compiles its models at run time).
+  that fit models run only when dynr and GSL are installed. dynr is not
+  in `Suggests`: it needs GSL to install and to compile its models.
 - [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) and
   [`as.matrix()`](https://rdrr.io/r/base/matrix.html) count the
   individuals and measurement occasions from each individual’s data
