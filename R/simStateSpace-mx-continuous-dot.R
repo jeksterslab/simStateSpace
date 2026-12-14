@@ -56,7 +56,7 @@
     "    )",
     "  }",
     ")",
-    "mx_model <- OpenMx::mxModel(",
+    "model <- OpenMx::mxModel(",
     "  model = \"ssm\",",
     "  mx_matrices,",
     "  mx_groups,",

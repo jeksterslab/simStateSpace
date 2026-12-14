@@ -123,3 +123,8 @@
   )
   out
 }
+
+# The lavaan model syntax in the code that `SSM2Lavaan()` writes.
+.SyntaxLavaan <- function(code) {
+  .SyntaxRun(code = code, data = NULL, fit = FALSE)$model
+}

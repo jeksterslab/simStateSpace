@@ -164,6 +164,21 @@ jobs:
             fi
           fi
 
+      - name: CI settings from DESCRIPTION
+        id: ci
+        shell: bash
+        run: |
+          # SystemRequirements: GSL by hand on macOS (pak installs it on Linux)
+          if awk '/^SystemRequirements:/ { on = 1; print; next }
+                  on && /^[ \t]/ { print; next } { on = 0 }' DESCRIPTION |
+            grep -qiE '(^|[^a-z])gsl([^a-z]|$)|gnu scientific library'; then
+            echo "gsl=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: GSL on macOS
+        if: steps.ci.outputs.gsl == 'true'
+        run: brew install gsl
+
       - name: Install dependencies
         uses: r-lib/actions/setup-r-dependencies@v2
         with:

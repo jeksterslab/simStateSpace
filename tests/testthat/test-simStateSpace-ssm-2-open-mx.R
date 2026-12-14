@@ -23,7 +23,7 @@ lapply(
         fit = FALSE
       )
       OpenMx::mxRun(
-        model = run$mx_model,
+        model = run$model,
         silent = TRUE,
         useOptimizer = FALSE
       )$output$fit
@@ -91,10 +91,10 @@ lapply(
           data = as.data.frame(x = sim)
         )
         est <- OpenMx::omxGetParameters(model = run$fit)
-        fit <- lavaan::lavaan(
-          model = simStateSpace::SSM2Lavaan(x = x, time = 5),
+        fit <- .SyntaxRun(
+          code = simStateSpace::SSM2Lavaan(x = x, time = 5),
           data = as.data.frame(x = sim, long = FALSE)
-        )
+        )$fit
         testthat::expect_equal(
           object = est,
           expected = c(lavaan::coef(object = fit))[names(x = est)],

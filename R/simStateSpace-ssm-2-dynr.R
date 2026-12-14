@@ -8,7 +8,7 @@
 #'   The code needs a data frame in long format
 #'   with the columns `id`, `time`, `y1`, `y2`, and so on,
 #'   as `as.data.frame()` returns for simulated data.
-#'   It creates the model (`dynr_model`) and fits it (`fit`).
+#'   It creates the model (`model`) and fits it (`fit`).
 #'   Run it with `eval(parse(text = code))`,
 #'   or write it to a file with [cat()] and edit it.
 #'   `dynr` is not needed to write the code;
@@ -184,7 +184,7 @@ SSM2Dynr <- function(x,
       )
     ),
     Call(
-      object = "dynr_model",
+      object = "model",
       fun = "dynr.model",
       args = c(
         "  data = dynr_data",
@@ -199,7 +199,7 @@ SSM2Dynr <- function(x,
       object = "fit",
       fun = "dynr.cook",
       args = c(
-        "  dynr_model",
+        "  model",
         "  verbose = FALSE"
       )
     )

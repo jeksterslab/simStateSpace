@@ -51,14 +51,40 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: CI settings from DESCRIPTION
+        id: ci
+        shell: bash
+        run: |
+          # SystemRequirements: pak installs them on Linux; GSL by hand on macOS
+          # and Windows (below). Config/rProject/ci-ignore: pak refs for packages
+          # that some R versions cannot install (pkg=?ignore-before-r=x.y.z)
+          field() {
+            awk -v f="$1:" '
+              index($0, f) == 1 { s = substr($0, length(f) + 1); on = 1; next }
+              on && /^[ \t]/ { s = s " " $0; next }
+              { on = 0 }
+              END { print s }
+            ' DESCRIPTION
+          }
+          if field SystemRequirements |
+            grep -qiE '(^|[^a-z])gsl([^a-z]|$)|gnu scientific library'; then
+            echo "gsl=true" >> "$GITHUB_OUTPUT"
+          fi
+          ignore=$(field Config/rProject/ci-ignore | tr -s ' \t' ' ' | sed 's/^ //; s/ $//')
+          if [ -n "$ignore" ]; then
+            echo "ignore=, ${ignore}" >> "$GITHUB_OUTPUT"
+            echo "_R_CHECK_FORCE_SUGGESTS_=false" >> "$GITHUB_ENV"
+          fi
+
       - uses: r-lib/actions/setup-r@v2
         with:
           use-public-rspm: true
 
       - name: Pin packages to the lock's snapshot
-        if: needs.image.outputs.snapshot != 'latest'
+        if: needs.image.outputs.snapshot != 'latest' && runner.os == 'Linux'
         shell: Rscript {0}
         run: |
+          # Linux only: Windows and macOS take CRAN's binaries, as CRAN users do
           # R-devel keeps the latest packages: an old snapshot may not build there
           if (!grepl("devel|unstable", R.version$status, ignore.case = TRUE)) {
             repo <- "https://packagemanager.posit.co/cran/"
@@ -77,7 +103,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::covr, any::xml2
+          extra-packages: any::covr, any::xml2${{ steps.ci.outputs.ignore }}
           needs: coverage
 
       - name: Test coverage

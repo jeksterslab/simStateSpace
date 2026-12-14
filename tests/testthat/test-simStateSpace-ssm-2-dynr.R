@@ -104,10 +104,10 @@ lapply(
           data = as.data.frame(x = sim)
         )
         est <- stats::coef(object = run$fit)
-        fit <- lavaan::lavaan(
-          model = simStateSpace::SSM2Lavaan(x = x, time = 5),
+        fit <- .SyntaxRun(
+          code = simStateSpace::SSM2Lavaan(x = x, time = 5),
           data = as.data.frame(x = sim, long = FALSE)
-        )
+        )$fit
         testthat::expect_equal(
           object = est,
           expected = c(lavaan::coef(object = fit))[names(x = est)],
@@ -136,10 +136,10 @@ lapply(
           code = simStateSpace::SSM2Dynr(x = x),
           data = as.data.frame(x = sim)
         )
-        fit <- lavaan::lavaan(
-          model = simStateSpace::SSM2Lavaan(x = x, time = 6),
+        fit <- .SyntaxRun(
+          code = simStateSpace::SSM2Lavaan(x = x, time = 6),
           data = as.data.frame(x = sim, long = FALSE)
-        )
+        )$fit
         est <- c(lavaan::coef(object = fit))
         testthat::expect_equal(
           object = run$psi[c(1, 2, 4)],

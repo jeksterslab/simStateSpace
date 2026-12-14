@@ -64,18 +64,71 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: CI settings from DESCRIPTION
+        id: ci
+        shell: bash
+        run: |
+          # SystemRequirements: pak installs them on Linux; GSL by hand on macOS
+          # and Windows (below). Config/rProject/ci-ignore: pak refs for packages
+          # that some R versions cannot install (pkg=?ignore-before-r=x.y.z)
+          field() {
+            awk -v f="$1:" '
+              index($0, f) == 1 { s = substr($0, length(f) + 1); on = 1; next }
+              on && /^[ \t]/ { s = s " " $0; next }
+              { on = 0 }
+              END { print s }
+            ' DESCRIPTION
+          }
+          if field SystemRequirements |
+            grep -qiE '(^|[^a-z])gsl([^a-z]|$)|gnu scientific library'; then
+            echo "gsl=true" >> "$GITHUB_OUTPUT"
+          fi
+          ignore=$(field Config/rProject/ci-ignore | tr -s ' \t' ' ' | sed 's/^ //; s/ $//')
+          if [ -n "$ignore" ]; then
+            echo "ignore=, ${ignore}" >> "$GITHUB_OUTPUT"
+            echo "_R_CHECK_FORCE_SUGGESTS_=false" >> "$GITHUB_ENV"
+          fi
+
       - uses: r-lib/actions/setup-pandoc@v2
 
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: ${{ matrix.config.r == 'release' && needs.image.outputs.r_version || matrix.config.r }}
           http-user-agent: ${{ matrix.config.http-user-agent }}
-          use-public-rspm: true
+          use-public-rspm: ${{ runner.os == 'Linux' }}
 
-      - name: Pin packages to the lock's snapshot
-        if: needs.image.outputs.snapshot != 'latest'
+      - name: Minimum R of the package
+        id: minr
         shell: Rscript {0}
         run: |
+          # a matrix row below Depends: R (>= x) cannot install the package: skip it
+          depends <- read.dcf("DESCRIPTION", fields = "Depends")[1, 1]
+          m <- regmatches(depends, regexpr("(^|,)\\s*R\\s*\\(>=\\s*[0-9.]+\\)", depends))
+          skip <- length(m) == 1 && getRversion() < gsub("[^0-9.]", "", m)
+          if (skip) {
+            cat("::notice::R ", as.character(getRversion()), " is below ", m, ": skipped\n", sep = "")
+          }
+          cat(sprintf("skip=%s\n", tolower(skip)), file = Sys.getenv("GITHUB_OUTPUT"), append = TRUE)
+
+      - name: GSL on macOS
+        if: steps.ci.outputs.gsl == 'true' && runner.os == 'macOS' && steps.minr.outputs.skip != 'true'
+        run: brew install gsl
+
+      - name: RcppGSL first on Windows
+        if: steps.ci.outputs.gsl == 'true' && runner.os == 'Windows' && steps.minr.outputs.skip != 'true'
+        shell: Rscript {0}
+        run: |
+          # packages that link GSL on Windows (dynr's configure.win) call
+          # RcppGSL:::CFlags() at install; RcppGSL links Rtools' GSL
+          lib <- Sys.getenv("R_LIBS_USER")
+          dir.create(lib, recursive = TRUE, showWarnings = FALSE)
+          install.packages("RcppGSL", lib = lib)
+
+      - name: Pin packages to the lock's snapshot
+        if: needs.image.outputs.snapshot != 'latest' && runner.os == 'Linux' && steps.minr.outputs.skip != 'true'
+        shell: Rscript {0}
+        run: |
+          # Linux only: Windows and macOS take CRAN's binaries, as CRAN users do
           # R-devel keeps the latest packages: an old snapshot may not build there
           if (!grepl("devel|unstable", R.version$status, ignore.case = TRUE)) {
             repo <- "https://packagemanager.posit.co/cran/"
@@ -93,11 +146,13 @@ jobs:
           }
 
       - uses: r-lib/actions/setup-r-dependencies@v2
+        if: steps.minr.outputs.skip != 'true'
         with:
-          extra-packages: any::rcmdcheck
+          extra-packages: any::rcmdcheck${{ steps.ci.outputs.ignore }}
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2
+        if: steps.minr.outputs.skip != 'true'
         with:
           upload-snapshots: true
           build_args: 'c("--no-manual","--compact-vignettes=gs+qpdf")'

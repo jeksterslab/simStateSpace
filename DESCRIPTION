@@ -46,4 +46,5 @@ Suggests:
     rmarkdown,
     testthat
 SystemRequirements: GNU GSL (>= 2.5)
+Config/rProject/ci-ignore: dynr=?ignore-before-r=4.5.0, OpenMx=?ignore-before-r=4.5.0
 Config/roxygen2/version: 8.1.2.9000

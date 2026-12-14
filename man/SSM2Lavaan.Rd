@@ -2,14 +2,33 @@
 % Please edit documentation in R/simStateSpace-ssm-2-lavaan.R
 \name{SSM2Lavaan}
 \alias{SSM2Lavaan}
-\title{lavaan Syntax for a Panel Model}
+\title{lavaan Code for a State Space or Panel Model}
 \usage{
-SSM2Lavaan(x, time, first = 0, psi_equal = TRUE)
+SSM2Lavaan(
+  x,
+  data = "data",
+  fixed = "lambda",
+  time,
+  first = 0,
+  psi_equal = TRUE
+)
 }
 \arguments{
 \item{x}{Result of a translator:
 \code{\link[=CLPM2SSM]{CLPM2SSM()}}, \code{\link[=RICLPM2SSM]{RICLPM2SSM()}}, \code{\link[=STARTS2SSM]{STARTS2SSM()}}, \code{\link[=LCS2SSM]{LCS2SSM()}},
-\code{\link[=LCMSR2SSM]{LCMSR2SSM()}}, or \code{\link[=GCLM2SSM]{GCLM2SSM()}}.}
+\code{\link[=LCMSR2SSM]{LCMSR2SSM()}}, or \code{\link[=GCLM2SSM]{GCLM2SSM()}};
+or a list with the arguments of \code{\link[=SimSSMFixed]{SimSSMFixed()}}
+(\code{mu0}, \code{sigma0_l}, \code{alpha}, \code{beta}, \code{psi_l},
+\code{nu}, \code{lambda}, \code{theta_l}).}
+
+\item{data}{Character string.
+Name of the data frame in the code.}
+
+\item{fixed}{Character vector.
+Used only when \code{x} is a list:
+names of the vectors and matrices to hold at their values
+(covariance matrices without \verb{_l}, for example \code{"sigma0"}).
+The default holds the factor loadings (\code{"lambda"}).}
 
 \item{time}{Positive integer.
 Number of occasions (at least 2).}
@@ -29,14 +48,29 @@ If \code{FALSE}, it is free on every occasion.}
 Returns a character string. Print it with \code{\link[=cat]{cat()}}.
 }
 \description{
-This function writes the \code{lavaan} model syntax
-that fits a panel model to wide-format data.
-The model is the result of a translator such as \code{\link[=RICLPM2SSM]{RICLPM2SSM()}},
-whose parameter values are the starting values.
+This function writes the R code
+that fits a state space or panel model to wide-format data with \code{lavaan}.
+The values in \code{x} are the starting values.
 }
 \details{
-Fit the syntax with \code{lavaan::lavaan()},
-which adds no parameters to those written.
+The code needs a data frame in wide format
+with the columns \code{y1_0}, \code{y2_0}, ..., \code{y1_1}, and so on,
+as \code{as.data.frame(long = FALSE)} returns for simulated data
+(see \code{first}).
+It creates the model syntax (\code{model}) and fits it (\code{fit})
+with \code{lavaan::lavaan()}, which adds no parameters to those written,
+by full information maximum likelihood (\code{missing = "ml"}),
+so that missing values are handled as in \code{\link[=SSM2OpenMx]{SSM2OpenMx()}} and \code{\link[=SSM2Dynr]{SSM2Dynr()}}.
+Run it with \code{eval(parse(text = code))},
+or write it to a file with \code{\link[=cat]{cat()}} and edit it.
+\code{lavaan} is not needed to write the code.
+
+With \code{psi_equal = FALSE},
+the process noise covariance matrix differs across occasions,
+and the occasion is added to its labels
+(for example, \code{psi_2_1_t3}).
+\subsection{Translators}{
+
 Labels are the names of the translator's arguments
 with the row and column
 (for example, \code{beta_2_1} is the effect of variable 1 on variable 2).
@@ -61,15 +95,34 @@ In the general cross-lagged model,
 the first shock has the covariance matrix \code{psi},
 and \code{sigma0_pred} is the covariance matrix of the rest
 of the within-person components at the first occasion.
+}
 
-With \code{psi_equal = FALSE},
-the process noise covariance matrix differs across occasions,
-and the occasion is added to its labels
-(for example, \code{psi_2_1_t3}).
+\subsection{Lists of state space parameters}{
 
-The continuous-time panel model (\code{\link[=CTPanel2SSM]{CTPanel2SSM()}})
+For a list of the arguments of \code{\link[=SimSSMFixed]{SimSSMFixed()}},
+the state space model is unrolled over \code{time} occasions:
+the states \code{eta1_0}, \code{eta2_0}, and so on are latent variables,
+the states at the first occasion
+have the mean vector \code{mu0} and the covariance matrix \code{sigma0},
+and the states at every later occasion
+are regressed on the states at the occasion before,
+with the intercepts \code{alpha} and the process noise covariance \code{psi}.
+The free parameters and their labels are those of \code{\link[=SSM2OpenMx]{SSM2OpenMx()}}:
+every nonzero element is free and every zero is fixed,
+except in the matrices in \code{fixed}.
+A state without a nonzero or free loading
+is defined with the loading \code{0} on the first observed variable.
+Occasions must be equally spaced.
+}
+
+\subsection{Continuous time}{
+
+A continuous-time model
+(a \code{\link[=CTPanel2SSM]{CTPanel2SSM()}} result
+or a list of the arguments of \code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}})
 has no \code{lavaan} form with its own parameters;
 use \code{\link[=SSM2OpenMx]{SSM2OpenMx()}} or \code{\link[=SSM2Dynr]{SSM2Dynr()}}.
+}
 }
 \examples{
 ssm <- RICLPM2SSM(
@@ -78,12 +131,16 @@ ssm <- RICLPM2SSM(
   beta = matrix(data = c(0.50, 0.15, 0.10, 0.40), nrow = 2),
   psi_l = t(chol(matrix(data = c(0.5, 0.1, 0.1, 0.5), nrow = 2)))
 )
-model <- SSM2Lavaan(x = ssm, time = 4)
-cat(model)
-# fit <- lavaan::lavaan(
-#   model = model,
-#   data = as.data.frame(sim, long = FALSE)
-# )
+cat(SSM2Lavaan(x = ssm, time = 4))
+
+# a list of state space parameters
+ssm <- list(
+  mu0 = 0, sigma0_l = 1, alpha = 0, beta = 0.5, psi_l = 1,
+  nu = 0, lambda = 1, theta_l = 0.5
+)
+code <- SSM2Lavaan(x = ssm, time = 5)
+# data <- as.data.frame(sim, long = FALSE)
+# eval(parse(text = code))
 
 }
 \references{
