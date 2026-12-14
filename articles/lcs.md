@@ -502,8 +502,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 30.28599 `\
-`#> Backend Time: 29.56165`
+`#> Total Time: 14.86438 `\
+`#> Backend Time: 14.50017`
 
 #### Summary
 
@@ -827,8 +827,8 @@ summary(fit_mx_ssm)
 #> AIC:        1037.75               13037.75                 13038.03
 #> BIC:      -34880.33               13157.88                 13094.33
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-13 15:27:12 
-#> Wall clock time: 21.75928 secs 
+#> timestamp: 2026-12-14 00:08:55 
+#> Wall clock time: 10.19763 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
@@ -1440,8 +1440,8 @@ levels and the slopes are one block of `S`: the label matrix and
 `#> AIC:        1037.75               13037.75                 13039.50`\
 `#> BIC:      -24165.61               13122.04                 13058.56`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-12-13 15:27:24 `\
-`#> Wall clock time: 0.1451991 secs `\
+`#> timestamp: 2026-12-14 00:09:02 `\
+`#> Wall clock time: 0.07158327 secs `\
 `#> optimizer:  SLSQP `\
 `#> OpenMx version number: 2.23.3 `\
 `#> Need help?  See help(mxSummary)`

@@ -137,24 +137,31 @@
   [`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md),
   and
   [`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md),
-  which write the code that fits a model, with the model’s values as
-  starting values and the translator’s parameter names as labels.
+  which write the R code that fits a model, with the model’s values as
+  starting values and the translator’s parameter names as labels. The
+  three share one API: the arguments `x` (a translator’s result or a
+  list of the arguments of
+  [`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md)),
+  `data` (the name of the data frame in the code), and `fixed` (the
+  matrices of a list held at their values), and code that creates
+  `model` and fits it to `fit`.
   [`SSM2Lavaan()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Lavaan.md)
-  writes wide-format syntax for the panel models (with
+  fits wide-format data by full information maximum likelihood and has
+  the arguments `time`, `first`, and `psi_equal` (with
   `psi_equal = FALSE`, the process noise covariance matrix is free on
-  every occasion);
+  every occasion); for a list it unrolls the state space model over
+  `time` occasions.
   [`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md)
   and
   [`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md)
-  write state space models for the translators and for lists of the
-  arguments of
-  [`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md)
-  or
-  [`SimSSMLinSDEFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEFixed.md)
-  (for the general cross-lagged model,
+  fit long-format data and also take continuous-time models
+  ([`CTPanel2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CTPanel2SSM.md)
+  and lists of the arguments of
+  [`SimSSMLinSDEFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEFixed.md));
+  for the general cross-lagged model,
   [`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md)
-  estimates the Cholesky factor `psi_l` and computes `psi`). The
-  packages are not needed to write the code.
+  estimates the Cholesky factor `psi_l` and computes `psi`. The packages
+  are not needed to write the code.
 - [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) and
   [`as.matrix()`](https://rdrr.io/r/base/matrix.html) with `burnin` drop
   each person’s first occasions when the occasions differ across

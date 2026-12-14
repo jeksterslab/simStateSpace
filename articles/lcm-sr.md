@@ -564,8 +564,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 41.44799 `\
-`#> Backend Time: 40.69392`
+`#> Total Time: 20.73352 `\
+`#> Backend Time: 20.39151`
 
 \
 `# keep the dynr model for the refit in All Methods`\
@@ -884,8 +884,8 @@ summary(fit_mx_ssm)
 #> AIC:       2657.237               12657.24                 12657.72
 #> BIC:     -26323.216               12797.01                 12720.76
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-13 15:25:23 
-#> Wall clock time: 29.62255 secs 
+#> timestamp: 2026-12-14 00:08:02 
+#> Wall clock time: 12.73794 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
@@ -1456,8 +1456,8 @@ matrix and of \boldsymbol{\Sigma}\_{0}.
 `#> AIC:       2657.237               12657.24                 12659.76`\
 `#> BIC:     -18314.653               12758.39                 12682.21`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-12-13 15:25:35 `\
-`#> Wall clock time: 0.133954 secs `\
+`#> timestamp: 2026-12-14 00:08:08 `\
+`#> Wall clock time: 0.0658102 secs `\
 `#> optimizer:  SLSQP `\
 `#> OpenMx version number: 2.23.3 `\
 `#> Need help?  See help(mxSummary)`
@@ -1746,8 +1746,8 @@ not an independent fit.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 25.20983 `\
-`#> Backend Time: 24.38569`\
+`#> Total Time: 12.6821 `\
+`#> Backend Time: 12.28439`\
 `dynr_est`` ``<-`` `[`coef`](https://rdrr.io/r/stats/coef.html)`(``dynr_refit``)`
 
 \

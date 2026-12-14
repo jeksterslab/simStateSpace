@@ -86,7 +86,7 @@ The default holds the factor loadings (<code>"lambda"</code>).</p></dd>
     <p>The code needs a data frame in long format
 with the columns <code>id</code>, <code>time</code>, <code>y1</code>, <code>y2</code>, and so on,
 as <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code> returns for simulated data.
-It creates the model (<code>dynr_model</code>) and fits it (<code>fit</code>).
+It creates the model (<code>model</code>) and fits it (<code>fit</code>).
 Run it with <code>eval(parse(text = code))</code>,
 or write it to a file with <code><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat()</a></code> and edit it.
 <code>dynr</code> is not needed to write the code;
@@ -264,7 +264,7 @@ dynamic modeling in R.
 <span class="r-out co"><span class="r-pr">#&gt;</span>     byrow = TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   )</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> )</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> dynr_model &lt;- dynr::dynr.model(</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> model &lt;- dynr::dynr.model(</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   data = dynr_data,</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   initial = dynr_initial,</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   measurement = dynr_measurement,</span>
@@ -273,7 +273,7 @@ dynamic modeling in R.
 <span class="r-out co"><span class="r-pr">#&gt;</span>   outfile = tempfile(fileext = ".c")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> )</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> fit &lt;- dynr::dynr.cook(</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   dynr_model,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   model,</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   verbose = FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> )</span>
 <span class="r-in"><span><span class="co"># eval(parse(text = SSM2Dynr(x = ssm)))</span></span></span>

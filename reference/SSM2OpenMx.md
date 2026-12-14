@@ -45,10 +45,10 @@ Returns a character string. Print it with
 The code needs a data frame in long format with the columns `id`,
 `time`, `y1`, `y2`, and so on, sorted by `id` and `time`, as
 [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) returns
-for simulated data. It creates the model (`mx_model`) and fits it
-(`fit`). Run it with `eval(parse(text = code))`, or write it to a file
-with [`cat()`](https://rdrr.io/r/base/cat.html) and edit it. `OpenMx` is
-not needed to write the code.
+for simulated data. It creates the model (`model`) and fits it (`fit`).
+Run it with `eval(parse(text = code))`, or write it to a file with
+[`cat()`](https://rdrr.io/r/base/cat.html) and edit it. `OpenMx` is not
+needed to write the code.
 
 ### Free parameters
 
@@ -313,7 +313,7 @@ cat(SSM2OpenMx(x = ssm))
 #> # first is 1 on the first row of each individual, 0 on the others
 #> mx_data <- data[, observed, drop = FALSE]
 #> mx_data$first <- as.numeric(!duplicated(data$id))
-#> mx_model <- OpenMx::mxModel(
+#> model <- OpenMx::mxModel(
 #>   model = "ssm",
 #>   mx_matrices,
 #>   OpenMx::mxMatrix(
@@ -369,7 +369,7 @@ cat(SSM2OpenMx(x = ssm))
 #> )
 #> # retries from perturbed starting values only if the first run fails
 #> fit <- OpenMx::mxTryHard(
-#>   model = mx_model,
+#>   model = model,
 #>   extraTries = 5,
 #>   silent = TRUE
 #> )

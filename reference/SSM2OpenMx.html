@@ -87,7 +87,7 @@ The default holds the factor loadings (<code>"lambda"</code>).</p></dd>
 with the columns <code>id</code>, <code>time</code>, <code>y1</code>, <code>y2</code>, and so on,
 sorted by <code>id</code> and <code>time</code>,
 as <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code> returns for simulated data.
-It creates the model (<code>mx_model</code>) and fits it (<code>fit</code>).
+It creates the model (<code>model</code>) and fits it (<code>fit</code>).
 Run it with <code>eval(parse(text = code))</code>,
 or write it to a file with <code><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat()</a></code> and edit it.
 <code>OpenMx</code> is not needed to write the code.</p><div class="section">
@@ -363,7 +363,7 @@ structural equation modeling environment.
 <span class="r-out co"><span class="r-pr">#&gt;</span> # first is 1 on the first row of each individual, 0 on the others</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> mx_data &lt;- data[, observed, drop = FALSE]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> mx_data$first &lt;- as.numeric(!duplicated(data$id))</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> mx_model &lt;- OpenMx::mxModel(</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> model &lt;- OpenMx::mxModel(</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   model = "ssm",</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   mx_matrices,</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   OpenMx::mxMatrix(</span>
@@ -419,7 +419,7 @@ structural equation modeling environment.
 <span class="r-out co"><span class="r-pr">#&gt;</span> )</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> # retries from perturbed starting values only if the first run fails</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> fit &lt;- OpenMx::mxTryHard(</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   model = mx_model,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   model = model,</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   extraTries = 5,</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   silent = TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> )</span>

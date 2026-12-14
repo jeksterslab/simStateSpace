@@ -44,12 +44,12 @@ Returns a character string. Print it with
 The code needs a data frame in long format with the columns `id`,
 `time`, `y1`, `y2`, and so on, as
 [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) returns
-for simulated data. It creates the model (`dynr_model`) and fits it
-(`fit`). Run it with `eval(parse(text = code))`, or write it to a file
-with [`cat()`](https://rdrr.io/r/base/cat.html) and edit it. `dynr` is
-not needed to write the code; to run it, `dynr` needs a C compiler and
-the GNU Scientific Library. The C file of the model goes to the
-temporary folder.
+for simulated data. It creates the model (`model`) and fits it (`fit`).
+Run it with `eval(parse(text = code))`, or write it to a file with
+[`cat()`](https://rdrr.io/r/base/cat.html) and edit it. `dynr` is not
+needed to write the code; to run it, `dynr` needs a C compiler and the
+GNU Scientific Library. The C file of the model goes to the temporary
+folder.
 
 The free parameters and their labels are those described in
 [`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md).
@@ -219,7 +219,7 @@ cat(SSM2Dynr(x = ssm))
 #>     byrow = TRUE
 #>   )
 #> )
-#> dynr_model <- dynr::dynr.model(
+#> model <- dynr::dynr.model(
 #>   data = dynr_data,
 #>   initial = dynr_initial,
 #>   measurement = dynr_measurement,
@@ -228,7 +228,7 @@ cat(SSM2Dynr(x = ssm))
 #>   outfile = tempfile(fileext = ".c")
 #> )
 #> fit <- dynr::dynr.cook(
-#>   dynr_model,
+#>   model,
 #>   verbose = FALSE
 #> )
 # eval(parse(text = SSM2Dynr(x = ssm)))

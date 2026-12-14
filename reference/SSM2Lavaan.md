@@ -1,14 +1,20 @@
-# lavaan Syntax for a Panel Model
+# lavaan Code for a State Space or Panel Model
 
-This function writes the `lavaan` model syntax that fits a panel model
-to wide-format data. The model is the result of a translator such as
-[`RICLPM2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/RICLPM2SSM.md),
-whose parameter values are the starting values.
+This function writes the R code that fits a state space or panel model
+to wide-format data with `lavaan`. The values in `x` are the starting
+values.
 
 ## Usage
 
 ``` r
-SSM2Lavaan(x, time, first = 0, psi_equal = TRUE)
+SSM2Lavaan(
+  x,
+  data = "data",
+  fixed = "lambda",
+  time,
+  first = 0,
+  psi_equal = TRUE
+)
 ```
 
 ## Arguments
@@ -22,7 +28,22 @@ SSM2Lavaan(x, time, first = 0, psi_equal = TRUE)
   [`LCS2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LCS2SSM.md),
   [`LCMSR2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/LCMSR2SSM.md),
   or
-  [`GCLM2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/GCLM2SSM.md).
+  [`GCLM2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/GCLM2SSM.md);
+  or a list with the arguments of
+  [`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md)
+  (`mu0`, `sigma0_l`, `alpha`, `beta`, `psi_l`, `nu`, `lambda`,
+  `theta_l`).
+
+- data:
+
+  Character string. Name of the data frame in the code.
+
+- fixed:
+
+  Character vector. Used only when `x` is a list: names of the vectors
+  and matrices to hold at their values (covariance matrices without
+  `_l`, for example `"sigma0"`). The default holds the factor loadings
+  (`"lambda"`).
 
 - time:
 
@@ -48,14 +69,31 @@ Returns a character string. Print it with
 
 ## Details
 
-Fit the syntax with
+The code needs a data frame in wide format with the columns `y1_0`,
+`y2_0`, ..., `y1_1`, and so on, as `as.data.frame(long = FALSE)` returns
+for simulated data (see `first`). It creates the model syntax (`model`)
+and fits it (`fit`) with
 [`lavaan::lavaan()`](https://rdrr.io/pkg/lavaan/man/lavaan.html), which
-adds no parameters to those written. Labels are the names of the
-translator's arguments with the row and column (for example, `beta_2_1`
-is the effect of variable 1 on variable 2). Covariance matrices are
-labeled without the `_l` of their Cholesky factors (for example,
-`psi_2_1` is an element of `psi`, not of `psi_l`). A label used on
-several occasions is one parameter.
+adds no parameters to those written, by full information maximum
+likelihood (`missing = "ml"`), so that missing values are handled as in
+[`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md)
+and
+[`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md).
+Run it with `eval(parse(text = code))`, or write it to a file with
+[`cat()`](https://rdrr.io/r/base/cat.html) and edit it. `lavaan` is not
+needed to write the code.
+
+With `psi_equal = FALSE`, the process noise covariance matrix differs
+across occasions, and the occasion is added to its labels (for example,
+`psi_2_1_t3`).
+
+### Translators
+
+Labels are the names of the translator's arguments with the row and
+column (for example, `beta_2_1` is the effect of variable 1 on variable
+2). Covariance matrices are labeled without the `_l` of their Cholesky
+factors (for example, `psi_2_1` is an element of `psi`, not of `psi_l`).
+A label used on several occasions is one parameter.
 
 The free parameters come from the model: means, lagged effects, and
 covariance matrices are free even where the starting value is zero.
@@ -71,12 +109,29 @@ first shock has the covariance matrix `psi`, and `sigma0_pred` is the
 covariance matrix of the rest of the within-person components at the
 first occasion.
 
-With `psi_equal = FALSE`, the process noise covariance matrix differs
-across occasions, and the occasion is added to its labels (for example,
-`psi_2_1_t3`).
+### Lists of state space parameters
 
-The continuous-time panel model
-([`CTPanel2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CTPanel2SSM.md))
+For a list of the arguments of
+[`SimSSMFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMFixed.md),
+the state space model is unrolled over `time` occasions: the states
+`eta1_0`, `eta2_0`, and so on are latent variables, the states at the
+first occasion have the mean vector `mu0` and the covariance matrix
+`sigma0`, and the states at every later occasion are regressed on the
+states at the occasion before, with the intercepts `alpha` and the
+process noise covariance `psi`. The free parameters and their labels are
+those of
+[`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md):
+every nonzero element is free and every zero is fixed, except in the
+matrices in `fixed`. A state without a nonzero or free loading is
+defined with the loading `0` on the first observed variable. Occasions
+must be equally spaced.
+
+### Continuous time
+
+A continuous-time model (a
+[`CTPanel2SSM()`](https://jeksterslab.github.io/simStateSpace/reference/CTPanel2SSM.md)
+result or a list of the arguments of
+[`SimSSMLinSDEFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEFixed.md))
 has no `lavaan` form with its own parameters; use
 [`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md)
 or
@@ -107,8 +162,8 @@ ssm <- RICLPM2SSM(
   beta = matrix(data = c(0.50, 0.15, 0.10, 0.40), nrow = 2),
   psi_l = t(chol(matrix(data = c(0.5, 0.1, 0.1, 0.5), nrow = 2)))
 )
-model <- SSM2Lavaan(x = ssm, time = 4)
-cat(model)
+cat(SSM2Lavaan(x = ssm, time = 4))
+#> model <- "
 #> # traits
 #> trait_1 =~ 1 * y1_0 + 1 * y1_1 + 1 * y1_2 + 1 * y1_3
 #> trait_2 =~ 1 * y2_0 + 1 * y2_1 + 1 * y2_2 + 1 * y2_3
@@ -178,8 +233,20 @@ cat(model)
 #> y2_2 ~~ 0 * y2_2
 #> y1_3 ~~ 0 * y1_3
 #> y2_3 ~~ 0 * y2_3
-# fit <- lavaan::lavaan(
-#   model = model,
-#   data = as.data.frame(sim, long = FALSE)
-# )
+#> "
+#> # full information maximum likelihood
+#> fit <- lavaan::lavaan(
+#>   model = model,
+#>   data = data,
+#>   missing = "ml"
+#> )
+
+# a list of state space parameters
+ssm <- list(
+  mu0 = 0, sigma0_l = 1, alpha = 0, beta = 0.5, psi_l = 1,
+  nu = 0, lambda = 1, theta_l = 0.5
+)
+code <- SSM2Lavaan(x = ssm, time = 5)
+# data <- as.data.frame(sim, long = FALSE)
+# eval(parse(text = code))
 ```

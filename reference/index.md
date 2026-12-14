@@ -201,7 +201,7 @@
 - [`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md)
   : dynr Code for a State Space Model
 - [`SSM2Lavaan()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Lavaan.md)
-  : lavaan Syntax for a Panel Model
+  : lavaan Code for a State Space or Panel Model
 - [`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md)
   : OpenMx Code for a State Space Model
 
