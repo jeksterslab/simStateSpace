@@ -37,7 +37,7 @@ The code needs a data frame in long format
 with the columns \code{id}, \code{time}, \code{y1}, \code{y2}, and so on,
 sorted by \code{id} and \code{time},
 as \code{as.data.frame()} returns for simulated data.
-It creates the model (\code{mx_model}) and fits it (\code{fit}).
+It creates the model (\code{model}) and fits it (\code{fit}).
 Run it with \code{eval(parse(text = code))},
 or write it to a file with \code{\link[=cat]{cat()}} and edit it.
 \code{OpenMx} is not needed to write the code.

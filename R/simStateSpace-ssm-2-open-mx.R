@@ -9,7 +9,7 @@
 #'   with the columns `id`, `time`, `y1`, `y2`, and so on,
 #'   sorted by `id` and `time`,
 #'   as `as.data.frame()` returns for simulated data.
-#'   It creates the model (`mx_model`) and fits it (`fit`).
+#'   It creates the model (`model`) and fits it (`fit`).
 #'   Run it with `eval(parse(text = code))`,
 #'   or write it to a file with [cat()] and edit it.
 #'   `OpenMx` is not needed to write the code.
@@ -165,7 +165,7 @@ SSM2OpenMx <- function(x,
   tail <- c(
     "# retries from perturbed starting values only if the first run fails",
     "fit <- OpenMx::mxTryHard(",
-    "  model = mx_model,",
+    "  model = model,",
     "  extraTries = 5,",
     "  silent = TRUE",
     ")"

@@ -9,6 +9,8 @@
 #' @examples
 #' .CheckSSM2Lavaan(
 #'   x = CLPM2SSM(mu = 1, beta = 0.5, psi_l = 1),
+#'   data = "data",
+#'   fixed = "lambda",
 #'   time = 3,
 #'   first = 0,
 #'   psi_equal = TRUE
@@ -16,6 +18,8 @@
 #'
 #' @noRd
 .CheckSSM2Lavaan <- function(x,
+                             data,
+                             fixed,
                              time,
                              first,
                              psi_equal) {
@@ -24,11 +28,8 @@
       is.finite(x = value) && value >= least &&
       value == round(x = value)
   }
+  .CheckDataName(data = data)
   stopifnot(
-    "`x` must be the result of a translator." = inherits(
-      x = x,
-      what = "ssmmodel"
-    ),
     "`time` must be an integer of at least 2." = Whole(
       value = time,
       least = 2
@@ -40,10 +41,15 @@
     "`psi_equal` must be `TRUE` or `FALSE`." = isTRUE(x = psi_equal) ||
       isFALSE(x = psi_equal)
   )
-  if (x$model == "ctpanel") {
+  if (inherits(x = x, what = "ssmmodel")) {
+    continuous <- x$model == "ctpanel"
+  } else {
+    continuous <- .CheckFitList(x = x, fixed = fixed)
+  }
+  if (continuous) {
     stop(
       paste0(
-        "The continuous-time panel model has no lavaan syntax;",
+        "A continuous-time model has no lavaan syntax;",
         " use `SSM2OpenMx()` or `SSM2Dynr()`."
       )
     )

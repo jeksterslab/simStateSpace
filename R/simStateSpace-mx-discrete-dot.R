@@ -28,7 +28,7 @@
     "# first is 1 on the first row of each individual, 0 on the others",
     paste0("mx_data <- ", data, "[, observed, drop = FALSE]"),
     paste0("mx_data$first <- as.numeric(!duplicated(", data, "$id))"),
-    "mx_model <- OpenMx::mxModel(",
+    "model <- OpenMx::mxModel(",
     "  model = \"ssm\",",
     "  mx_matrices,",
     "  OpenMx::mxMatrix(",
