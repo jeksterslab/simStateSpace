@@ -160,7 +160,8 @@ condition \\( \boldsymbol{\eta}\_{i, 0} \sim \mathcal{N} \left(
 
 The covariate coefficients of types 1 and 2
 (\\(\boldsymbol{\Gamma}\_{i}\\) and \\(\boldsymbol{\kappa}\_{i}\\)) vary
-across individuals in the same way.
+across individuals in the same way. The covariates enter the latent
+variables from the second occasion on.
 
 ## References
 

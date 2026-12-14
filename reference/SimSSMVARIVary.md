@@ -122,7 +122,8 @@ becomes \\(\boldsymbol{y}\_{i, t} = \boldsymbol{\eta}\_{i, t}\\) and
 i}, \boldsymbol{\Sigma}\_{0, i} \right) \\).
 
 The covariate coefficients of type 1 (\\(\boldsymbol{\Gamma}\_{i}\\))
-vary across individuals in the same way.
+vary across individuals in the same way. The covariates enter the latent
+variables from the second occasion on.
 
 ## References
 

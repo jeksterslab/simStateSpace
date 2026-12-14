@@ -195,11 +195,23 @@ The measurement model is given by \$\$ \boldsymbol{y}\_{i, t} =
 The dynamic structure is given by \$\$ \mathrm{d} \boldsymbol{\eta}\_{i,
 t} = \boldsymbol{\Phi} \left( \boldsymbol{\eta}\_{i, t} -
 \boldsymbol{\mu} \right) \mathrm{d}t + \boldsymbol{\Gamma}
-\boldsymbol{x}\_{i, t} + \boldsymbol{\Sigma}^{\frac{1}{2}} \mathrm{d}
-\boldsymbol{W}\_{i, t} \$\$ where \\(\boldsymbol{x}\_{i, t}\\)
-represents a vector of covariates at time \\(t\\) and individual
+\boldsymbol{x}\_{i, t} \mathrm{d}t + \boldsymbol{\Sigma}^{\frac{1}{2}}
+\mathrm{d} \boldsymbol{W}\_{i, t} \$\$ where \\(\boldsymbol{x}\_{i,
+t}\\) represents a vector of covariates at time \\(t\\) and individual
 \\(i\\), and \\(\boldsymbol{\Gamma}\\) the coefficient matrix linking
 the covariates to the latent variables.
+
+The covariates enter the drift and are held constant over each interval
+(zero-order hold): \\(\boldsymbol{x}\_{i, t}\\) drives the interval that
+ends at occasion \\(t\\), as in the continuous-time state space models
+of OpenMx and dynr. The exact discretization adds \\( \int\_{0}^{\Delta
+t} \exp \left( \boldsymbol{\Phi} s \right) \mathrm{d} s \\;
+\boldsymbol{\Gamma} \boldsymbol{x}\_{i, t} \\) to the latent variables
+from the second occasion on, so \\(\boldsymbol{\Gamma}\\) is an effect
+per unit of time. The initial latent variables have no covariate effect.
+Some programs (for example, ctsem) instead treat time-dependent
+predictors as impulses, which shift the latent variables at the occasion
+itself.
 
 ### Type 2
 
@@ -215,8 +227,8 @@ variables.
 The dynamic structure is given by \$\$ \mathrm{d} \boldsymbol{\eta}\_{i,
 t} = \boldsymbol{\Phi} \left( \boldsymbol{\eta}\_{i, t} -
 \boldsymbol{\mu} \right) \mathrm{d}t + \boldsymbol{\Gamma}
-\boldsymbol{x}\_{i, t} + \boldsymbol{\Sigma}^{\frac{1}{2}} \mathrm{d}
-\boldsymbol{W}\_{i, t} . \$\$
+\boldsymbol{x}\_{i, t} \mathrm{d}t + \boldsymbol{\Sigma}^{\frac{1}{2}}
+\mathrm{d} \boldsymbol{W}\_{i, t} . \$\$
 
 ### The OU model as a linear stochastic differential equation model
 

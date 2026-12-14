@@ -117,6 +117,7 @@ the intercept and the slope, with the initial condition \\(
 i}, \boldsymbol{\Sigma}\_{0, i} \right) \\). The covariate coefficients
 of types 1 and 2 (\\(\boldsymbol{\Gamma}\_{i}\\) and
 \\(\boldsymbol{\kappa}\_{i}\\)) vary across individuals in the same way.
+The covariates enter the latent variables from the second occasion on.
 
 ## References
 

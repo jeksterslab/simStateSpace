@@ -170,7 +170,9 @@ becomes \$\$ \boldsymbol{y}\_{i, t} = \boldsymbol{\nu}\_{i} +
 
 The covariate coefficients of types 1 and 2
 (\\(\boldsymbol{\Gamma}\_{i}\\) and \\(\boldsymbol{\kappa}\_{i}\\)) vary
-across individuals in the same way.
+across individuals in the same way. The covariates enter the drift and
+are held constant over each interval (see the fixed-parameter function
+of this model).
 
 ## References
 

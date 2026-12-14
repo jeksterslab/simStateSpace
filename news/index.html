@@ -38,7 +38,11 @@
 <h2 class="pkg-version" data-toc-text="1.3.0" id="simstatespace-130">simStateSpace 1.3.0<a class="anchor" aria-label="anchor" href="#simstatespace-130"></a></h2>
 <div class="section level3">
 <h3 id="minor-1-3-0">Minor<a class="anchor" aria-label="anchor" href="#minor-1-3-0"></a></h3>
-<ul><li>The package is now under the MIT license (was GPL (&gt;= 3)).</li>
+<ul><li>
+<strong>Changed data for <code>type</code> 1 and 2:</strong> the covariate effect on the latent variables now starts at the second occasion, so the mean of the initial latent variables is <code>mu0</code> (it was <code>mu0 + gamma %*% x[, 1]</code>). The covariate effect in the measurement model (<code>kappa</code>) still applies at every occasion. In the growth, LCS, LCM-SR, and RI-CLPM simulators, covariates no longer shift the initial values.</li>
+<li>
+<strong>Changed meaning of <code>gamma</code> in the OU and linear SDE simulators:</strong> covariates now enter the drift and are held constant over each interval (a zero-order hold, as in OpenMx and dynr), so <code>gamma</code> is an effect per unit of time; before, <code>gamma %*% x</code> was added to the latent variables at each occasion, whatever the interval. Data for <code>type = 0</code> are unchanged.</li>
+<li>The package is now under the MIT license (was GPL (&gt;= 3)).</li>
 <li>Requires R &gt;= 4.3.0: on Windows, R 4.2 cannot link the matrix logarithm used by <code><a href="../reference/LogMat.html">LogMat()</a></code> and <code><a href="../reference/SSM2LinSDE.html">SSM2LinSDE()</a></code>.</li>
 <li>
 <code>Suggests</code> adds lavaan and OpenMx, which the tests of <code><a href="../reference/SSM2Lavaan.html">SSM2Lavaan()</a></code>, <code><a href="../reference/SSM2OpenMx.html">SSM2OpenMx()</a></code>, and <code><a href="../reference/SSMPseudoTrue.html">SSMPseudoTrue()</a></code> use, and drops expm, which nothing uses; the tests skip when a package is not installed.</li>

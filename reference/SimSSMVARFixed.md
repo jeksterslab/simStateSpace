@@ -151,6 +151,12 @@ The dynamic structure is given by \$\$ \boldsymbol{\eta}\_{i, t} =
 \\(t\\) and individual \\(i\\), and \\(\boldsymbol{\Gamma}\\) the
 coefficient matrix linking the covariates to the latent variables.
 
+The covariates enter the latent variables from the second occasion on.
+The initial latent variables have no covariate effect, so
+\\(\boldsymbol{\mu}\_{\boldsymbol{\eta} \mid 0}\\) is their mean. The
+covariate effect in the measurement model of type 2 applies at every
+occasion.
+
 ## References
 
 Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
