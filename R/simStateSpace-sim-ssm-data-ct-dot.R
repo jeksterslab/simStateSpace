@@ -18,7 +18,7 @@
   # Simulate the linear SDE (or the OU model, `ou = TRUE`, with `iota`
   # holding `mu`) at irregular intervals: each interval is discretized
   # exactly. Parameters as in `.SimSSMData()`; `delta_t` is a vector of
-  # `time - 1` intervals or a list of `n` such vectors.
+  # `time - 1` intervals, a list of `n` such vectors, or one interval.
   # The callers check the inputs first (`.CheckSimulation()`).
   if (type < 1) {
     gamma <- NULL
@@ -51,6 +51,10 @@
     }
   )
   if (!is.list(x = delta_t)) {
+    # a single interval (covariates with equal intervals) repeats
+    if (length(x = delta_t) == 1) {
+      delta_t <- rep(x = delta_t, times = time - 1)
+    }
     delta_t <- list(delta_t)
   }
   .SimSSMKernelCT(

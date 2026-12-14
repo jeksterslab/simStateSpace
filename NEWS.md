@@ -2,6 +2,8 @@
 
 ## Minor
 
+* **Changed data for `type` 1 and 2:** the covariate effect on the latent variables now starts at the second occasion, so the mean of the initial latent variables is `mu0` (it was `mu0 + gamma %*% x[, 1]`). The covariate effect in the measurement model (`kappa`) still applies at every occasion. In the growth, LCS, LCM-SR, and RI-CLPM simulators, covariates no longer shift the initial values.
+* **Changed meaning of `gamma` in the OU and linear SDE simulators:** covariates now enter the drift and are held constant over each interval (a zero-order hold, as in OpenMx and dynr), so `gamma` is an effect per unit of time; before, `gamma %*% x` was added to the latent variables at each occasion, whatever the interval. Data for `type = 0` are unchanged.
 * The package is now under the MIT license (was GPL (>= 3)).
 * Requires R >= 4.3.0: on Windows, R 4.2 cannot link the matrix logarithm used by `LogMat()` and `SSM2LinSDE()`.
 * `Suggests` adds lavaan and OpenMx, which the tests of `SSM2Lavaan()`, `SSM2OpenMx()`, and `SSMPseudoTrue()` use, and drops expm, which nothing uses; the tests skip when a package is not installed.

@@ -157,6 +157,7 @@
 #'     +
 #'     \boldsymbol{\Gamma}
 #'     \boldsymbol{x}_{i, t}
+#'     \mathrm{d}t
 #'     +
 #'     \boldsymbol{\Sigma}^{\frac{1}{2}}
 #'     \mathrm{d}
@@ -167,6 +168,24 @@
 #'   at time \eqn{t} and individual \eqn{i},
 #'   and \eqn{\boldsymbol{\Gamma}} the coefficient matrix
 #'   linking the covariates to the latent variables.
+#'
+#'   The covariates enter the drift
+#'   and are held constant over each interval (zero-order hold):
+#'   \eqn{\boldsymbol{x}_{i, t}} drives
+#'   the interval that ends at occasion \eqn{t},
+#'   as in the continuous-time state space models of OpenMx and dynr.
+#'   The exact discretization adds
+#'   \eqn{
+#'     \int_{0}^{\Delta t} \exp \left( \boldsymbol{\Phi} s \right)
+#'     \mathrm{d} s
+#'     \; \boldsymbol{\Gamma} \boldsymbol{x}_{i, t}
+#'   }
+#'   to the latent variables from the second occasion on,
+#'   so \eqn{\boldsymbol{\Gamma}} is an effect per unit of time.
+#'   The initial latent variables have no covariate effect.
+#'   Some programs (for example, ctsem) instead treat
+#'   time-dependent predictors as impulses,
+#'   which shift the latent variables at the occasion itself.
 #'
 #'   ## Type 2
 #'
@@ -212,6 +231,7 @@
 #'     +
 #'     \boldsymbol{\Gamma}
 #'     \boldsymbol{x}_{i, t}
+#'     \mathrm{d}t
 #'     +
 #'     \boldsymbol{\Sigma}^{\frac{1}{2}}
 #'     \mathrm{d}
@@ -519,9 +539,20 @@ SimSSMOUFixed <- function(n,
       theta_l = theta_l,
       type = type,
       x = x,
-      gamma = gamma,
+      gamma = if (type > 0) {
+        .LinSDEGamma(
+          gamma = gamma,
+          phi = phi,
+          sigma_l = sigma_l,
+          delta_t = delta_t
+        )
+      } else {
+        gamma
+      },
       kappa = kappa
     )
+    # the arguments hold the continuous-time gamma
+    out$args["gamma"] <- list(gamma)
     out$args <- c(
       out$args,
       mu = mu,

@@ -149,6 +149,8 @@ with the initial condition
 The covariate coefficients of type 1
 (\eqn{\boldsymbol{\Gamma}_{i}})
 vary across individuals in the same way.
+The covariates enter the latent variables
+from the second occasion on.
 }
 \examples{
 # Prepare parameters --------------------------------------------------------

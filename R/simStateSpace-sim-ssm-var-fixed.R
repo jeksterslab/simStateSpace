@@ -144,6 +144,14 @@
 #'   and \eqn{\boldsymbol{\Gamma}} the coefficient matrix
 #'   linking the covariates to the latent variables.
 #'
+#'   The covariates enter the latent variables
+#'   from the second occasion on.
+#'   The initial latent variables have no covariate effect,
+#'   so \eqn{\boldsymbol{\mu}_{\boldsymbol{\eta} \mid 0}}
+#'   is their mean.
+#'   The covariate effect in the measurement model of type 2
+#'   applies at every occasion.
+#'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
 #' @inheritParams SimSSMFixed

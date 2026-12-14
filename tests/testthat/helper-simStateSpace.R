@@ -126,6 +126,30 @@
   )
 }
 
+# Effect on the state of covariates in the drift of the linear SDE,
+# held constant over an interval: one column of `gamma` at a time,
+# as `alpha` is obtained from `iota`.
+.RefGammaCT <- function(gamma,
+                        phi,
+                        sigma,
+                        delta_t) {
+  matrix(
+    data = vapply(
+      X = seq_len(length.out = ncol(x = gamma)),
+      FUN = function(j) {
+        .RefDiscretize(
+          iota = gamma[, j],
+          phi = phi,
+          sigma = sigma,
+          delta_t = delta_t
+        )$alpha
+      },
+      FUN.VALUE = numeric(length = nrow(x = gamma))
+    ),
+    nrow = nrow(x = gamma)
+  )
+}
+
 # Parameter of person `i`:
 # a list holds one value per person (recycled), anything else is fixed.
 .RefPick <- function(x,
@@ -141,6 +165,8 @@
 # Leave `nu`, `lambda`, and `theta_l` as `NULL` for latent-only models
 # (`y` equals `eta`).
 # Type 1: pass `x` and `gamma`. Type 2: also pass `kappa`.
+# `gamma` acts on the state from the second occasion on;
+# for the linear SDE, pass the discretized `.RefGammaCT()`.
 .RefSim <- function(noise,
                     delta_t,
                     mu0,
@@ -190,7 +216,7 @@
         } else {
           eta_t <- alpha_i + beta_i %*% eta[t - 1, ] + psi_l_i %*% z_eta[t, ]
         }
-        if (!is.null(x = x)) {
+        if (!is.null(x = x) && t > 1) {
           eta_t <- eta_t + gamma_i %*% x_i[, t]
         }
         if (latent) {

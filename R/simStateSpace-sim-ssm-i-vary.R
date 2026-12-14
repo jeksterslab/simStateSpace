@@ -78,6 +78,8 @@
 #'   The covariate coefficients of types 1 and 2
 #'   (\eqn{\boldsymbol{\Gamma}_{i}} and \eqn{\boldsymbol{\kappa}_{i}})
 #'   vary across individuals in the same way.
+#'   The covariates enter the latent variables
+#'   from the second occasion on.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
