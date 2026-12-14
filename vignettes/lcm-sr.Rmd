@@ -716,8 +716,8 @@ results <- dynr::dynr.cook(
 #> 
 #> Doing end processing
 #> Successful trial
-#> Total Time: 20.73352 
-#> Backend Time: 20.39151
+#> Total Time: 23.01513 
+#> Backend Time: 22.4685
 ```
 
 
@@ -1047,8 +1047,8 @@ summary(fit_mx_ssm)
 #> AIC:       2657.237               12657.24                 12657.72
 #> BIC:     -26323.216               12797.01                 12720.76
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-14 00:08:02 
-#> Wall clock time: 12.73794 secs 
+#> timestamp: 2026-12-14 03:38:25 
+#> Wall clock time: 14.15104 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
@@ -1632,8 +1632,8 @@ summary(fit_mx_sem)
 #> AIC:       2657.237               12657.24                 12659.76
 #> BIC:     -18314.653               12758.39                 12682.21
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-14 00:08:08 
-#> Wall clock time: 0.0658102 secs 
+#> timestamp: 2026-12-14 03:38:32 
+#> Wall clock time: 0.06936359 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
@@ -1956,8 +1956,8 @@ dynr_refit <- dynr::dynr.cook(
 #> 
 #> Doing end processing
 #> Successful trial
-#> Total Time: 12.6821 
-#> Backend Time: 12.28439
+#> Total Time: 13.38432 
+#> Backend Time: 12.85514
 dynr_est <- coef(dynr_refit)
 ```
 
