@@ -52,6 +52,12 @@ lapply(
           sigma = sigma_l %*% t(x = sigma_l),
           delta_t = delta_t
         )
+        gamma_d <- .RefGammaCT(
+          gamma = gamma,
+          phi = phi,
+          sigma = sigma_l %*% t(x = sigma_l),
+          delta_t = delta_t
+        )
         for (type in 0:2) {
           set.seed(seed = type)
           ssm <- SimSSMLinSDEFixed(
@@ -88,7 +94,7 @@ lapply(
               x
             },
             gamma = if (type > 0) {
-              gamma
+              gamma_d
             },
             kappa = if (type > 1) {
               kappa

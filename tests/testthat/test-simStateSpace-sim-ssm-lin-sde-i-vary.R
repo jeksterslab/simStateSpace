@@ -64,6 +64,17 @@ lapply(
             )
           }
         )
+        gamma_d <- lapply(
+          X = 1:2,
+          FUN = function(i) {
+            .RefGammaCT(
+              gamma = gamma[[i]],
+              phi = phi[[i]],
+              sigma = sigma_l[[i]] %*% t(x = sigma_l[[i]]),
+              delta_t = delta_t
+            )
+          }
+        )
         for (type in 0:2) {
           set.seed(seed = type)
           ssm <- SimSSMLinSDEIVary(
@@ -100,7 +111,7 @@ lapply(
               x
             },
             gamma = if (type > 0) {
-              gamma
+              gamma_d
             },
             kappa = if (type > 1) {
               kappa

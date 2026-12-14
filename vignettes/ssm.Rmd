@@ -707,8 +707,8 @@ results <- dynr::dynr.cook(
 #> 
 #> Doing end processing
 #> Successful trial
-#> Total Time: 32.05943 
-#> Backend Time: 31.59666
+#> Total Time: 32.8534 
+#> Backend Time: 32.45304
 ```
 
 #### Summary
@@ -1075,8 +1075,8 @@ summary(fit_mx_ssm)
 #> AIC:      -1830.983               13169.02                 13169.77
 #> BIC:     -45336.606               13343.74                 13248.42
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-14 03:45:53 
-#> Wall clock time: 15.77802 secs 
+#> timestamp: 2026-12-14 19:56:29 
+#> Wall clock time: 16.0145 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)

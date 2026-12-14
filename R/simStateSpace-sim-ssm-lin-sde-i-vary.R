@@ -76,6 +76,9 @@
 #'   The covariate coefficients of types 1 and 2
 #'   (\eqn{\boldsymbol{\Gamma}_{i}} and \eqn{\boldsymbol{\kappa}_{i}})
 #'   vary across individuals in the same way.
+#'   The covariates enter the drift
+#'   and are held constant over each interval
+#'   (see the fixed-parameter function of this model).
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
@@ -315,7 +318,8 @@ SimSSMLinSDEIVary <- function(n,
     fixed = FALSE,
     irregular = TRUE
   )
-  if (.Irregular(delta_t = delta_t)) {
+  # covariates enter the drift, which the continuous-time kernel handles
+  if (.Irregular(delta_t = delta_t) || type > 0) {
     data <- .SimSSMDataCT(
       n = n,
       time = time,

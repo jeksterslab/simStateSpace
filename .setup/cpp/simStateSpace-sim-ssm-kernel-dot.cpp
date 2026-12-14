@@ -26,6 +26,8 @@ std::vector<arma::mat> SimSSMSets(const Rcpp::List& x) {
 // Each parameter is a list of parameter sets;
 // person i uses set i modulo the length of the list.
 // Latent-only models pass empty `nu`, `lambda`, and `theta_l` (y = eta).
+// Covariates enter the state from the second occasion on
+// (the first state is `mu0` plus noise) and the measurement at every occasion.
 // Models without covariates pass empty `x` and `gamma`,
 // and models without covariates in the measurement model pass empty `kappa`.
 // [[Rcpp::export(.SimSSMKernel)]]
@@ -76,7 +78,10 @@ Rcpp::List SimSSMKernel(const arma::uword n, const arma::uword time,
     arma::mat x_i;
     if (covariates) {
       x_i = x_s[i % x_s.size()];
-      eta += gamma_s[i % gamma_s.size()] * x_i;
+      if (time > 1) {
+        const arma::span later(1, time - 1);
+        eta.cols(later) += gamma_s[i % gamma_s.size()] * x_i.cols(later);
+      }
     }
     // plain loops: small matrix-vector products without temporaries
     const double* b = beta_i.memptr();

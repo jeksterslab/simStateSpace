@@ -1696,6 +1696,8 @@ struct CTStep {
   arma::vec alpha;
   arma::mat beta;
   arma::mat psi_l;
+  // integral of expm(phi s) over the interval; only with covariates
+  arma::mat h;
 };
 
 // Simulation kernel of the linear SDE with irregular intervals.
@@ -1707,6 +1709,9 @@ struct CTStep {
 // and the intercept is -phi mu.
 // Each interval is discretized exactly (`DiscretizeLinSDE()`),
 // with a cache keyed by the parameter set and the interval.
+// Covariates enter the drift and are held constant over each interval
+// (zero-order hold): x_j drives (t_{j - 1}, t_j], as in OpenMx and dynr.
+// The first state has no covariate effect.
 // The random numbers are drawn as in `SimSSMKernel()`:
 // one block per person, so equal intervals give the same data.
 // [[Rcpp::export(.SimSSMKernelCT)]]
@@ -1778,6 +1783,9 @@ Rcpp::List SimSSMKernelCT(const arma::uword n, const arma::uword time,
         CTStep step;
         DiscretizeLinSDE(iota_s[s], phi_s[s], sigma_l_s[s], key.second,
                          step.alpha, step.beta, step.psi_l);
+        if (covariates) {
+          step.h = IntegratedExponential(phi_s[s], key.second);
+        }
         found = cache.emplace(key, step).first;
       }
       steps[t - 1] = &found->second;
@@ -1797,7 +1805,10 @@ Rcpp::List SimSSMKernelCT(const arma::uword n, const arma::uword time,
     arma::mat x_i;
     if (covariates) {
       x_i = x_s[i % x_s.size()];
-      eta += gamma_s[i % gamma_s.size()] * x_i;
+      const arma::mat& gamma_i = gamma_s[i % gamma_s.size()];
+      for (arma::uword t = 1; t < time; ++t) {
+        eta.col(t) += steps[t - 1]->h * (gamma_i * x_i.col(t));
+      }
     }
     for (arma::uword t = 1; t < time; ++t) {
       eta.col(t) += steps[t - 1]->beta * eta.col(t - 1);
@@ -1857,6 +1868,8 @@ std::vector<arma::mat> SimSSMSets(const Rcpp::List& x) {
 // Each parameter is a list of parameter sets;
 // person i uses set i modulo the length of the list.
 // Latent-only models pass empty `nu`, `lambda`, and `theta_l` (y = eta).
+// Covariates enter the state from the second occasion on
+// (the first state is `mu0` plus noise) and the measurement at every occasion.
 // Models without covariates pass empty `x` and `gamma`,
 // and models without covariates in the measurement model pass empty `kappa`.
 // [[Rcpp::export(.SimSSMKernel)]]
@@ -1907,7 +1920,10 @@ Rcpp::List SimSSMKernel(const arma::uword n, const arma::uword time,
     arma::mat x_i;
     if (covariates) {
       x_i = x_s[i % x_s.size()];
-      eta += gamma_s[i % gamma_s.size()] * x_i;
+      if (time > 1) {
+        const arma::span later(1, time - 1);
+        eta.cols(later) += gamma_s[i % gamma_s.size()] * x_i.cols(later);
+      }
     }
     // plain loops: small matrix-vector products without temporaries
     const double* b = beta_i.memptr();

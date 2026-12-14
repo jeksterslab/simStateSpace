@@ -16,6 +16,8 @@ struct CTStep {
   arma::vec alpha;
   arma::mat beta;
   arma::mat psi_l;
+  // integral of expm(phi s) over the interval; only with covariates
+  arma::mat h;
 };
 
 // Simulation kernel of the linear SDE with irregular intervals.
@@ -27,6 +29,9 @@ struct CTStep {
 // and the intercept is -phi mu.
 // Each interval is discretized exactly (`DiscretizeLinSDE()`),
 // with a cache keyed by the parameter set and the interval.
+// Covariates enter the drift and are held constant over each interval
+// (zero-order hold): x_j drives (t_{j - 1}, t_j], as in OpenMx and dynr.
+// The first state has no covariate effect.
 // The random numbers are drawn as in `SimSSMKernel()`:
 // one block per person, so equal intervals give the same data.
 // [[Rcpp::export(.SimSSMKernelCT)]]
@@ -98,6 +103,9 @@ Rcpp::List SimSSMKernelCT(const arma::uword n, const arma::uword time,
         CTStep step;
         DiscretizeLinSDE(iota_s[s], phi_s[s], sigma_l_s[s], key.second,
                          step.alpha, step.beta, step.psi_l);
+        if (covariates) {
+          step.h = IntegratedExponential(phi_s[s], key.second);
+        }
         found = cache.emplace(key, step).first;
       }
       steps[t - 1] = &found->second;
@@ -117,7 +125,10 @@ Rcpp::List SimSSMKernelCT(const arma::uword n, const arma::uword time,
     arma::mat x_i;
     if (covariates) {
       x_i = x_s[i % x_s.size()];
-      eta += gamma_s[i % gamma_s.size()] * x_i;
+      const arma::mat& gamma_i = gamma_s[i % gamma_s.size()];
+      for (arma::uword t = 1; t < time; ++t) {
+        eta.col(t) += steps[t - 1]->h * (gamma_i * x_i.col(t));
+      }
     }
     for (arma::uword t = 1; t < time; ++t) {
       eta.col(t) += steps[t - 1]->beta * eta.col(t - 1);
