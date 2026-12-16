@@ -109,8 +109,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          R -q -e 'if (!require("pak")) install.packages("pak", repos = sprintf("https://r-lib.github.io/p/pak/stable/%s/%s/%s", .Platform$pkgType, R.Version()$os, R.Version()$arch))'
-          R -q -e 'pak::pkg_install(c("deps::.", "any::rcmdcheck"), dependencies = TRUE)'
+          R -q -e 'dir.create("/tmp/pak-lib"); stopifnot(file.copy(find.package("pak"), "/tmp/pak-lib", recursive = TRUE))'
+          R -q -e 'lib <- .libPaths()[1]; .libPaths(c("/tmp/pak-lib", .libPaths())); pak::pkg_install(c("deps::.", "any::rcmdcheck"), lib = lib, dependencies = TRUE)'
 
       - name: R-CMD-check
         uses: r-lib/actions/check-r-package@v2
@@ -182,8 +182,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          R -q -e 'if (!require("pak")) install.packages("pak", repos = sprintf("https://r-lib.github.io/p/pak/stable/%s/%s/%s", .Platform$pkgType, R.Version()$os, R.Version()$arch))'
-          R -q -e 'pak::pkg_install(c("deps::.", "any::rcmdcheck"), dependencies = TRUE)'
+          R -q -e 'dir.create("/tmp/pak-lib"); stopifnot(file.copy(find.package("pak"), "/tmp/pak-lib", recursive = TRUE))'
+          R -q -e 'lib <- .libPaths()[1]; .libPaths(c("/tmp/pak-lib", .libPaths())); pak::pkg_install(c("deps::.", "any::rcmdcheck"), lib = lib, dependencies = TRUE)'
 
       - name: R-CMD-check
         uses: r-lib/actions/check-r-package@v2
@@ -207,8 +207,8 @@ jobs:
       - name: Check
         run: |
           cat > rhub-check.sh <<'EOF'
-          R -q -e 'if (!require("pak")) install.packages("pak", repos = sprintf("https://r-lib.github.io/p/pak/stable/%s/%s/%s", .Platform$pkgType, R.Version()$os, R.Version()$arch))'
-          R -q -e 'pak::pkg_install(c("deps::.", "any::rcmdcheck"), dependencies = TRUE)'
+          R -q -e 'dir.create("/tmp/pak-lib"); stopifnot(file.copy(find.package("pak"), "/tmp/pak-lib", recursive = TRUE))'
+          R -q -e 'lib <- .libPaths()[1]; .libPaths(c("/tmp/pak-lib", .libPaths())); pak::pkg_install(c("deps::.", "any::rcmdcheck"), lib = lib, dependencies = TRUE)'
           R CMD build .
           R CMD check --no-manual ./*.tar.gz
           EOF

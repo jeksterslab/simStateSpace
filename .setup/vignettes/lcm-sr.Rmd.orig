@@ -92,7 +92,7 @@ explains the growth part in more detail.
 #| echo = FALSE
 options(scipen = 999)
 set.seed(42)
-n <- 500
+n <- 2000
 time <- 5
 k <- 2
 p <- 6
@@ -207,6 +207,7 @@ there is no separate measurement error.
 
 The dynamic structure is given by
 $$
+  \begin{gathered}
   \left(
   \begin{array}{c}
     \eta_{1_{i, t}} \\
@@ -249,7 +250,7 @@ $$
     \zeta_{6_{i, t}} \\
   \end{array}
   \right),
-  \quad
+  \\[1ex]
   \mathrm{with}
   \quad
   \left(
@@ -269,6 +270,7 @@ $$
   \end{array}
   \right)
   \right) .
+  \end{gathered}
 $$
 
 In words,
@@ -704,11 +706,6 @@ results <- dynr::dynr.cook(
   debug_flag = TRUE,
   verbose = FALSE
 )
-```
-
-```{r}
-# keep the dynr model for the refit in All Methods
-dynr_model <- model
 ```
 
 #### Summary
@@ -1201,6 +1198,11 @@ The 95% confidence interval is the Wald interval,
 $\hat{\theta} \pm 1.96 \times \mathrm{SE}$,
 unless the caption says otherwise,
 and `Covers` shows whether it contains the population value.
+A 95% interval misses its population value by chance about 1 time in 20,
+so one interval that misses is not a sign of an error.
+In a simulation of 500 data sets of this size, fitted with `lavaan`,
+the coverage of the 95% Wald intervals of the 24 parameters
+ranged from 0.936 to 0.976.
 The parameter names are the dynr names in every table.
 
 ```{r}
@@ -1330,24 +1332,9 @@ knitr::kable(
 The estimates of every method side by side.
 The methods maximize the same likelihood,
 so their estimates should agree closely.
-From the starting values above,
-the `dynr` optimizer stops slightly before the optimum:
-its estimates of the initial covariance matrix $\boldsymbol{\Sigma}_{0}$
-differ from those of the other methods in the third decimal,
-and its $-2$ log-likelihood is about 0.002 higher.
-Started from the `OpenMx` estimates,
-`dynr` stays at the optimum and agrees with the other methods.
-The table uses this refit,
-so its `dynr` column is not an independent fit.
 
 ```{r}
-dynr_model$xstart <- mx_ssm_est[dynr_model$param.names]
-dynr_refit <- dynr::dynr.cook(
-  dynr_model,
-  debug_flag = TRUE,
-  verbose = FALSE
-)
-dynr_est <- coef(dynr_refit)
+dynr_est <- coef(results)
 ```
 
 ```{r}

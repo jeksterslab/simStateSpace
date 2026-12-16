@@ -19,7 +19,8 @@
 # tag!=version, not-auto, unpublished, no-public, no-repo, no-verify.
 set -Eeuo pipefail
 
-here="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+# RP_ROOT: the project, when this script runs from elsewhere (rp)
+here="${RP_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 work="$(dirname "${here}")"
 
 set_type="${SET:-}"

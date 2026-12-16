@@ -24,7 +24,8 @@ rproject_ver <- NULL
 pkg_cran <- c(
   "Rcpp",
   "RcppArmadillo",
-  "lavaan"
+  "lavaan",
+  "OpenMx"
 )
 
 # dynr has to be installed on the container used to build this repo
