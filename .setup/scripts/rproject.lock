@@ -6,9 +6,9 @@ rproject_version <- "0.0.115"
 # the image: CI runs `image` (a digest), or `image_name`:latest
 # when it has no digest; packages the image lacks come from the
 # Posit Package Manager snapshot of `snapshot`
-image <- "docker.io/ijapesigan/docs@sha256:b048fda8858162ca5e8ff00d356efe10223efa574dcf1b8b3545d03dd307fbe3"
+image <- "docker.io/ijapesigan/docs@sha256:f1081f864de60cf9085fc3d5e71d5fd0fc391529b7c71e227df21c90c3c1e9d6"
 image_name <- "docker.io/ijapesigan/docs"
-snapshot <- "2026-12-14"
+snapshot <- "2026-12-15"
 r_version <- "4.6.2"
 # packages the project adds (project.R): version or commit
 extra_cran <- c("Rcpp" = "1.1.2", "RcppArmadillo" = "15.8.0-1", "lavaan" = "0.7-4", "OpenMx" = "2.23.3")
