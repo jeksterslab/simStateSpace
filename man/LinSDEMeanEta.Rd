@@ -44,6 +44,11 @@ is the drift matrix,
 and
 \eqn{\boldsymbol{\iota}}
 is an unobserved term that is constant over time.
+
+The steady state exists only when the system is stable:
+the real parts of all eigenvalues of \eqn{\boldsymbol{\Phi}}
+are negative.
+The function stops when it is not.
 }
 \examples{
 phi <- matrix(

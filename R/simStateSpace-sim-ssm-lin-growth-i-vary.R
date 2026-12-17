@@ -192,9 +192,6 @@
 #' @family Growth Curve Model Functions
 #' @keywords simStateSpace sim growth
 #' @export
-#' @family Growth Curve Model Functions
-#' @keywords simStateSpace sim growth
-#' @export
 SimSSMLinGrowthIVary <- function(n,
                                  time,
                                  mu0,

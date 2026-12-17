@@ -171,6 +171,71 @@ lapply(
         )
       }
     )
+    testthat::test_that(
+      desc = paste(text, "exact likelihood with an asymmetric drift matrix"),
+      code = {
+        testthat::skip_on_cran()
+        testthat::skip_if_not_installed(pkg = "OpenMx")
+        # the reference uses the eigendecomposition of phi, not the package
+        phi <- matrix(data = c(-0.4, 0.8, 0, -0.9), nrow = 2)
+        sigma <- matrix(data = c(1, 0.2, 0.2, 0.8), nrow = 2)
+        x <- list(
+          mu0 = c(0.3, -0.2),
+          sigma0_l = t(
+            x = chol(x = matrix(data = c(1, 0.3, 0.3, 1), nrow = 2))
+          ),
+          iota = c(0.1, 0.2),
+          phi = phi,
+          sigma_l = t(x = chol(x = sigma)),
+          nu = c(0, 0),
+          lambda = diag(x = 2),
+          theta_l = diag(x = 0.5, nrow = 2)
+        )
+        time <- 4
+        for (delta_t in c(0.1, 1, 2)) {
+          set.seed(seed = 42)
+          data <- as.data.frame(
+            x = do.call(
+              what = simStateSpace::SimSSMLinSDEFixed,
+              args = c(list(n = 3, time = time, delta_t = delta_t), x)
+            )
+          )
+          ref <- .RefDiscretize(
+            iota = x$iota,
+            phi = phi,
+            sigma = sigma,
+            delta_t = delta_t
+          )
+          mean_eta <- x$mu0
+          cov_eta <- tcrossprod(x = x$sigma0_l)
+          moments <- list(
+            mean = numeric(length = 2 * time),
+            cov = matrix(data = 0, nrow = 2 * time, ncol = 2 * time)
+          )
+          for (j in seq_len(length.out = time)) {
+            if (j > 1) {
+              mean_eta <- as.vector(x = ref$alpha + ref$beta %*% mean_eta)
+              cov_eta <- ref$beta %*% cov_eta %*% t(x = ref$beta) + ref$psi
+            }
+            cols <- 2 * j - 1:0
+            moments$mean[cols] <- mean_eta
+            block <- cov_eta
+            for (k in j:time) {
+              rows <- 2 * k - 1:0
+              moments$cov[rows, cols] <- block
+              moments$cov[cols, rows] <- t(x = block)
+              block <- ref$beta %*% block
+            }
+          }
+          moments$cov <- moments$cov + diag(x = 0.25, nrow = 2 * time)
+          testthat::expect_equal(
+            object = Deviance(x = x, data = data),
+            expected = .SyntaxDeviance(moments = moments, data = data),
+            tolerance = 1e-8
+          )
+        }
+      }
+    )
   },
   text = "test-simStateSpace-ssm-2-open-mx"
 )

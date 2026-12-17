@@ -43,12 +43,10 @@
 #'   ),
 #'   nrow = 3
 #' )
-#' iota <- rep(x = 1, times = 3)
-#' lambda <- diag(3)
-#' nu <- rep(x = 1, times = 3)
-#' LinSDEMeanEta(
+#' mean_eta <- rep(x = 1, times = 3)
+#' LinSDEInterceptEta(
 #'   phi = phi,
-#'   iota = iota
+#'   mean_eta = mean_eta
 #' )
 #'
 #' @family Linear Stochastic Differential Equation Model Functions

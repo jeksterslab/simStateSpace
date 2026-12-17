@@ -209,6 +209,102 @@ lapply(
         )
       }
     )
+    testthat::test_that(
+      desc = paste(text, "the arguments are stored as given"),
+      code = {
+        input <- list(
+          mu0 = mu0,
+          sigma0_l = sigma0_l,
+          phi = phi,
+          sigma_l = sigma_l,
+          nu = nu,
+          lambda = lambda,
+          theta_l = theta_l,
+          gamma = gamma,
+          kappa = kappa
+        )
+        for (fun in funs) {
+          expected <- input
+          if (grepl(pattern = "OU", x = fun)) {
+            expected$mu <- mu
+          } else {
+            expected$iota <- iota
+          }
+          if (grepl(pattern = "IVary", x = fun)) {
+            expected <- lapply(X = expected, FUN = list)
+          }
+          sims <- lapply(
+            X = list(0.5, seq_len(length.out = time - 1) / 2),
+            FUN = function(delta_t) {
+              Run(fun = fun, delta_t = delta_t, type = 2)
+            }
+          )
+          for (sim in sims) {
+            testthat::expect_identical(
+              object = sim$args[names(x = expected)],
+              expected = expected
+            )
+            testthat::expect_identical(
+              object = sim$args$x,
+              expected = x
+            )
+          }
+          testthat::expect_identical(
+            object = names(x = sims[[1]]$args),
+            expected = names(x = sims[[2]]$args)
+          )
+        }
+        testthat::expect_null(
+          object = Run(fun = "SimSSMOUIVary", delta_t = 1, type = 0)$args$iota
+        )
+      }
+    )
+    testthat::test_that(
+      desc = paste(text, "the call is the user's call"),
+      code = {
+        one <- matrix(data = 1)
+        for (delta_t in list(0.5, c(0.5, 1))) {
+          sde <- SimSSMLinSDEFixed(
+            n = 1,
+            time = 3,
+            delta_t = delta_t,
+            mu0 = 0,
+            sigma0_l = one,
+            iota = 0,
+            phi = -one,
+            sigma_l = one,
+            nu = 0,
+            lambda = one,
+            theta_l = one
+          )
+          ou <- SimSSMOUFixed(
+            n = 1,
+            time = 3,
+            delta_t = delta_t,
+            mu0 = 0,
+            sigma0_l = one,
+            mu = 0,
+            phi = -one,
+            sigma_l = one,
+            nu = 0,
+            lambda = one,
+            theta_l = one
+          )
+          testthat::expect_identical(
+            object = sde$call[[1]],
+            expected = as.name(x = "SimSSMLinSDEFixed")
+          )
+          testthat::expect_identical(
+            object = ou$call[[1]],
+            expected = as.name(x = "SimSSMOUFixed")
+          )
+          testthat::expect_identical(
+            object = sde$call$phi,
+            expected = quote(expr = -one)
+          )
+        }
+      }
+    )
   },
   text = "test-simStateSpace-sim-ssm-irregular",
   tol = 1e-8

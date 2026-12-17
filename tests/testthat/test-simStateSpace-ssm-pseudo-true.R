@@ -380,6 +380,50 @@ lapply(
         )
       }
     )
+    testthat::test_that(
+      desc = paste(text, "a singular generating covariance matrix stops"),
+      code = {
+        testthat::skip_on_cran()
+        fit <- simStateSpace::CLPM2SSM(
+          mu = c(0.1, 0.1),
+          beta = beta,
+          psi_l = t(x = chol(x = psi))
+        )
+        # no process noise: the second occasion is a function of the first
+        singular <- simStateSpace::CLPM2SSM(
+          mu = c(0, 0),
+          beta = beta,
+          psi_l = matrix(data = 0, nrow = 2, ncol = 2),
+          sigma0_dyn_l = diag(x = 2)
+        )
+        # no variance at all
+        constant <- simStateSpace::CLPM2SSM(
+          mu = c(0, 0),
+          beta = beta,
+          psi_l = matrix(data = 0, nrow = 2, ncol = 2)
+        )
+        for (x in list(singular, constant)) {
+          testthat::expect_error(
+            object = simStateSpace::SSMPseudoTrue(x = x, fit = fit, time = 3),
+            regexp = "not positive definite"
+          )
+        }
+        # very different scales are not singular
+        scaled <- simStateSpace::CLPM2SSM(
+          mu = c(0, 0),
+          beta = diag(x = 0.5, nrow = 2),
+          psi_l = diag(x = c(1e-5, 1e5))
+        )
+        testthat::expect_lt(
+          object = simStateSpace::SSMPseudoTrue(
+            x = scaled,
+            fit = scaled,
+            time = 3
+          )$discrepancy,
+          expected = 1e-6
+        )
+      }
+    )
   },
   text = "test-simStateSpace-ssm-pseudo-true"
 )

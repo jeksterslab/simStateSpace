@@ -48,6 +48,11 @@ is a vector of constant values for the dynamic model,
 and
 \eqn{\boldsymbol{I}}
 is an identity matrix.
+
+The steady state exists only when the system is stable:
+all eigenvalues of \eqn{\boldsymbol{\beta}}
+are less than 1 in absolute value.
+The function stops when it is not.
 }
 \examples{
 beta <- matrix(

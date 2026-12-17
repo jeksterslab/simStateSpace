@@ -22,7 +22,9 @@ or a list with the arguments of \code{\link[=SimSSMFixed]{SimSSMFixed()}}
 \code{nu}, \code{lambda}, \code{theta_l}).}
 
 \item{data}{Character string.
-Name of the data frame in the code.}
+Name of the data frame in the code.
+It cannot be a name that the code assigns,
+such as \code{"model"} or \code{"fit"}.}
 
 \item{fixed}{Character vector.
 Used only when \code{x} is a list:

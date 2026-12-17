@@ -65,6 +65,8 @@
 #'   instead of `alpha`, `beta`, and `psi_l`).
 #' @param data Character string.
 #'   Name of the data frame in the code.
+#'   It cannot be a name that the code assigns,
+#'   such as `"model"` or `"fit"`.
 #' @param fixed Character vector.
 #'   Used only when `x` is a list:
 #'   names of the vectors and matrices to hold at their values
@@ -170,5 +172,8 @@ SSM2OpenMx <- function(x,
     "  silent = TRUE",
     ")"
   )
-  paste0(paste(c(head, body, tail), collapse = "\n"), "\n")
+  .CheckCodeData(
+    code = paste0(paste(c(head, body, tail), collapse = "\n"), "\n"),
+    data = data
+  )
 }

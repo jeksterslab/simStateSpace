@@ -23,6 +23,14 @@
 #'   Reset the time index after burnin.
 #' @param ... Additional arguments.
 #'
+#' @return Returns a data frame.
+#'   In long format, one row per person and occasion,
+#'   with the columns `id`, `time`, the observed variables (`y1`, ...),
+#'   the latent variables (`eta1`, ...) if `eta = TRUE`,
+#'   and the covariates (`x1`, ...) if the model has them.
+#'   In wide format, one row per person, with the column `id`
+#'   and one column per variable and occasion (for example, `y1_0`).
+#'
 #' @examples
 #' # Prepare parameters --------------------------------------------------------
 #' set.seed(42)
@@ -141,7 +149,9 @@ as.data.frame.simstatespace <- function(
   } else {
     out <- .Wide(
       x = x,
-      eta = eta
+      eta = eta,
+      burnin = burnin,
+      reset_time = reset_time
     )
   }
   attributes(x = out)$n <- NULL
@@ -174,6 +184,9 @@ as.data.frame.simstatespace <- function(
 #' @param reset_time Logical.
 #'   Reset the time index after burnin.
 #' @param ... Additional arguments.
+#'
+#' @return Returns a numeric matrix with the rows and columns of
+#'   the data frame that the `as.data.frame()` method returns.
 #'
 #' @examples
 #' # Prepare parameters --------------------------------------------------------
@@ -289,7 +302,9 @@ as.matrix.simstatespace <- function(x,
   } else {
     out <- .Wide(
       x = x,
-      eta = eta
+      eta = eta,
+      burnin = burnin,
+      reset_time = reset_time
     )
   }
   attributes(x = out)$n <- NULL
@@ -323,6 +338,9 @@ as.matrix.simstatespace <- function(x,
 #' @param reset_time Logical.
 #'   Reset the time index after burnin.
 #' @param ... Additional arguments.
+#'
+#' @return Returns `NULL` invisibly.
+#'   Draws one plot per variable, with one line per person.
 #'
 #' @examples
 #' # Prepare parameters --------------------------------------------------------
@@ -443,11 +461,35 @@ plot.simstatespace <- function(x,
     n <- attributes(x = data)$k
     y <- paste0("y", seq_len(length.out = n))
   }
+  Known <- function(values, column) {
+    unknown <- setdiff(x = values, y = data[, column])
+    if (length(x = unknown) > 0) {
+      stop(
+        "`",
+        column,
+        "` has values that are not in the data: ",
+        paste(unknown, collapse = ", "),
+        ".",
+        call. = FALSE
+      )
+    }
+  }
   if (!is.null(x = id)) {
+    Known(values = id, column = "id")
     data <- data[which(x = data[, "id"] %in% id), , drop = FALSE]
   }
   if (!is.null(x = time)) {
+    Known(values = time, column = "time")
     data <- data[which(x = data[, "time"] %in% time), , drop = FALSE]
+  }
+  none <- colSums(x = !is.na(x = data[, y, drop = FALSE])) == 0
+  if (nrow(x = data) == 0 || any(none)) {
+    stop(
+      "No observed value to plot for ",
+      paste0("`", y[none], "`", collapse = ", "),
+      ".",
+      call. = FALSE
+    )
   }
   colfunc <- grDevices::colorRampPalette(
     colors = c(
@@ -492,7 +534,9 @@ plot.simstatespace <- function(x,
 #'
 #' @inherit SimSSMFixed references
 #'
-#' @return Prints simulated data in long format.
+#' @return Returns `NULL` invisibly.
+#'   Prints the call
+#'   and how to convert the object to a data frame or a matrix.
 #'
 #' @param x Object of Class `simstatespace`.
 #' @param ... Additional arguments.

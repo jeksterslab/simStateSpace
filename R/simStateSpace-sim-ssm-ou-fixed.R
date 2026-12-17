@@ -466,57 +466,45 @@ SimSSMOUFixed <- function(n,
     irregular = TRUE
   )
   iota <- -phi %*% mu
+  call <- match.call()
+  # the arguments as given, whatever the intervals
+  args <- list(
+    n = n,
+    time = time,
+    delta_t = delta_t,
+    mu0 = mu0,
+    sigma0_l = sigma0_l,
+    mu = mu,
+    iota = iota,
+    phi = phi,
+    sigma_l = sigma_l,
+    nu = nu,
+    lambda = lambda,
+    theta_l = theta_l,
+    type = type,
+    x = x,
+    gamma = gamma,
+    kappa = kappa
+  )
   if (.Irregular(delta_t = delta_t)) {
-    out <- list(
-      call = match.call(),
-      args = list(
-        n = n,
-        time = time,
-        delta_t = delta_t,
-        mu0 = mu0,
-        sigma0_l = sigma0_l,
-        mu = mu,
-        iota = iota,
-        phi = phi,
-        sigma_l = sigma_l,
-        nu = nu,
-        lambda = lambda,
-        theta_l = theta_l,
-        type = type,
-        x = x,
-        gamma = gamma,
-        kappa = kappa
-      ),
-      model = list(
-        model = "ou",
-        covariates = type > 0,
-        fixed = TRUE,
-        vary_i = FALSE
-      ),
-      data = .SimSSMDataCT(
-        n = n,
-        time = time,
-        delta_t = delta_t,
-        mu0 = mu0,
-        sigma0_l = sigma0_l,
-        iota = as.vector(x = iota),
-        phi = phi,
-        sigma_l = sigma_l,
-        nu = nu,
-        lambda = lambda,
-        theta_l = theta_l,
-        type = type,
-        x = x,
-        gamma = gamma,
-        kappa = kappa,
-        fixed = TRUE,
-        ou = FALSE
-      ),
-      fun = "SimSSMOUFixed"
-    )
-    class(x = out) <- c(
-      "simstatespace",
-      class(x = out)
+    data <- .SimSSMDataCT(
+      n = n,
+      time = time,
+      delta_t = delta_t,
+      mu0 = mu0,
+      sigma0_l = sigma0_l,
+      iota = as.vector(x = iota),
+      phi = phi,
+      sigma_l = sigma_l,
+      nu = nu,
+      lambda = lambda,
+      theta_l = theta_l,
+      type = type,
+      x = x,
+      gamma = gamma,
+      kappa = kappa,
+      fixed = TRUE,
+      ou = FALSE
     )
   } else {
     ssm <- LinSDE2SSM(
@@ -525,7 +513,8 @@ SimSSMOUFixed <- function(n,
       sigma_l = sigma_l,
       delta_t = delta_t
     )
-    out <- SimSSMFixed(
+    # discretized once; `SimSSMFixed()` also checks the discretized matrices
+    data <- SimSSMFixed(
       n = n,
       time = time,
       delta_t = delta_t,
@@ -550,18 +539,23 @@ SimSSMOUFixed <- function(n,
         gamma
       },
       kappa = kappa
-    )
-    # the arguments hold the continuous-time gamma
-    out$args["gamma"] <- list(gamma)
-    out$args <- c(
-      out$args,
-      mu = mu,
-      iota = iota,
-      phi = phi,
-      sigma_l = sigma_l
-    )
-    out$model$model <- "ou"
-    out$fun <- "SimSSMOUFixed"
+    )$data
   }
+  out <- list(
+    call = call,
+    args = args,
+    model = list(
+      model = "ou",
+      covariates = type > 0,
+      fixed = TRUE,
+      vary_i = FALSE
+    ),
+    data = data,
+    fun = "SimSSMOUFixed"
+  )
+  class(x = out) <- c(
+    "simstatespace",
+    class(x = out)
+  )
   out
 }

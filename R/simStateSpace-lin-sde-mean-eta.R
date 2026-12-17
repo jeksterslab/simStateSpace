@@ -24,6 +24,11 @@
 #' \eqn{\boldsymbol{\iota}}
 #' is an unobserved term that is constant over time.
 #'
+#' The steady state exists only when the system is stable:
+#' the real parts of all eigenvalues of \eqn{\boldsymbol{\Phi}}
+#' are negative.
+#' The function stops when it is not.
+#'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
 #' @inherit SimSSMLinSDEFixed references
@@ -67,6 +72,11 @@ LinSDEMeanEta <- function(phi,
       x = nrow(x = phi),
       y = length(x = iota)
     )
+  )
+  .CheckStable(
+    x = phi,
+    name = "phi",
+    continuous = TRUE
   )
   .LinSDEMeanEta(
     phi = phi,

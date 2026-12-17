@@ -29,6 +29,11 @@
 #' \eqn{\boldsymbol{I}}
 #' is an identity matrix.
 #'
+#' The steady state exists only when the system is stable:
+#' all eigenvalues of \eqn{\boldsymbol{\beta}}
+#' are less than 1 in absolute value.
+#' The function stops when it is not.
+#'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
 #' @inherit SimSSMFixed references
@@ -56,6 +61,13 @@
 #' @keywords simStateSpace ssm
 #' @export
 SSMMeanEta <- function(beta, alpha) {
+  .CheckMatrix(x = beta, name = "beta", square = TRUE)
+  .CheckVector(x = alpha, name = "alpha", length = nrow(x = beta))
+  .CheckStable(
+    x = beta,
+    name = "beta",
+    continuous = FALSE
+  )
   .SSMMeanEta(
     beta = beta,
     alpha = alpha

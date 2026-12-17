@@ -130,7 +130,7 @@ lapply(
             phi_lbound = diag(x = 2),
             bound = TRUE
           ),
-          regexp = "phi_lbound dims must match phi."
+          regexp = "`phi_lbound` must be a numeric 3 by 3 matrix."
         )
         testthat::expect_error(
           object = SimPhiN(
@@ -140,7 +140,7 @@ lapply(
             phi_ubound = diag(x = 2),
             bound = TRUE
           ),
-          regexp = "phi_ubound dims must match phi."
+          regexp = "`phi_ubound` must be a numeric 3 by 3 matrix."
         )
         testthat::expect_error(
           object = SimPhiN(

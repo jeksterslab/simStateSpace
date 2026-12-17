@@ -521,18 +521,6 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
-// TestPhiHurwitz
-bool TestPhiHurwitz(const arma::mat& phi, const double eps);
-RcppExport SEXP _simStateSpace_TestPhiHurwitz(SEXP phiSEXP, SEXP epsSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< const arma::mat& >::type phi(phiSEXP);
-    Rcpp::traits::input_parameter< const double >::type eps(epsSEXP);
-    rcpp_result_gen = Rcpp::wrap(TestPhiHurwitz(phi, eps));
-    return rcpp_result_gen;
-END_RCPP
-}
 // TestPhi
 bool TestPhi(const arma::mat& phi, const double margin, const double auto_ubound);
 RcppExport SEXP _simStateSpace_TestPhi(SEXP phiSEXP, SEXP marginSEXP, SEXP auto_uboundSEXP) {
@@ -543,6 +531,18 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< const double >::type margin(marginSEXP);
     Rcpp::traits::input_parameter< const double >::type auto_ubound(auto_uboundSEXP);
     rcpp_result_gen = Rcpp::wrap(TestPhi(phi, margin, auto_ubound));
+    return rcpp_result_gen;
+END_RCPP
+}
+// TestPhiHurwitz
+bool TestPhiHurwitz(const arma::mat& phi, const double eps);
+RcppExport SEXP _simStateSpace_TestPhiHurwitz(SEXP phiSEXP, SEXP epsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const arma::mat& >::type phi(phiSEXP);
+    Rcpp::traits::input_parameter< const double >::type eps(epsSEXP);
+    rcpp_result_gen = Rcpp::wrap(TestPhiHurwitz(phi, eps));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -608,8 +608,8 @@ static const R_CallMethodDef CallEntries[] = {
     {"_simStateSpace_SSMInterceptY", (DL_FUNC) &_simStateSpace_SSMInterceptY, 3},
     {"_simStateSpace_SSMMeanEta", (DL_FUNC) &_simStateSpace_SSMMeanEta, 2},
     {"_simStateSpace_SSMMeanY", (DL_FUNC) &_simStateSpace_SSMMeanY, 3},
-    {"_simStateSpace_TestPhiHurwitz", (DL_FUNC) &_simStateSpace_TestPhiHurwitz, 2},
     {"_simStateSpace_TestPhi", (DL_FUNC) &_simStateSpace_TestPhi, 3},
+    {"_simStateSpace_TestPhiHurwitz", (DL_FUNC) &_simStateSpace_TestPhiHurwitz, 2},
     {"_simStateSpace_TestStability", (DL_FUNC) &_simStateSpace_TestStability, 2},
     {"_simStateSpace_TestStationarity", (DL_FUNC) &_simStateSpace_TestStationarity, 2},
     {NULL, NULL, 0}

@@ -59,6 +59,8 @@
 #' @keywords simStateSpace ssm
 #' @export
 SSMInterceptEta <- function(beta, mean_eta) {
+  .CheckMatrix(x = beta, name = "beta", square = TRUE)
+  .CheckVector(x = mean_eta, name = "mean_eta", length = nrow(x = beta))
   .SSMInterceptEta(
     beta = beta,
     mean_eta = mean_eta

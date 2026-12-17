@@ -79,6 +79,9 @@
 #' @keywords simStateSpace ssm
 #' @export
 SSMInterceptY <- function(mean_y, mean_eta, lambda) {
+  .CheckMatrix(x = lambda, name = "lambda")
+  .CheckVector(x = mean_y, name = "mean_y", length = nrow(x = lambda))
+  .CheckVector(x = mean_eta, name = "mean_eta", length = ncol(x = lambda))
   .SSMInterceptY(
     mean_y = mean_y,
     mean_eta = mean_eta,

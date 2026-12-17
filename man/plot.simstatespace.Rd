@@ -42,6 +42,10 @@ Reset the time index after burnin.}
 
 \item{...}{Additional arguments.}
 }
+\value{
+Returns \code{NULL} invisibly.
+Draws one plot per variable, with one line per person.
+}
 \description{
 Plot Method for an Object of Class \code{simstatespace}
 }

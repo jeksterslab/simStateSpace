@@ -16,7 +16,9 @@ or of \code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}}
 instead of \code{alpha}, \code{beta}, and \code{psi_l}).}
 
 \item{data}{Character string.
-Name of the data frame in the code.}
+Name of the data frame in the code.
+It cannot be a name that the code assigns,
+such as \code{"model"} or \code{"fit"}.}
 
 \item{fixed}{Character vector.
 Used only when \code{x} is a list:

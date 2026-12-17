@@ -32,9 +32,22 @@
 * Fixed `SSMInterceptY()` and `LinSDEInterceptY()`, which returned `mean_y + lambda %*% mean_eta` instead of `mean_y - lambda %*% mean_eta` (since 1.2.15).
 * Replaced the Monte Carlo and smoke tests with exact references: the simulators are checked against a plain R state space recursion, and the moment functions against their defining equations.
 * Fixed `SimSSMLinSDEIVary()` and `SimSSMOUIVary()` failing for singular drifts, semidefinite diffusion, and undamped oscillators: they now discretize with `LinSDE2SSM()`, once per distinct parameter set.
-* All `Sim*` functions now share one simulation kernel and one set of input checks, with informative errors for invalid dimensions, non-finite values, and missing covariates. The same seed gives the same data as before.
+* All `Sim*` functions now share one simulation kernel and one set of input checks, with informative errors for invalid dimensions, non-finite values, and missing covariates. With `type = 0`, the same seed gives the same data as before; `type` 1 and 2 changed (first two items).
 * `as.data.frame()` with `long = FALSE` (wide format) is faster for balanced data; the columns are the same as before.
 * Help pages of `SimSSMFixed()`, `SimSSMIVary()`, `SimSSMLinGrowth()`, and the functions that inherit their arguments write the mean vector and covariance matrix of the initial condition as mu_0 and Sigma_0 (was mu_{eta | 0} and Sigma_{eta | 0}), as the vignettes do.
+* The `Sim*` functions stop with an error when a required parameter is `NULL` or empty. Before, `beta = NULL` ended the R session and `nu = NULL` silently dropped the measurement model.
+* `as.data.frame()` and `as.matrix()` with `long = FALSE` (wide format) now use `burnin` and `reset_time`, which they ignored.
+* `SSM2Lavaan()` writes fixed covariances that are not zero; before, it left them out, so the model fixed them at zero.
+* `SSMPseudoTrue()` stops when the covariance matrix implied by the generating model is not positive definite, and never reports `converged = TRUE` when the fitted model has no finite discrepancy.
+* `SimSSMLinSDEFixed()` and `SimSSMOUFixed()` store the user's call and the arguments as given in `call` and `args`, the same for equal and irregular intervals; before, with equal intervals, `args` held the parameters as separate numbers (`phi1`, `phi2`, ...) and the discretized matrices. `SimSSMOUIVary()` stores `mu` under its own name (was `iota`). The data are unchanged.
+* `SSMMeanEta()`, `SSMCovEta()`, `LinSDEMeanEta()`, and `LinSDECovEta()` stop when the system is not stable, since it has no steady state; before, they returned impossible values, such as negative variances.
+* The steady-state moment and intercept functions, `SimMVN()` and the functions based on it, the `Sim*N()` generators of random matrices, `ProjectToStability()`, `ProjectToHurwitz()`, `SpectralRadius()`, `SpectralAbscissa()`, the `Test*()` functions, and `ExpMat()` check their arguments and name the one that is not valid. Valid arguments give the same results and draws as before.
+* `as.data.frame()` and `as.matrix()` in long format no longer fail when one row is left after `burnin`.
+* Covariance matrices that are not positive definite are factored relative to each variance: small variances are kept (variances below about `1e-8` became zero), and a zero variance with nonzero covariances is an error.
+* `SSM2Lavaan()`, `SSM2OpenMx()`, and `SSM2Dynr()` stop for matrices with the wrong shape, for a list with covariates (the code cannot fit them), for a `data` name that the code assigns (for example, `"model"`), and for a general cross-lagged model whose `sigma0_dyn_l` gives the first shock a covariance matrix other than `psi`.
+* `SimMissing()` stops when `dropout` or `keep` has the wrong length; both were recycled.
+* `SSMPulse()` and `SSMPseudoTrue()` with `std = TRUE` stop when a dynamic state has zero variance.
+* `plot()` names the `id` or `time` values that are not in the data and the variables without an observed value.
 
 # simStateSpace 1.2.16
 

@@ -20,7 +20,8 @@ SimMissing(
 or a list of \code{n} such vectors,
 for example, \code{attr(schedule, "index")} from \code{\link[=ScheduleBurst]{ScheduleBurst()}}.}
 
-\item{dropout}{Optional number or numeric vector by occasion.
+\item{dropout}{Optional number or numeric vector by occasion
+(by kept occasion, when \code{keep} is given).
 Probability of leaving at each occasion
 (the first element of a vector is not used).}
 
@@ -82,6 +83,10 @@ value of each variable.
 The first occasion is not masked.
 \item \code{prob}: missing completely at random.
 }
+
+Steps 3 and 4 together are not missing at random
+given the final data:
+\code{prob} can mask a value that \code{mar} used.
 
 With \code{occasion = TRUE}, \code{mar} and \code{prob} mask whole occasions;
 otherwise, each variable is masked independently.

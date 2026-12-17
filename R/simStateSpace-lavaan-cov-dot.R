@@ -1,7 +1,8 @@
 #' Covariance Matrix in lavaan Syntax
 #'
-#' Writes the variances and the free covariances.
-#' Fixed covariances are zero and are not written:
+#' Writes the variances, the free covariances,
+#' and the fixed covariances that are not zero.
+#' Covariances fixed at zero are not written:
 #' `lavaan::lavaan()` adds none.
 #'
 #' @param par Result of `.FitPar()` with `cov = TRUE`.
@@ -25,7 +26,9 @@
   out <- character(length = 0)
   for (j in seq_along(along.with = vars)) {
     for (i in j:length(x = vars)) {
-      if (i == j || !is.na(x = par$labels[i, j])) {
+      if (
+        i == j || !is.na(x = par$labels[i, j]) || par$values[i, j] != 0
+      ) {
         out <- c(
           out,
           paste0(

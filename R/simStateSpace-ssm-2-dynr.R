@@ -15,6 +15,9 @@
 #'   to run it, `dynr` needs a C compiler
 #'   and the GNU Scientific Library.
 #'   The C file of the model goes to the temporary folder.
+#'   `dynr.cook()` stops with "cannot open the connection"
+#'   when the name of a folder in the path of that file ends in "c";
+#'   restart R to get a new temporary folder.
 #'
 #'   The free parameters and their labels
 #'   are those described in [SSM2OpenMx()].
@@ -219,5 +222,8 @@ SSM2Dynr <- function(x,
       "psi <- tcrossprod(psi_l)"
     )
   }
-  paste0(paste(out, collapse = "\n"), "\n")
+  .CheckCodeData(
+    code = paste0(paste(out, collapse = "\n"), "\n"),
+    data = data
+  )
 }

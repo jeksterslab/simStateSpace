@@ -51,6 +51,11 @@ and
 \eqn{\boldsymbol{\Sigma}}
 is the covariance matrix
 of volatility or randomness in the process.
+
+The steady state exists only when the system is stable:
+the real parts of all eigenvalues of \eqn{\boldsymbol{\Phi}}
+are negative.
+The function stops when it is not.
 }
 \examples{
 phi <- matrix(

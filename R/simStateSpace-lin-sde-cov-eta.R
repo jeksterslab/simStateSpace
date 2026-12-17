@@ -30,6 +30,11 @@
 #' is the covariance matrix
 #' of volatility or randomness in the process.
 #'
+#' The steady state exists only when the system is stable:
+#' the real parts of all eigenvalues of \eqn{\boldsymbol{\Phi}}
+#' are negative.
+#' The function stops when it is not.
+#'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
 #' @inherit SimSSMLinSDEFixed references
@@ -88,6 +93,11 @@ LinSDECovEta <- function(phi,
         tolerance = sqrt(x = .Machine$double.eps)
       )
     )
+  )
+  .CheckStable(
+    x = phi,
+    name = "phi",
+    continuous = TRUE
   )
   .LinSDECovEta(
     phi = phi,

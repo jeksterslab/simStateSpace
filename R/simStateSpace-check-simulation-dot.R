@@ -12,6 +12,8 @@
   # Input checks shared by every `Sim*` function.
   # `par` is a named list of the model parameters other than `gamma` and
   # `kappa`: one set each with `fixed = TRUE`, lists of sets otherwise.
+  # Every element of `par` is required: a model without a parameter (`nu` in
+  # the VAR model) leaves it out, and `NULL` is an error.
   # Vectors: `mu0`, `alpha`, `iota`, `mu`, `nu`; matrices: the rest.
   # Only structure is checked (numeric, finite, dimensions),
   # so estimated parameters always pass.
@@ -48,7 +50,16 @@
     )
     par$kappa <- kappa
   }
-  par <- par[!vapply(X = par, FUN = is.null, FUN.VALUE = logical(length = 1))]
+  for (name in names(x = par)) {
+    if (is.null(x = par[[name]])) {
+      stop(
+        "`",
+        name,
+        "` is required; it cannot be `NULL`.",
+        call. = FALSE
+      )
+    }
+  }
   if (fixed) {
     par <- lapply(X = par, FUN = list)
   }
@@ -58,6 +69,16 @@
         "`",
         name,
         "` must be a list with at least one element.",
+        call. = FALSE
+      )
+    }
+  }
+  for (name in intersect(x = c("mu0", "nu"), y = names(x = par))) {
+    if (length(x = par[[name]][[1]]) == 0L) {
+      stop(
+        "`",
+        name,
+        "` must have at least one element.",
         call. = FALSE
       )
     }

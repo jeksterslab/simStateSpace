@@ -58,6 +58,27 @@ lapply(
         )
       }
     )
+    testthat::test_that(
+      desc = paste(text, "a system that is not stable stops"),
+      code = {
+        testthat::skip_on_cran()
+        systems <- list(
+          unstable = matrix(data = c(0.5, 0.2, 0, 0.1), nrow = 2),
+          unit_root = matrix(data = c(0, 0.2, 0, -0.5), nrow = 2),
+          oscillator = matrix(data = c(0, 1, -1, 0), nrow = 2)
+        )
+        for (phi in systems) {
+          testthat::expect_error(
+            object = LinSDEMeanEta(
+              phi = phi,
+              iota = c(1, 1)
+            ),
+            regexp = "`phi` is not stable",
+            fixed = TRUE
+          )
+        }
+      }
+    )
   },
   text = "test-simStateSpace-lin-sde-mean-eta",
   tol = 1e-10
