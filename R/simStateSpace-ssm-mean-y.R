@@ -65,6 +65,9 @@
 #' @keywords simStateSpace ssm
 #' @export
 SSMMeanY <- function(nu, lambda, mean_eta) {
+  .CheckMatrix(x = lambda, name = "lambda")
+  .CheckVector(x = nu, name = "nu", length = nrow(x = lambda))
+  .CheckVector(x = mean_eta, name = "mean_eta", length = ncol(x = lambda))
   .SSMMeanY(
     nu = nu,
     lambda = lambda,

@@ -15,7 +15,8 @@ for example, the result of a translator such as \code{\link[=RICLPM2SSM]{RICLPM2
 Number of occasions after the pulse.}
 
 \item{std}{Logical.
-If \code{TRUE}, standardize the effects.}
+If \code{TRUE}, standardize the effects;
+every dynamic state needs a positive variance.}
 }
 \value{
 Returns a data frame with the columns

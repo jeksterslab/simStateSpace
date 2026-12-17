@@ -61,6 +61,38 @@ lapply(
         )
       }
     )
+    testthat::test_that(
+      desc = paste(text, "standardized effects need positive variances"),
+      code = {
+        testthat::skip_on_cran()
+        x <- simStateSpace::CLPM2SSM(
+          mu = c(0, 0),
+          beta = diag(x = 0.5, nrow = 2),
+          psi_l = diag(x = 2),
+          sigma0_dyn_l = diag(x = c(1, 0))
+        )
+        testthat::expect_s3_class(
+          object = simStateSpace::SSMPulse(x = x),
+          class = "data.frame"
+        )
+        testthat::expect_error(
+          object = simStateSpace::SSMPulse(x = x, std = TRUE),
+          regexp = "positive variances"
+        )
+        testthat::expect_error(
+          object = simStateSpace::SSMPseudoTrue(
+            x = x,
+            fit = simStateSpace::CLPM2SSM(
+              mu = c(0.1, 0.1),
+              beta = diag(x = 0.5, nrow = 2),
+              psi_l = diag(x = 2)
+            ),
+            time = 3,
+            std = TRUE
+          )
+        )
+      }
+    )
   },
   text = "test-simStateSpace-ssm-pulse"
 )

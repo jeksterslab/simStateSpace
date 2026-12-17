@@ -28,6 +28,14 @@
 #' @keywords simStateSpace ssm
 #' @export
 SimMuN <- function(n, mu, vcov_mu_l) {
+  .CheckCount(x = n, name = "n")
+  .CheckVector(x = mu, name = "mu")
+  .CheckMatrix(
+    x = vcov_mu_l,
+    name = "vcov_mu_l",
+    nrow = length(x = mu),
+    ncol = length(x = mu)
+  )
   .SimMVN(
     n = n,
     mu = mu,

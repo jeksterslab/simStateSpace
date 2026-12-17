@@ -28,7 +28,8 @@ Number of occasions (at least 2).}
 Lags of the pulse responses.}
 
 \item{std}{Logical.
-If \code{TRUE}, standardize the pulse responses.}
+If \code{TRUE}, standardize the pulse responses;
+every dynamic state of \code{x} needs a positive variance.}
 
 \item{stationary}{Logical.
 If \code{TRUE}, the fitted model's dynamic states start
@@ -61,6 +62,7 @@ or when the minimum discrepancy is below \code{1e-10}:
 \eqn{F^{\ast}} is non-negative,
 so a value at zero is the global minimum (an exact fit),
 whatever the optimizer's stopping code;
+\code{FALSE} when the fitted model has no finite discrepancy;
 \item \code{optim}: the result of \code{\link[stats:nlminb]{stats::nlminb()}}.
 }
 }
@@ -101,6 +103,10 @@ minimize the discrepancy
     \left( \mathbf{m} - \boldsymbol{\mu} (\boldsymbol{\theta}) \right),
   }
 with \code{\link[stats:nlminb]{stats::nlminb()}}.
+\eqn{\mathbf{S}} must be positive definite;
+the function stops when it is not
+(for example, a generating model without process noise
+and measurement error).
 The fitted model is a translator's result (\code{fit}),
 whose arguments are the starting values.
 Every nonzero element of a numeric argument is free;

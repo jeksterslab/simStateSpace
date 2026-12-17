@@ -37,6 +37,17 @@ lapply(
         )
       }
     )
+    testthat::test_that(
+      desc = paste(text, "the penalty is never converged"),
+      code = {
+        testthat::expect_false(
+          object = simStateSpace:::.PseudoTrueConverged(
+            convergence = 0,
+            discrepancy = 1e10
+          )
+        )
+      }
+    )
   },
   text = "test-simStateSpace-pseudo-true-converged-dot"
 )

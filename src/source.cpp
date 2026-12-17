@@ -270,47 +270,14 @@ Rcpp::List SSM2LinSDE(const arma::vec& alpha, const arma::mat& beta,
                             Rcpp::Named("sigma_l") = sigma_l);
 }
 // -----------------------------------------------------------------------------
-// edit .setup/cpp/simStateSpace-exp-mat-log-mat.cpp
+// edit .setup/cpp/simStateSpace-exp-mat-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 
-//' Matrix Exponential
-//'
-//' Computes the matrix exponential of a square numeric matrix using the
-//' Armadillo linear algebra library.
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMLinSDEFixed references
-//'
-//' @param x A square numeric matrix.
-//'
-//' @return
-//' A numeric matrix containing the matrix exponential of `x`.
-//'
-//' @examples
-//' a <- matrix(
-//'   data = c(
-//'     -0.40,  0.10,
-//'     -0.05, -0.30
-//'   ),
-//'   nrow = 2,
-//'   ncol = 2
-//' )
-//'
-//' b <- ExpMat(x = a)
-//' b
-//'
-//' a <- LogMat(x = b)
-//' a
-//'
-//' @family Linear Stochastic Differential Equation Model Functions
-//' @keywords simStateSpace linsde
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.ExpMat)]]
 arma::mat ExpMat(const arma::mat& x) {
   if (x.n_rows != x.n_cols) {
     Rcpp::stop("`x` must be a square matrix.");
@@ -513,68 +480,14 @@ arma::mat LogMat(const arma::mat& x, const double tol = 1e-10) {
   return arma::real(out);
 }
 // -----------------------------------------------------------------------------
-// .setup/cpp/simStateSpace-project-to-hurwitz.cpp
+// edit .setup/cpp/simStateSpace-project-to-hurwitz-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 
-//' Project Matrix to Hurwitz Stability
-//'
-//' Shifts a square matrix left on the real axis
-//' so that its spectral abscissa (maximum real part of the eigenvalues)
-//' is strictly less than `-margin`.
-//' This is useful for ensuring that continuous-time drift matrices
-//' (e.g. in linear SDEs/state-space models) are Hurwitz-stable.
-//' If the matrix already satisfies the margin,
-//' it is returned unchanged.
-//'
-//' The projection is performed by subtracting a multiple of the identity:
-//' \deqn{x^\star = x - (\alpha + \text{margin}) I,}
-//' where \eqn{\alpha = \max \Re\{\lambda_i(x)\}} is the spectral abscissa.
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMLinSDEFixed references
-//'
-//' @param x Numeric square matrix.
-//' @param margin Positive numeric.
-//'   Target buffer inside the Hurwitz region;
-//'   the result satisfies
-//'   \eqn{\max \Re\{\lambda_i(x^\star)\} \le -\text{margin}}
-//'   (default `1e-3`).
-//'
-//' @return A numeric matrix of the same dimensions as `x`,
-//'   shifted if necessary to satisfy the Hurwitz stability constraint.
-//'
-//' @examples
-//' # Unstable (spectral abscissa >= 0) ----------------------------------------
-//' x <- matrix(
-//'   data = c(
-//'     0.10, -0.40,
-//'     0.50, 0.20
-//'   ),
-//'   nrow = 2
-//' )
-//' SpectralAbscissa(x = x) # >= 0
-//' SpectralAbscissa(x = ProjectToHurwitz(x = x)) # <= -1e-3 (default margin)
-//'
-//' # Already Hurwitz-stable is returned unchanged up to numerics --------------
-//' x <- matrix(
-//'   data = c(
-//'     -0.50, -0.20,
-//'      1.00, -0.30
-//'   ),
-//'   nrow = 2
-//' )
-//' SpectralAbscissa(x = x) # < 0
-//' identical(ProjectToHurwitz(x = x), x)
-//'
-//' @family Linear Stochastic Differential Equation Model Functions
-//' @keywords simStateSpace stability linsde
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.ProjectToHurwitz)]]
 arma::mat ProjectToHurwitz(const arma::mat& x, const double margin = 1e-3) {
   arma::mat output = x;
   const double alpha = SpectralAbscissa(output);
@@ -584,71 +497,14 @@ arma::mat ProjectToHurwitz(const arma::mat& x, const double margin = 1e-3) {
   return output;
 }
 // -----------------------------------------------------------------------------
-// .setup/cpp/simStateSpace-project-to-stability.cpp
+// edit .setup/cpp/simStateSpace-project-to-stability-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 
-//' Project Matrix to Stability
-//'
-//' Scales a square matrix
-//' so that its spectral radius
-//' is strictly less than 1 by a specified stability margin.
-//' This is useful for ensuring that transition matrices
-//' in state space or vector autoregressive (VAR) models are stationary.
-//' If the matrix is already within the margin,
-//' it is returned unchanged.
-//'
-//' The projection is performed
-//' by multiplying the matrix by a constant factor
-//' \eqn{c = \frac{\text{margin}}{\rho + \text{tol}}},
-//' where \eqn{\rho} is the spectral radius and `tol`
-//' is a small positive number to prevent division by zero.
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMFixed references
-//'
-//' @param x Numeric square matrix.
-//' @param margin Double in \eqn{(0, 1)}.
-//'   Target upper bound for the spectral
-//'   radius (default = 0.98).
-//' @param tol Small positive double
-//'   added to the denominator in the scaling
-//'   factor to avoid division by zero
-//'   (default `1e-12`).
-//'
-//' @return A numeric matrix of the same dimensions as `x`,
-//'   scaled if necessary to satisfy the stability constraint.
-//'
-//' @examples
-//' # Matrix with eigenvalues greater than 1 -----------------------------------
-//' x <- matrix(
-//'   data = c(
-//'     1.2, 0.3,
-//'     0.4, 0.9
-//'   ),
-//'   nrow = 2
-//' )
-//' SpectralRadius(x = x) # > 1
-//' SpectralRadius(x = ProjectToStability(x = x))  # < 1
-//'
-//' # Matrix already stable is returned unchanged ------------------------------
-//' x <- matrix(
-//'   data = c(
-//'     0.5, 0.3,
-//'     0.2, 0.4
-//'   ),
-//'   nrow = 2
-//' )
-//' identical(ProjectToStability(x = x), x)
-//'
-//' @family State Space Model Functions
-//' @keywords simStateSpace stability ssm
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.ProjectToStability)]]
 arma::mat ProjectToStability(const arma::mat& x, const double margin = 0.98,
                              const double tol = 1e-12) {
   double rho = SpectralRadius(x);
@@ -698,62 +554,14 @@ inline bool matrix_in_bounds(const arma::mat& x, const arma::mat* lb_ptr,
   return true;
 }
 // -----------------------------------------------------------------------------
-// edit .setup/cpp/simStateSpace-sim-beta-n-2.cpp
+// edit .setup/cpp/simStateSpace-sim-beta-n-2-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 
-//' Simulate Transition Matrices
-//' from the Multivariate Normal Distribution
-//' and Project to Stability
-//'
-//' This function simulates random transition matrices
-//' from the multivariate normal distribution
-//' then projects each draw to the stability region
-//' using [ProjectToStability()].
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMFixed references
-//'
-//' @param n Positive integer.
-//'   Number of replications.
-//' @param beta Numeric matrix.
-//'   The transition matrix (\eqn{\boldsymbol{\beta}}).
-//' @param vcov_beta_vec_l Numeric matrix.
-//'   Cholesky factorization (`t(chol(vcov_beta_vec))`)
-//'   of the sampling variance-covariance matrix of
-//'   \eqn{\operatorname{vec} \left( \boldsymbol{\beta} \right)}.
-//' @param margin Double in \eqn{(0, 1)}.
-//'   Target upper bound for the spectral radius
-//'   (default = 0.98).
-//' @param tol Small positive double added to the denominator
-//'   in the scaling factor to avoid division by zero
-//'   (default = 1e-12).
-//' @return Returns a list of random transition matrices.
-//'   The attribute `projected` is a logical vector of length `n`:
-//'   `TRUE` where the projection changed the draw.
-//'   See [RealizedMoments()].
-//'
-//' @examples
-//' n <- 10
-//' beta <- matrix(
-//'   data = c(
-//'     0.7, 0.5, -0.1,
-//'     0.0, 0.6, 0.4,
-//'     0, 0, 0.5
-//'   ),
-//'   nrow = 3
-//' )
-//' vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
-//' SimBetaN2(n = n, beta = beta, vcov_beta_vec_l = vcov_beta_vec_l)
-//'
-//' @family State Space Model Functions
-//' @keywords simStateSpace ssm
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.SimBetaN2)]]
 Rcpp::List SimBetaN2(const arma::uword& n, const arma::mat& beta,
                      const arma::mat& vcov_beta_vec_l,
                      const double margin = 0.98, const double tol = 1e-12) {
@@ -775,80 +583,11 @@ Rcpp::List SimBetaN2(const arma::uword& n, const arma::mat& beta,
   return output;
 }
 // -----------------------------------------------------------------------------
-// edit .setup/cpp/simStateSpace-sim-beta-n-covariate.cpp
+// edit .setup/cpp/simStateSpace-sim-beta-n-covariate-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
-//' Simulate Transition Matrices with a Covariate
-//' from the Multivariate Normal Distribution
-//'
-//' This function simulates random transition matrices from a multivariate
-//' normal distribution, allowing the mean transition matrix to vary as a
-//' linear function of a covariate.
-//' The function ensures that the generated transition matrices are stationary
-//' using [TestStationarity()] with a rejection sampling approach.
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMFixed references
-//'
-//' @param n Positive integer.
-//'   Number of replications.
-//' @param beta0 Numeric matrix.
-//'   Baseline transition matrix \eqn{\boldsymbol{\beta}_0}
-//'   corresponding to \eqn{\boldsymbol{x} = \boldsymbol{0}}.
-//' @param vcov_beta_vec_l Numeric matrix.
-//'   Cholesky factorization (`t(chol(vcov_beta_vec))`)
-//'   of the sampling variance-covariance matrix of
-//'   \eqn{\operatorname{vec} \left( \boldsymbol{\beta} \right)}.
-//' @param beta1 Numeric matrix.
-//'   Matrix of covariate effects mapping \eqn{\boldsymbol{x}} to
-//'   \eqn{\operatorname{vec}(\boldsymbol{\beta})}.
-//' @param x List of numeric vectors.
-//'   Covariate values.
-//' @param margin Numeric scalar specifying the stationarity threshold.
-//'   Values less than 1 indicate stricter stationarity criteria.
-//' @param beta_lbound Optional numeric matrix of same dim as `beta`.
-//'   Use NA for no lower bound.
-//' @param beta_ubound Optional numeric matrix of same dim as `beta`.
-//'   Use NA for no upper bound.
-//' @param bound Logical;
-//'   if TRUE, resample until all elements respect bounds (NA bounds ignored).
-//' @param max_iter Safety cap on resampling attempts per draw.
-//' @return Returns a list of random transition matrices.
-//'   The attribute `draws` is an integer vector of length `n`:
-//'   the number of draws made for each accepted matrix
-//'   (1 means accepted on the first draw).
-//'   See [RealizedMoments()].
-//'
-//' @examples
-//' n <- 5
-//' beta0 <- matrix(
-//'   data = c(
-//'     0.7, 0.5, -0.1,
-//'     0.0, 0.6, 0.4,
-//'     0, 0, 0.5
-//'   ),
-//'   nrow = 3
-//' )
-//' vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
-//' # One scalar covariate per replication -------------------------------------
-//' beta1 <- matrix(data = 0, nrow = 9, ncol = 1)
-//' beta1[1, 1] <- 0.10  # x shifts beta[1,1]
-//' x <- list(c(0), c(1), c(-1), c(0.5), c(2))
-//'
-//' SimBetaNCovariate(
-//'   n = n,
-//'   beta0 = beta0,
-//'   vcov_beta_vec_l = vcov_beta_vec_l,
-//'   beta1 = beta1,
-//'   x = x
-//' )
-//'
-//' @family State Space Model Functions
-//' @keywords simStateSpace ssm
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.SimBetaNCovariate)]]
 Rcpp::List SimBetaNCovariate(
     const arma::uword& n, const arma::mat& beta0,
     const arma::mat& vcov_beta_vec_l, const arma::mat& beta1,
@@ -947,62 +686,11 @@ Rcpp::List SimBetaNCovariate(
   return out;
 }
 // -----------------------------------------------------------------------------
-// edit .setup/cpp/simStateSpace-sim-beta-n.cpp
+// edit .setup/cpp/simStateSpace-sim-beta-n-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
-//' Simulate Transition Matrices
-//' from the Multivariate Normal Distribution
-//'
-//' This function simulates random transition matrices
-//' from the multivariate normal distribution.
-//' The function ensures that the generated transition matrices are stationary
-//' using [TestStationarity()] with a rejection sampling approach.
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMFixed references
-//'
-//' @param n Positive integer.
-//'   Number of replications.
-//' @param beta Numeric matrix.
-//'   The transition matrix (\eqn{\boldsymbol{\beta}}).
-//' @param vcov_beta_vec_l Numeric matrix.
-//'   Cholesky factorization (`t(chol(vcov_beta_vec))`)
-//'   of the sampling variance-covariance matrix of
-//'   \eqn{\operatorname{vec} \left( \boldsymbol{\beta} \right)}.
-//' @param margin Numeric scalar specifying the stationarity threshold.
-//'   Values less than 1 indicate stricter stationarity criteria.
-//' @param beta_lbound Optional numeric matrix of same dim as `beta`.
-//'   Use NA for no lower bound.
-//' @param beta_ubound Optional numeric matrix of same dim as `beta`.
-//'   Use NA for no upper bound.
-//' @param bound Logical;
-//'   if TRUE, resample until all elements respect bounds (NA bounds ignored).
-//' @param max_iter Safety cap on resampling attempts per draw.
-//' @return Returns a list of random transition matrices.
-//'   The attribute `draws` is an integer vector of length `n`:
-//'   the number of draws made for each accepted matrix
-//'   (1 means accepted on the first draw).
-//'   See [RealizedMoments()].
-//'
-//' @examples
-//' n <- 10
-//' beta <- matrix(
-//'   data = c(
-//'     0.7, 0.5, -0.1,
-//'     0.0, 0.6, 0.4,
-//'     0, 0, 0.5
-//'   ),
-//'   nrow = 3
-//' )
-//' vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
-//' SimBetaN(n = n, beta = beta, vcov_beta_vec_l = vcov_beta_vec_l)
-//'
-//' @family State Space Model Functions
-//' @keywords simStateSpace ssm
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.SimBetaN)]]
 Rcpp::List SimBetaN(
     const arma::uword& n, const arma::mat& beta,
     const arma::mat& vcov_beta_vec_l, const double margin = 1.0,
@@ -1099,50 +787,14 @@ Rcpp::List SimBetaN(
   return out;
 }
 // -----------------------------------------------------------------------------
-// edit .setup/cpp/simStateSpace-sim-cov-diag-n.cpp
+// edit .setup/cpp/simStateSpace-sim-cov-diag-n-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 
-//' Simulate Diagonal Covariance Matrices
-//' from the Multivariate Normal Distribution
-//'
-//' This function simulates random diagonal covariance matrices
-//' from the multivariate normal distribution.
-//' The function ensures that the generated covariance matrices
-//' are positive semi-definite.
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMFixed references
-//'
-//' @param n Positive integer.
-//'   Number of replications.
-//' @param sigma_diag Numeric matrix.
-//'   The covariance matrix
-//'   (\eqn{\boldsymbol{\Sigma}}).
-//' @param vcov_sigma_diag_l Numeric matrix.
-//'   Cholesky factorization (`t(chol(vcov_sigma_vech))`)
-//'   of the sampling variance-covariance matrix of
-//'   \eqn{\operatorname{vech} \left( \boldsymbol{\Sigma} \right)}.
-//' @return Returns a list of random diagonal covariance matrices.
-//'
-//' @examples
-//' n <- 10
-//' sigma_diag <- c(1, 1, 1)
-//' vcov_sigma_diag_l <- t(chol(0.001 * diag(3)))
-//' SimCovDiagN(
-//'   n = n,
-//'   sigma_diag = sigma_diag,
-//'   vcov_sigma_diag_l = vcov_sigma_diag_l
-//' )
-//'
-//' @family State Space Model Functions
-//' @keywords simStateSpace ssm
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.SimCovDiagN)]]
 Rcpp::List SimCovDiagN(const arma::uword& n, const arma::vec& sigma_diag,
                        const arma::mat& vcov_sigma_diag_l) {
   Rcpp::List output(n);
@@ -1160,61 +812,14 @@ Rcpp::List SimCovDiagN(const arma::uword& n, const arma::vec& sigma_diag,
   return output;
 }
 // -----------------------------------------------------------------------------
-// edit .setup/cpp/simStateSpace-sim-cov-n.cpp
+// edit .setup/cpp/simStateSpace-sim-cov-n-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 
-//' Simulate Covariance Matrices
-//' from the Multivariate Normal Distribution
-//'
-//' This function simulates random covariance matrices
-//' from the multivariate normal distribution.
-//' The function ensures that the generated covariance matrices
-//' are positive semi-definite.
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMFixed references
-//'
-//' @param n Positive integer.
-//'   Number of replications.
-//' @param sigma Numeric matrix.
-//'   The covariance matrix
-//'   (\eqn{\boldsymbol{\Sigma}}).
-//' @param vcov_sigma_vech_l Numeric matrix.
-//'   Cholesky factorization (`t(chol(vcov_sigma_vech))`)
-//'   of the sampling variance-covariance matrix of
-//'   \eqn{\operatorname{vech} \left( \boldsymbol{\Sigma} \right)}.
-//' @return Returns a list of random covariance matrices.
-//'
-//' @examples
-//' n <- 10
-//' sigma <- matrix(
-//'   data = c(
-//'     1.0, 0.5, 0.3,
-//'     0.5, 1.0, 0.4,
-//'     0.3, 0.4, 1.0
-//'   ),
-//'   nrow = 3
-//' )
-//' vcov_sigma_vech_l <- t(
-//'   chol(
-//'     0.001 * diag(3 * (3 + 1) / 2)
-//'   )
-//' )
-//' SimCovN(
-//'   n = n,
-//'   sigma = sigma,
-//'   vcov_sigma_vech_l = vcov_sigma_vech_l
-//' )
-//'
-//' @family State Space Model Functions
-//' @keywords simStateSpace ssm
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.SimCovN)]]
 Rcpp::List SimCovN(const arma::uword& n, const arma::mat& sigma,
                    const arma::mat& vcov_sigma_vech_l) {
   Rcpp::List output(n);
@@ -1269,59 +874,14 @@ Rcpp::List SimMVN(const arma::uword& n, const arma::vec& mu,
   return output;
 }
 // -----------------------------------------------------------------------------
-// edit .setup/cpp/simStateSpace-sim-phi-n-2.cpp
+// edit .setup/cpp/simStateSpace-sim-phi-n-2-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 
-//' Simulate Random Drift Matrices
-//' from the Multivariate Normal Distribution
-//' and Project to Hurwitz
-//'
-//' This function simulates random dirft matrices
-//' from the multivariate normal distribution
-//' then projects each draw to the Hurwitz-stable region
-//' using [ProjectToHurwitz()].
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMLinSDEFixed references
-//'
-//' @param n Positive integer.
-//'   Number of replications.
-//' @param phi Numeric matrix.
-//'   The drift matrix (\eqn{\boldsymbol{\Phi}}).
-//' @param vcov_phi_vec_l Numeric matrix.
-//'   Cholesky factorization (`t(chol(vcov_phi_vec))`)
-//'   of the sampling variance-covariance matrix of
-//'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)}.
-//' @param margin Positive numeric.
-//'   Target buffer so that the spectral abscissa
-//'   is \eqn{\le -\text{margin}} (default `1e-3`).
-//' @return Returns a list of random drift matrices.
-//'   The attribute `projected` is a logical vector of length `n`:
-//'   `TRUE` where the projection changed the draw.
-//'   See [RealizedMoments()].
-//'
-//' @examples
-//' n <- 10
-//' phi <- matrix(
-//'   data = c(
-//'     -0.357, 0.771, -0.450,
-//'     0.0, -0.511, 0.729,
-//'     0, 0, -0.693
-//'   ),
-//'   nrow = 3
-//' )
-//' vcov_phi_vec_l <- t(chol(0.001 * diag(9)))
-//' SimPhiN2(n = n, phi = phi, vcov_phi_vec_l = vcov_phi_vec_l)
-//'
-//' @family Linear Stochastic Differential Equation Model Functions
-//' @keywords simStateSpace linsde
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.SimPhiN2)]]
 Rcpp::List SimPhiN2(const arma::uword& n, const arma::mat& phi,
                     const arma::mat& vcov_phi_vec_l,
                     const double margin = 1e-3) {
@@ -1343,87 +903,14 @@ Rcpp::List SimPhiN2(const arma::uword& n, const arma::mat& phi,
   return output;
 }
 // -----------------------------------------------------------------------------
-// edit .setup/cpp/simStateSpace-sim-phi-n-covariate.cpp
+// edit .setup/cpp/simStateSpace-sim-phi-n-covariate-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 
-//' Simulate Random Drift Matrices with a Covariate
-//' from the Multivariate Normal Distribution
-//'
-//' This function simulates random drift matrices
-//' from the multivariate normal distribution,
-//' allowing the mean drift matrix to vary
-//' as a linear function of a covariate
-//' The function ensures that the generated drift matrices are stable
-//' using [TestPhi()].
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMLinSDEFixed references
-//'
-//' @param n Positive integer.
-//'   Number of replications.
-//' @param phi0 Numeric matrix.
-//'   Baseline drift matrix (\eqn{\boldsymbol{\Phi}_0}).
-//' @param vcov_phi_vec_l Numeric matrix.
-//'   Cholesky factorization (`t(chol(vcov_phi_vec))`)
-//'   of the sampling variance-covariance matrix of
-//'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)}.
-//' @param phi1 Numeric matrix.
-//'   Matrix of covariate effects mapping \eqn{\boldsymbol{x}} to
-//'   \eqn{\operatorname{vec}(\boldsymbol{\Phi})}.
-//' @param x List of numeric vectors.
-//'   Covariate values.
-//' @param margin Numeric scalar specifying the stability threshold
-//'   for the real part of the eigenvalues.
-//'   The default `0.0` corresponds to the imaginary axis;
-//'   values less than `0.0` enforce a stricter stability margin.
-//' @param auto_ubound Numeric scalar specifying the upper bound
-//'   for the diagonal elements of \eqn{\boldsymbol{\Phi}}.
-//'   Default is `0.0`, requiring all diagonal values to be \eqn{\leq 0}.
-//' @param phi_lbound Optional numeric matrix of same dim as `phi`.
-//'   Use NA for no lower bound.
-//' @param phi_ubound Optional numeric matrix of same dim as `phi`.
-//'   Use NA for no upper bound.
-//' @param bound Logical;
-//'   if TRUE, resample until all elements respect bounds (NA bounds ignored).
-//' @param max_iter Safety cap on resampling attempts per draw.
-//' @return Returns a list of random drift matrices.
-//'   The attribute `draws` is an integer vector of length `n`:
-//'   the number of draws made for each accepted matrix
-//'   (1 means accepted on the first draw).
-//'   See [RealizedMoments()].
-//'
-//' @examples
-//' n <- 5
-//' phi0 <- matrix(
-//'   data = c(
-//'     -0.357, 0.771, -0.450,
-//'     0.0, -0.511, 0.729,
-//'     0, 0, -0.693
-//'   ),
-//'   nrow = 3
-//' )
-//' vcov_phi_vec_l <- t(chol(0.001 * diag(9)))
-//' # One scalar covariate per replication -------------------------------------
-//' phi1 <- matrix(data = 0, nrow = 9, ncol = 1)
-//' phi1[1, 1] <- 0.10  # x shifts phi[1,1]
-//' x <- list(c(0), c(1), c(-1), c(0.5), c(2))
-//' SimPhiNCovariate(
-//'   n = n,
-//'   phi0 = phi0,
-//'   vcov_phi_vec_l = vcov_phi_vec_l,
-//'   phi1 = phi1,
-//'   x = x
-//' )
-//'
-//' @family Linear Stochastic Differential Equation Model Functions
-//' @keywords simStateSpace linsde
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.SimPhiNCovariate)]]
 Rcpp::List SimPhiNCovariate(
     const arma::uword& n, const arma::mat& phi0,
     const arma::mat& vcov_phi_vec_l, const arma::mat& phi1, const Rcpp::List& x,
@@ -1494,8 +981,8 @@ Rcpp::List SimPhiNCovariate(
     for (;;) {
       if (iter++ >= max_iter) {
         Rcpp::stop(
-            "SimPhiN: exceeded max_iter while drawing phi_i (i=%u). Relax "
-            "bounds or TestPhi().",
+            "SimPhiNCovariate: exceeded max_iter while drawing phi_i (i=%u). "
+            "Relax bounds or TestPhi().",
             i + 1);
       }
       z.randn();
@@ -1520,70 +1007,14 @@ Rcpp::List SimPhiNCovariate(
   return output;
 }
 // -----------------------------------------------------------------------------
-// edit .setup/cpp/simStateSpace-sim-phi-n.cpp
+// edit .setup/cpp/simStateSpace-sim-phi-n-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 
-//' Simulate Random Drift Matrices
-//' from the Multivariate Normal Distribution
-//'
-//' This function simulates random drift matrices
-//' from the multivariate normal distribution.
-//' The function ensures that the generated drift matrices are stable
-//' using [TestPhi()].
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMLinSDEFixed references
-//'
-//' @param n Positive integer.
-//'   Number of replications.
-//' @param phi Numeric matrix.
-//'   The drift matrix (\eqn{\boldsymbol{\Phi}}).
-//' @param vcov_phi_vec_l Numeric matrix.
-//'   Cholesky factorization (`t(chol(vcov_phi_vec))`)
-//'   of the sampling variance-covariance matrix of
-//'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)}.
-//' @param margin Numeric scalar specifying the stability threshold
-//'   for the real part of the eigenvalues.
-//'   The default `0.0` corresponds to the imaginary axis;
-//'   values less than `0.0` enforce a stricter stability margin.
-//' @param auto_ubound Numeric scalar specifying the upper bound
-//'   for the diagonal elements of \eqn{\boldsymbol{\Phi}}.
-//'   Default is `0.0`, requiring all diagonal values to be \eqn{\leq 0}.
-//' @param phi_lbound Optional numeric matrix of same dim as `phi`.
-//'   Use NA for no lower bound.
-//' @param phi_ubound Optional numeric matrix of same dim as `phi`.
-//'   Use NA for no upper bound.
-//' @param bound Logical;
-//'   if TRUE, resample until all elements respect bounds (NA bounds ignored).
-//' @param max_iter Safety cap on resampling attempts per draw.
-//' @return Returns a list of random drift matrices.
-//'   The attribute `draws` is an integer vector of length `n`:
-//'   the number of draws made for each accepted matrix
-//'   (1 means accepted on the first draw).
-//'   See [RealizedMoments()].
-//'
-//' @examples
-//' n <- 10
-//' phi <- matrix(
-//'   data = c(
-//'     -0.357, 0.771, -0.450,
-//'     0.0, -0.511, 0.729,
-//'     0, 0, -0.693
-//'   ),
-//'   nrow = 3
-//' )
-//' vcov_phi_vec_l <- t(chol(0.001 * diag(9)))
-//' SimPhiN(n = n, phi = phi, vcov_phi_vec_l = vcov_phi_vec_l)
-//'
-//' @family Linear Stochastic Differential Equation Model Functions
-//' @keywords simStateSpace linsde
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.SimPhiN)]]
 Rcpp::List SimPhiN(const arma::uword& n, const arma::mat& phi,
                    const arma::mat& vcov_phi_vec_l, const double margin = 0.0,
                    const double auto_ubound = 0.0,
@@ -1993,105 +1424,27 @@ arma::mat SolveSyl(const arma::mat A, const arma::mat B, const arma::mat C) {
   return X;
 }
 // -----------------------------------------------------------------------------
-// .setup/cpp/simStateSpace-spectral-abscissa.cpp
+// edit .setup/cpp/simStateSpace-spectral-abscissa-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 
-//' Spectral Abscissa
-//'
-//' Returns the maximum real part of the eigenvalues of a square matrix.
-//' For continuous-time stability (Hurwitz),
-//' a matrix is stable if the spectral abscissa is strictly less than 0.
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMLinSDEFixed references
-//'
-//' @param x Numeric square matrix.
-//'
-//' @return Numeric value \eqn{\alpha(x) = \max \Re(\lambda_i(x))}.
-//'
-//' @examples
-//' # Hurwitz-stable (spectral abscissa < 0) -----------------------------------
-//' x <- matrix(
-//'   data = c(
-//'     -0.5, -0.2,
-//'      1.0, -0.3
-//'   ),
-//'   nrow = 2
-//' )
-//' SpectralAbscissa(x = x) # < 0
-//'
-//' # Unstable (spectral abscissa > 0) -----------------------------------------
-//' x <- matrix(
-//'   data = c(
-//'      0.10, 0.50,
-//'     -0.40, 0.20
-//'   ),
-//'   nrow = 2
-//' )
-//' SpectralAbscissa(x = x) # > 0
-//'
-//' @keywords simStateSpace stability linsde
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.SpectralAbscissa)]]
 double SpectralAbscissa(const arma::mat& x) {
   arma::cx_vec ev = arma::eig_gen(x);
   return arma::max(arma::real(ev));
 }
 // -----------------------------------------------------------------------------
-// .setup/cpp/simStateSpace-spectral-radius.cpp
+// edit .setup/cpp/simStateSpace-spectral-radius-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 
-//' Spectral Radius
-//'
-//' Computes the spectral radius of a square matrix,
-//' defined as the maximum modulus (absolute value) of its eigenvalues.
-//' The spectral radius is often used to assess the stability of systems
-//' such as vector autoregressive (VAR) models:
-//' a system is considered stationary
-//' if the spectral radius of its transition matrix is strictly less than 1.
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMFixed references
-//'
-//' @param x Numeric square matrix.
-//'
-//' @return Numeric value representing the spectral radius of `x`.
-//'
-//' @examples
-//' # Matrix with eigenvalues less than 1 --------------------------------------
-//' x <- matrix(
-//'   data = c(
-//'     0.5, 0.3,
-//'     0.2, 0.4
-//'   ),
-//'   nrow = 2
-//' )
-//' SpectralRadius(x)
-//'
-//' # Matrix with eigenvalues greater than 1 -----------------------------------
-//' y <- matrix(
-//'   data = c(
-//'     1.2, 0.3,
-//'     0.4, 0.9
-//'   ),
-//'   nrow = 2
-//' )
-//' SpectralRadius(y)
-//'
-//' @family State Space Model Functions
-//' @keywords simStateSpace stability ssm
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.SpectralRadius)]]
 double SpectralRadius(const arma::mat& x) {
   arma::cx_vec ev = arma::eig_gen(x);
   return arma::abs(ev).max();
@@ -2179,131 +1532,14 @@ Rcpp::NumericVector SSMMeanY(const arma::vec& nu, const arma::mat& lambda,
   return Rcpp::NumericVector(output.begin(), output.end());
 }
 // -----------------------------------------------------------------------------
-// edit .setup/cpp/simStateSpace-test-phi-hurwitz.cpp
+// edit .setup/cpp/simStateSpace-test-phi-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 
-//' Test Hurwitz Stability of a Drift Matrix
-//'
-//' Tests whether a drift matrix is Hurwitz stable.
-//'
-//' @details
-//'   The function returns `TRUE` when
-//'   \deqn{
-//'     \max_{j} \mathrm{Re} \left( \lambda_{j} \right) < - \epsilon
-//'   }
-//'   where \eqn{\lambda_{j}} are the eigenvalues
-//'   of the drift matrix \eqn{\boldsymbol{\Phi}}
-//'   and \eqn{\epsilon} is `eps`.
-//'   Setting `eps = 0` gives the usual strict condition.
-//'   A small positive `eps` (for example, `1e-12`)
-//'   guards against floating-point round-off.
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMLinSDEFixed references
-//'
-//' @return Returns a logical scalar.
-//'
-//' @param phi Numeric matrix.
-//'   The drift matrix (\eqn{\boldsymbol{\Phi}}).
-//' @param eps Nonnegative numeric tolerance (default `0.0`).
-//'   The test checks that all eigenvalues have real parts below `-eps`.
-//'
-//' @examples
-//' # Unstable example (spectral abscissa >= 0) --------------------------------
-//' phi <- matrix(
-//'   data = c(
-//'     0.10, -0.40,
-//'     0.50, 0.20
-//'   ),
-//'   nrow = 2
-//' )
-//' TestPhiHurwitz(phi = phi) # FALSE
-//'
-//' # Stable example (all real parts < 0) --------------------------------------
-//' phi <- matrix(
-//'   data = c(
-//'     -0.50, -0.20,
-//'      1.00, -0.30
-//'   ),
-//'   nrow = 2
-//' )
-//' TestPhiHurwitz(phi = phi) # TRUE
-//' TestPhiHurwitz(phi = phi, eps = 1e-12) # also TRUE with tolerance
-//'
-//' @family Test Functions
-//' @keywords simStateSpace test linsde
-//' @export
-// [[Rcpp::export]]
-bool TestPhiHurwitz(const arma::mat& phi, const double eps = 0.0) {
-  arma::cx_vec ev = arma::eig_gen(phi);
-  return arma::all(arma::real(ev) < -eps);
-}
-// -----------------------------------------------------------------------------
-// edit .setup/cpp/simStateSpace-test-phi.cpp
-// Ivan Jacob Agaloos Pesigan
-// -----------------------------------------------------------------------------
-
-#include <RcppArmadillo.h>
-// [[Rcpp::depends(RcppArmadillo)]]
-
-//' Test the Drift Matrix
-//'
-//' Tests whether a drift matrix is stable
-//' and has nonpositive diagonal elements.
-//'
-//' @details
-//'   The function returns `TRUE` when both conditions hold:
-//'   \deqn{
-//'     \max_{j} \mathrm{Re} \left( \lambda_{j} \right) < m
-//'     \quad
-//'     \mathrm{and}
-//'     \quad
-//'     \phi_{jj} \leq u
-//'     \quad
-//'     \mathrm{for \ all} \ j
-//'   }
-//'   where \eqn{\lambda_{j}} are the eigenvalues
-//'   and \eqn{\phi_{jj}} the diagonal elements
-//'   of the drift matrix \eqn{\boldsymbol{\Phi}},
-//'   \eqn{m} is `margin`,
-//'   and \eqn{u} is `auto_ubound`.
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMLinSDEFixed references
-//'
-//' @return Returns a logical scalar.
-//'
-//' @param phi Numeric matrix.
-//'   The drift matrix (\eqn{\boldsymbol{\Phi}}).
-//' @param margin Numeric scalar specifying the stability threshold
-//'   for the real part of the eigenvalues.
-//'   The default `0.0` corresponds to the imaginary axis;
-//'   values less than `0.0` enforce a stricter stability margin.
-//' @param auto_ubound Numeric scalar specifying the upper bound
-//'   for the diagonal elements of \eqn{\boldsymbol{\Phi}}.
-//'   Default is `0.0`, requiring all diagonal values to be \eqn{\leq 0}.
-//'
-//' @examples
-//' phi <- matrix(
-//'   data = c(
-//'     -0.357, 0.771, -0.450,
-//'     0.0, -0.511, 0.729,
-//'     0, 0, -0.693
-//'   ),
-//'   nrow = 3
-//' )
-//' TestPhi(phi = phi)
-//'
-//' @family Test Functions
-//' @keywords simStateSpace test linsde
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.TestPhi)]]
 bool TestPhi(const arma::mat& phi, const double margin = 0.0,
              const double auto_ubound = 0.0) {
   arma::vec phi_diag = phi.diag(0);
@@ -2312,109 +1548,40 @@ bool TestPhi(const arma::mat& phi, const double margin = 0.0,
          arma::all(phi_diag <= auto_ubound);
 }
 // -----------------------------------------------------------------------------
-// edit .setup/cpp/simStateSpace-test-stability.cpp
+// edit .setup/cpp/simStateSpace-test-phi-hurwitz-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 
-//' Test Stability
-//'
-//' Tests whether a matrix is stable,
-//' that is, whether the real parts of all its eigenvalues are negative.
-//'
-//' @details
-//'   The function returns `TRUE` when
-//'   \deqn{
-//'     \max_{j} \mathrm{Re} \left( \lambda_{j} \right) < m
-//'   }
-//'   where \eqn{\lambda_{j}} are the eigenvalues of `x`
-//'   and \eqn{m} is `margin`.
-//'   For a drift matrix \eqn{\boldsymbol{\Phi}},
-//'   a stable matrix gives a stable continuous-time process.
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMLinSDEFixed references
-//'
-//' @return Returns a logical scalar.
-//'
-//' @param x Numeric matrix.
-//' @param margin Numeric scalar specifying the stability threshold
-//'   for the real part of the eigenvalues.
-//'   The default `0.0` corresponds to the imaginary axis;
-//'   values less than `0.0` enforce a stricter stability margin.
-//'
-//' @examples
-//' x <- matrix(
-//'   data = c(
-//'     -0.357, 0.771, -0.450,
-//'     0.0, -0.511, 0.729,
-//'     0, 0, -0.693
-//'   ),
-//'   nrow = 3
-//' )
-//' TestStability(x)
-//'
-//' @family Test Functions
-//' @keywords simStateSpace test linsde
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.TestPhiHurwitz)]]
+bool TestPhiHurwitz(const arma::mat& phi, const double eps = 0.0) {
+  arma::cx_vec ev = arma::eig_gen(phi);
+  return arma::all(arma::real(ev) < -eps);
+}
+// -----------------------------------------------------------------------------
+// edit .setup/cpp/simStateSpace-test-stability-dot.cpp
+// Ivan Jacob Agaloos Pesigan
+// -----------------------------------------------------------------------------
+
+#include <RcppArmadillo.h>
+// [[Rcpp::depends(RcppArmadillo)]]
+
+// [[Rcpp::export(.TestStability)]]
 bool TestStability(const arma::mat& x, const double margin = 0.0) {
   arma::cx_vec eigenvalues = arma::eig_gen(x);
   return arma::all(arma::real(eigenvalues) < margin);
 }
 // -----------------------------------------------------------------------------
-// edit .setup/cpp/simStateSpace-test-stationarity.cpp
+// edit .setup/cpp/simStateSpace-test-stationarity-dot.cpp
 // Ivan Jacob Agaloos Pesigan
 // -----------------------------------------------------------------------------
 
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 
-//' Test Stationarity
-//'
-//' Tests whether a matrix is stationary,
-//' that is, whether the moduli of all its eigenvalues are less than one.
-//'
-//' @details
-//'   The function returns `TRUE` when
-//'   \deqn{
-//'     \max_{j} \left| \lambda_{j} \right| < m
-//'   }
-//'   where \eqn{\lambda_{j}} are the eigenvalues of `x`
-//'   and \eqn{m} is `margin`.
-//'   For a transition matrix \eqn{\boldsymbol{\beta}},
-//'   a stationary matrix gives a stationary discrete-time process.
-//'
-//' @author Ivan Jacob Agaloos Pesigan
-//'
-//' @inherit SimSSMFixed references
-//'
-//' @return Returns a logical scalar.
-//'
-//' @param x Numeric matrix.
-//' @param margin Numeric scalar specifying the stationarity threshold.
-//'   Values less than 1 indicate stricter stationarity criteria.
-//'
-//' @examples
-//' x <- matrix(
-//'   data = c(0.5, 0.3, 0.2, 0.4),
-//'   nrow = 2
-//' )
-//' TestStationarity(x)
-//'
-//' x <- matrix(
-//'   data = c(0.9, -0.5, 0.8, 0.7),
-//'   nrow = 2
-//' )
-//' TestStationarity(x)
-//'
-//' @family Test Functions
-//' @keywords simStateSpace test ssm
-//' @export
-// [[Rcpp::export]]
+// [[Rcpp::export(.TestStationarity)]]
 bool TestStationarity(const arma::mat& x, const double margin = 1.0) {
   arma::cx_vec eigenvalues = arma::eig_gen(x);
   return arma::all(arma::abs(eigenvalues) < margin);

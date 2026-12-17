@@ -182,6 +182,11 @@ index](https://jeksterslab.github.io/simStateSpace/reference/index.html).
 | `SimBetaN()`, `SimPhiN()`, `SimAlphaN()`, `SimIotaN()`, `SimCovN()`, `SimMVN()`, … | Random parameters that vary across individuals |
 | `SSMMeanEta()`, `SSMCovEta()`, `LinSDEMeanEta()`, `LinSDECovEta()`, … | Steady-state means, covariances, and intercepts |
 | `LinSDE2SSM()`, `SSM2LinSDE()`, `CTVAR2SSM()`, `ExpMat()`, `LogMat()` | Transformations between continuous-time and discrete-time parameters |
+| `CLPM2SSM()`, `RICLPM2SSM()`, `STARTS2SSM()`, `LCS2SSM()`, `LCMSR2SSM()`, `GCLM2SSM()`, `CTPanel2SSM()` | State space form of panel and longitudinal models |
+| `SimSSMRICLPM()`, `SimSSMLCS()`, `SimSSMLCMSR()` | Simulation from panel models |
+| `ScheduleRandom()`, `ScheduleExp()`, `ScheduleBurst()`, `SimMissing()` | Irregular intervals, measurement bursts, and missing data |
+| `SSM2Lavaan()`, `SSM2OpenMx()`, `SSM2Dynr()` | Code that fits a model with lavaan, OpenMx, or dynr |
+| `SSMMomentsWide()`, `SSMPulse()`, `SSMPseudoTrue()` | Implied moments, pulse responses, and pseudo-true values |
 | `TestStability()`, `TestStationarity()`, `TestPhi()`, `ProjectToStability()`, `ProjectToHurwitz()` | Stability and stationarity tests and projections |
 | `RealizedMoments()` | Realized moments and rejection or projection rates of screened person-specific matrices |
 

@@ -30,6 +30,14 @@
 #' @keywords simStateSpace ssm
 #' @export
 SimIotaN <- function(n, iota, vcov_iota_l) {
+  .CheckCount(x = n, name = "n")
+  .CheckVector(x = iota, name = "iota")
+  .CheckMatrix(
+    x = vcov_iota_l,
+    name = "vcov_iota_l",
+    nrow = length(x = iota),
+    ncol = length(x = iota)
+  )
   .SimMVN(
     n = n,
     mu = iota,

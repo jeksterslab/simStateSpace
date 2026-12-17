@@ -14,8 +14,12 @@ This is a minor update (1.2.16 -> 1.3.0).
   - model fitting code, returned as text: `SSM2Lavaan()`, `SSM2OpenMx()`, `SSM2Dynr()`. The packages they write code
     for are not needed to run them.
 - The continuous-time simulators accept irregular and person-specific intervals (`delta_t`).
+- Changed data for simulations with covariates (`type` 1 and 2): the covariate effect on the latent variables starts at
+  the second occasion, and in the continuous-time simulators covariates enter the drift. `NEWS.md` describes both.
+- More input checks: invalid arguments that gave wrong results or ended the R session are now errors.
 - Bug fix: `SSMInterceptY()` and `LinSDEInterceptY()` had the wrong sign (since 1.2.15).
-- All `Sim*` functions share one simulation kernel; the same seed gives the same data as before.
+- All `Sim*` functions share one simulation kernel; without covariates (`type = 0`), the same seed gives the same data as
+  before.
 - Faster `as.data.frame()` and `as.matrix()`; the output is the same as before.
 - `Suggests` adds lavaan and OpenMx and drops expm; lavaan and OpenMx are used only in tests that skip on CRAN
   and when a package is not installed. dynr stays in `Suggests` and GNU GSL in `SystemRequirements`, as in

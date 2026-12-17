@@ -52,6 +52,122 @@ lapply(
         )
       }
     )
+    testthat::test_that(
+      desc = paste(text, "the wide format uses burnin and reset_time"),
+      code = {
+        testthat::skip_on_cran()
+        set.seed(seed = 42)
+        sim <- simStateSpace::SimSSMVARFixed(
+          n = 3,
+          time = 5,
+          mu0 = c(0, 0),
+          sigma0_l = diag(x = 2),
+          alpha = c(0, 0),
+          beta = diag(x = 0.5, nrow = 2),
+          psi_l = diag(x = 2)
+        )
+        for (reset_time in c(TRUE, FALSE)) {
+          long <- as.data.frame(
+            x = sim,
+            burnin = 2,
+            reset_time = reset_time
+          )
+          times <- if (reset_time) {
+            0:2
+          } else {
+            2:4
+          }
+          wide <- as.matrix(
+            x = sim,
+            long = FALSE,
+            burnin = 2,
+            reset_time = reset_time
+          )
+          testthat::expect_identical(
+            object = colnames(x = wide),
+            expected = c(
+              "id",
+              paste0(c("y1_", "y2_"), rep(x = times, each = 2))
+            )
+          )
+          for (time in times) {
+            for (y in c("y1", "y2")) {
+              testthat::expect_identical(
+                object = unname(obj = wide[, paste0(y, "_", time)]),
+                expected = long[long$time == time, y]
+              )
+            }
+          }
+          testthat::expect_identical(
+            object = as.data.frame(
+              x = sim,
+              long = FALSE,
+              burnin = 2,
+              reset_time = reset_time
+            ),
+            expected = as.data.frame(x = wide)
+          )
+        }
+      }
+    )
+    testthat::test_that(
+      desc = paste(text, "the long format keeps a single row"),
+      code = {
+        testthat::skip_on_cran()
+        set.seed(seed = 42)
+        sim <- simStateSpace::SimSSMVARFixed(
+          n = 1,
+          time = 3,
+          mu0 = 0,
+          sigma0_l = diag(x = 1),
+          alpha = 0,
+          beta = matrix(data = 0.5),
+          psi_l = diag(x = 1)
+        )
+        for (reset_time in c(TRUE, FALSE)) {
+          long <- as.matrix(x = sim, burnin = 2, reset_time = reset_time)
+          testthat::expect_identical(
+            object = dim(x = long),
+            expected = c(1L, 3L)
+          )
+          testthat::expect_identical(
+            object = unname(obj = long[1, "y1"]),
+            expected = sim$data[[1]]$y[3, 1]
+          )
+        }
+      }
+    )
+    testthat::test_that(
+      desc = paste(text, "plot() errors"),
+      code = {
+        testthat::skip_on_cran()
+        set.seed(seed = 42)
+        sim <- simStateSpace::SimSSMVARFixed(
+          n = 2,
+          time = 3,
+          mu0 = 0,
+          sigma0_l = diag(x = 1),
+          alpha = 0,
+          beta = matrix(data = 0.5),
+          psi_l = diag(x = 1)
+        )
+        grDevices::pdf(file = NULL)
+        testthat::expect_error(
+          object = plot(x = sim, id = c(1, 9)),
+          regexp = "`id` has values that are not in the data: 9"
+        )
+        testthat::expect_error(
+          object = plot(x = sim, time = 7),
+          regexp = "`time` has values that are not in the data: 7"
+        )
+        testthat::expect_error(
+          object = plot(x = simStateSpace::SimMissing(x = sim, prob = 1)),
+          regexp = "No observed value to plot for `y1`"
+        )
+        testthat::expect_silent(object = plot(x = sim, id = 1))
+        grDevices::dev.off()
+      }
+    )
   },
   text = "test-simStateSpace-wide-unbalanced"
 )

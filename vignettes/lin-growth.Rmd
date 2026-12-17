@@ -505,8 +505,8 @@ results <- dynr::dynr.cook(
 #> 
 #> Doing end processing
 #> Successful trial
-#> Total Time: 5.861197 
-#> Backend Time: 5.462587
+#> Total Time: 11.22646 
+#> Backend Time: 10.17116
 ```
 
 #### Summary
@@ -771,8 +771,8 @@ summary(fit_mx_ssm)
 #> AIC:       13437.11               33437.11                 33437.11
 #> BIC:      -58623.04               33480.37                 33461.30
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-16 22:22:55 
-#> Wall clock time: 16.60424 secs 
+#> timestamp: 2026-12-16 18:18:18 
+#> Wall clock time: 32.8053 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
@@ -1060,8 +1060,8 @@ summary(fit_mx_sem)
 #> AIC:       13437.11               33437.11                 33437.15
 #> BIC:      -42538.31               33470.71                 33451.65
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-16 22:23:32 
-#> Wall clock time: 0.01431465 secs 
+#> timestamp: 2026-12-16 18:19:28 
+#> Wall clock time: 0.05450797 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)

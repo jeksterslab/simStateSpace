@@ -159,7 +159,7 @@ lapply(
     testthat::test_that(
       desc = paste(text, "keep"),
       code = {
-        keep <- list(c(1, 3, 5), 2:4)
+        keep <- rep(x = list(c(1, 3, 5), 2:4), times = 100)
         miss <- SimMissing(x = sim, keep = keep)
         testthat::expect_identical(
           object = miss$data[[1]]$time,
@@ -224,6 +224,29 @@ lapply(
             mar = list(a = c(1, 2), b = 1),
             occasion = TRUE
           )
+        )
+      }
+    )
+    testthat::test_that(
+      desc = paste(text, "lengths of dropout and keep"),
+      code = {
+        testthat::skip_on_cran()
+        testthat::expect_error(
+          object = SimMissing(x = sim, dropout = c(0, 0.1)),
+          regexp = "A vector `dropout` must have one probability per occasion"
+        )
+        testthat::expect_error(
+          object = SimMissing(x = sim, keep = list(1:3, 2:4)),
+          regexp = "A list `keep` must have 1 or `n` elements"
+        )
+        # everyone leaves at the third occasion
+        miss <- SimMissing(
+          x = sim,
+          dropout = rep(x = c(0, 0, 1), times = c(1, 1, 48))
+        )
+        testthat::expect_identical(
+          object = is.na(x = miss$data[[1]]$y[, 1]),
+          expected = rep(x = c(FALSE, TRUE), times = c(2, 48))
         )
       }
     )

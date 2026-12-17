@@ -73,6 +73,19 @@
 #' @keywords simStateSpace ssm
 #' @export
 SSMCovY <- function(lambda, theta, cov_eta) {
+  .CheckMatrix(x = lambda, name = "lambda")
+  .CheckMatrix(
+    x = theta,
+    name = "theta",
+    nrow = nrow(x = lambda),
+    ncol = nrow(x = lambda)
+  )
+  .CheckMatrix(
+    x = cov_eta,
+    name = "cov_eta",
+    nrow = ncol(x = lambda),
+    ncol = ncol(x = lambda)
+  )
   .SSMCovY(
     lambda = lambda,
     theta = theta,

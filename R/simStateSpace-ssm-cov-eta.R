@@ -31,6 +31,11 @@
 #' is the covariance matrix
 #' of volatility or randomness in the process.
 #'
+#' The steady state exists only when the system is stable:
+#' all eigenvalues of \eqn{\boldsymbol{\beta}}
+#' are less than 1 in absolute value.
+#' The function stops when it is not.
+#'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
 #' @inherit SimSSMFixed references
@@ -62,6 +67,18 @@
 #' @keywords simStateSpace ssm
 #' @export
 SSMCovEta <- function(beta, psi) {
+  .CheckMatrix(x = beta, name = "beta", square = TRUE)
+  .CheckMatrix(
+    x = psi,
+    name = "psi",
+    nrow = nrow(x = beta),
+    ncol = nrow(x = beta)
+  )
+  .CheckStable(
+    x = beta,
+    name = "beta",
+    continuous = FALSE
+  )
   .SSMCovEta(
     beta = beta,
     psi = psi

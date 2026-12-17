@@ -308,8 +308,8 @@ Here, $\mu_{1}$ and $\mu_{2}$ are the average traits,
 $\sigma_{11}$, $\sigma_{22}$, and $\sigma_{12}$
 are how much individuals differ in their traits
 and how the two traits covary,
-for example, positive if individuals with higher self-esteem
-also tend to have higher well-being.
+for example, negative if individuals with higher self-esteem
+also tend to have lower depression.
 The within-person components have mean zero,
 because they are deviations from the traits,
 and are uncorrelated with the traits.

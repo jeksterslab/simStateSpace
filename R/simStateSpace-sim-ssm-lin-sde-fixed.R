@@ -280,7 +280,7 @@
 #'         \left(
 #'           \boldsymbol{I}_{p} \otimes \boldsymbol{\Phi}
 #'         \right)
-#'       \right]
+#'       \right]^{-1}
 #'       \left[
 #'         \exp
 #'         \left(
@@ -305,6 +305,29 @@
 #'   }
 #'   where \eqn{p} is the number of latent variables and
 #'   \eqn{\Delta t} is the time interval.
+#'   The inverses need not exist
+#'   (for example, when \eqn{\boldsymbol{\Phi}} is singular).
+#'   The function computes the integrals
+#'   \deqn{
+#'       \boldsymbol{\alpha}_{\Delta t_{{l_{i}}}}
+#'       =
+#'       \int_{0}^{\Delta t}
+#'       \exp \left( s \boldsymbol{\Phi} \right)
+#'       \boldsymbol{\iota}
+#'       \, \mathrm{d} s
+#'       \quad
+#'       \mathrm{and}
+#'       \quad
+#'       \boldsymbol{\Psi}_{\Delta t_{{l_{i}}}}
+#'       =
+#'       \int_{0}^{\Delta t}
+#'       \exp \left( s \boldsymbol{\Phi} \right)
+#'       \boldsymbol{\Sigma}
+#'       \exp \left( s \boldsymbol{\Phi}^{\prime} \right)
+#'       \, \mathrm{d} s ,
+#'   }
+#'   which always exist and equal the expressions above
+#'   when the inverses exist.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
@@ -497,56 +520,44 @@ SimSSMLinSDEFixed <- function(n,
     fixed = TRUE,
     irregular = TRUE
   )
+  call <- match.call()
+  # the arguments as given, whatever the intervals
+  args <- list(
+    n = n,
+    time = time,
+    delta_t = delta_t,
+    mu0 = mu0,
+    sigma0_l = sigma0_l,
+    iota = iota,
+    phi = phi,
+    sigma_l = sigma_l,
+    nu = nu,
+    lambda = lambda,
+    theta_l = theta_l,
+    type = type,
+    x = x,
+    gamma = gamma,
+    kappa = kappa
+  )
   if (.Irregular(delta_t = delta_t)) {
-    out <- list(
-      call = match.call(),
-      args = list(
-        n = n,
-        time = time,
-        delta_t = delta_t,
-        mu0 = mu0,
-        sigma0_l = sigma0_l,
-        iota = iota,
-        phi = phi,
-        sigma_l = sigma_l,
-        nu = nu,
-        lambda = lambda,
-        theta_l = theta_l,
-        type = type,
-        x = x,
-        gamma = gamma,
-        kappa = kappa
-      ),
-      model = list(
-        model = "linsde",
-        covariates = type > 0,
-        fixed = TRUE,
-        vary_i = FALSE
-      ),
-      data = .SimSSMDataCT(
-        n = n,
-        time = time,
-        delta_t = delta_t,
-        mu0 = mu0,
-        sigma0_l = sigma0_l,
-        iota = as.vector(x = iota),
-        phi = phi,
-        sigma_l = sigma_l,
-        nu = nu,
-        lambda = lambda,
-        theta_l = theta_l,
-        type = type,
-        x = x,
-        gamma = gamma,
-        kappa = kappa,
-        fixed = TRUE,
-        ou = FALSE
-      ),
-      fun = "SimSSMLinSDEFixed"
-    )
-    class(x = out) <- c(
-      "simstatespace",
-      class(x = out)
+    data <- .SimSSMDataCT(
+      n = n,
+      time = time,
+      delta_t = delta_t,
+      mu0 = mu0,
+      sigma0_l = sigma0_l,
+      iota = as.vector(x = iota),
+      phi = phi,
+      sigma_l = sigma_l,
+      nu = nu,
+      lambda = lambda,
+      theta_l = theta_l,
+      type = type,
+      x = x,
+      gamma = gamma,
+      kappa = kappa,
+      fixed = TRUE,
+      ou = FALSE
     )
   } else {
     ssm <- LinSDE2SSM(
@@ -555,7 +566,8 @@ SimSSMLinSDEFixed <- function(n,
       sigma_l = sigma_l,
       delta_t = delta_t
     )
-    out <- SimSSMFixed(
+    # discretized once; `SimSSMFixed()` also checks the discretized matrices
+    data <- SimSSMFixed(
       n = n,
       time = time,
       delta_t = delta_t,
@@ -580,17 +592,23 @@ SimSSMLinSDEFixed <- function(n,
         gamma
       },
       kappa = kappa
-    )
-    # the arguments hold the continuous-time gamma
-    out$args["gamma"] <- list(gamma)
-    out$args <- c(
-      out$args,
-      iota = iota,
-      phi = phi,
-      sigma_l = sigma_l
-    )
-    out$model$model <- "linsde"
-    out$fun <- "SimSSMLinSDEFixed"
+    )$data
   }
+  out <- list(
+    call = call,
+    args = args,
+    model = list(
+      model = "linsde",
+      covariates = type > 0,
+      fixed = TRUE,
+      vary_i = FALSE
+    ),
+    data = data,
+    fun = "SimSSMLinSDEFixed"
+  )
+  class(x = out) <- c(
+    "simstatespace",
+    class(x = out)
+  )
   out
 }

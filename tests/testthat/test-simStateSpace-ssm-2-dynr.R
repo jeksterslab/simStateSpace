@@ -92,6 +92,7 @@ lapply(
         .SkipSlow()
         testthat::skip_if_not_installed(pkg = "dynr")
         .SkipNoGSL()
+        .SkipDynrTempdir()
         testthat::skip_if_not_installed(pkg = "lavaan")
         set.seed(seed = 42)
         x <- models$riclpm
@@ -121,6 +122,7 @@ lapply(
         .SkipSlow()
         testthat::skip_if_not_installed(pkg = "dynr")
         .SkipNoGSL()
+        .SkipDynrTempdir()
         testthat::skip_if_not_installed(pkg = "lavaan")
         set.seed(seed = 1)
         x <- models$gclm

@@ -51,6 +51,11 @@ and
 \eqn{\boldsymbol{\Psi}}
 is the covariance matrix
 of volatility or randomness in the process.
+
+The steady state exists only when the system is stable:
+all eigenvalues of \eqn{\boldsymbol{\beta}}
+are less than 1 in absolute value.
+The function stops when it is not.
 }
 \examples{
 beta <- matrix(

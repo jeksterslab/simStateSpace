@@ -45,6 +45,10 @@
 #'   of the within-person components and shocks at the first occasion.
 #'   `NULL` (default) uses their stationary covariance matrix,
 #'   which requires a stable `beta`.
+#'   [SSM2Lavaan()], [SSM2OpenMx()], and [SSM2Dynr()] fit the model
+#'   with a first shock that has the covariance matrix
+#'   \eqn{\boldsymbol{\Psi}}, as every other shock,
+#'   and stop when `sigma0_dyn_l` gives it another one.
 #' @inherit RICLPM2SSM return
 #'
 #' @references

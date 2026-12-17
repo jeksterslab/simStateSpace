@@ -408,7 +408,7 @@ are given by
         \left(
           \boldsymbol{I}_{p} \otimes \boldsymbol{\Phi}
         \right)
-      \right]
+      \right]^{-1}
       \left[
         \exp
         \left(
@@ -433,6 +433,29 @@ are given by
   }
 where \eqn{p} is the number of latent variables and
 \eqn{\Delta t} is the time interval.
+The inverses need not exist
+(for example, when \eqn{\boldsymbol{\Phi}} is singular).
+The function computes the integrals
+\deqn{
+      \boldsymbol{\alpha}_{\Delta t_{{l_{i}}}}
+      =
+      \int_{0}^{\Delta t}
+      \exp \left( s \boldsymbol{\Phi} \right)
+      \boldsymbol{\iota}
+      \, \mathrm{d} s
+      \quad
+      \mathrm{and}
+      \quad
+      \boldsymbol{\Psi}_{\Delta t_{{l_{i}}}}
+      =
+      \int_{0}^{\Delta t}
+      \exp \left( s \boldsymbol{\Phi} \right)
+      \boldsymbol{\Sigma}
+      \exp \left( s \boldsymbol{\Phi}^{\prime} \right)
+      \, \mathrm{d} s ,
+  }
+which always exist and equal the expressions above
+when the inverses exist.
 }
 }
 \examples{

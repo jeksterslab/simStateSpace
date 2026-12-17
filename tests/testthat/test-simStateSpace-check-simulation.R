@@ -180,6 +180,101 @@ lapply(
         )
       }
     )
+    testthat::test_that(
+      desc = paste(text, "required parameters cannot be NULL"),
+      code = {
+        testthat::skip_on_cran()
+        args <- list(
+          mu0 = c(0, 0),
+          sigma0_l = diag(x = 2),
+          alpha = c(0, 0),
+          beta = diag(x = 0.5, nrow = 2),
+          psi_l = diag(x = 2),
+          nu = c(0, 0),
+          lambda = diag(x = 2),
+          theta_l = diag(x = 2)
+        )
+        Error <- function(fun, args, name) {
+          args[name] <- list(NULL)
+          testthat::expect_error(
+            object = do.call(what = fun, args = c(list(n = 2, time = 3), args)),
+            regexp = paste0("`", name, "` is required"),
+            fixed = TRUE
+          )
+        }
+        sde <- args
+        names(x = sde)[3:5] <- c("iota", "phi", "sigma_l")
+        sde$phi <- -sde$phi
+        ou <- sde
+        names(x = ou)[3] <- "mu"
+        var <- args[1:5]
+        fixed <- list(
+          SimSSMFixed = args,
+          SimSSMLinSDEFixed = sde,
+          SimSSMOUFixed = ou,
+          SimSSMVARFixed = var
+        )
+        vary <- lapply(
+          X = fixed,
+          FUN = function(i) {
+            lapply(X = i, FUN = list)
+          }
+        )
+        names(x = vary) <- c(
+          "SimSSMIVary", "SimSSMLinSDEIVary", "SimSSMOUIVary", "SimSSMVARIVary"
+        )
+        all_args <- c(fixed, vary)
+        for (fun in names(x = all_args)) {
+          for (name in names(x = all_args[[fun]])) {
+            Error(fun = fun, args = all_args[[fun]], name = name)
+          }
+          # the complete arguments run, with and without a measurement model
+          testthat::expect_s3_class(
+            object = do.call(
+              what = fun,
+              args = c(list(n = 2, time = 3), all_args[[fun]])
+            ),
+            class = "simstatespace"
+          )
+        }
+      }
+    )
+    testthat::test_that(
+      desc = paste(text, "at least one state and one observed variable"),
+      code = {
+        testthat::skip_on_cran()
+        none <- matrix(data = 0, nrow = 0, ncol = 0)
+        testthat::expect_error(
+          object = SimSSMVARFixed(
+            n = 2,
+            time = 3,
+            mu0 = numeric(length = 0),
+            sigma0_l = none,
+            alpha = numeric(length = 0),
+            beta = none,
+            psi_l = none
+          ),
+          regexp = "`mu0` must have at least one element.",
+          fixed = TRUE
+        )
+        testthat::expect_error(
+          object = SimSSMFixed(
+            n = 2,
+            time = 3,
+            mu0 = 0,
+            sigma0_l = diag(x = 1),
+            alpha = 0,
+            beta = matrix(data = 0.5),
+            psi_l = diag(x = 1),
+            nu = numeric(length = 0),
+            lambda = matrix(data = 0, nrow = 0, ncol = 1),
+            theta_l = none
+          ),
+          regexp = "`nu` must have at least one element.",
+          fixed = TRUE
+        )
+      }
+    )
   },
   text = "test-simStateSpace-check-simulation"
 )

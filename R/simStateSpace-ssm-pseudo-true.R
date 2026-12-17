@@ -36,6 +36,10 @@
 #'     \left( \mathbf{m} - \boldsymbol{\mu} (\boldsymbol{\theta}) \right),
 #'   }
 #'   with [stats::nlminb()].
+#'   \eqn{\mathbf{S}} must be positive definite;
+#'   the function stops when it is not
+#'   (for example, a generating model without process noise
+#'   and measurement error).
 #'   The fitted model is a translator's result (`fit`),
 #'   whose arguments are the starting values.
 #'   Every nonzero element of a numeric argument is free;
@@ -75,7 +79,8 @@
 #' @param lag Positive integer vector.
 #'   Lags of the pulse responses.
 #' @param std Logical.
-#'   If `TRUE`, standardize the pulse responses.
+#'   If `TRUE`, standardize the pulse responses;
+#'   every dynamic state of `x` needs a positive variance.
 #' @param stationary Logical.
 #'   If `TRUE`, the fitted model's dynamic states start
 #'   at their stationary distribution.
@@ -104,6 +109,7 @@
 #'     \eqn{F^{\ast}} is non-negative,
 #'     so a value at zero is the global minimum (an exact fit),
 #'     whatever the optimizer's stopping code;
+#'     `FALSE` when the fitted model has no finite discrepancy;
 #'   - `optim`: the result of [stats::nlminb()].
 #'
 #' @examples
@@ -151,6 +157,7 @@ SSMPseudoTrue <- function(x,
     x = x,
     time = time
   )
+  .CheckPseudoTrueTarget(cov = target$cov)
   translator <- .Translator(model = fit$model)
   par <- fit$par
   if (!stationary && "sigma0_dyn_l" %in% names(x = formals(fun = translator))) {
@@ -227,7 +234,7 @@ SSMPseudoTrue <- function(x,
   pulse_fit <- SSMPulse(x = fitted, lag = lag)
   ratio <- 1
   if (std) {
-    sd_dyn <- sqrt(x = diag(x = tcrossprod(x = x$sigma0_l))[x$dynamic])
+    sd_dyn <- .DynamicSD(x = x)
     names(x = sd_dyn) <- paste0("y", seq_along(along.with = sd_dyn))
     ratio <- sd_dyn[pulse_x$from] / sd_dyn[pulse_x$to]
   }

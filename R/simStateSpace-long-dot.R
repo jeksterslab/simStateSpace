@@ -115,7 +115,8 @@
     out <- out[
       which(
         x = out[, "time"] %in% time
-      ),
+      ), ,
+      drop = FALSE
     ]
     if (reset_time) {
       out[, "time"] <- out[, "time"] - time[1]

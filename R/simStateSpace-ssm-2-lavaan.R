@@ -161,5 +161,8 @@ SSM2Lavaan <- function(x,
     "  missing = \"ml\"",
     ")"
   )
-  paste0(paste(out, collapse = "\n"), "\n")
+  .CheckCodeData(
+    code = paste0(paste(out, collapse = "\n"), "\n"),
+    data = data
+  )
 }

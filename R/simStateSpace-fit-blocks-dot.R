@@ -81,6 +81,7 @@
           )
         )
       }
+      .CheckGCLMShock(x = x, sigma0 = sigma0)
     }
     out$dyn0 <- .FitPar(values = dyn0, name = dyn0_name, cov = TRUE)
   }

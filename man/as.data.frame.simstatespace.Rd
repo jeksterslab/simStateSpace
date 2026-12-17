@@ -42,6 +42,15 @@ Reset the time index after burnin.}
 
 \item{...}{Additional arguments.}
 }
+\value{
+Returns a data frame.
+In long format, one row per person and occasion,
+with the columns \code{id}, \code{time}, the observed variables (\code{y1}, ...),
+the latent variables (\code{eta1}, ...) if \code{eta = TRUE},
+and the covariates (\code{x1}, ...) if the model has them.
+In wide format, one row per person, with the column \code{id}
+and one column per variable and occasion (for example, \code{y1_0}).
+}
 \description{
 Coerce an Object of Class \code{simstatespace} to a Data Frame
 }

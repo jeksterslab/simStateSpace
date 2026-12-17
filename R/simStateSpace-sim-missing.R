@@ -35,6 +35,10 @@
 #'      The first occasion is not masked.
 #'   4. `prob`: missing completely at random.
 #'
+#'   Steps 3 and 4 together are not missing at random
+#'   given the final data:
+#'   `prob` can mask a value that `mar` used.
+#'
 #'   With `occasion = TRUE`, `mar` and `prob` mask whole occasions;
 #'   otherwise, each variable is masked independently.
 #'
@@ -44,7 +48,8 @@
 #' @param keep Optional integer vector of the occasions every person keeps,
 #'   or a list of `n` such vectors,
 #'   for example, `attr(schedule, "index")` from [ScheduleBurst()].
-#' @param dropout Optional number or numeric vector by occasion.
+#' @param dropout Optional number or numeric vector by occasion
+#'   (by kept occasion, when `keep` is given).
 #'   Probability of leaving at each occasion
 #'   (the first element of a vector is not used).
 #' @param mar Optional list with the elements `a` and `b`.
@@ -128,6 +133,12 @@ SimMissing <- function(x,
   }
   if (!is.null(x = keep) && !is.list(x = keep)) {
     keep <- list(keep)
+  }
+  if (!is.null(x = keep) && !(length(x = keep) %in% c(1, n))) {
+    stop(
+      "A list `keep` must have 1 or `n` elements.",
+      call. = FALSE
+    )
   }
   x$data <- lapply(
     X = seq_len(length.out = n),

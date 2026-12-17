@@ -1,5 +1,9 @@
 #' Check a List of State Space Parameters
 #'
+#' The elements must be numeric, with the shapes of the arguments of
+#' [SimSSMFixed()] or [SimSSMLinSDEFixed()].
+#' Covariates stop: the code has no covariate effects.
+#'
 #' @inheritParams .FitSpec
 #'
 #' @return Returns `TRUE` for a continuous-time model (`phi`),
@@ -48,6 +52,38 @@
   size <- c(p, p * p, p, p * p, p * p, k, k * p, k * k)
   if (!all(lengths(x = x[needed]) == size)) {
     stop("The dimensions of the elements of `x` do not agree.")
+  }
+  # a matrix of the right length can have the wrong shape
+  square <- c("sigma0_l", dynamics[-1], "theta_l")
+  ok <- vapply(
+    X = square,
+    FUN = function(i) {
+      d <- dim(x = x[[i]])
+      length(x = x[[i]]) == 1L ||
+        (length(x = d) == 2L && d[1] == d[2])
+    },
+    FUN.VALUE = logical(length = 1)
+  )
+  if (!all(ok)) {
+    stop(
+      paste0(
+        "Not a square matrix in `x`: ",
+        paste0("`", square[!ok], "`", collapse = ", "),
+        "."
+      )
+    )
+  }
+  covariates <- !is.null(x = x[["gamma"]]) || !is.null(x = x[["kappa"]])
+  if (!is.null(x = x[["type"]])) {
+    covariates <- x[["type"]] > 0
+  }
+  if (covariates) {
+    stop(
+      paste0(
+        "`x` has covariates (`gamma`, `kappa`, or `type` above 0),",
+        " which the code cannot fit."
+      )
+    )
   }
   choices <- sub(pattern = "_l$", replacement = "", x = needed)
   if (!all(fixed %in% choices)) {

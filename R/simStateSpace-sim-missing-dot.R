@@ -3,6 +3,12 @@
   # dropout, then MAR on the last observed values, then MCAR.
   l <- nrow(x = y)
   k <- ncol(x = y)
+  if (length(x = dropout) > 1 && length(x = dropout) != l) {
+    stop(
+      "A vector `dropout` must have one probability per occasion.",
+      call. = FALSE
+    )
+  }
   if (!is.null(x = dropout) && l > 1) {
     h <- rep_len(x = dropout, length.out = l)[-1]
     left <- which(x = stats::runif(n = l - 1) < h)

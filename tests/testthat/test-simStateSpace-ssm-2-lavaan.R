@@ -373,6 +373,56 @@ lapply(
         )
       }
     )
+    testthat::test_that(
+      desc = paste(text, "a list: fixed covariances keep their values"),
+      code = {
+        testthat::skip_on_cran()
+        x <- ssm
+        x$theta_l <- t(
+          x = chol(x = matrix(data = c(0.5, 0.2, 0.2, 0.5), nrow = 2))
+        )
+        x$psi_l <- t(
+          x = chol(x = matrix(data = c(0.7, 0.1, 0.1, 0.7), nrow = 2))
+        )
+        code <- simStateSpace::SSM2Lavaan(
+          x = x,
+          time = 4,
+          first = 1,
+          fixed = c("lambda", "theta", "psi", "sigma0")
+        )
+        testthat::expect_match(
+          object = code,
+          regexp = "y2_1 ~~ 0.2 * y1_1",
+          fixed = TRUE
+        )
+        # zero fixed covariances are still not written
+        testthat::expect_no_match(
+          object = simStateSpace::SSM2Lavaan(
+            x = ssm,
+            time = 4,
+            first = 1,
+            fixed = c("lambda", "theta")
+          ),
+          regexp = "y2_1 ~~ [0-9.]+ \\* y1_1"
+        )
+        testthat::skip_if_not_installed(pkg = "lavaan")
+        # the moments, so also the normal likelihood, are exact
+        moments <- simStateSpace::SSMMomentsWide(x = x, time = 4)
+        vars <- names(x = moments$mean)
+        implied <- lavaan::lavInspect(
+          object = Fit(code = code, moments = moments, do.fit = FALSE),
+          what = "implied"
+        )
+        testthat::expect_lt(
+          object = max(abs(x = implied$cov[vars, vars] - moments$cov)),
+          expected = 1e-8
+        )
+        testthat::expect_lt(
+          object = max(abs(x = implied$mean[vars] - moments$mean)),
+          expected = 1e-8
+        )
+      }
+    )
   },
   text = "test-simStateSpace-ssm-2-lavaan"
 )

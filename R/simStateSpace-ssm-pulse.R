@@ -37,7 +37,8 @@
 #' @param lag Positive integer vector.
 #'   Number of occasions after the pulse.
 #' @param std Logical.
-#'   If `TRUE`, standardize the effects.
+#'   If `TRUE`, standardize the effects;
+#'   every dynamic state needs a positive variance.
 #'
 #' @return Returns a data frame with the columns
 #'   `lag`, `from` (the variable whose dynamic state is shifted),
@@ -74,7 +75,7 @@ SSMPulse <- function(x,
   }
   ratio <- matrix(data = 1, nrow = k, ncol = k)
   if (std) {
-    sd_dyn <- sqrt(x = diag(x = tcrossprod(x = x$sigma0_l))[dynamic])
+    sd_dyn <- .DynamicSD(x = x)
     ratio <- outer(X = 1 / sd_dyn, Y = sd_dyn)
   }
   varnames <- paste0("y", seq_len(length.out = k))

@@ -16,7 +16,9 @@ or of \code{\link[=SimSSMLinSDEFixed]{SimSSMLinSDEFixed()}}
 instead of \code{alpha}, \code{beta}, and \code{psi_l}).}
 
 \item{data}{Character string.
-Name of the data frame in the code.}
+Name of the data frame in the code.
+It cannot be a name that the code assigns,
+such as \code{"model"} or \code{"fit"}.}
 
 \item{fixed}{Character vector.
 Used only when \code{x} is a list:
@@ -43,6 +45,9 @@ or write it to a file with \code{\link[=cat]{cat()}} and edit it.
 to run it, \code{dynr} needs a C compiler
 and the GNU Scientific Library.
 The C file of the model goes to the temporary folder.
+\code{dynr.cook()} stops with "cannot open the connection"
+when the name of a folder in the path of that file ends in "c";
+restart R to get a new temporary folder.
 
 The free parameters and their labels
 are those described in \code{\link[=SSM2OpenMx]{SSM2OpenMx()}}.

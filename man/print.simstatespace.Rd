@@ -12,7 +12,9 @@
 \item{...}{Additional arguments.}
 }
 \value{
-Prints simulated data in long format.
+Returns \code{NULL} invisibly.
+Prints the call
+and how to convert the object to a data frame or a matrix.
 }
 \description{
 Print Method for an Object of Class \code{simstatespace}

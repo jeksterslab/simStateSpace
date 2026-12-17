@@ -103,7 +103,7 @@ lapply(
             beta_lbound = diag(x = 2),
             bound = TRUE
           ),
-          regexp = "beta_lbound dims must match beta0."
+          regexp = "`beta_lbound` must be a numeric 3 by 3 matrix."
         )
         testthat::expect_error(
           object = SimBetaNCovariate(
@@ -115,7 +115,7 @@ lapply(
             beta_ubound = diag(x = 2),
             bound = TRUE
           ),
-          regexp = "beta_ubound dims must match beta0."
+          regexp = "`beta_ubound` must be a numeric 3 by 3 matrix."
         )
         testthat::expect_error(
           object = SimBetaNCovariate(

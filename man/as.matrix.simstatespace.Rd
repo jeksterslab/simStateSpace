@@ -26,6 +26,10 @@ Reset the time index after burnin.}
 
 \item{...}{Additional arguments.}
 }
+\value{
+Returns a numeric matrix with the rows and columns of
+the data frame that the \code{as.data.frame()} method returns.
+}
 \description{
 Coerce an Object of Class \code{simstatespace} to a Matrix
 }

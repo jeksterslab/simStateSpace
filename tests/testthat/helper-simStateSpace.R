@@ -21,6 +21,18 @@
   )
 }
 
+# dynr.cook() removes the extension of `outfile` with this pattern, which also
+# cuts a folder name that ends in "c"; the cut folder does not exist.
+.SkipDynrTempdir <- function() {
+  testthat::skip_if(
+    condition = grepl(
+      pattern = ".c\\>",
+      x = tempdir()
+    ),
+    message = "a temporary folder name ends in c; dynr cannot compile"
+  )
+}
+
 # Proprietary software: never on CI or CRAN, and only where it is found.
 .SkipIfMissing <- function(program) {
   testthat::skip_on_cran()
