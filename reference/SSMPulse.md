@@ -24,7 +24,8 @@ SSMPulse(x, lag = 1, std = FALSE)
 
 - std:
 
-  Logical. If `TRUE`, standardize the effects.
+  Logical. If `TRUE`, standardize the effects; every dynamic state needs
+  a positive variance.
 
 ## Value
 

@@ -25,7 +25,8 @@ SSM2Dynr(x, data = "data", fixed = "lambda")
 
 - data:
 
-  Character string. Name of the data frame in the code.
+  Character string. Name of the data frame in the code. It cannot be a
+  name that the code assigns, such as `"model"` or `"fit"`.
 
 - fixed:
 
@@ -49,7 +50,9 @@ Run it with `eval(parse(text = code))`, or write it to a file with
 [`cat()`](https://rdrr.io/r/base/cat.html) and edit it. `dynr` is not
 needed to write the code; to run it, `dynr` needs a C compiler and the
 GNU Scientific Library. The C file of the model goes to the temporary
-folder.
+folder. `dynr.cook()` stops with "cannot open the connection" when the
+name of a folder in the path of that file ends in "c"; restart R to get
+a new temporary folder.
 
 The free parameters and their labels are those described in
 [`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md).

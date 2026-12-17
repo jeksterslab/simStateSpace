@@ -40,6 +40,10 @@ and \\(\boldsymbol{C} = \boldsymbol{\Sigma}\\) where
 \\(\boldsymbol{\Sigma}\\) is the covariance matrix of volatility or
 randomness in the process.
 
+The steady state exists only when the system is stable: the real parts
+of all eigenvalues of \\(\boldsymbol{\Phi}\\) are negative. The function
+stops when it is not.
+
 ## References
 
 Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).

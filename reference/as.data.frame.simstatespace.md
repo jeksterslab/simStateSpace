@@ -56,6 +56,15 @@ as.data.frame(
 
   Additional arguments.
 
+## Value
+
+Returns a data frame. In long format, one row per person and occasion,
+with the columns `id`, `time`, the observed variables (`y1`, ...), the
+latent variables (`eta1`, ...) if `eta = TRUE`, and the covariates
+(`x1`, ...) if the model has them. In wide format, one row per person,
+with the column `id` and one column per variable and occasion (for
+example, `y1_0`).
+
 ## References
 
 Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).

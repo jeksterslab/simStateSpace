@@ -43,7 +43,8 @@ SSMPseudoTrue(
 
 - std:
 
-  Logical. If `TRUE`, standardize the pulse responses.
+  Logical. If `TRUE`, standardize the pulse responses; every dynamic
+  state of `x` needs a positive variance.
 
 - stationary:
 
@@ -85,6 +86,7 @@ Returns an object of class `ssmpseudotrue`, a list with the elements
   (code 0), or when the minimum discrepancy is below `1e-10`:
   \\(F^{\ast}\\) is non-negative, so a value at zero is the global
   minimum (an exact fit), whatever the optimizer's stopping code;
+  `FALSE` when the fitted model has no finite discrepancy;
 
 - `optim`: the result of
   [`stats::nlminb()`](https://rdrr.io/r/stats/nlminb.html).
@@ -103,19 +105,22 @@ discrepancy \$\$ F \left( \boldsymbol{\theta} \right) = \log \left\|
 (\boldsymbol{\theta}) \right)^{\prime} \boldsymbol{\Sigma}
 (\boldsymbol{\theta})^{-1} \left( \mathbf{m} - \boldsymbol{\mu}
 (\boldsymbol{\theta}) \right), \$\$ with
-[`stats::nlminb()`](https://rdrr.io/r/stats/nlminb.html). The fitted
-model is a translator's result (`fit`), whose arguments are the starting
-values. Every nonzero element of a numeric argument is free; a zero
-fixes it at zero (for example, a cross-lagged effect fixed at zero). So
-give every parameter to be estimated a nonzero starting value: a
-diagonal starting covariance matrix holds the covariances at zero.
-Covariance matrices are estimated through their Cholesky factors
-(`*_l`), with diagonals bounded at zero, so that every covariance matrix
-stays positive semidefinite (constrained maximum likelihood). By default
-(`stationary = FALSE`), the covariance matrix of the dynamic states at
-the first occasion is free (`sigma0_dyn_l`), starting from its
-stationary value; with `stationary = TRUE`, it is the stationary
-covariance matrix implied by the other parameters.
+[`stats::nlminb()`](https://rdrr.io/r/stats/nlminb.html).
+\\(\mathbf{S}\\) must be positive definite; the function stops when it
+is not (for example, a generating model without process noise and
+measurement error). The fitted model is a translator's result (`fit`),
+whose arguments are the starting values. Every nonzero element of a
+numeric argument is free; a zero fixes it at zero (for example, a
+cross-lagged effect fixed at zero). So give every parameter to be
+estimated a nonzero starting value: a diagonal starting covariance
+matrix holds the covariances at zero. Covariance matrices are estimated
+through their Cholesky factors (`*_l`), with diagonals bounded at zero,
+so that every covariance matrix stays positive semidefinite (constrained
+maximum likelihood). By default (`stationary = FALSE`), the covariance
+matrix of the dynamic states at the first occasion is free
+(`sigma0_dyn_l`), starting from its stationary value; with
+`stationary = TRUE`, it is the stationary covariance matrix implied by
+the other parameters.
 
 The population root mean square error of approximation is
 \\(\sqrt{F^{\ast} / \mathrm{df}}\\), and the power of the likelihood

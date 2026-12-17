@@ -2,7 +2,8 @@
 
 This function simulates random diagonal covariance matrices from the
 multivariate normal distribution. The function ensures that the
-generated covariance matrices are positive semi-definite.
+generated covariance matrices are positive definite (a variance below
+`1e-8` is set to `1e-8`).
 
 ## Usage
 
@@ -18,13 +19,14 @@ SimCovDiagN(n, sigma_diag, vcov_sigma_diag_l)
 
 - sigma_diag:
 
-  Numeric matrix. The covariance matrix (\\(\boldsymbol{\Sigma}\\)).
+  Numeric vector. The diagonal elements (variances) of the covariance
+  matrix (\\(\boldsymbol{\Sigma}\\)).
 
 - vcov_sigma_diag_l:
 
-  Numeric matrix. Cholesky factorization (`t(chol(vcov_sigma_vech))`) of
-  the sampling variance-covariance matrix of \\(\operatorname{vech}
-  \left( \boldsymbol{\Sigma} \right)\\).
+  Numeric matrix. Cholesky factorization (`t(chol(vcov_sigma_diag))`) of
+  the sampling variance-covariance matrix of the diagonal elements of
+  \\(\boldsymbol{\Sigma}\\).
 
 ## Value
 

@@ -39,6 +39,10 @@ the latent variables at the previous to the current time point and
 \\(\boldsymbol{\Psi}\\) is the covariance matrix of volatility or
 randomness in the process.
 
+The steady state exists only when the system is stable: all eigenvalues
+of \\(\boldsymbol{\beta}\\) are less than 1 in absolute value. The
+function stops when it is not.
+
 ## References
 
 Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).

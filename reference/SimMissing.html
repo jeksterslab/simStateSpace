@@ -78,7 +78,8 @@ for example, <code>attr(schedule, "index")</code> from <code><a href="ScheduleBu
 
 
 <dt id="arg-dropout">dropout<a class="anchor" aria-label="anchor" href="#arg-dropout"></a></dt>
-<dd><p>Optional number or numeric vector by occasion.
+<dd><p>Optional number or numeric vector by occasion
+(by kept occasion, when <code>keep</code> is given).
 Probability of leaving at each occasion
 (the first element of a vector is not used).</p></dd>
 
@@ -139,7 +140,10 @@ where \(\mathbf{y}_{t - 1}^{\ast}\) holds the last observed
 value of each variable.
 The first occasion is not masked.</p></li>
 <li><p><code>prob</code>: missing completely at random.</p></li>
-</ol><p>With <code>occasion = TRUE</code>, <code>mar</code> and <code>prob</code> mask whole occasions;
+</ol><p>Steps 3 and 4 together are not missing at random
+given the final data:
+<code>prob</code> can mask a value that <code>mar</code> used.</p>
+<p>With <code>occasion = TRUE</code>, <code>mar</code> and <code>prob</code> mask whole occasions;
 otherwise, each variable is masked independently.</p>
     </div>
     <div class="section level2">

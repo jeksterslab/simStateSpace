@@ -88,8 +88,8 @@ The initial condition is given by \boldsymbol{\eta}\_{i, 0} \sim
 
 Here, \mu\_{1} and \mu\_{2} are the average traits, \sigma\_{11},
 \sigma\_{22}, and \sigma\_{12} are how much individuals differ in their
-traits and how the two traits covary, for example, positive if
-individuals with higher self-esteem also tend to have higher well-being.
+traits and how the two traits covary, for example, negative if
+individuals with higher self-esteem also tend to have lower depression.
 The within-person components have mean zero, because they are deviations
 from the traits, and are uncorrelated with the traits. \sigma\_{33},
 \sigma\_{44}, and \sigma\_{34} are their variances and covariance at the
@@ -525,8 +525,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 30.77492 `\
-`#> Backend Time: 30.38489`
+`#> Total Time: 59.83984 `\
+`#> Backend Time: 59.16822`
 
 #### Summary
 
@@ -817,8 +817,8 @@ summary(fit_mx_ssm)
 #> AIC:       9498.416               49498.42                 49498.46
 #> BIC:    -134600.237               49606.57                 49558.90
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-16 23:14:33 
-#> Wall clock time: 29.91233 secs 
+#> timestamp: 2026-12-17 03:07:08 
+#> Wall clock time: 59.99418 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
@@ -1325,8 +1325,8 @@ population values.
 `#> AIC:       9498.416               49498.42                 49498.66`\
 `#> BIC:    -102435.620               49582.43                 49534.77`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-12-16 23:15:11 `\
-`#> Wall clock time: 0.03139257 secs `\
+`#> timestamp: 2026-12-17 03:08:16 `\
+`#> Wall clock time: 0.08532691 secs `\
 `#> optimizer:  SLSQP `\
 `#> OpenMx version number: 2.23.3 `\
 `#> Need help?  See help(mxSummary)`

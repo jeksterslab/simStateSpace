@@ -57,12 +57,12 @@ SimBetaNCovariate(
 
 - beta_lbound:
 
-  Optional numeric matrix of same dim as `beta`. Use NA for no lower
+  Optional numeric matrix of same dim as `beta0`. Use NA for no lower
   bound.
 
 - beta_ubound:
 
-  Optional numeric matrix of same dim as `beta`. Use NA for no upper
+  Optional numeric matrix of same dim as `beta0`. Use NA for no upper
   bound.
 
 - bound:
@@ -132,7 +132,7 @@ beta0 <- matrix(
 vcov_beta_vec_l <- t(chol(0.001 * diag(9)))
 # One scalar covariate per replication -------------------------------------
 beta1 <- matrix(data = 0, nrow = 9, ncol = 1)
-beta1[1, 1] <- 0.10  # x shifts beta[1,1]
+beta1[1, 1] <- 0.10 # x shifts beta[1,1]
 x <- list(c(0), c(1), c(-1), c(0.5), c(2))
 
 SimBetaNCovariate(

@@ -57,6 +57,11 @@ plot(
 
   Additional arguments.
 
+## Value
+
+Returns `NULL` invisibly. Draws one plot per variable, with one line per
+person.
+
 ## References
 
 Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).

@@ -66,7 +66,9 @@ instead of <code>alpha</code>, <code>beta</code>, and <code>psi_l</code>).</p></
 
 <dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
 <dd><p>Character string.
-Name of the data frame in the code.</p></dd>
+Name of the data frame in the code.
+It cannot be a name that the code assigns,
+such as <code>"model"</code> or <code>"fit"</code>.</p></dd>
 
 
 <dt id="arg-fixed">fixed<a class="anchor" aria-label="anchor" href="#arg-fixed"></a></dt>
@@ -92,7 +94,10 @@ or write it to a file with <code><a href="https://rdrr.io/r/base/cat.html" class
 <code>dynr</code> is not needed to write the code;
 to run it, <code>dynr</code> needs a C compiler
 and the GNU Scientific Library.
-The C file of the model goes to the temporary folder.</p>
+The C file of the model goes to the temporary folder.
+<code>dynr.cook()</code> stops with "cannot open the connection"
+when the name of a folder in the path of that file ends in "c";
+restart R to get a new temporary folder.</p>
 <p>The free parameters and their labels
 are those described in <code><a href="SSM2OpenMx.html">SSM2OpenMx()</a></code>.
 In continuous time, <code>time</code> must be in the unit of <code>phi</code>,

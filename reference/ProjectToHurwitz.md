@@ -1,10 +1,10 @@
 # Project Matrix to Hurwitz Stability
 
 Shifts a square matrix left on the real axis so that its spectral
-abscissa (maximum real part of the eigenvalues) is strictly less than
-`-margin`. This is useful for ensuring that continuous-time drift
-matrices (e.g. in linear SDEs/state-space models) are Hurwitz-stable. If
-the matrix already satisfies the margin, it is returned unchanged.
+abscissa (maximum real part of the eigenvalues) is at most `-margin`.
+This is useful for ensuring that continuous-time drift matrices (e.g. in
+linear SDEs/state-space models) are Hurwitz-stable. If the matrix
+already satisfies the margin, it is returned unchanged.
 
 ## Usage
 
@@ -94,7 +94,7 @@ SpectralAbscissa(x = ProjectToHurwitz(x = x)) # <= -1e-3 (default margin)
 x <- matrix(
   data = c(
     -0.50, -0.20,
-     1.00, -0.30
+    1.00, -0.30
   ),
   nrow = 2
 )

@@ -59,7 +59,7 @@
                         <h4 data-toc-skip class="author">Ivan Jacob
 Agaloos Pesigan</h4>
             
-            <h4 data-toc-skip class="date">2026-12-16</h4>
+            <h4 data-toc-skip class="date">2026-12-17</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/jeksterslab/simStateSpace/blob/main/vignettes/ou.Rmd" class="external-link"><code>vignettes/ou.Rmd</code></a></small>
       <div class="d-none name"><code>ou.Rmd</code></div>
@@ -486,7 +486,7 @@ filter.</p>
 <p>A <code>dynr</code> model is built from pieces that match the
 equations above: the data, the initial condition, the measurement model,
 the dynamic model, and the noise. Each parameter gets a name (for
-example, <code>phi_2_1</code> for <span class="math inline">\phi_{21}</span>`), and the same name used in two
+example, <code>phi_2_1</code> for <span class="math inline">\phi_{21}</span>), and the same name used in two
 places means one shared parameter. The starting values are set to the
 population values for convenience; with real data, they would be rough
 guesses.</p>
@@ -669,8 +669,8 @@ names.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Doing end processing</span></span>
 <span><span class="co">#&gt; Successful trial</span></span>
-<span><span class="co">#&gt; Total Time: 38.40431 </span></span>
-<span><span class="co">#&gt; Backend Time: 38.39757</span></span></code></pre></div>
+<span><span class="co">#&gt; Total Time: 1.31087 </span></span>
+<span><span class="co">#&gt; Backend Time: 1.310627</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
@@ -795,12 +795,17 @@ discretization of the drift matrix <span class="math inline">\boldsymbol{\Phi}</
 and <span class="math inline">\boldsymbol{Q}</span> from the matrix
 exponential of a block matrix <span class="citation">(Van Loan,
 1978)</span>. The free parameters are still <span class="math inline">\boldsymbol{\Phi}</span>, <span class="math inline">\boldsymbol{\mu}</span>, and <span class="math inline">\boldsymbol{\Sigma}</span>, with the dynr labels. We
-use the discrete-time expectation with these algebras rather than
-<code><a href="https://rdrr.io/pkg/OpenMx/man/mxExpectationStateSpaceContinuousTime.html" class="external-link">OpenMx::mxExpectationStateSpaceContinuousTime()</a></code>: in our
-checks with OpenMx 2.22.11, its process noise covariance over an
-interval did not match the exact one when <span class="math inline">\boldsymbol{\Phi}</span> is not symmetric. The
-matrix exponential <code><a href="https://rdrr.io/pkg/OpenMx/man/expm.html" class="external-link">omxExponential()</a></code> in the algebras is also
-evaluated in R, so OpenMx is attached.</p>
+use the discrete-time expectation with these algebras to show the
+discretization.
+<code><a href="https://rdrr.io/pkg/OpenMx/man/mxExpectationStateSpaceContinuousTime.html" class="external-link">OpenMx::mxExpectationStateSpaceContinuousTime()</a></code>, which
+<code><a href="../reference/SSM2OpenMx.html">SSM2OpenMx()</a></code> uses, takes the continuous-time matrices
+directly. In our checks with OpenMx 2.23.3, its likelihood matched the
+exact one for symmetric and asymmetric <span class="math inline">\boldsymbol{\Phi}</span>; with OpenMx 2.22.11, its
+process noise covariance over an interval did not match the exact one
+when <span class="math inline">\boldsymbol{\Phi}</span> is not
+symmetric, so use a recent version. The matrix exponential
+<code><a href="https://rdrr.io/pkg/OpenMx/man/expm.html" class="external-link">omxExponential()</a></code> in the algebras is also evaluated in R, so
+OpenMx is attached.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://openmx.ssri.psu.edu/" class="external-link">OpenMx</a></span><span class="op">)</span></span>
 <span><span class="va">observed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"y1"</span>, <span class="st">"y2"</span>, <span class="st">"y3"</span><span class="op">)</span></span>
@@ -1087,8 +1092,8 @@ only if the first run fails.</p>
 <span id="cb13-127"><a href="#cb13-127" tabindex="-1"></a><span class="co">#&gt; AIC:      -170777.7               429222.3                 429222.3</span></span>
 <span id="cb13-128"><a href="#cb13-128" tabindex="-1"></a><span class="co">#&gt; BIC:     -3024370.0               429507.6                 429412.3</span></span>
 <span id="cb13-129"><a href="#cb13-129" tabindex="-1"></a><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
-<span id="cb13-130"><a href="#cb13-130" tabindex="-1"></a><span class="co">#&gt; timestamp: 2026-12-16 23:13:04 </span></span>
-<span id="cb13-131"><a href="#cb13-131" tabindex="-1"></a><span class="co">#&gt; Wall clock time: 619.1499 secs </span></span>
+<span id="cb13-130"><a href="#cb13-130" tabindex="-1"></a><span class="co">#&gt; timestamp: 2026-12-17 03:04:11 </span></span>
+<span id="cb13-131"><a href="#cb13-131" tabindex="-1"></a><span class="co">#&gt; Wall clock time: 978.1262 secs </span></span>
 <span id="cb13-132"><a href="#cb13-132" tabindex="-1"></a><span class="co">#&gt; optimizer:  SLSQP </span></span>
 <span id="cb13-133"><a href="#cb13-133" tabindex="-1"></a><span class="co">#&gt; OpenMx version number: 2.23.3 </span></span>
 <span id="cb13-134"><a href="#cb13-134" tabindex="-1"></a><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
@@ -1109,8 +1114,9 @@ is the Wald interval, <span class="math inline">\hat{\theta} \pm 1.96
 so one interval that misses is not a sign of an error. In a simulation
 of 500 data sets of this size, fitted with <code>OpenMx</code>, the
 coverage of the 95% Wald intervals of the 30 parameters ranged from
-0.928 to 0.972. The parameter names are the dynr names in every
-table.</p>
+0.928 to 0.972. That simulation estimated the intercepts <span class="math inline">\boldsymbol{\iota} = - \boldsymbol{\Phi}
+\boldsymbol{\mu}</span> in place of <span class="math inline">\boldsymbol{\mu}</span>. The parameter names are the
+dynr names in every table.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">EstimatesTable</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">population</span>, <span class="va">estimate</span>, <span class="va">se</span>, <span class="va">ll</span> <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">ul</span> <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">z</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">qnorm</a></span><span class="op">(</span>p <span class="op">=</span> <span class="fl">0.975</span><span class="op">)</span></span>

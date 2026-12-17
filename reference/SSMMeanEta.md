@@ -37,6 +37,10 @@ the values of the latent variables at the previous to the current time
 point, \\(\boldsymbol{\alpha}\\) is a vector of constant values for the
 dynamic model, and \\(\boldsymbol{I}\\) is an identity matrix.
 
+The steady state exists only when the system is stable: all eigenvalues
+of \\(\boldsymbol{\beta}\\) are less than 1 in absolute value. The
+function stops when it is not.
+
 ## References
 
 Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).

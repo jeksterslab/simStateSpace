@@ -113,7 +113,11 @@ of the measurement error covariance matrix.
 Cholesky factor of the covariance matrix
 of the within-person components and shocks at the first occasion.
 <code>NULL</code> (default) uses their stationary covariance matrix,
-which requires a stable <code>beta</code>.</p></dd>
+which requires a stable <code>beta</code>.
+<code><a href="SSM2Lavaan.html">SSM2Lavaan()</a></code>, <code><a href="SSM2OpenMx.html">SSM2OpenMx()</a></code>, and <code><a href="SSM2Dynr.html">SSM2Dynr()</a></code> fit the model
+with a first shock that has the covariance matrix
+\(\boldsymbol{\Psi}\), as every other shock,
+and stop when <code>sigma0_dyn_l</code> gives it another one.</p></dd>
 
 </dl></div>
     <div class="section level2">

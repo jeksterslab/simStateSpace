@@ -238,8 +238,9 @@
   once per distinct parameter set.
 - All `Sim*` functions now share one simulation kernel and one set of
   input checks, with informative errors for invalid dimensions,
-  non-finite values, and missing covariates. The same seed gives the
-  same data as before.
+  non-finite values, and missing covariates. With `type = 0`, the same
+  seed gives the same data as before; `type` 1 and 2 changed (first two
+  items).
 - [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) with
   `long = FALSE` (wide format) is faster for balanced data; the columns
   are the same as before.
@@ -250,6 +251,74 @@
   and the functions that inherit their arguments write the mean vector
   and covariance matrix of the initial condition as mu_0 and Sigma_0
   (was mu\_{eta \| 0} and Sigma\_{eta \| 0}), as the vignettes do.
+- The `Sim*` functions stop with an error when a required parameter is
+  `NULL` or empty. Before, `beta = NULL` ended the R session and
+  `nu = NULL` silently dropped the measurement model.
+- [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) and
+  [`as.matrix()`](https://rdrr.io/r/base/matrix.html) with
+  `long = FALSE` (wide format) now use `burnin` and `reset_time`, which
+  they ignored.
+- [`SSM2Lavaan()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Lavaan.md)
+  writes fixed covariances that are not zero; before, it left them out,
+  so the model fixed them at zero.
+- [`SSMPseudoTrue()`](https://jeksterslab.github.io/simStateSpace/reference/SSMPseudoTrue.md)
+  stops when the covariance matrix implied by the generating model is
+  not positive definite, and never reports `converged = TRUE` when the
+  fitted model has no finite discrepancy.
+- [`SimSSMLinSDEFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMLinSDEFixed.md)
+  and
+  [`SimSSMOUFixed()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMOUFixed.md)
+  store the user’s call and the arguments as given in `call` and `args`,
+  the same for equal and irregular intervals; before, with equal
+  intervals, `args` held the parameters as separate numbers (`phi1`,
+  `phi2`, …) and the discretized matrices.
+  [`SimSSMOUIVary()`](https://jeksterslab.github.io/simStateSpace/reference/SimSSMOUIVary.md)
+  stores `mu` under its own name (was `iota`). The data are unchanged.
+- [`SSMMeanEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMMeanEta.md),
+  [`SSMCovEta()`](https://jeksterslab.github.io/simStateSpace/reference/SSMCovEta.md),
+  [`LinSDEMeanEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDEMeanEta.md),
+  and
+  [`LinSDECovEta()`](https://jeksterslab.github.io/simStateSpace/reference/LinSDECovEta.md)
+  stop when the system is not stable, since it has no steady state;
+  before, they returned impossible values, such as negative variances.
+- The steady-state moment and intercept functions,
+  [`SimMVN()`](https://jeksterslab.github.io/simStateSpace/reference/SimMVN.md)
+  and the functions based on it, the `Sim*N()` generators of random
+  matrices,
+  [`ProjectToStability()`](https://jeksterslab.github.io/simStateSpace/reference/ProjectToStability.md),
+  [`ProjectToHurwitz()`](https://jeksterslab.github.io/simStateSpace/reference/ProjectToHurwitz.md),
+  [`SpectralRadius()`](https://jeksterslab.github.io/simStateSpace/reference/SpectralRadius.md),
+  [`SpectralAbscissa()`](https://jeksterslab.github.io/simStateSpace/reference/SpectralAbscissa.md),
+  the `Test*()` functions, and
+  [`ExpMat()`](https://jeksterslab.github.io/simStateSpace/reference/ExpMat.md)
+  check their arguments and name the one that is not valid. Valid
+  arguments give the same results and draws as before.
+- [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) and
+  [`as.matrix()`](https://rdrr.io/r/base/matrix.html) in long format no
+  longer fail when one row is left after `burnin`.
+- Covariance matrices that are not positive definite are factored
+  relative to each variance: small variances are kept (variances below
+  about `1e-8` became zero), and a zero variance with nonzero
+  covariances is an error.
+- [`SSM2Lavaan()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Lavaan.md),
+  [`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md),
+  and
+  [`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md)
+  stop for matrices with the wrong shape, for a list with covariates
+  (the code cannot fit them), for a `data` name that the code assigns
+  (for example, `"model"`), and for a general cross-lagged model whose
+  `sigma0_dyn_l` gives the first shock a covariance matrix other than
+  `psi`.
+- [`SimMissing()`](https://jeksterslab.github.io/simStateSpace/reference/SimMissing.md)
+  stops when `dropout` or `keep` has the wrong length; both were
+  recycled.
+- [`SSMPulse()`](https://jeksterslab.github.io/simStateSpace/reference/SSMPulse.md)
+  and
+  [`SSMPseudoTrue()`](https://jeksterslab.github.io/simStateSpace/reference/SSMPseudoTrue.md)
+  with `std = TRUE` stop when a dynamic state has zero variance.
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) names the
+  `id` or `time` values that are not in the data and the variables
+  without an observed value.
 
 ## simStateSpace 1.2.16
 

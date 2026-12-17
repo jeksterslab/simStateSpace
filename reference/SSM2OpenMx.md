@@ -26,7 +26,8 @@ SSM2OpenMx(x, data = "data", fixed = "lambda")
 
 - data:
 
-  Character string. Name of the data frame in the code.
+  Character string. Name of the data frame in the code. It cannot be a
+  name that the code assigns, such as `"model"` or `"fit"`.
 
 - fixed:
 

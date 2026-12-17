@@ -61,6 +61,13 @@ GCLM2SSM(
   covariance matrix of the within-person components and shocks at the
   first occasion. `NULL` (default) uses their stationary covariance
   matrix, which requires a stable `beta`.
+  [`SSM2Lavaan()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Lavaan.md),
+  [`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md),
+  and
+  [`SSM2Dynr()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2Dynr.md)
+  fit the model with a first shock that has the covariance matrix
+  \\(\boldsymbol{\Psi}\\), as every other shock, and stop when
+  `sigma0_dyn_l` gives it another one.
 
 ## Value
 

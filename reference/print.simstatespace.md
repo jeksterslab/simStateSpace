@@ -21,7 +21,8 @@ print(x, ...)
 
 ## Value
 
-Prints simulated data in long format.
+Returns `NULL` invisibly. Prints the call and how to convert the object
+to a data frame or a matrix.
 
 ## References
 

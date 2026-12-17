@@ -37,6 +37,12 @@ as.matrix(x, eta = FALSE, long = TRUE, burnin = 0, reset_time = TRUE, ...)
 
   Additional arguments.
 
+## Value
+
+Returns a numeric matrix with the rows and columns of the data frame
+that the [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html)
+method returns.
+
 ## References
 
 Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).

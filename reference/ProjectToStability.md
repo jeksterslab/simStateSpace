@@ -1,10 +1,10 @@
 # Project Matrix to Stability
 
-Scales a square matrix so that its spectral radius is strictly less than
-1 by a specified stability margin. This is useful for ensuring that
-transition matrices in state space or vector autoregressive (VAR) models
-are stationary. If the matrix is already within the margin, it is
-returned unchanged.
+Scales a square matrix so that its spectral radius is at most `margin`,
+which is less than 1. This is useful for ensuring that transition
+matrices in state space or vector autoregressive (VAR) models are
+stationary. If the matrix is already within the margin, it is returned
+unchanged.
 
 ## Usage
 
@@ -89,7 +89,7 @@ x <- matrix(
 )
 SpectralRadius(x = x) # > 1
 #> [1] 1.427492
-SpectralRadius(x = ProjectToStability(x = x))  # < 1
+SpectralRadius(x = ProjectToStability(x = x)) # < 1
 #> [1] 0.98
 
 # Matrix already stable is returned unchanged ------------------------------

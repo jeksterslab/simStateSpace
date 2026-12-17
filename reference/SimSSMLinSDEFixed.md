@@ -245,12 +245,20 @@ differential equation model parameters are given by \$\$
 \$\$ \operatorname{vec} \left( \boldsymbol{\Psi}\_{\Delta t\_{{l\_{i}}}}
 \right) = \left\[ \left( \boldsymbol{\Phi} \otimes \boldsymbol{I}\_{p}
 \right) + \left( \boldsymbol{I}\_{p} \otimes \boldsymbol{\Phi} \right)
-\right\] \left\[ \exp \left( \left\[ \left( \boldsymbol{\Phi} \otimes
-\boldsymbol{I}\_{p} \right) + \left( \boldsymbol{I}\_{p} \otimes
+\right\]^{-1} \left\[ \exp \left( \left\[ \left( \boldsymbol{\Phi}
+\otimes \boldsymbol{I}\_{p} \right) + \left( \boldsymbol{I}\_{p} \otimes
 \boldsymbol{\Phi} \right) \right\] \Delta t \right) - \boldsymbol{I}\_{p
 \times p} \right\] \operatorname{vec} \left( \boldsymbol{\Sigma} \right)
 \$\$ where \\(p\\) is the number of latent variables and \\(\Delta t\\)
-is the time interval.
+is the time interval. The inverses need not exist (for example, when
+\\(\boldsymbol{\Phi}\\) is singular). The function computes the
+integrals \$\$ \boldsymbol{\alpha}\_{\Delta t\_{{l\_{i}}}} =
+\int\_{0}^{\Delta t} \exp \left( s \boldsymbol{\Phi} \right)
+\boldsymbol{\iota} \\, \mathrm{d} s \quad \mathrm{and} \quad
+\boldsymbol{\Psi}\_{\Delta t\_{{l\_{i}}}} = \int\_{0}^{\Delta t} \exp
+\left( s \boldsymbol{\Phi} \right) \boldsymbol{\Sigma} \exp \left( s
+\boldsymbol{\Phi}^{\prime} \right) \\, \mathrm{d} s , \$\$ which always
+exist and equal the expressions above when the inverses exist.
 
 ## References
 

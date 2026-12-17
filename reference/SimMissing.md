@@ -32,8 +32,9 @@ SimMissing(
 
 - dropout:
 
-  Optional number or numeric vector by occasion. Probability of leaving
-  at each occasion (the first element of a vector is not used).
+  Optional number or numeric vector by occasion (by kept occasion, when
+  `keep` is given). Probability of leaving at each occasion (the first
+  element of a vector is not used).
 
 - mar:
 
@@ -80,6 +81,9 @@ The mechanisms are applied in this order:
     value of each variable. The first occasion is not masked.
 
 4.  `prob`: missing completely at random.
+
+Steps 3 and 4 together are not missing at random given the final data:
+`prob` can mask a value that `mar` used.
 
 With `occasion = TRUE`, `mar` and `prob` mask whole occasions;
 otherwise, each variable is masked independently.

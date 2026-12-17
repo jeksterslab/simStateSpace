@@ -102,7 +102,8 @@ Lags of the pulse responses.</p></dd>
 
 <dt id="arg-std">std<a class="anchor" aria-label="anchor" href="#arg-std"></a></dt>
 <dd><p>Logical.
-If <code>TRUE</code>, standardize the pulse responses.</p></dd>
+If <code>TRUE</code>, standardize the pulse responses;
+every dynamic state of <code>x</code> needs a positive variance.</p></dd>
 
 
 <dt id="arg-stationary">stationary<a class="anchor" aria-label="anchor" href="#arg-stationary"></a></dt>
@@ -138,7 +139,8 @@ of the fitted model;</p></li>
 or when the minimum discrepancy is below <code>1e-10</code>:
 \(F^{\ast}\) is non-negative,
 so a value at zero is the global minimum (an exact fit),
-whatever the optimizer's stopping code;</p></li>
+whatever the optimizer's stopping code;
+<code>FALSE</code> when the fitted model has no finite discrepancy;</p></li>
 <li><p><code>optim</code>: the result of <code><a href="https://rdrr.io/r/stats/nlminb.html" class="external-link">stats::nlminb()</a></code>.</p></li>
 </ul></div>
     <div class="section level2">
@@ -168,6 +170,10 @@ $$
     \left( \mathbf{m} - \boldsymbol{\mu} (\boldsymbol{\theta}) \right),
   $$
 with <code><a href="https://rdrr.io/r/stats/nlminb.html" class="external-link">stats::nlminb()</a></code>.
+\(\mathbf{S}\) must be positive definite;
+the function stops when it is not
+(for example, a generating model without process noise
+and measurement error).
 The fitted model is a translator's result (<code>fit</code>),
 whose arguments are the starting values.
 Every nonzero element of a numeric argument is free;

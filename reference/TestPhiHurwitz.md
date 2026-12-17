@@ -78,7 +78,7 @@ TestPhiHurwitz(phi = phi) # FALSE
 phi <- matrix(
   data = c(
     -0.50, -0.20,
-     1.00, -0.30
+    1.00, -0.30
   ),
   nrow = 2
 )

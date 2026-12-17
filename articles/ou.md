@@ -351,7 +351,7 @@ interval, then applies the Kalman filter.
 A `dynr` model is built from pieces that match the equations above: the
 data, the initial condition, the measurement model, the dynamic model,
 and the noise. Each parameter gets a name (for example, `phi_2_1` for
-\phi\_{21}\`), and the same name used in two places means one shared
+\phi\_{21}), and the same name used in two places means one shared
 parameter. The starting values are set to the population values for
 convenience; with real data, they would be rough guesses.
 
@@ -534,8 +534,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 38.40431 `\
-`#> Backend Time: 38.39757`
+`#> Total Time: 1.31087 `\
+`#> Backend Time: 1.310627`
 
 #### Summary
 
@@ -662,11 +662,16 @@ OpenMx algebras: \boldsymbol{A} = \exp \left( \boldsymbol{\Phi}
 matrix exponential of a block matrix (Van Loan, 1978). The free
 parameters are still \boldsymbol{\Phi}, \boldsymbol{\mu}, and
 \boldsymbol{\Sigma}, with the dynr labels. We use the discrete-time
-expectation with these algebras rather than
-[`OpenMx::mxExpectationStateSpaceContinuousTime()`](https://rdrr.io/pkg/OpenMx/man/mxExpectationStateSpaceContinuousTime.html):
-in our checks with OpenMx 2.22.11, its process noise covariance over an
-interval did not match the exact one when \boldsymbol{\Phi} is not
-symmetric. The matrix exponential
+expectation with these algebras to show the discretization.
+[`OpenMx::mxExpectationStateSpaceContinuousTime()`](https://rdrr.io/pkg/OpenMx/man/mxExpectationStateSpaceContinuousTime.html),
+which
+[`SSM2OpenMx()`](https://jeksterslab.github.io/simStateSpace/reference/SSM2OpenMx.md)
+uses, takes the continuous-time matrices directly. In our checks with
+OpenMx 2.23.3, its likelihood matched the exact one for symmetric and
+asymmetric \boldsymbol{\Phi}; with OpenMx 2.22.11, its process noise
+covariance over an interval did not match the exact one when
+\boldsymbol{\Phi} is not symmetric, so use a recent version. The matrix
+exponential
 [`omxExponential()`](https://rdrr.io/pkg/OpenMx/man/expm.html) in the
 algebras is also evaluated in R, so OpenMx is attached.
 
@@ -960,8 +965,8 @@ summary(fit_mx_ssm)
 #> AIC:      -170777.7               429222.3                 429222.3
 #> BIC:     -3024370.0               429507.6                 429412.3
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-16 23:13:04 
-#> Wall clock time: 619.1499 secs 
+#> timestamp: 2026-12-17 03:04:11 
+#> Wall clock time: 978.1262 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
@@ -980,8 +985,9 @@ population value. A 95% interval misses its population value by chance
 about 1 time in 20, so one interval that misses is not a sign of an
 error. In a simulation of 500 data sets of this size, fitted with
 `OpenMx`, the coverage of the 95% Wald intervals of the 30 parameters
-ranged from 0.928 to 0.972. The parameter names are the dynr names in
-every table.
+ranged from 0.928 to 0.972. That simulation estimated the intercepts
+\boldsymbol{\iota} = - \boldsymbol{\Phi} \boldsymbol{\mu} in place of
+\boldsymbol{\mu}. The parameter names are the dynr names in every table.
 
 \
 `EstimatesTable`` ``<-`` ``function``(``population``, ``estimate``, ``se``, ``ll`` ``=`` ``NULL``, ``ul`` ``=`` ``NULL``)`` ``{`\

@@ -63,12 +63,12 @@ SimPhiNCovariate(
 
 - phi_lbound:
 
-  Optional numeric matrix of same dim as `phi`. Use NA for no lower
+  Optional numeric matrix of same dim as `phi0`. Use NA for no lower
   bound.
 
 - phi_ubound:
 
-  Optional numeric matrix of same dim as `phi`. Use NA for no upper
+  Optional numeric matrix of same dim as `phi0`. Use NA for no upper
   bound.
 
 - bound:
@@ -141,7 +141,7 @@ phi0 <- matrix(
 vcov_phi_vec_l <- t(chol(0.001 * diag(9)))
 # One scalar covariate per replication -------------------------------------
 phi1 <- matrix(data = 0, nrow = 9, ncol = 1)
-phi1[1, 1] <- 0.10  # x shifts phi[1,1]
+phi1[1, 1] <- 0.10 # x shifts phi[1,1]
 x <- list(c(0), c(1), c(-1), c(0.5), c(2))
 SimPhiNCovariate(
   n = n,

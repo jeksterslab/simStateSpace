@@ -2,7 +2,8 @@
 
 This function simulates random covariance matrices from the multivariate
 normal distribution. The function ensures that the generated covariance
-matrices are positive semi-definite.
+matrices are positive definite (an eigenvalue below `1e-8` is set to
+`1e-8`).
 
 ## Usage
 

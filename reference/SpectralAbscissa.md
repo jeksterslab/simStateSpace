@@ -48,7 +48,7 @@ Ivan Jacob Agaloos Pesigan
 x <- matrix(
   data = c(
     -0.5, -0.2,
-     1.0, -0.3
+    1.0, -0.3
   ),
   nrow = 2
 )
@@ -58,7 +58,7 @@ SpectralAbscissa(x = x) # < 0
 # Unstable (spectral abscissa > 0) -----------------------------------------
 x <- matrix(
   data = c(
-     0.10, 0.50,
+    0.10, 0.50,
     -0.40, 0.20
   ),
   nrow = 2
