@@ -35,22 +35,22 @@
 `#> loaded via a namespace (and not attached):`\
 `#>  [1] gtable_0.3.6        xfun_0.63           ggplot2_4.0.5      `\
 `#>  [4] ks_1.15.3           lattice_0.23-1      numDeriv_2016.8-1.1`\
-`#>  [7] quadprog_1.5-8      vctrs_0.7.3         tools_4.6.2        `\
+`#>  [7] quadprog_1.5-8      vctrs_0.7.4         tools_4.6.2        `\
 `#> [10] Rdpack_2.6.6        generics_0.1.4      parallel_4.6.2     `\
 `#> [13] stats4_4.6.2        tibble_3.3.1        cluster_2.1.8.3    `\
-`#> [16] pkgconfig_2.0.3     fds_2.1             Matrix_1.7-6       `\
+`#> [16] pkgconfig_2.0.3     fds_2.2             Matrix_1.7-6       `\
 `#> [19] KernSmooth_2.23-27  RColorBrewer_1.1-3  S7_1.0.1           `\
-`#> [22] RcppParallel_6.2.1  lifecycle_1.0.5     compiler_4.6.2     `\
+`#> [22] RcppParallel_6.2.2  lifecycle_1.0.5     compiler_4.6.2     `\
 `#> [25] farver_2.1.2        stringr_1.6.0       mnormt_2.1.2       `\
 `#> [28] carData_3.0-6       rainbow_3.8         Formula_1.2-6      `\
 `#> [31] mice_3.20.0         pracma_2.4.6        nloptr_2.2.1       `\
 `#> [34] pillar_1.11.1       car_3.1-5           tidyr_1.3.2        `\
 `#> [37] MASS_7.3-66         reformulas_0.4.4    boot_1.3-32        `\
-`#> [40] rpart_4.1.27        abind_1.4-8         rProject_0.0.108   `\
+`#> [40] rpart_4.1.27        abind_1.4-8         rProject_0.0.115   `\
 `#> [43] mclust_6.1.4        nlme_3.1-171        lavaan_0.7-4       `\
 `#> [46] digest_0.6.39       tidyselect_1.2.1    mvtnorm_1.5-0      `\
 `#> [49] stringi_1.8.9       dplyr_1.2.1         reshape2_1.4.5     `\
-`#> [52] purrr_1.2.2         labeling_0.4.3      splines_4.6.2      `\
+`#> [52] purrr_1.3.0         labeling_0.4.3      splines_4.6.2      `\
 `#> [55] pcaPP_2.0-7         latex2exp_0.9.8     grid_4.6.2         `\
 `#> [58] colorspace_2.1-4    cli_3.6.6.9000      magrittr_2.0.5     `\
 `#> [61] pbivnorm_0.6.0      broom_1.0.13        withr_3.0.3        `\
@@ -67,7 +67,7 @@
 \
 `utils``::`[`installed.packages`](https://rdrr.io/r/utils/installed.packages.html)`(``)``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Package"``, ``"Version"``)``]`\
 `#>                   Package             Version     `\
-`#> rProject          "rProject"          "0.0.108"   `\
+`#> rProject          "rProject"          "0.0.115"   `\
 `#> simStateSpace     "simStateSpace"     "1.3.0"     `\
 `#> abind             "abind"             "1.4-8"     `\
 `#> Amelia            "Amelia"            "1.8.3"     `\
@@ -86,7 +86,7 @@
 `#> betaMC            "betaMC"            "1.3.5"     `\
 `#> betaNB            "betaNB"            "1.1.0"     `\
 `#> betaSandwich      "betaSandwich"      "1.1.0"     `\
-`#> BH                "BH"                "1.90.0-1"  `\
+`#> BH                "BH"                "1.93.0-1"  `\
 `#> bibtex            "bibtex"            "0.5.3"     `\
 `#> biocmake          "biocmake"          "1.6.0"     `\
 `#> BiocManager       "BiocManager"       "1.30.27"   `\
@@ -104,6 +104,7 @@
 `#> car               "car"               "3.1-5"     `\
 `#> caracas           "caracas"           "2.1.1"     `\
 `#> carData           "carData"           "3.0-6"     `\
+`#> carrier           "carrier"           "0.4.0"     `\
 `#> cellranger        "cellranger"        "1.1.0"     `\
 `#> cffr              "cffr"              "1.4.3"     `\
 `#> checkmate         "checkmate"         "2.3.4"     `\
@@ -126,10 +127,10 @@
 `#> crosstalk         "crosstalk"         "1.2.2"     `\
 `#> cTMed             "cTMed"             "1.0.11"    `\
 `#> ctsem             "ctsem"             "3.11.1"    `\
-`#> curl              "curl"              "8.2.0"     `\
+`#> curl              "curl"              "8.3.0"     `\
 `#> data.table        "data.table"        "1.18.6.1"  `\
 `#> DBI               "DBI"               "1.4.0"     `\
-`#> dbplyr            "dbplyr"            "2.6.0"     `\
+`#> dbplyr            "dbplyr"            "2.6.1"     `\
 `#> Deriv             "Deriv"             "4.3.6"     `\
 `#> desc              "desc"              "1.4.3"     `\
 `#> deSolve           "deSolve"           "1.42"      `\
@@ -162,14 +163,14 @@
 `#> fastmap           "fastmap"           "1.2.0"     `\
 `#> fda               "fda"               "6.3.0"     `\
 `#> fdrtool           "fdrtool"           "1.2.18"    `\
-`#> fds               "fds"               "2.1"       `\
+`#> fds               "fds"               "2.2"       `\
 `#> filelock          "filelock"          "1.0.3"     `\
 `#> fitVARMxID        "fitVARMxID"        "1.1.0"     `\
 `#> FNN               "FNN"               "1.1.4.1"   `\
 `#> fontawesome       "fontawesome"       "0.5.3"     `\
 `#> forcats           "forcats"           "1.0.1"     `\
 `#> foreach           "foreach"           "1.5.2"     `\
-`#> forecast          "forecast"          "9.0.2"     `\
+`#> forecast          "forecast"          "9.1.0"     `\
 `#> Formula           "Formula"           "1.2-6"     `\
 `#> fracdiff          "fracdiff"          "1.5-4"     `\
 `#> fs                "fs"                "2.1.0"     `\
@@ -211,7 +212,7 @@
 `#> htmlTable         "htmlTable"         "2.5.0"     `\
 `#> htmltools         "htmltools"         "0.5.9"     `\
 `#> htmlwidgets       "htmlwidgets"       "1.6.4"     `\
-`#> httpgd            "httpgd"            "2.1.4"     `\
+`#> httpgd            "httpgd"            "3.0.0"     `\
 `#> httpuv            "httpuv"            "1.6.17"    `\
 `#> httr              "httr"              "1.4.9"     `\
 `#> httr2             "httr2"             "1.3.0"     `\
@@ -224,7 +225,7 @@
 `#> ipred             "ipred"             "0.9-16"    `\
 `#> isoband           "isoband"           "0.3.0"     `\
 `#> iterators         "iterators"         "1.0.14"    `\
-`#> jpeg              "jpeg"              "0.1-11"    `\
+`#> jpeg              "jpeg"              "0.1-12"    `\
 `#> jquerylib         "jquerylib"         "0.1.4"     `\
 `#> jsonlite          "jsonlite"          "2.0.0"     `\
 `#> jsonvalidate      "jsonvalidate"      "1.5.0"     `\
@@ -239,7 +240,7 @@
 `#> lava              "lava"              "1.11"      `\
 `#> lavaan            "lavaan"            "0.7-4"     `\
 `#> lazyeval          "lazyeval"          "0.2.3"     `\
-`#> lbfgs             "lbfgs"             "1.2.1.2"   `\
+`#> lbfgs             "lbfgs"             "1.2.4"     `\
 `#> lifecycle         "lifecycle"         "1.0.5"     `\
 `#> lintr             "lintr"             "3.4.0"     `\
 `#> listenv           "listenv"           "1.1.0"     `\
@@ -247,6 +248,7 @@
 `#> littler           "littler"           "0.3.23"    `\
 `#> lme4              "lme4"              "2.1-0"     `\
 `#> lmtest            "lmtest"            "0.9-40"    `\
+`#> lobstr            "lobstr"            "1.2.2"     `\
 `#> locfit            "locfit"            "1.5-9.12"  `\
 `#> longMI            "longMI"            "1.0.0"     `\
 `#> loo               "loo"               "2.10.1"    `\
@@ -255,7 +257,7 @@
 `#> magrittr          "magrittr"          "2.0.5"     `\
 `#> markdown          "markdown"          "2.1"       `\
 `#> MatrixModels      "MatrixModels"      "0.5-4"     `\
-`#> matrixStats       "matrixStats"       "1.5.0"     `\
+`#> matrixStats       "matrixStats"       "1.6.0"     `\
 `#> mclust            "mclust"            "6.1.4"     `\
 `#> memoise           "memoise"           "2.0.1"     `\
 `#> metaDyn           "metaDyn"           "1.0.6"     `\
@@ -265,6 +267,7 @@
 `#> mime              "mime"              "0.13"      `\
 `#> miniUI            "miniUI"            "0.1.2"     `\
 `#> minqa             "minqa"             "1.2.8"     `\
+`#> mirai             "mirai"             "2.7.4"     `\
 `#> mixopt            "mixopt"            "0.1.3"     `\
 `#> mize              "mize"              "0.3.0"     `\
 `#> mlVAR             "mlVAR"             "0.7.3"     `\
@@ -275,6 +278,7 @@
 `#> MplusAutomation   "MplusAutomation"   "1.4"       `\
 `#> multicool         "multicool"         "1.0.2"     `\
 `#> mvtnorm           "mvtnorm"           "1.5-0"     `\
+`#> nanonext          "nanonext"          "1.10.4"    `\
 `#> nloptr            "nloptr"            "2.2.1"     `\
 `#> numDeriv          "numDeriv"          "2016.8-1.1"`\
 `#> nycflights13      "nycflights13"      "1.0.2"     `\
@@ -313,7 +317,7 @@
 `#> proto             "proto"             "1.0.0"     `\
 `#> ps                "ps"                "1.9.3"     `\
 `#> psych             "psych"             "2.6.9"     `\
-`#> purrr             "purrr"             "1.2.2"     `\
+`#> purrr             "purrr"             "1.3.0"     `\
 `#> qgraph            "qgraph"            "1.10.1"    `\
 `#> qpdf              "qpdf"              "1.4.1"     `\
 `#> quadprog          "quadprog"          "1.5-8"     `\
@@ -326,7 +330,7 @@
 `#> R.utils           "R.utils"           "2.13.0"    `\
 `#> R2jags            "R2jags"            "0.9-0"     `\
 `#> R6                "R6"                "2.6.1"     `\
-`#> ragg              "ragg"              "1.5.2"     `\
+`#> ragg              "ragg"              "1.6.0"     `\
 `#> rainbow           "rainbow"           "3.8"       `\
 `#> rappdirs          "rappdirs"          "0.3.4"     `\
 `#> rbibutils         "rbibutils"         "2.4.1"     `\
@@ -335,7 +339,7 @@
 `#> Rcpp              "Rcpp"              "1.1.2"     `\
 `#> RcppArmadillo     "RcppArmadillo"     "15.8.0-1"  `\
 `#> RcppEigen         "RcppEigen"         "0.5.0.1-1" `\
-`#> RcppParallel      "RcppParallel"      "6.2.1"     `\
+`#> RcppParallel      "RcppParallel"      "6.2.2"     `\
 `#> RcppTOML          "RcppTOML"          "0.2.3"     `\
 `#> Rdpack            "Rdpack"            "2.6.6"     `\
 `#> rdtools           "rdtools"           "0.1.0"     `\
@@ -349,7 +353,7 @@
 `#> remotes           "remotes"           "2.5.0"     `\
 `#> reprex            "reprex"            "2.1.1"     `\
 `#> reshape2          "reshape2"          "1.4.5"     `\
-`#> reticulate        "reticulate"        "1.47.0"    `\
+`#> reticulate        "reticulate"        "1.48.0"    `\
 `#> rex               "rex"               "1.2.2"     `\
 `#> rhdf5             "rhdf5"             "2.58.1"    `\
 `#> rhdf5filters      "rhdf5filters"      "1.26.0"    `\
@@ -362,15 +366,15 @@
 `#> roxygen2          "roxygen2"          "8.1.2.9000"`\
 `#> rpf               "rpf"               "1.0.15"    `\
 `#> RPostgres         "RPostgres"         "1.5.0"     `\
-`#> rProject          "rProject"          "0.0.95"    `\
-`#> rprojroot         "rprojroot"         "2.1.1"     `\
+`#> rProject          "rProject"          "0.0.115"   `\
+`#> rprojroot         "rprojroot"         "2.1.2"     `\
 `#> rsample           "rsample"           "1.3.2"     `\
 `#> RSQLite           "RSQLite"           "3.54.1"    `\
-`#> rstan             "rstan"             "2.32.7"    `\
+`#> rstan             "rstan"             "2.39.1"    `\
 `#> rstantools        "rstantools"        "2.7.1"     `\
 `#> rstudioapi        "rstudioapi"        "0.19.0"    `\
 `#> rversions         "rversions"         "3.0.0"     `\
-`#> rvest             "rvest"             "1.0.5"     `\
+`#> rvest             "rvest"             "1.1.0"     `\
 `#> S7                "S7"                "1.0.1"     `\
 `#> sandwich          "sandwich"          "3.1-3"     `\
 `#> sass              "sass"              "0.5.0"     `\
@@ -382,22 +386,22 @@
 `#> sessioninfo       "sessioninfo"       "1.2.4"     `\
 `#> sfd               "sfd"               "0.1.0"     `\
 `#> shape             "shape"             "1.4.6.1"   `\
-`#> shiny             "shiny"             "1.15.0"    `\
-`#> simStateSpace     "simStateSpace"     "1.2.17"    `\
+`#> shiny             "shiny"             "1.16.0"    `\
+`#> simStateSpace     "simStateSpace"     "1.3.0"     `\
 `#> slider            "slider"            "0.3.3"     `\
 `#> sourcetools       "sourcetools"       "0.1.7-2"   `\
 `#> SparseM           "SparseM"           "1.84-2"    `\
 `#> sparsevctrs       "sparsevctrs"       "0.4.0"     `\
 `#> splitfngr         "splitfngr"         "0.1.2"     `\
 `#> SQUAREM           "SQUAREM"           "2026.1"    `\
-`#> StanHeaders       "StanHeaders"       "2.39.1.1"  `\
+`#> StanHeaders       "StanHeaders"       "2.39.2"    `\
 `#> stringi           "stringi"           "1.8.9"     `\
 `#> stringr           "stringr"           "1.6.0"     `\
 `#> strucchange       "strucchange"       "1.6-0"     `\
 `#> styler            "styler"            "1.11.0"    `\
 `#> symSEM            "symSEM"            "0.4"       `\
 `#> sys               "sys"               "3.4.3"     `\
-`#> systemfonts       "systemfonts"       "1.3.5"     `\
+`#> systemfonts       "systemfonts"       "1.3.6"     `\
 `#> tailor            "tailor"            "0.1.0"     `\
 `#> tensorA           "tensorA"           "0.36.2.1"  `\
 `#> testthat          "testthat"          "3.3.2"     `\
@@ -413,7 +417,7 @@
 `#> tinytex           "tinytex"           "0.62.1"    `\
 `#> tune              "tune"              "2.1.0"     `\
 `#> tzdb              "tzdb"              "0.5.0"     `\
-`#> unigd             "unigd"             "0.2.0"     `\
+`#> unigd             "unigd"             "1.0.0"     `\
 `#> urca              "urca"              "1.3-4"     `\
 `#> urlchecker        "urlchecker"        "2.0.0"     `\
 `#> usethis           "usethis"           "3.2.2"     `\
@@ -421,7 +425,7 @@
 `#> uuid              "uuid"              "1.2-2"     `\
 `#> V8                "V8"                "8.3.0"     `\
 `#> vars              "vars"              "1.6-1"     `\
-`#> vctrs             "vctrs"             "0.7.3"     `\
+`#> vctrs             "vctrs"             "0.7.4"     `\
 `#> viridisLite       "viridisLite"       "0.4.3"     `\
 `#> vroom             "vroom"             "1.7.1"     `\
 `#> waldo             "waldo"             "0.6.2"     `\
@@ -488,10 +492,10 @@
     #> Socket(s):                               1
     #> Stepping:                                0
     #> Frequency boost:                         enabled
-    #> CPU(s) scaling MHz:                      51%
+    #> CPU(s) scaling MHz:                      55%
     #> CPU max MHz:                             5060.9761
     #> CPU min MHz:                             1219.5129
-    #> BogoMIPS:                                4990.77
+    #> BogoMIPS:                                4991.10
     #> Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx_vnni avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect movdiri movdir64b overflow_recov succor smca fsrm avx512_vp2intersect flush_l1d amd_lbr_pmc_freeze
     #> Virtualization:                          AMD-V
     #> L1d cache:                               768 KiB (16 instances)
@@ -523,6 +527,6 @@
 ## Memory
 
     #>                total        used        free      shared  buff/cache   available
-    #> Mem:            44Gi       3.4Gi        31Gi        14Mi       9.9Gi        41Gi
+    #> Mem:            44Gi       3.4Gi        32Gi        14Mi       8.8Gi        41Gi
     #> Swap:           22Gi          0B        22Gi
-    #> Total:          66Gi       3.4Gi        54Gi
+    #> Total:          66Gi       3.4Gi        55Gi

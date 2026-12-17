@@ -59,7 +59,7 @@
                         <h4 data-toc-skip class="author">Ivan Jacob
 Agaloos Pesigan</h4>
             
-            <h4 data-toc-skip class="date">2026-12-14</h4>
+            <h4 data-toc-skip class="date">2026-12-16</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/jeksterslab/simStateSpace/blob/main/vignettes/ri-clpm.Rmd" class="external-link"><code>vignettes/ri-clpm.Rmd</code></a></small>
       <div class="d-none name"><code>ri-clpm.Rmd</code></div>
@@ -134,7 +134,8 @@ components.</p>
 <p>In words, each observed score is the individual’s trait plus the
 individual’s deviation from it on that occasion. As in most applications
 of the RI-CLPM, there is no measurement error.</p>
-<p>The dynamic structure is given by <span class="math display">\left(
+<p>The dynamic structure is given by <span class="math display">\begin{gathered}
+  \left(
   \begin{array}{c}
     \eta_{1_{i, t}} \\
     \eta_{2_{i, t}} \\
@@ -168,7 +169,7 @@ of the RI-CLPM, there is no measurement error.</p>
     \zeta_{4_{i, t}} \\
   \end{array}
   \right),
-  \quad
+  \\[1ex]
   \mathrm{with}
   \quad
   \left(
@@ -187,7 +188,8 @@ of the RI-CLPM, there is no measurement error.</p>
     \psi_{43} &amp; \psi_{44} \\
   \end{array}
   \right)
-  \right) .</span></p>
+  \right) .
+  \end{gathered}</span></p>
 <p>In words, the traits stay the same over time: the first two rows have
 a 1 on the diagonal and no process noise. The within-person components
 follow a vector autoregressive process. <span class="math inline">\beta_{33}</span> and <span class="math inline">\beta_{44}</span> are the autoregressive effects:
@@ -284,7 +286,7 @@ zeros.</p>
 <h3 id="notation">Notation<a class="anchor" aria-label="anchor" href="#notation"></a>
 </h3>
 <p>Let <span class="math inline">t = 5</span> be the number of time
-points and <span class="math inline">n = 500</span> be the number of
+points and <span class="math inline">n = 2000</span> be the number of
 individuals.</p>
 <p>Let the traits have the means and the covariance matrix</p>
 <p><span class="math display">\left(
@@ -372,7 +374,7 @@ traits have no process noise and there is no measurement error,
 and their Cholesky factors are built block by block.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span></span>
-<span><span class="co">#&gt; [1] 500</span></span>
+<span><span class="co">#&gt; [1] 2000</span></span>
 <span><span class="va">time</span></span>
 <span><span class="co">#&gt; [1] 5</span></span>
 <span><span class="va">mu0</span></span>
@@ -465,13 +467,13 @@ per individual and time point, with the columns <code>id</code>,
 <span><span class="co">#&gt; 5  1    4 3.736337  4.0710355</span></span>
 <span><span class="co">#&gt; 6  2    0 3.817745 -0.2774656</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span>
-<span><span class="co">#&gt;        id             time         y1               y2        </span></span>
-<span><span class="co">#&gt;  Min.   :  1.0   Min.   :0   Min.   :-1.376   Min.   :-2.137  </span></span>
-<span><span class="co">#&gt;  1st Qu.:125.8   1st Qu.:1   1st Qu.: 2.059   1st Qu.: 1.062  </span></span>
-<span><span class="co">#&gt;  Median :250.5   Median :2   Median : 2.998   Median : 1.922  </span></span>
-<span><span class="co">#&gt;  Mean   :250.5   Mean   :2   Mean   : 2.993   Mean   : 1.959  </span></span>
-<span><span class="co">#&gt;  3rd Qu.:375.2   3rd Qu.:3   3rd Qu.: 3.901   3rd Qu.: 2.793  </span></span>
-<span><span class="co">#&gt;  Max.   :500.0   Max.   :4   Max.   : 7.896   Max.   : 6.948</span></span>
+<span><span class="co">#&gt;        id              time         y1               y2        </span></span>
+<span><span class="co">#&gt;  Min.   :   1.0   Min.   :0   Min.   :-2.619   Min.   :-2.146  </span></span>
+<span><span class="co">#&gt;  1st Qu.: 500.8   1st Qu.:1   1st Qu.: 2.077   1st Qu.: 1.112  </span></span>
+<span><span class="co">#&gt;  Median :1000.5   Median :2   Median : 2.978   Median : 1.968  </span></span>
+<span><span class="co">#&gt;  Mean   :1000.5   Mean   :2   Mean   : 2.983   Mean   : 1.988  </span></span>
+<span><span class="co">#&gt;  3rd Qu.:1500.2   3rd Qu.:3   3rd Qu.: 3.902   3rd Qu.: 2.837  </span></span>
+<span><span class="co">#&gt;  Max.   :2000.0   Max.   :4   Max.   : 8.071   Max.   : 6.948</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">sim</span><span class="op">)</span></span></code></pre></div>
 <p><img src="fig-vignettes-ri-clpm-error-ri-clpm-1.png" alt="" width="3300"><img src="fig-vignettes-ri-clpm-error-ri-clpm-2.png" alt="" width="3300"></p>
 </div>
@@ -698,18 +700,18 @@ names.</p>
 <span><span class="co">#&gt; Original exit flag:  3 </span></span>
 <span><span class="co">#&gt; Modified exit flag:  3 </span></span>
 <span><span class="co">#&gt; Optimization terminated successfully: ftol_rel or ftol_abs was reached. </span></span>
-<span><span class="co">#&gt; Original fitted parameters:  0.4652932 0.1821219 0.09214136 0.4111422 </span></span>
-<span><span class="co">#&gt; -0.6913379 0.1628735 -0.7224592 2.996288 1.970047 0.09413327 0.485266 </span></span>
-<span><span class="co">#&gt; -0.2696408 -0.3737556 0.2827334 -0.5607212 </span></span>
+<span><span class="co">#&gt; Original fitted parameters:  0.4687625 0.1400854 0.06179288 0.3956198 </span></span>
+<span><span class="co">#&gt; -0.6977308 0.1725888 -0.7642126 2.987923 1.991662 0.07834838 0.4952377 </span></span>
+<span><span class="co">#&gt; -0.2896519 -0.3914968 0.319038 -0.5485416 </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Transformed fitted parameters:  0.4652932 0.1821219 0.09214136 0.4111422 </span></span>
-<span><span class="co">#&gt; 0.5009054 0.08158422 0.4988446 2.996288 1.970047 1.098706 0.5331648 1.022381 </span></span>
-<span><span class="co">#&gt; 0.6881451 0.1945616 0.6258063 </span></span>
+<span><span class="co">#&gt; Transformed fitted parameters:  0.4687625 0.1400854 0.06179288 0.3956198 </span></span>
+<span><span class="co">#&gt; 0.4977134 0.08589975 0.4805258 2.987923 1.991662 1.081499 0.5355993 1.013773 </span></span>
+<span><span class="co">#&gt; 0.6760442 0.2156838 0.6466032 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Doing end processing</span></span>
 <span><span class="co">#&gt; Successful trial</span></span>
-<span><span class="co">#&gt; Total Time: 7.519269 </span></span>
-<span><span class="co">#&gt; Backend Time: 7.135136</span></span></code></pre></div>
+<span><span class="co">#&gt; Total Time: 30.77492 </span></span>
+<span><span class="co">#&gt; Backend Time: 30.38489</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
@@ -719,25 +721,25 @@ names.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">results</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Coefficients:</span></span>
 <span><span class="co">#&gt;            Estimate Std. Error t value ci.lower ci.upper             Pr(&gt;|t|)</span></span>
-<span><span class="co">#&gt; beta_3_3    0.46529    0.03786  12.289  0.39109  0.53950 &lt; 0.0000000000000002</span></span>
-<span><span class="co">#&gt; beta_3_4    0.18212    0.03127   5.825  0.12084  0.24340 &lt; 0.0000000000000002</span></span>
-<span><span class="co">#&gt; beta_4_3    0.09214    0.03176   2.901  0.02988  0.15440              0.00188</span></span>
-<span><span class="co">#&gt; beta_4_4    0.41114    0.03850  10.678  0.33568  0.48661 &lt; 0.0000000000000002</span></span>
-<span><span class="co">#&gt; psi_3_3     0.50091    0.02048  24.462  0.46077  0.54104 &lt; 0.0000000000000002</span></span>
-<span><span class="co">#&gt; psi_4_3     0.08158    0.01486   5.491  0.05246  0.11071 &lt; 0.0000000000000002</span></span>
-<span><span class="co">#&gt; psi_4_4     0.49884    0.02093  23.831  0.45782  0.53987 &lt; 0.0000000000000002</span></span>
-<span><span class="co">#&gt; mu0_1_1     2.99629    0.05330  56.212  2.89182  3.10076 &lt; 0.0000000000000002</span></span>
-<span><span class="co">#&gt; mu0_2_1     1.97005    0.05068  38.869  1.87071  2.06939 &lt; 0.0000000000000002</span></span>
-<span><span class="co">#&gt; sigma0_1_1  1.09871    0.09664  11.369  0.90929  1.28812 &lt; 0.0000000000000002</span></span>
-<span><span class="co">#&gt; sigma0_2_1  0.53316    0.07240   7.364  0.39126  0.67507 &lt; 0.0000000000000002</span></span>
-<span><span class="co">#&gt; sigma0_2_2  1.02238    0.08593  11.898  0.85397  1.19079 &lt; 0.0000000000000002</span></span>
-<span><span class="co">#&gt; sigma0_3_3  0.68815    0.07131   9.649  0.54837  0.82792 &lt; 0.0000000000000002</span></span>
-<span><span class="co">#&gt; sigma0_4_3  0.19456    0.05040   3.860  0.09578  0.29334             0.000058</span></span>
-<span><span class="co">#&gt; sigma0_4_4  0.62581    0.06081  10.291  0.50662  0.74499 &lt; 0.0000000000000002</span></span>
+<span><span class="co">#&gt; beta_3_3    0.46876    0.02037  23.011  0.42884  0.50869 &lt; 0.0000000000000002</span></span>
+<span><span class="co">#&gt; beta_3_4    0.14008    0.01645   8.516  0.10785  0.17232 &lt; 0.0000000000000002</span></span>
+<span><span class="co">#&gt; beta_4_3    0.06179    0.01631   3.788  0.02982  0.09377            0.0000765</span></span>
+<span><span class="co">#&gt; beta_4_4    0.39562    0.01952  20.264  0.35736  0.43388 &lt; 0.0000000000000002</span></span>
+<span><span class="co">#&gt; psi_3_3     0.49771    0.01073  46.400  0.47669  0.51874 &lt; 0.0000000000000002</span></span>
+<span><span class="co">#&gt; psi_4_3     0.08590    0.00767  11.199  0.07087  0.10093 &lt; 0.0000000000000002</span></span>
+<span><span class="co">#&gt; psi_4_4     0.48053    0.01037  46.344  0.46020  0.50085 &lt; 0.0000000000000002</span></span>
+<span><span class="co">#&gt; mu0_1_1     2.98792    0.02625 113.832  2.93648  3.03937 &lt; 0.0000000000000002</span></span>
+<span><span class="co">#&gt; mu0_2_1     1.99166    0.02496  79.801  1.94274  2.04058 &lt; 0.0000000000000002</span></span>
+<span><span class="co">#&gt; sigma0_1_1  1.08150    0.04762  22.712  0.98817  1.17483 &lt; 0.0000000000000002</span></span>
+<span><span class="co">#&gt; sigma0_2_1  0.53560    0.03526  15.188  0.46648  0.60472 &lt; 0.0000000000000002</span></span>
+<span><span class="co">#&gt; sigma0_2_2  1.01377    0.04185  24.225  0.93175  1.09579 &lt; 0.0000000000000002</span></span>
+<span><span class="co">#&gt; sigma0_3_3  0.67604    0.03363  20.100  0.61012  0.74197 &lt; 0.0000000000000002</span></span>
+<span><span class="co">#&gt; sigma0_4_3  0.21568    0.02392   9.016  0.16880  0.26257 &lt; 0.0000000000000002</span></span>
+<span><span class="co">#&gt; sigma0_4_4  0.64660    0.02967  21.797  0.58846  0.70474 &lt; 0.0000000000000002</span></span>
 <span><span class="co">#&gt;               </span></span>
 <span><span class="co">#&gt; beta_3_3   ***</span></span>
 <span><span class="co">#&gt; beta_3_4   ***</span></span>
-<span><span class="co">#&gt; beta_4_3   ** </span></span>
+<span><span class="co">#&gt; beta_4_3   ***</span></span>
 <span><span class="co">#&gt; beta_4_4   ***</span></span>
 <span><span class="co">#&gt; psi_3_3    ***</span></span>
 <span><span class="co">#&gt; psi_4_3    ***</span></span>
@@ -753,9 +755,9 @@ names.</p>
 <span><span class="co">#&gt; ---</span></span>
 <span><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; -2 log-likelihood value at convergence = 12450.43</span></span>
-<span><span class="co">#&gt; AIC = 12480.43</span></span>
-<span><span class="co">#&gt; BIC = 12567.79</span></span></code></pre></div>
+<span><span class="co">#&gt; -2 log-likelihood value at convergence = 49468.42</span></span>
+<span><span class="co">#&gt; AIC = 49498.42</span></span>
+<span><span class="co">#&gt; BIC = 49606.57</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -955,45 +957,45 @@ only if the first run fails.</p>
 <span id="cb13-68"><a href="#cb13-68" tabindex="-1"></a>)</span>
 <span id="cb13-69"><a href="#cb13-69" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb13-70"><a href="#cb13-70" tabindex="-1"></a>Beginning initial fit attempt</span>
-<span id="cb13-71"><a href="#cb13-71" tabindex="-1"></a>Fit attempt <span class="dv">0</span>, fit<span class="ot">=</span><span class="fl">12450.4280232146</span>, new current best<span class="sc">!</span> (was <span class="fl">12458.0747462868</span>)</span>
+<span id="cb13-71"><a href="#cb13-71" tabindex="-1"></a>Fit attempt <span class="dv">0</span>, fit<span class="ot">=</span><span class="fl">49468.4158093284</span>, new current best<span class="sc">!</span> (was <span class="fl">49482.6738513984</span>)</span>
 <span id="cb13-72"><a href="#cb13-72" tabindex="-1"></a>                                                                             </span>
 <span id="cb13-73"><a href="#cb13-73" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb13-74"><a href="#cb13-74" tabindex="-1"></a><span class="co">#&gt;  Solution found!  Final fit=12450.428 (started at 12458.075)  (1 attempt(s): 1 valid, 0 errors)</span></span>
+<span id="cb13-74"><a href="#cb13-74" tabindex="-1"></a><span class="co">#&gt;  Solution found!  Final fit=49468.416 (started at 49482.674)  (1 attempt(s): 1 valid, 0 errors)</span></span>
 <span id="cb13-75"><a href="#cb13-75" tabindex="-1"></a><span class="fu">summary</span>(fit_mx_ssm)</span>
 <span id="cb13-76"><a href="#cb13-76" tabindex="-1"></a><span class="co">#&gt; Summary of ri_clpm </span></span>
 <span id="cb13-77"><a href="#cb13-77" tabindex="-1"></a><span class="co">#&gt;  </span></span>
 <span id="cb13-78"><a href="#cb13-78" tabindex="-1"></a><span class="co">#&gt; free parameters:</span></span>
-<span id="cb13-79"><a href="#cb13-79" tabindex="-1"></a><span class="co">#&gt;          name matrix row col   Estimate  Std.Error A</span></span>
-<span id="cb13-80"><a href="#cb13-80" tabindex="-1"></a><span class="co">#&gt; 1    beta_3_3      A   3   3 0.46542738 0.03789189  </span></span>
-<span id="cb13-81"><a href="#cb13-81" tabindex="-1"></a><span class="co">#&gt; 2    beta_4_3      A   4   3 0.09231485 0.03176882  </span></span>
-<span id="cb13-82"><a href="#cb13-82" tabindex="-1"></a><span class="co">#&gt; 3    beta_3_4      A   3   4 0.18227738 0.03127360  </span></span>
-<span id="cb13-83"><a href="#cb13-83" tabindex="-1"></a><span class="co">#&gt; 4    beta_4_4      A   4   4 0.41127656 0.03851701  </span></span>
-<span id="cb13-84"><a href="#cb13-84" tabindex="-1"></a><span class="co">#&gt; 5     psi_3_3      Q   3   3 0.50097418 0.02048758  </span></span>
-<span id="cb13-85"><a href="#cb13-85" tabindex="-1"></a><span class="co">#&gt; 6     psi_4_3      Q   4   3 0.08166599 0.01486230  </span></span>
-<span id="cb13-86"><a href="#cb13-86" tabindex="-1"></a><span class="co">#&gt; 7     psi_4_4      Q   4   4 0.49893004 0.02094321  </span></span>
-<span id="cb13-87"><a href="#cb13-87" tabindex="-1"></a><span class="co">#&gt; 8     mu0_1_1    mu0   1   1 2.99641063 0.05330830  </span></span>
-<span id="cb13-88"><a href="#cb13-88" tabindex="-1"></a><span class="co">#&gt; 9     mu0_2_1    mu0   2   1 1.97016209 0.05069518  </span></span>
-<span id="cb13-89"><a href="#cb13-89" tabindex="-1"></a><span class="co">#&gt; 10 sigma0_1_1 sigma0   1   1 1.09853323 0.09698075  </span></span>
-<span id="cb13-90"><a href="#cb13-90" tabindex="-1"></a><span class="co">#&gt; 11 sigma0_2_1 sigma0   2   1 0.53304272 0.07258026  </span></span>
-<span id="cb13-91"><a href="#cb13-91" tabindex="-1"></a><span class="co">#&gt; 12 sigma0_2_2 sigma0   2   2 1.02232101 0.08608751  </span></span>
-<span id="cb13-92"><a href="#cb13-92" tabindex="-1"></a><span class="co">#&gt; 13 sigma0_3_3 sigma0   3   3 0.68828013 0.07155037  </span></span>
-<span id="cb13-93"><a href="#cb13-93" tabindex="-1"></a><span class="co">#&gt; 14 sigma0_4_3 sigma0   4   3 0.19467494 0.05046270  </span></span>
-<span id="cb13-94"><a href="#cb13-94" tabindex="-1"></a><span class="co">#&gt; 15 sigma0_4_4 sigma0   4   4 0.62590301 0.06088409  </span></span>
+<span id="cb13-79"><a href="#cb13-79" tabindex="-1"></a><span class="co">#&gt;          name matrix row col   Estimate   Std.Error A</span></span>
+<span id="cb13-80"><a href="#cb13-80" tabindex="-1"></a><span class="co">#&gt; 1    beta_3_3      A   3   3 0.46892006 0.020357448  </span></span>
+<span id="cb13-81"><a href="#cb13-81" tabindex="-1"></a><span class="co">#&gt; 2    beta_4_3      A   4   3 0.06198303 0.016311107  </span></span>
+<span id="cb13-82"><a href="#cb13-82" tabindex="-1"></a><span class="co">#&gt; 3    beta_3_4      A   3   4 0.14026396 0.016444425  </span></span>
+<span id="cb13-83"><a href="#cb13-83" tabindex="-1"></a><span class="co">#&gt; 4    beta_4_4      A   4   4 0.39576267 0.019516497  </span></span>
+<span id="cb13-84"><a href="#cb13-84" tabindex="-1"></a><span class="co">#&gt; 5     psi_3_3      Q   3   3 0.49779783 0.010719872  </span></span>
+<span id="cb13-85"><a href="#cb13-85" tabindex="-1"></a><span class="co">#&gt; 6     psi_4_3      Q   4   3 0.08599355 0.007670283  </span></span>
+<span id="cb13-86"><a href="#cb13-86" tabindex="-1"></a><span class="co">#&gt; 7     psi_4_4      Q   4   4 0.48061624 0.010365543  </span></span>
+<span id="cb13-87"><a href="#cb13-87" tabindex="-1"></a><span class="co">#&gt; 8     mu0_1_1    mu0   1   1 2.98803211 0.026248286  </span></span>
+<span id="cb13-88"><a href="#cb13-88" tabindex="-1"></a><span class="co">#&gt; 9     mu0_2_1    mu0   2   1 1.99176556 0.024955455  </span></span>
+<span id="cb13-89"><a href="#cb13-89" tabindex="-1"></a><span class="co">#&gt; 10 sigma0_1_1 sigma0   1   1 1.08131251 0.047438453  </span></span>
+<span id="cb13-90"><a href="#cb13-90" tabindex="-1"></a><span class="co">#&gt; 11 sigma0_2_1 sigma0   2   1 0.53546476 0.035205367  </span></span>
+<span id="cb13-91"><a href="#cb13-91" tabindex="-1"></a><span class="co">#&gt; 12 sigma0_2_2 sigma0   2   2 1.01370688 0.041796624  </span></span>
+<span id="cb13-92"><a href="#cb13-92" tabindex="-1"></a><span class="co">#&gt; 13 sigma0_3_3 sigma0   3   3 0.67612300 0.033517879  </span></span>
+<span id="cb13-93"><a href="#cb13-93" tabindex="-1"></a><span class="co">#&gt; 14 sigma0_4_3 sigma0   4   3 0.21577639 0.023931520  </span></span>
+<span id="cb13-94"><a href="#cb13-94" tabindex="-1"></a><span class="co">#&gt; 15 sigma0_4_4 sigma0   4   4 0.64670635 0.029662419  </span></span>
 <span id="cb13-95"><a href="#cb13-95" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb13-96"><a href="#cb13-96" tabindex="-1"></a><span class="co">#&gt; Model Statistics: </span></span>
 <span id="cb13-97"><a href="#cb13-97" tabindex="-1"></a><span class="co">#&gt;                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)</span></span>
-<span id="cb13-98"><a href="#cb13-98" tabindex="-1"></a><span class="co">#&gt;        Model:             15                   4985              12450.43</span></span>
+<span id="cb13-98"><a href="#cb13-98" tabindex="-1"></a><span class="co">#&gt;        Model:             15                  19985              49468.42</span></span>
 <span id="cb13-99"><a href="#cb13-99" tabindex="-1"></a><span class="co">#&gt;    Saturated:             NA                     NA                    NA</span></span>
 <span id="cb13-100"><a href="#cb13-100" tabindex="-1"></a><span class="co">#&gt; Independence:             NA                     NA                    NA</span></span>
-<span id="cb13-101"><a href="#cb13-101" tabindex="-1"></a><span class="co">#&gt; Number of observations/statistics: 2500/5000</span></span>
+<span id="cb13-101"><a href="#cb13-101" tabindex="-1"></a><span class="co">#&gt; Number of observations/statistics: 10000/20000</span></span>
 <span id="cb13-102"><a href="#cb13-102" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb13-103"><a href="#cb13-103" tabindex="-1"></a><span class="co">#&gt; Information Criteria: </span></span>
 <span id="cb13-104"><a href="#cb13-104" tabindex="-1"></a><span class="co">#&gt;       |  df Penalty  |  Parameters Penalty  |  Sample-Size Adjusted</span></span>
-<span id="cb13-105"><a href="#cb13-105" tabindex="-1"></a><span class="co">#&gt; AIC:       2480.428               12480.43                 12480.62</span></span>
-<span id="cb13-106"><a href="#cb13-106" tabindex="-1"></a><span class="co">#&gt; BIC:     -26552.441               12567.79                 12520.13</span></span>
+<span id="cb13-105"><a href="#cb13-105" tabindex="-1"></a><span class="co">#&gt; AIC:       9498.416               49498.42                 49498.46</span></span>
+<span id="cb13-106"><a href="#cb13-106" tabindex="-1"></a><span class="co">#&gt; BIC:    -134600.237               49606.57                 49558.90</span></span>
 <span id="cb13-107"><a href="#cb13-107" tabindex="-1"></a><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
-<span id="cb13-108"><a href="#cb13-108" tabindex="-1"></a><span class="co">#&gt; timestamp: 2026-12-14 19:55:25 </span></span>
-<span id="cb13-109"><a href="#cb13-109" tabindex="-1"></a><span class="co">#&gt; Wall clock time: 5.833227 secs </span></span>
+<span id="cb13-108"><a href="#cb13-108" tabindex="-1"></a><span class="co">#&gt; timestamp: 2026-12-16 23:14:33 </span></span>
+<span id="cb13-109"><a href="#cb13-109" tabindex="-1"></a><span class="co">#&gt; Wall clock time: 29.91233 secs </span></span>
 <span id="cb13-110"><a href="#cb13-110" tabindex="-1"></a><span class="co">#&gt; optimizer:  SLSQP </span></span>
 <span id="cb13-111"><a href="#cb13-111" tabindex="-1"></a><span class="co">#&gt; OpenMx version number: 2.23.3 </span></span>
 <span id="cb13-112"><a href="#cb13-112" tabindex="-1"></a><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
@@ -1163,25 +1165,25 @@ every parameter above is exactly the one written.</p>
 <span>  data <span class="op">=</span> <span class="va">data_wide</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu">lavaan</span><span class="fu">::</span><span class="fu">summary</span><span class="op">(</span><span class="va">fit_lavaan</span><span class="op">)</span></span>
-<span><span class="co">#&gt; lavaan 0.7-4 ended normally after 54 iterations</span></span>
+<span><span class="co">#&gt; lavaan 0.7-4 ended normally after 60 iterations</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Estimator                                         ML</span></span>
 <span><span class="co">#&gt;   Optimization method                           NLMINB</span></span>
 <span><span class="co">#&gt;   Number of model parameters                        36</span></span>
 <span><span class="co">#&gt;   Number of equality constraints                    21</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;   Number of observations                           500</span></span>
+<span><span class="co">#&gt;   Number of observations                          2000</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Test User Model:</span></span>
 <span><span class="co">#&gt;                                                       </span></span>
-<span><span class="co">#&gt;   Test statistic                                53.335</span></span>
+<span><span class="co">#&gt;   Test statistic                                67.942</span></span>
 <span><span class="co">#&gt;   Degrees of freedom                                50</span></span>
-<span><span class="co">#&gt;   P-value (Chi-square)                           0.347</span></span>
+<span><span class="co">#&gt;   P-value (Chi-square)                           0.046</span></span>
 <span><span class="co">#&gt;                                                       </span></span>
 <span><span class="co">#&gt;   Browne's residual (NT model-based) test             </span></span>
-<span><span class="co">#&gt;   Test statistic                                53.069</span></span>
+<span><span class="co">#&gt;   Test statistic                                67.650</span></span>
 <span><span class="co">#&gt;   Degrees of freedom                                50</span></span>
-<span><span class="co">#&gt;   P-value (Chi-square)                           0.357</span></span>
+<span><span class="co">#&gt;   P-value (Chi-square)                           0.049</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Parameter Estimates:</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -1227,44 +1229,44 @@ every parameter above is exactly the one written.</p>
 <span><span class="co">#&gt; Regressions:</span></span>
 <span><span class="co">#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)</span></span>
 <span><span class="co">#&gt;   w1_1 ~                                              </span></span>
-<span><span class="co">#&gt;     w1_0   (b_3_3)    0.465    0.039   11.901    0.000</span></span>
-<span><span class="co">#&gt;     w2_0   (b_3_4)    0.182    0.032    5.690    0.000</span></span>
+<span><span class="co">#&gt;     w1_0   (b_3_3)    0.469    0.020   23.716    0.000</span></span>
+<span><span class="co">#&gt;     w2_0   (b_3_4)    0.140    0.016    8.659    0.000</span></span>
 <span><span class="co">#&gt;   w1_2 ~                                              </span></span>
-<span><span class="co">#&gt;     w1_1   (b_3_3)    0.465    0.039   11.901    0.000</span></span>
-<span><span class="co">#&gt;     w2_1   (b_3_4)    0.182    0.032    5.690    0.000</span></span>
+<span><span class="co">#&gt;     w1_1   (b_3_3)    0.469    0.020   23.716    0.000</span></span>
+<span><span class="co">#&gt;     w2_1   (b_3_4)    0.140    0.016    8.659    0.000</span></span>
 <span><span class="co">#&gt;   w1_3 ~                                              </span></span>
-<span><span class="co">#&gt;     w1_2   (b_3_3)    0.465    0.039   11.901    0.000</span></span>
-<span><span class="co">#&gt;     w2_2   (b_3_4)    0.182    0.032    5.690    0.000</span></span>
+<span><span class="co">#&gt;     w1_2   (b_3_3)    0.469    0.020   23.716    0.000</span></span>
+<span><span class="co">#&gt;     w2_2   (b_3_4)    0.140    0.016    8.659    0.000</span></span>
 <span><span class="co">#&gt;   w1_4 ~                                              </span></span>
-<span><span class="co">#&gt;     w1_3   (b_3_3)    0.465    0.039   11.901    0.000</span></span>
-<span><span class="co">#&gt;     w2_3   (b_3_4)    0.182    0.032    5.690    0.000</span></span>
+<span><span class="co">#&gt;     w1_3   (b_3_3)    0.469    0.020   23.716    0.000</span></span>
+<span><span class="co">#&gt;     w2_3   (b_3_4)    0.140    0.016    8.659    0.000</span></span>
 <span><span class="co">#&gt;   w2_1 ~                                              </span></span>
-<span><span class="co">#&gt;     w1_0   (b_4_3)    0.092    0.032    2.882    0.004</span></span>
-<span><span class="co">#&gt;     w2_0   (b_4_4)    0.411    0.039   10.597    0.000</span></span>
+<span><span class="co">#&gt;     w1_0   (b_4_3)    0.062    0.016    3.876    0.000</span></span>
+<span><span class="co">#&gt;     w2_0   (b_4_4)    0.396    0.019   20.603    0.000</span></span>
 <span><span class="co">#&gt;   w2_2 ~                                              </span></span>
-<span><span class="co">#&gt;     w1_1   (b_4_3)    0.092    0.032    2.882    0.004</span></span>
-<span><span class="co">#&gt;     w2_1   (b_4_4)    0.411    0.039   10.597    0.000</span></span>
+<span><span class="co">#&gt;     w1_1   (b_4_3)    0.062    0.016    3.876    0.000</span></span>
+<span><span class="co">#&gt;     w2_1   (b_4_4)    0.396    0.019   20.603    0.000</span></span>
 <span><span class="co">#&gt;   w2_3 ~                                              </span></span>
-<span><span class="co">#&gt;     w1_2   (b_4_3)    0.092    0.032    2.882    0.004</span></span>
-<span><span class="co">#&gt;     w2_2   (b_4_4)    0.411    0.039   10.597    0.000</span></span>
+<span><span class="co">#&gt;     w1_2   (b_4_3)    0.062    0.016    3.876    0.000</span></span>
+<span><span class="co">#&gt;     w2_2   (b_4_4)    0.396    0.019   20.603    0.000</span></span>
 <span><span class="co">#&gt;   w2_4 ~                                              </span></span>
-<span><span class="co">#&gt;     w1_3   (b_4_3)    0.092    0.032    2.882    0.004</span></span>
-<span><span class="co">#&gt;     w2_3   (b_4_4)    0.411    0.039   10.597    0.000</span></span>
+<span><span class="co">#&gt;     w1_3   (b_4_3)    0.062    0.016    3.876    0.000</span></span>
+<span><span class="co">#&gt;     w2_3   (b_4_4)    0.396    0.019   20.603    0.000</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Covariances:</span></span>
 <span><span class="co">#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)</span></span>
 <span><span class="co">#&gt;   w1_0 ~~                                             </span></span>
-<span><span class="co">#&gt;     w2_0    (s0_4)    0.195    0.050    3.885    0.000</span></span>
+<span><span class="co">#&gt;     w2_0    (s0_4)    0.216    0.024    8.927    0.000</span></span>
 <span><span class="co">#&gt;  .w1_1 ~~                                             </span></span>
-<span><span class="co">#&gt;    .w2_1    (p_4_)    0.082    0.015    5.398    0.000</span></span>
+<span><span class="co">#&gt;    .w2_1    (p_4_)    0.086    0.007   11.476    0.000</span></span>
 <span><span class="co">#&gt;  .w1_2 ~~                                             </span></span>
-<span><span class="co">#&gt;    .w2_2    (p_4_)    0.082    0.015    5.398    0.000</span></span>
+<span><span class="co">#&gt;    .w2_2    (p_4_)    0.086    0.007   11.476    0.000</span></span>
 <span><span class="co">#&gt;  .w1_3 ~~                                             </span></span>
-<span><span class="co">#&gt;    .w2_3    (p_4_)    0.082    0.015    5.398    0.000</span></span>
+<span><span class="co">#&gt;    .w2_3    (p_4_)    0.086    0.007   11.476    0.000</span></span>
 <span><span class="co">#&gt;  .w1_4 ~~                                             </span></span>
-<span><span class="co">#&gt;    .w2_4    (p_4_)    0.082    0.015    5.398    0.000</span></span>
+<span><span class="co">#&gt;    .w2_4    (p_4_)    0.086    0.007   11.476    0.000</span></span>
 <span><span class="co">#&gt;   eta_1 ~~                                            </span></span>
-<span><span class="co">#&gt;     eta_2   (s0_2)    0.533    0.073    7.317    0.000</span></span>
+<span><span class="co">#&gt;     eta_2   (s0_2)    0.535    0.035   15.248    0.000</span></span>
 <span><span class="co">#&gt;     w1_0              0.000                           </span></span>
 <span><span class="co">#&gt;     w2_0              0.000                           </span></span>
 <span><span class="co">#&gt;   eta_2 ~~                                            </span></span>
@@ -1273,8 +1275,8 @@ every parameter above is exactly the one written.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Intercepts:</span></span>
 <span><span class="co">#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)</span></span>
-<span><span class="co">#&gt;     eta_1   (m0_1)    2.996    0.053   56.432    0.000</span></span>
-<span><span class="co">#&gt;     eta_2   (m0_2)    1.970    0.050   39.067    0.000</span></span>
+<span><span class="co">#&gt;     eta_1   (m0_1)    2.988    0.026  113.876    0.000</span></span>
+<span><span class="co">#&gt;     eta_2   (m0_2)    1.992    0.025   79.841    0.000</span></span>
 <span><span class="co">#&gt;    .y1_0              0.000                           </span></span>
 <span><span class="co">#&gt;    .y1_1              0.000                           </span></span>
 <span><span class="co">#&gt;    .y1_2              0.000                           </span></span>
@@ -1288,18 +1290,18 @@ every parameter above is exactly the one written.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variances:</span></span>
 <span><span class="co">#&gt;                    Estimate  Std.Err  z-value  P(&gt;|z|)</span></span>
-<span><span class="co">#&gt;     w1_0    (s0_3)    0.688    0.071    9.730    0.000</span></span>
-<span><span class="co">#&gt;     w2_0    (s0_4)    0.626    0.061   10.286    0.000</span></span>
-<span><span class="co">#&gt;    .w1_1    (p_3_)    0.501    0.021   23.899    0.000</span></span>
-<span><span class="co">#&gt;    .w1_2    (p_3_)    0.501    0.021   23.899    0.000</span></span>
-<span><span class="co">#&gt;    .w1_3    (p_3_)    0.501    0.021   23.899    0.000</span></span>
-<span><span class="co">#&gt;    .w1_4    (p_3_)    0.501    0.021   23.899    0.000</span></span>
-<span><span class="co">#&gt;    .w2_1    (p_4_)    0.499    0.021   23.736    0.000</span></span>
-<span><span class="co">#&gt;    .w2_2    (p_4_)    0.499    0.021   23.736    0.000</span></span>
-<span><span class="co">#&gt;    .w2_3    (p_4_)    0.499    0.021   23.736    0.000</span></span>
-<span><span class="co">#&gt;    .w2_4    (p_4_)    0.499    0.021   23.736    0.000</span></span>
-<span><span class="co">#&gt;     eta_1   (s0_1)    1.099    0.098   11.216    0.000</span></span>
-<span><span class="co">#&gt;     eta_2   (s0_2)    1.022    0.086   11.895    0.000</span></span>
+<span><span class="co">#&gt;     w1_0    (s0_3)    0.676    0.034   19.951    0.000</span></span>
+<span><span class="co">#&gt;     w2_0    (s0_4)    0.647    0.030   21.671    0.000</span></span>
+<span><span class="co">#&gt;    .w1_1    (p_3_)    0.498    0.010   47.630    0.000</span></span>
+<span><span class="co">#&gt;    .w1_2    (p_3_)    0.498    0.010   47.630    0.000</span></span>
+<span><span class="co">#&gt;    .w1_3    (p_3_)    0.498    0.010   47.630    0.000</span></span>
+<span><span class="co">#&gt;    .w1_4    (p_3_)    0.498    0.010   47.630    0.000</span></span>
+<span><span class="co">#&gt;    .w2_1    (p_4_)    0.481    0.010   47.160    0.000</span></span>
+<span><span class="co">#&gt;    .w2_2    (p_4_)    0.481    0.010   47.160    0.000</span></span>
+<span><span class="co">#&gt;    .w2_3    (p_4_)    0.481    0.010   47.160    0.000</span></span>
+<span><span class="co">#&gt;    .w2_4    (p_4_)    0.481    0.010   47.160    0.000</span></span>
+<span><span class="co">#&gt;     eta_1   (s0_1)    1.081    0.047   22.808    0.000</span></span>
+<span><span class="co">#&gt;     eta_2   (s0_2)    1.014    0.042   24.334    0.000</span></span>
 <span><span class="co">#&gt;    .y1_0              0.000                           </span></span>
 <span><span class="co">#&gt;    .y1_1              0.000                           </span></span>
 <span><span class="co">#&gt;    .y1_2              0.000                           </span></span>
@@ -1468,37 +1470,37 @@ the starting values are the population values.</p>
 <span><span class="co">#&gt; Summary of ri_clpm_sem </span></span>
 <span><span class="co">#&gt;  </span></span>
 <span><span class="co">#&gt; free parameters:</span></span>
-<span><span class="co">#&gt;          name matrix   row   col   Estimate  Std.Error A</span></span>
-<span><span class="co">#&gt; 1    beta_3_3      A  w1_1  w1_0 0.46542738 0.03788620  </span></span>
-<span><span class="co">#&gt; 2    beta_4_3      A  w2_1  w1_0 0.09231485 0.03176732  </span></span>
-<span><span class="co">#&gt; 3    beta_3_4      A  w1_1  w2_0 0.18227738 0.03127245  </span></span>
-<span><span class="co">#&gt; 4    beta_4_4      A  w2_1  w2_0 0.41127656 0.03851183  </span></span>
-<span><span class="co">#&gt; 5  sigma0_1_1      S eta_1 eta_1 1.09853323 0.09692716  </span></span>
-<span><span class="co">#&gt; 6  sigma0_2_1      S eta_1 eta_2 0.53304272 0.07254803  </span></span>
-<span><span class="co">#&gt; 7  sigma0_2_2      S eta_2 eta_2 1.02232101 0.08603462  </span></span>
-<span><span class="co">#&gt; 8  sigma0_3_3      S  w1_0  w1_0 0.68828013 0.07154100  </span></span>
-<span><span class="co">#&gt; 9     psi_3_3      S  w1_1  w1_1 0.50097418 0.02048604  </span></span>
-<span><span class="co">#&gt; 10 sigma0_4_3      S  w1_0  w2_0 0.19467494 0.05046138  </span></span>
-<span><span class="co">#&gt; 11 sigma0_4_4      S  w2_0  w2_0 0.62590301 0.06087439  </span></span>
-<span><span class="co">#&gt; 12    psi_4_3      S  w1_1  w2_1 0.08166599 0.01486200  </span></span>
-<span><span class="co">#&gt; 13    psi_4_4      S  w2_1  w2_1 0.49893004 0.02094238  </span></span>
-<span><span class="co">#&gt; 14    mu0_1_1      M     1 eta_1 2.99641063 0.05330757  </span></span>
-<span><span class="co">#&gt; 15    mu0_2_1      M     1 eta_2 1.97016209 0.05069336  </span></span>
+<span><span class="co">#&gt;          name matrix   row   col   Estimate   Std.Error A</span></span>
+<span><span class="co">#&gt; 1    beta_3_3      A  w1_1  w1_0 0.46892006 0.020362668  </span></span>
+<span><span class="co">#&gt; 2    beta_4_3      A  w2_1  w1_0 0.06198303 0.016315897  </span></span>
+<span><span class="co">#&gt; 3    beta_3_4      A  w1_1  w2_0 0.14026396 0.016450872  </span></span>
+<span><span class="co">#&gt; 4    beta_4_4      A  w2_1  w2_0 0.39576267 0.019520885  </span></span>
+<span><span class="co">#&gt; 5  sigma0_1_1      S eta_1 eta_1 1.08131252 0.047465335  </span></span>
+<span><span class="co">#&gt; 6  sigma0_2_1      S eta_1 eta_2 0.53546476 0.035225582  </span></span>
+<span><span class="co">#&gt; 7  sigma0_2_2      S eta_2 eta_2 1.01370688 0.041819478  </span></span>
+<span><span class="co">#&gt; 8  sigma0_3_3      S  w1_0  w1_0 0.67612301 0.033514760  </span></span>
+<span><span class="co">#&gt; 9     psi_3_3      S  w1_1  w1_1 0.49779783 0.010720856  </span></span>
+<span><span class="co">#&gt; 10 sigma0_4_3      S  w1_0  w2_0 0.21577639 0.023935876  </span></span>
+<span><span class="co">#&gt; 11 sigma0_4_4      S  w2_0  w2_0 0.64670635 0.029669473  </span></span>
+<span><span class="co">#&gt; 12    psi_4_3      S  w1_1  w2_1 0.08599355 0.007671534  </span></span>
+<span><span class="co">#&gt; 13    psi_4_4      S  w2_1  w2_1 0.48061624 0.010366949  </span></span>
+<span><span class="co">#&gt; 14    mu0_1_1      M     1 eta_1 2.98803211 0.026248424  </span></span>
+<span><span class="co">#&gt; 15    mu0_2_1      M     1 eta_2 1.99176556 0.024956066  </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Model Statistics: </span></span>
 <span><span class="co">#&gt;                |  Parameters  |  Degrees of Freedom  |  Fit (-2lnL units)</span></span>
-<span><span class="co">#&gt;        Model:             15                   4985              12450.43</span></span>
-<span><span class="co">#&gt;    Saturated:             65                   4935                    NA</span></span>
-<span><span class="co">#&gt; Independence:             20                   4980                    NA</span></span>
-<span><span class="co">#&gt; Number of observations/statistics: 500/5000</span></span>
+<span><span class="co">#&gt;        Model:             15                  19985              49468.42</span></span>
+<span><span class="co">#&gt;    Saturated:             65                  19935                    NA</span></span>
+<span><span class="co">#&gt; Independence:             20                  19980                    NA</span></span>
+<span><span class="co">#&gt; Number of observations/statistics: 2000/20000</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Information Criteria: </span></span>
 <span><span class="co">#&gt;       |  df Penalty  |  Parameters Penalty  |  Sample-Size Adjusted</span></span>
-<span><span class="co">#&gt; AIC:       2480.428               12480.43                 12481.42</span></span>
-<span><span class="co">#&gt; BIC:     -18529.393               12543.65                 12496.04</span></span>
+<span><span class="co">#&gt; AIC:       9498.416               49498.42                 49498.66</span></span>
+<span><span class="co">#&gt; BIC:    -102435.620               49582.43                 49534.77</span></span>
 <span><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
-<span><span class="co">#&gt; timestamp: 2026-12-14 19:55:31 </span></span>
-<span><span class="co">#&gt; Wall clock time: 0.02839327 secs </span></span>
+<span><span class="co">#&gt; timestamp: 2026-12-16 23:15:11 </span></span>
+<span><span class="co">#&gt; Wall clock time: 0.03139257 secs </span></span>
 <span><span class="co">#&gt; optimizer:  SLSQP </span></span>
 <span><span class="co">#&gt; OpenMx version number: 2.23.3 </span></span>
 <span><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
@@ -1514,8 +1516,13 @@ data set, this is the error of one estimate, not a Monte Carlo bias,
 which would average over many replications. The 95% confidence interval
 is the Wald interval, <span class="math inline">\hat{\theta} \pm 1.96
 \times \mathrm{SE}</span>, unless the caption says otherwise, and
-<code>Covers</code> shows whether it contains the population value. The
-parameter names are the dynr names in every table.</p>
+<code>Covers</code> shows whether it contains the population value. A
+95% interval misses its population value by chance about 1 time in 20,
+so one interval that misses is not a sign of an error. In a simulation
+of 500 data sets of this size, fitted with <code>lavaan</code>, the
+coverage of the 95% Wald intervals of the 15 parameters ranged from
+0.932 to 0.968. The parameter names are the dynr names in every
+table.</p>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">EstimatesTable</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">population</span>, <span class="va">estimate</span>, <span class="va">se</span>, <span class="va">ll</span> <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">ul</span> <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">z</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">qnorm</a></span><span class="op">(</span>p <span class="op">=</span> <span class="fl">0.975</span><span class="op">)</span></span>
@@ -1587,151 +1594,151 @@ set)</caption>
 <tr class="odd">
 <td align="left">mu0_1_1</td>
 <td align="right">3.000</td>
-<td align="right">2.996</td>
-<td align="right">0.053</td>
-<td align="right">-0.004</td>
-<td align="right">2.892</td>
-<td align="right">3.101</td>
+<td align="right">2.988</td>
+<td align="right">0.026</td>
+<td align="right">-0.012</td>
+<td align="right">2.936</td>
+<td align="right">3.039</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">mu0_2_1</td>
 <td align="right">2.000</td>
-<td align="right">1.970</td>
-<td align="right">0.051</td>
-<td align="right">-0.030</td>
-<td align="right">1.871</td>
-<td align="right">2.069</td>
+<td align="right">1.992</td>
+<td align="right">0.025</td>
+<td align="right">-0.008</td>
+<td align="right">1.943</td>
+<td align="right">2.041</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">sigma0_1_1</td>
 <td align="right">1.000</td>
-<td align="right">1.099</td>
-<td align="right">0.097</td>
-<td align="right">0.099</td>
-<td align="right">0.909</td>
-<td align="right">1.288</td>
+<td align="right">1.081</td>
+<td align="right">0.048</td>
+<td align="right">0.081</td>
+<td align="right">0.988</td>
+<td align="right">1.175</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">sigma0_2_1</td>
 <td align="right">0.500</td>
-<td align="right">0.533</td>
-<td align="right">0.072</td>
-<td align="right">0.033</td>
-<td align="right">0.391</td>
-<td align="right">0.675</td>
+<td align="right">0.536</td>
+<td align="right">0.035</td>
+<td align="right">0.036</td>
+<td align="right">0.466</td>
+<td align="right">0.605</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">sigma0_2_2</td>
 <td align="right">1.000</td>
-<td align="right">1.022</td>
-<td align="right">0.086</td>
-<td align="right">0.022</td>
-<td align="right">0.854</td>
-<td align="right">1.191</td>
+<td align="right">1.014</td>
+<td align="right">0.042</td>
+<td align="right">0.014</td>
+<td align="right">0.932</td>
+<td align="right">1.096</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">sigma0_3_3</td>
 <td align="right">0.730</td>
-<td align="right">0.688</td>
-<td align="right">0.071</td>
-<td align="right">-0.042</td>
-<td align="right">0.548</td>
-<td align="right">0.828</td>
+<td align="right">0.676</td>
+<td align="right">0.034</td>
+<td align="right">-0.054</td>
+<td align="right">0.610</td>
+<td align="right">0.742</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">sigma0_4_3</td>
 <td align="right">0.222</td>
-<td align="right">0.195</td>
-<td align="right">0.050</td>
-<td align="right">-0.027</td>
-<td align="right">0.096</td>
-<td align="right">0.293</td>
+<td align="right">0.216</td>
+<td align="right">0.024</td>
+<td align="right">-0.006</td>
+<td align="right">0.169</td>
+<td align="right">0.263</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">sigma0_4_4</td>
 <td align="right">0.625</td>
-<td align="right">0.626</td>
-<td align="right">0.061</td>
-<td align="right">0.001</td>
-<td align="right">0.507</td>
-<td align="right">0.745</td>
+<td align="right">0.647</td>
+<td align="right">0.030</td>
+<td align="right">0.022</td>
+<td align="right">0.588</td>
+<td align="right">0.705</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">beta_3_3</td>
 <td align="right">0.500</td>
-<td align="right">0.465</td>
-<td align="right">0.038</td>
-<td align="right">-0.035</td>
-<td align="right">0.391</td>
-<td align="right">0.540</td>
+<td align="right">0.469</td>
+<td align="right">0.020</td>
+<td align="right">-0.031</td>
+<td align="right">0.429</td>
+<td align="right">0.509</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">beta_3_4</td>
 <td align="right">0.150</td>
-<td align="right">0.182</td>
-<td align="right">0.031</td>
-<td align="right">0.032</td>
-<td align="right">0.121</td>
-<td align="right">0.243</td>
+<td align="right">0.140</td>
+<td align="right">0.016</td>
+<td align="right">-0.010</td>
+<td align="right">0.108</td>
+<td align="right">0.172</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">beta_4_3</td>
 <td align="right">0.100</td>
-<td align="right">0.092</td>
-<td align="right">0.032</td>
-<td align="right">-0.008</td>
+<td align="right">0.062</td>
+<td align="right">0.016</td>
+<td align="right">-0.038</td>
 <td align="right">0.030</td>
-<td align="right">0.154</td>
-<td align="left">TRUE</td>
+<td align="right">0.094</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">beta_4_4</td>
 <td align="right">0.400</td>
-<td align="right">0.411</td>
-<td align="right">0.039</td>
-<td align="right">0.011</td>
-<td align="right">0.336</td>
-<td align="right">0.487</td>
+<td align="right">0.396</td>
+<td align="right">0.020</td>
+<td align="right">-0.004</td>
+<td align="right">0.357</td>
+<td align="right">0.434</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">psi_3_3</td>
 <td align="right">0.500</td>
-<td align="right">0.501</td>
-<td align="right">0.020</td>
-<td align="right">0.001</td>
-<td align="right">0.461</td>
-<td align="right">0.541</td>
+<td align="right">0.498</td>
+<td align="right">0.011</td>
+<td align="right">-0.002</td>
+<td align="right">0.477</td>
+<td align="right">0.519</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">psi_4_3</td>
 <td align="right">0.100</td>
-<td align="right">0.082</td>
-<td align="right">0.015</td>
-<td align="right">-0.018</td>
-<td align="right">0.052</td>
-<td align="right">0.111</td>
+<td align="right">0.086</td>
+<td align="right">0.008</td>
+<td align="right">-0.014</td>
+<td align="right">0.071</td>
+<td align="right">0.101</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">psi_4_4</td>
 <td align="right">0.500</td>
-<td align="right">0.499</td>
-<td align="right">0.021</td>
-<td align="right">-0.001</td>
-<td align="right">0.458</td>
-<td align="right">0.540</td>
+<td align="right">0.481</td>
+<td align="right">0.010</td>
+<td align="right">-0.019</td>
+<td align="right">0.460</td>
+<td align="right">0.501</td>
 <td align="left">TRUE</td>
 </tr>
 </tbody>
@@ -1772,151 +1779,151 @@ simulated data set)</caption>
 <tr class="odd">
 <td align="left">mu0_1_1</td>
 <td align="right">3.000</td>
-<td align="right">2.996</td>
-<td align="right">0.053</td>
-<td align="right">-0.004</td>
-<td align="right">2.892</td>
-<td align="right">3.101</td>
+<td align="right">2.988</td>
+<td align="right">0.026</td>
+<td align="right">-0.012</td>
+<td align="right">2.937</td>
+<td align="right">3.039</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">mu0_2_1</td>
 <td align="right">2.000</td>
-<td align="right">1.970</td>
-<td align="right">0.051</td>
-<td align="right">-0.030</td>
-<td align="right">1.871</td>
-<td align="right">2.070</td>
+<td align="right">1.992</td>
+<td align="right">0.025</td>
+<td align="right">-0.008</td>
+<td align="right">1.943</td>
+<td align="right">2.041</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">sigma0_1_1</td>
 <td align="right">1.000</td>
-<td align="right">1.099</td>
-<td align="right">0.097</td>
-<td align="right">0.099</td>
-<td align="right">0.908</td>
-<td align="right">1.289</td>
+<td align="right">1.081</td>
+<td align="right">0.047</td>
+<td align="right">0.081</td>
+<td align="right">0.988</td>
+<td align="right">1.174</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">sigma0_2_1</td>
 <td align="right">0.500</td>
-<td align="right">0.533</td>
-<td align="right">0.073</td>
-<td align="right">0.033</td>
-<td align="right">0.391</td>
-<td align="right">0.675</td>
+<td align="right">0.535</td>
+<td align="right">0.035</td>
+<td align="right">0.035</td>
+<td align="right">0.466</td>
+<td align="right">0.604</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">sigma0_2_2</td>
 <td align="right">1.000</td>
-<td align="right">1.022</td>
-<td align="right">0.086</td>
-<td align="right">0.022</td>
-<td align="right">0.854</td>
-<td align="right">1.191</td>
+<td align="right">1.014</td>
+<td align="right">0.042</td>
+<td align="right">0.014</td>
+<td align="right">0.932</td>
+<td align="right">1.096</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">sigma0_3_3</td>
 <td align="right">0.730</td>
-<td align="right">0.688</td>
-<td align="right">0.072</td>
-<td align="right">-0.041</td>
-<td align="right">0.548</td>
-<td align="right">0.829</td>
+<td align="right">0.676</td>
+<td align="right">0.034</td>
+<td align="right">-0.054</td>
+<td align="right">0.610</td>
+<td align="right">0.742</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">sigma0_4_3</td>
 <td align="right">0.222</td>
-<td align="right">0.195</td>
-<td align="right">0.050</td>
-<td align="right">-0.027</td>
-<td align="right">0.096</td>
-<td align="right">0.294</td>
+<td align="right">0.216</td>
+<td align="right">0.024</td>
+<td align="right">-0.006</td>
+<td align="right">0.169</td>
+<td align="right">0.263</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">sigma0_4_4</td>
 <td align="right">0.625</td>
-<td align="right">0.626</td>
-<td align="right">0.061</td>
-<td align="right">0.001</td>
-<td align="right">0.507</td>
-<td align="right">0.745</td>
+<td align="right">0.647</td>
+<td align="right">0.030</td>
+<td align="right">0.022</td>
+<td align="right">0.589</td>
+<td align="right">0.705</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">beta_3_3</td>
 <td align="right">0.500</td>
-<td align="right">0.465</td>
-<td align="right">0.038</td>
-<td align="right">-0.035</td>
-<td align="right">0.391</td>
-<td align="right">0.540</td>
+<td align="right">0.469</td>
+<td align="right">0.020</td>
+<td align="right">-0.031</td>
+<td align="right">0.429</td>
+<td align="right">0.509</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">beta_3_4</td>
 <td align="right">0.150</td>
-<td align="right">0.182</td>
-<td align="right">0.031</td>
-<td align="right">0.032</td>
-<td align="right">0.121</td>
-<td align="right">0.244</td>
+<td align="right">0.140</td>
+<td align="right">0.016</td>
+<td align="right">-0.010</td>
+<td align="right">0.108</td>
+<td align="right">0.172</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">beta_4_3</td>
 <td align="right">0.100</td>
-<td align="right">0.092</td>
-<td align="right">0.032</td>
-<td align="right">-0.008</td>
+<td align="right">0.062</td>
+<td align="right">0.016</td>
+<td align="right">-0.038</td>
 <td align="right">0.030</td>
-<td align="right">0.155</td>
-<td align="left">TRUE</td>
+<td align="right">0.094</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">beta_4_4</td>
 <td align="right">0.400</td>
-<td align="right">0.411</td>
-<td align="right">0.039</td>
-<td align="right">0.011</td>
-<td align="right">0.336</td>
-<td align="right">0.487</td>
+<td align="right">0.396</td>
+<td align="right">0.020</td>
+<td align="right">-0.004</td>
+<td align="right">0.358</td>
+<td align="right">0.434</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">psi_3_3</td>
 <td align="right">0.500</td>
-<td align="right">0.501</td>
-<td align="right">0.020</td>
-<td align="right">0.001</td>
-<td align="right">0.461</td>
-<td align="right">0.541</td>
+<td align="right">0.498</td>
+<td align="right">0.011</td>
+<td align="right">-0.002</td>
+<td align="right">0.477</td>
+<td align="right">0.519</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">psi_4_3</td>
 <td align="right">0.100</td>
-<td align="right">0.082</td>
-<td align="right">0.015</td>
-<td align="right">-0.018</td>
-<td align="right">0.053</td>
-<td align="right">0.111</td>
+<td align="right">0.086</td>
+<td align="right">0.008</td>
+<td align="right">-0.014</td>
+<td align="right">0.071</td>
+<td align="right">0.101</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">psi_4_4</td>
 <td align="right">0.500</td>
-<td align="right">0.499</td>
-<td align="right">0.021</td>
-<td align="right">-0.001</td>
-<td align="right">0.458</td>
-<td align="right">0.540</td>
+<td align="right">0.481</td>
+<td align="right">0.010</td>
+<td align="right">-0.019</td>
+<td align="right">0.460</td>
+<td align="right">0.501</td>
 <td align="left">TRUE</td>
 </tr>
 </tbody>
@@ -1957,151 +1964,151 @@ set)</caption>
 <tr class="odd">
 <td align="left">mu0_1_1</td>
 <td align="right">3.000</td>
-<td align="right">2.996</td>
-<td align="right">0.053</td>
-<td align="right">-0.004</td>
-<td align="right">2.892</td>
-<td align="right">3.100</td>
+<td align="right">2.988</td>
+<td align="right">0.026</td>
+<td align="right">-0.012</td>
+<td align="right">2.937</td>
+<td align="right">3.039</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">mu0_2_1</td>
 <td align="right">2.000</td>
-<td align="right">1.970</td>
-<td align="right">0.050</td>
-<td align="right">-0.030</td>
-<td align="right">1.871</td>
-<td align="right">2.069</td>
+<td align="right">1.992</td>
+<td align="right">0.025</td>
+<td align="right">-0.008</td>
+<td align="right">1.943</td>
+<td align="right">2.041</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">sigma0_1_1</td>
 <td align="right">1.000</td>
-<td align="right">1.099</td>
-<td align="right">0.098</td>
-<td align="right">0.099</td>
-<td align="right">0.907</td>
-<td align="right">1.290</td>
+<td align="right">1.081</td>
+<td align="right">0.047</td>
+<td align="right">0.081</td>
+<td align="right">0.988</td>
+<td align="right">1.174</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">sigma0_2_1</td>
 <td align="right">0.500</td>
-<td align="right">0.533</td>
-<td align="right">0.073</td>
-<td align="right">0.033</td>
-<td align="right">0.390</td>
-<td align="right">0.676</td>
+<td align="right">0.535</td>
+<td align="right">0.035</td>
+<td align="right">0.035</td>
+<td align="right">0.467</td>
+<td align="right">0.604</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">sigma0_2_2</td>
 <td align="right">1.000</td>
-<td align="right">1.022</td>
-<td align="right">0.086</td>
-<td align="right">0.022</td>
-<td align="right">0.854</td>
-<td align="right">1.191</td>
+<td align="right">1.014</td>
+<td align="right">0.042</td>
+<td align="right">0.014</td>
+<td align="right">0.932</td>
+<td align="right">1.095</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">sigma0_3_3</td>
 <td align="right">0.730</td>
-<td align="right">0.688</td>
-<td align="right">0.071</td>
-<td align="right">-0.041</td>
-<td align="right">0.550</td>
-<td align="right">0.827</td>
+<td align="right">0.676</td>
+<td align="right">0.034</td>
+<td align="right">-0.054</td>
+<td align="right">0.610</td>
+<td align="right">0.743</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">sigma0_4_3</td>
 <td align="right">0.222</td>
-<td align="right">0.195</td>
-<td align="right">0.050</td>
-<td align="right">-0.027</td>
-<td align="right">0.096</td>
-<td align="right">0.293</td>
+<td align="right">0.216</td>
+<td align="right">0.024</td>
+<td align="right">-0.006</td>
+<td align="right">0.168</td>
+<td align="right">0.263</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">sigma0_4_4</td>
 <td align="right">0.625</td>
-<td align="right">0.626</td>
-<td align="right">0.061</td>
-<td align="right">0.001</td>
-<td align="right">0.507</td>
-<td align="right">0.745</td>
+<td align="right">0.647</td>
+<td align="right">0.030</td>
+<td align="right">0.022</td>
+<td align="right">0.588</td>
+<td align="right">0.705</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">beta_3_3</td>
 <td align="right">0.500</td>
-<td align="right">0.465</td>
-<td align="right">0.039</td>
-<td align="right">-0.035</td>
-<td align="right">0.389</td>
-<td align="right">0.542</td>
+<td align="right">0.469</td>
+<td align="right">0.020</td>
+<td align="right">-0.031</td>
+<td align="right">0.430</td>
+<td align="right">0.508</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">beta_3_4</td>
 <td align="right">0.150</td>
-<td align="right">0.182</td>
-<td align="right">0.032</td>
-<td align="right">0.032</td>
-<td align="right">0.119</td>
-<td align="right">0.245</td>
+<td align="right">0.140</td>
+<td align="right">0.016</td>
+<td align="right">-0.010</td>
+<td align="right">0.109</td>
+<td align="right">0.172</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">beta_4_3</td>
 <td align="right">0.100</td>
-<td align="right">0.092</td>
-<td align="right">0.032</td>
-<td align="right">-0.008</td>
-<td align="right">0.030</td>
-<td align="right">0.155</td>
-<td align="left">TRUE</td>
+<td align="right">0.062</td>
+<td align="right">0.016</td>
+<td align="right">-0.038</td>
+<td align="right">0.031</td>
+<td align="right">0.093</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">beta_4_4</td>
 <td align="right">0.400</td>
-<td align="right">0.411</td>
-<td align="right">0.039</td>
-<td align="right">0.011</td>
-<td align="right">0.335</td>
-<td align="right">0.487</td>
+<td align="right">0.396</td>
+<td align="right">0.019</td>
+<td align="right">-0.004</td>
+<td align="right">0.358</td>
+<td align="right">0.433</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">psi_3_3</td>
 <td align="right">0.500</td>
-<td align="right">0.501</td>
-<td align="right">0.021</td>
-<td align="right">0.001</td>
-<td align="right">0.460</td>
-<td align="right">0.542</td>
+<td align="right">0.498</td>
+<td align="right">0.010</td>
+<td align="right">-0.002</td>
+<td align="right">0.477</td>
+<td align="right">0.518</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">psi_4_3</td>
 <td align="right">0.100</td>
-<td align="right">0.082</td>
-<td align="right">0.015</td>
-<td align="right">-0.018</td>
-<td align="right">0.052</td>
-<td align="right">0.111</td>
+<td align="right">0.086</td>
+<td align="right">0.007</td>
+<td align="right">-0.014</td>
+<td align="right">0.071</td>
+<td align="right">0.101</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">psi_4_4</td>
 <td align="right">0.500</td>
-<td align="right">0.499</td>
-<td align="right">0.021</td>
-<td align="right">-0.001</td>
-<td align="right">0.458</td>
-<td align="right">0.540</td>
+<td align="right">0.481</td>
+<td align="right">0.010</td>
+<td align="right">-0.019</td>
+<td align="right">0.461</td>
+<td align="right">0.501</td>
 <td align="left">TRUE</td>
 </tr>
 </tbody>
@@ -2139,151 +2146,151 @@ set)</caption>
 <tr class="odd">
 <td align="left">mu0_1_1</td>
 <td align="right">3.000</td>
-<td align="right">2.996</td>
-<td align="right">0.053</td>
-<td align="right">-0.004</td>
-<td align="right">2.892</td>
-<td align="right">3.101</td>
+<td align="right">2.988</td>
+<td align="right">0.026</td>
+<td align="right">-0.012</td>
+<td align="right">2.937</td>
+<td align="right">3.039</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">mu0_2_1</td>
 <td align="right">2.000</td>
-<td align="right">1.970</td>
-<td align="right">0.051</td>
-<td align="right">-0.030</td>
-<td align="right">1.871</td>
-<td align="right">2.070</td>
+<td align="right">1.992</td>
+<td align="right">0.025</td>
+<td align="right">-0.008</td>
+<td align="right">1.943</td>
+<td align="right">2.041</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">sigma0_1_1</td>
 <td align="right">1.000</td>
-<td align="right">1.099</td>
-<td align="right">0.097</td>
-<td align="right">0.099</td>
-<td align="right">0.909</td>
-<td align="right">1.289</td>
+<td align="right">1.081</td>
+<td align="right">0.047</td>
+<td align="right">0.081</td>
+<td align="right">0.988</td>
+<td align="right">1.174</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">sigma0_2_1</td>
 <td align="right">0.500</td>
-<td align="right">0.533</td>
-<td align="right">0.073</td>
-<td align="right">0.033</td>
-<td align="right">0.391</td>
-<td align="right">0.675</td>
+<td align="right">0.535</td>
+<td align="right">0.035</td>
+<td align="right">0.035</td>
+<td align="right">0.466</td>
+<td align="right">0.605</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">sigma0_2_2</td>
 <td align="right">1.000</td>
-<td align="right">1.022</td>
-<td align="right">0.086</td>
-<td align="right">0.022</td>
-<td align="right">0.854</td>
-<td align="right">1.191</td>
+<td align="right">1.014</td>
+<td align="right">0.042</td>
+<td align="right">0.014</td>
+<td align="right">0.932</td>
+<td align="right">1.096</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">sigma0_3_3</td>
 <td align="right">0.730</td>
-<td align="right">0.688</td>
-<td align="right">0.072</td>
-<td align="right">-0.041</td>
-<td align="right">0.548</td>
-<td align="right">0.828</td>
+<td align="right">0.676</td>
+<td align="right">0.034</td>
+<td align="right">-0.054</td>
+<td align="right">0.610</td>
+<td align="right">0.742</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">sigma0_4_3</td>
 <td align="right">0.222</td>
-<td align="right">0.195</td>
-<td align="right">0.050</td>
-<td align="right">-0.027</td>
-<td align="right">0.096</td>
-<td align="right">0.294</td>
+<td align="right">0.216</td>
+<td align="right">0.024</td>
+<td align="right">-0.006</td>
+<td align="right">0.169</td>
+<td align="right">0.263</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">sigma0_4_4</td>
 <td align="right">0.625</td>
-<td align="right">0.626</td>
-<td align="right">0.061</td>
-<td align="right">0.001</td>
-<td align="right">0.507</td>
-<td align="right">0.745</td>
+<td align="right">0.647</td>
+<td align="right">0.030</td>
+<td align="right">0.022</td>
+<td align="right">0.589</td>
+<td align="right">0.705</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">beta_3_3</td>
 <td align="right">0.500</td>
-<td align="right">0.465</td>
-<td align="right">0.038</td>
-<td align="right">-0.035</td>
-<td align="right">0.391</td>
-<td align="right">0.540</td>
+<td align="right">0.469</td>
+<td align="right">0.020</td>
+<td align="right">-0.031</td>
+<td align="right">0.429</td>
+<td align="right">0.509</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">beta_3_4</td>
 <td align="right">0.150</td>
-<td align="right">0.182</td>
-<td align="right">0.031</td>
-<td align="right">0.032</td>
-<td align="right">0.121</td>
-<td align="right">0.244</td>
+<td align="right">0.140</td>
+<td align="right">0.016</td>
+<td align="right">-0.010</td>
+<td align="right">0.108</td>
+<td align="right">0.173</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">beta_4_3</td>
 <td align="right">0.100</td>
-<td align="right">0.092</td>
-<td align="right">0.032</td>
-<td align="right">-0.008</td>
+<td align="right">0.062</td>
+<td align="right">0.016</td>
+<td align="right">-0.038</td>
 <td align="right">0.030</td>
-<td align="right">0.155</td>
-<td align="left">TRUE</td>
+<td align="right">0.094</td>
+<td align="left">FALSE</td>
 </tr>
 <tr class="even">
 <td align="left">beta_4_4</td>
 <td align="right">0.400</td>
-<td align="right">0.411</td>
-<td align="right">0.039</td>
-<td align="right">0.011</td>
-<td align="right">0.336</td>
-<td align="right">0.487</td>
+<td align="right">0.396</td>
+<td align="right">0.020</td>
+<td align="right">-0.004</td>
+<td align="right">0.358</td>
+<td align="right">0.434</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">psi_3_3</td>
 <td align="right">0.500</td>
-<td align="right">0.501</td>
-<td align="right">0.020</td>
-<td align="right">0.001</td>
-<td align="right">0.461</td>
-<td align="right">0.541</td>
+<td align="right">0.498</td>
+<td align="right">0.011</td>
+<td align="right">-0.002</td>
+<td align="right">0.477</td>
+<td align="right">0.519</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="even">
 <td align="left">psi_4_3</td>
 <td align="right">0.100</td>
-<td align="right">0.082</td>
-<td align="right">0.015</td>
-<td align="right">-0.018</td>
-<td align="right">0.053</td>
-<td align="right">0.111</td>
+<td align="right">0.086</td>
+<td align="right">0.008</td>
+<td align="right">-0.014</td>
+<td align="right">0.071</td>
+<td align="right">0.101</td>
 <td align="left">TRUE</td>
 </tr>
 <tr class="odd">
 <td align="left">psi_4_4</td>
 <td align="right">0.500</td>
-<td align="right">0.499</td>
-<td align="right">0.021</td>
-<td align="right">-0.001</td>
-<td align="right">0.458</td>
-<td align="right">0.540</td>
+<td align="right">0.481</td>
+<td align="right">0.010</td>
+<td align="right">-0.019</td>
+<td align="right">0.460</td>
+<td align="right">0.501</td>
 <td align="left">TRUE</td>
 </tr>
 </tbody>
@@ -2322,122 +2329,122 @@ same likelihood, so their estimates should agree closely.</p>
 <tr class="odd">
 <td align="left">mu0_1_1</td>
 <td align="right">3.000</td>
-<td align="right">2.996</td>
-<td align="right">2.996</td>
-<td align="right">2.996</td>
-<td align="right">2.996</td>
+<td align="right">2.988</td>
+<td align="right">2.988</td>
+<td align="right">2.988</td>
+<td align="right">2.988</td>
 </tr>
 <tr class="even">
 <td align="left">mu0_2_1</td>
 <td align="right">2.000</td>
-<td align="right">1.970</td>
-<td align="right">1.970</td>
-<td align="right">1.970</td>
-<td align="right">1.970</td>
+<td align="right">1.992</td>
+<td align="right">1.992</td>
+<td align="right">1.992</td>
+<td align="right">1.992</td>
 </tr>
 <tr class="odd">
 <td align="left">sigma0_1_1</td>
 <td align="right">1.000</td>
-<td align="right">1.099</td>
-<td align="right">1.099</td>
-<td align="right">1.099</td>
-<td align="right">1.099</td>
+<td align="right">1.081</td>
+<td align="right">1.081</td>
+<td align="right">1.081</td>
+<td align="right">1.081</td>
 </tr>
 <tr class="even">
 <td align="left">sigma0_2_1</td>
 <td align="right">0.500</td>
-<td align="right">0.533</td>
-<td align="right">0.533</td>
-<td align="right">0.533</td>
-<td align="right">0.533</td>
+<td align="right">0.536</td>
+<td align="right">0.535</td>
+<td align="right">0.535</td>
+<td align="right">0.535</td>
 </tr>
 <tr class="odd">
 <td align="left">sigma0_2_2</td>
 <td align="right">1.000</td>
-<td align="right">1.022</td>
-<td align="right">1.022</td>
-<td align="right">1.022</td>
-<td align="right">1.022</td>
+<td align="right">1.014</td>
+<td align="right">1.014</td>
+<td align="right">1.014</td>
+<td align="right">1.014</td>
 </tr>
 <tr class="even">
 <td align="left">sigma0_3_3</td>
 <td align="right">0.730</td>
-<td align="right">0.688</td>
-<td align="right">0.688</td>
-<td align="right">0.688</td>
-<td align="right">0.688</td>
+<td align="right">0.676</td>
+<td align="right">0.676</td>
+<td align="right">0.676</td>
+<td align="right">0.676</td>
 </tr>
 <tr class="odd">
 <td align="left">sigma0_4_3</td>
 <td align="right">0.222</td>
-<td align="right">0.195</td>
-<td align="right">0.195</td>
-<td align="right">0.195</td>
-<td align="right">0.195</td>
+<td align="right">0.216</td>
+<td align="right">0.216</td>
+<td align="right">0.216</td>
+<td align="right">0.216</td>
 </tr>
 <tr class="even">
 <td align="left">sigma0_4_4</td>
 <td align="right">0.625</td>
-<td align="right">0.626</td>
-<td align="right">0.626</td>
-<td align="right">0.626</td>
-<td align="right">0.626</td>
+<td align="right">0.647</td>
+<td align="right">0.647</td>
+<td align="right">0.647</td>
+<td align="right">0.647</td>
 </tr>
 <tr class="odd">
 <td align="left">beta_3_3</td>
 <td align="right">0.500</td>
-<td align="right">0.465</td>
-<td align="right">0.465</td>
-<td align="right">0.465</td>
-<td align="right">0.465</td>
+<td align="right">0.469</td>
+<td align="right">0.469</td>
+<td align="right">0.469</td>
+<td align="right">0.469</td>
 </tr>
 <tr class="even">
 <td align="left">beta_3_4</td>
 <td align="right">0.150</td>
-<td align="right">0.182</td>
-<td align="right">0.182</td>
-<td align="right">0.182</td>
-<td align="right">0.182</td>
+<td align="right">0.140</td>
+<td align="right">0.140</td>
+<td align="right">0.140</td>
+<td align="right">0.140</td>
 </tr>
 <tr class="odd">
 <td align="left">beta_4_3</td>
 <td align="right">0.100</td>
-<td align="right">0.092</td>
-<td align="right">0.092</td>
-<td align="right">0.092</td>
-<td align="right">0.092</td>
+<td align="right">0.062</td>
+<td align="right">0.062</td>
+<td align="right">0.062</td>
+<td align="right">0.062</td>
 </tr>
 <tr class="even">
 <td align="left">beta_4_4</td>
 <td align="right">0.400</td>
-<td align="right">0.411</td>
-<td align="right">0.411</td>
-<td align="right">0.411</td>
-<td align="right">0.411</td>
+<td align="right">0.396</td>
+<td align="right">0.396</td>
+<td align="right">0.396</td>
+<td align="right">0.396</td>
 </tr>
 <tr class="odd">
 <td align="left">psi_3_3</td>
 <td align="right">0.500</td>
-<td align="right">0.501</td>
-<td align="right">0.501</td>
-<td align="right">0.501</td>
-<td align="right">0.501</td>
+<td align="right">0.498</td>
+<td align="right">0.498</td>
+<td align="right">0.498</td>
+<td align="right">0.498</td>
 </tr>
 <tr class="even">
 <td align="left">psi_4_3</td>
 <td align="right">0.100</td>
-<td align="right">0.082</td>
-<td align="right">0.082</td>
-<td align="right">0.082</td>
-<td align="right">0.082</td>
+<td align="right">0.086</td>
+<td align="right">0.086</td>
+<td align="right">0.086</td>
+<td align="right">0.086</td>
 </tr>
 <tr class="odd">
 <td align="left">psi_4_4</td>
 <td align="right">0.500</td>
-<td align="right">0.499</td>
-<td align="right">0.499</td>
-<td align="right">0.499</td>
-<td align="right">0.499</td>
+<td align="right">0.481</td>
+<td align="right">0.481</td>
+<td align="right">0.481</td>
+<td align="right">0.481</td>
 </tr>
 </tbody>
 </table>
