@@ -38,7 +38,7 @@ The measurement model is given by \begin{gathered} \left(
 \\\\ \end{array} \right) \left( \begin{array}{c} \eta\_{1\_{i, t}} \\\\
 \eta\_{2\_{i, t}} \\\\ \eta\_{3\_{i, t}} \\\\ \eta\_{4\_{i, t}} \\\\
 \end{array} \right) + \left( \begin{array}{c} \varepsilon\_{1\_{i, t}}
-\\\\ \varepsilon\_{2\_{i, t}} \\\\ \end{array} \right), \\\\\[1ex\]
+\\\\ \varepsilon\_{2\_{i, t}} \\\\ \end{array} \right), \\\\
 \mathrm{with} \quad \left( \begin{array}{c} \varepsilon\_{1\_{i, t}}
 \\\\ \varepsilon\_{2\_{i, t}} \\\\ \end{array} \right) \sim \mathcal{N}
 \left( \boldsymbol{0}, \left( \begin{array}{cc} \theta\_{11} & 0 \\\\ 0
@@ -502,8 +502,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 2.168568 `\
-`#> Backend Time: 2.155689`
+`#> Total Time: 1.109248 `\
+`#> Backend Time: 1.101691`
 
 #### Summary
 
@@ -827,8 +827,8 @@ summary(fit_mx_ssm)
 #> AIC:        3898.31               51898.31                 51898.38
 #> BIC:     -173377.72               52046.16                 51982.61
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-16 00:15:14 
-#> Wall clock time: 97.28338 secs 
+#> timestamp: 2026-12-17 06:36:20 
+#> Wall clock time: 47.35789 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
@@ -1440,8 +1440,8 @@ levels and the slopes are one block of `S`: the label matrix and
 `#> AIC:        3898.31               51898.31                 51898.73`\
 `#> BIC:     -130411.33               52010.33                 51946.79`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-12-16 00:16:32 `\
-`#> Wall clock time: 0.1627538 secs `\
+`#> timestamp: 2026-12-17 06:37:07 `\
+`#> Wall clock time: 0.07746053 secs `\
 `#> optimizer:  SLSQP `\
 `#> OpenMx version number: 2.23.3 `\
 `#> Need help?  See help(mxSummary)`

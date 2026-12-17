@@ -55,8 +55,8 @@ The dynamic structure is given by \begin{gathered} \left(
 \beta\_{22} \\\\ \end{array} \right) \left( \begin{array}{c}
 \eta\_{1\_{i, t - 1}} \\\\ \eta\_{2\_{i, t - 1}} \\\\ \end{array}
 \right) + \left( \begin{array}{c} 0 \\\\ \zeta\_{2\_{i, t}} \\\\
-\end{array} \right), \\\\\[1ex\] \mathrm{with} \quad \zeta\_{2\_{i, t}}
-\sim \mathcal{N} \left( 0, \psi\_{22} \right) . \end{gathered}
+\end{array} \right), \\\\ \mathrm{with} \quad \zeta\_{2\_{i, t}} \sim
+\mathcal{N} \left( 0, \psi\_{22} \right) . \end{gathered}
 
 In words, the stable trait stays the same over time. The autoregressive
 trait keeps a proportion \beta\_{22} of its previous value and adds a
@@ -454,8 +454,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 50.09332 `\
-`#> Backend Time: 49.47722`
+`#> Total Time: 27.18462 `\
+`#> Backend Time: 26.80054`
 
 #### Summary
 
@@ -708,8 +708,8 @@ summary(fit_mx_ssm)
 #> AIC:       30184.19               130184.2                 130184.2
 #> BIC:     -410751.81               130237.1                 130218.0
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-16 00:44:39 
-#> Wall clock time: 166.6952 secs 
+#> timestamp: 2026-12-17 07:41:24 
+#> Wall clock time: 82.65195 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
@@ -1135,8 +1135,8 @@ population values.
 `#> AIC:       30184.19               130184.2                 130184.2`\
 `#> BIC:     -295636.37               130223.3                 130204.2`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-12-16 00:50:21 `\
-`#> Wall clock time: 0.06744528 secs `\
+`#> timestamp: 2026-12-17 07:44:27 `\
+`#> Wall clock time: 0.03062844 secs `\
 `#> optimizer:  SLSQP `\
 `#> OpenMx version number: 2.23.3 `\
 `#> Need help?  See help(mxSummary)`

@@ -58,10 +58,10 @@ The dynamic structure is given by \begin{gathered} \left(
 \eta\_{2\_{i, t - 1}} \\\\ \eta\_{3\_{i, t - 1}} \\\\ \eta\_{4\_{i, t -
 1}} \\\\ \end{array} \right) + \left( \begin{array}{c} 0 \\\\ 0 \\\\
 \zeta\_{3\_{i, t}} \\\\ \zeta\_{4\_{i, t}} \\\\ \end{array} \right),
-\\\\\[1ex\] \mathrm{with} \quad \left( \begin{array}{c} \zeta\_{3\_{i,
-t}} \\\\ \zeta\_{4\_{i, t}} \\\\ \end{array} \right) \sim \mathcal{N}
-\left( \boldsymbol{0}, \left( \begin{array}{cc} \psi\_{33} & \psi\_{34}
-\\\\ \psi\_{43} & \psi\_{44} \\\\ \end{array} \right) \right) .
+\\\\ \mathrm{with} \quad \left( \begin{array}{c} \zeta\_{3\_{i, t}} \\\\
+\zeta\_{4\_{i, t}} \\\\ \end{array} \right) \sim \mathcal{N} \left(
+\boldsymbol{0}, \left( \begin{array}{cc} \psi\_{33} & \psi\_{34} \\\\
+\psi\_{43} & \psi\_{44} \\\\ \end{array} \right) \right) .
 \end{gathered}
 
 In words, the traits stay the same over time: the first two rows have a
@@ -525,8 +525,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 59.83984 `\
-`#> Backend Time: 59.16822`
+`#> Total Time: 31.79881 `\
+`#> Backend Time: 31.40456`
 
 #### Summary
 
@@ -817,8 +817,8 @@ summary(fit_mx_ssm)
 #> AIC:       9498.416               49498.42                 49498.46
 #> BIC:    -134600.237               49606.57                 49558.90
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-17 03:07:08 
-#> Wall clock time: 59.99418 secs 
+#> timestamp: 2026-12-17 07:29:55 
+#> Wall clock time: 30.14232 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
@@ -1325,8 +1325,8 @@ population values.
 `#> AIC:       9498.416               49498.42                 49498.66`\
 `#> BIC:    -102435.620               49582.43                 49534.77`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-12-17 03:08:16 `\
-`#> Wall clock time: 0.08532691 secs `\
+`#> timestamp: 2026-12-17 07:30:37 `\
+`#> Wall clock time: 0.0342114 secs `\
 `#> optimizer:  SLSQP `\
 `#> OpenMx version number: 2.23.3 `\
 `#> Need help?  See help(mxSummary)`

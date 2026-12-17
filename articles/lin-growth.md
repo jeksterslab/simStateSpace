@@ -381,8 +381,8 @@ The plot below shows the model equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 11.22646 `\
-`#> Backend Time: 10.17116`
+`#> Total Time: 6.220775 `\
+`#> Backend Time: 5.795094`
 
 #### Summary
 
@@ -638,8 +638,8 @@ summary(fit_mx_ssm)
 #> AIC:       13437.11               33437.11                 33437.11
 #> BIC:      -58623.04               33480.37                 33461.30
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-16 18:18:18 
-#> Wall clock time: 32.8053 secs 
+#> timestamp: 2026-12-17 06:37:54 
+#> Wall clock time: 17.91606 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
@@ -915,8 +915,8 @@ population values.
 `#> AIC:       13437.11               33437.11                 33437.15`\
 `#> BIC:      -42538.31               33470.71                 33451.65`\
 `#> To get additional fit indices, see help(mxRefModels)`\
-`#> timestamp: 2026-12-16 18:19:28 `\
-`#> Wall clock time: 0.05450797 secs `\
+`#> timestamp: 2026-12-17 06:38:34 `\
+`#> Wall clock time: 0.01426435 secs `\
 `#> optimizer:  SLSQP `\
 `#> OpenMx version number: 2.23.3 `\
 `#> Need help?  See help(mxSummary)`
