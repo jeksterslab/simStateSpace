@@ -410,8 +410,8 @@ equations with the parameter names.
 `#> `\
 `#> Doing end processing`\
 `#> Successful trial`\
-`#> Total Time: 2.107722 `\
-`#> Backend Time: 2.099339`
+`#> Total Time: 2.067903 `\
+`#> Backend Time: 2.058808`
 
 #### Summary
 
@@ -752,8 +752,8 @@ summary(fit_mx_ssm)
 #> AIC:      -43867.86               16132.14                 16132.29
 #> BIC:     -259983.39               16326.82                 16241.02
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-17 07:47:38 
-#> Wall clock time: 52.79281 secs 
+#> timestamp: 2026-12-18 00:15:43 
+#> Wall clock time: 53.0125 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)

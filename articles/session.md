@@ -46,7 +46,7 @@
 `#> [31] mice_3.20.0         pracma_2.4.6        nloptr_2.2.1       `\
 `#> [34] pillar_1.11.1       car_3.1-5           tidyr_1.3.2        `\
 `#> [37] MASS_7.3-66         reformulas_0.4.4    boot_1.3-32        `\
-`#> [40] rpart_4.1.27        abind_1.4-8         rProject_0.0.115   `\
+`#> [40] rpart_4.1.27        abind_1.4-8         rProject_0.0.116   `\
 `#> [43] mclust_6.1.4        nlme_3.1-171        lavaan_0.7-4       `\
 `#> [46] digest_0.6.39       tidyselect_1.2.1    mvtnorm_1.5-0      `\
 `#> [49] stringi_1.8.9       dplyr_1.2.1         reshape2_1.4.5     `\
@@ -67,7 +67,7 @@
 \
 `utils``::`[`installed.packages`](https://rdrr.io/r/utils/installed.packages.html)`(``)``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Package"``, ``"Version"``)``]`\
 `#>                   Package             Version     `\
-`#> rProject          "rProject"          "0.0.115"   `\
+`#> rProject          "rProject"          "0.0.116"   `\
 `#> simStateSpace     "simStateSpace"     "1.3.0"     `\
 `#> abind             "abind"             "1.4-8"     `\
 `#> Amelia            "Amelia"            "1.8.3"     `\
@@ -492,7 +492,7 @@
     #> Socket(s):                               1
     #> Stepping:                                0
     #> Frequency boost:                         enabled
-    #> CPU(s) scaling MHz:                      54%
+    #> CPU(s) scaling MHz:                      53%
     #> CPU max MHz:                             5060.9761
     #> CPU min MHz:                             1219.5129
     #> BogoMIPS:                                4991.10
@@ -527,6 +527,6 @@
 ## Memory
 
     #>                total        used        free      shared  buff/cache   available
-    #> Mem:            44Gi       3.4Gi        33Gi        14Mi       8.2Gi        41Gi
+    #> Mem:            44Gi       4.1Gi        30Gi        21Mi        10Gi        40Gi
     #> Swap:           22Gi          0B        22Gi
-    #> Total:          66Gi       3.4Gi        55Gi
+    #> Total:          66Gi       4.1Gi        53Gi
