@@ -39,7 +39,7 @@ Config/rProject/ci-ignore: dynr=?ignore-before-r=4.5.0,
         OpenMx=?ignore-before-r=4.5.0
 Config/roxygen2/version: 8.1.2.9000
 NeedsCompilation: yes
-Packaged: 2026-12-18 00:42:04 UTC; root
+Packaged: 2026-12-19 07:49:39 UTC; root
 Author: Ivan Jacob Agaloos Pesigan [aut, cre, cph] (ORCID:
     <https://orcid.org/0000-0003-4818-8420>),
   Michael A. Russell [ctb] (ORCID:
