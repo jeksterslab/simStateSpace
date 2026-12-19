@@ -1,7 +1,7 @@
 ---
 title: "The Ornstein-Uhlenbeck Model"
 author: "Ivan Jacob Agaloos Pesigan"
-date: "2026-12-17"
+date: "2026-12-19"
 bibliography: "vignettes.bib"
 csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl
 nocite: |
@@ -715,8 +715,8 @@ results <- dynr::dynr.cook(
 #> 
 #> Doing end processing
 #> Successful trial
-#> Total Time: 37.94342 
-#> Backend Time: 37.93629
+#> Total Time: 37.85595 
+#> Backend Time: 37.84877
 ```
 
 #### Summary
@@ -1159,8 +1159,8 @@ summary(fit_mx_ssm)
 #> AIC:      -170777.7               429222.3                 429222.3
 #> BIC:     -3024370.0               429507.6                 429412.3
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-17 23:56:24 
-#> Wall clock time: 612.9708 secs 
+#> timestamp: 2026-12-19 06:59:32 
+#> Wall clock time: 614.2002 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.23.3 
 #> Need help?  See help(mxSummary)
